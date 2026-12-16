@@ -34,7 +34,7 @@ Work on branch `security-fixes`. Nothing here was merged or deployed. Values of 
 ## FEC key
 
 - `enrich_pac_names.js`, `enrich_pac_dimensions.py` — Hardcoded FEC and Supabase keys were removed earlier on this branch. Both scripts read `FEC_API_KEY` from the environment and stop with a clear message if it is missing.
-- `pages/api/fec-committee.js`, `pages/local.jsx` — The local page was calling the FEC API from the browser with `NEXT_PUBLIC_FEC_API_KEY`. That lookup now goes through a server route that reads `FEC_API_KEY`. If the variable is missing, the route returns a clear error and does not call FEC.
+- `pages/api/fec-committee.js`, `pages/local.jsx` — The local page was calling the FEC API from the browser with `NEXT_PUBLIC_FEC_API_KEY`. That lookup now goes through a server route that reads `FEC_API_KEY`. If the variable is missing, the route returns a clear error and does not call FEC. The route keeps a one-hour name cache and allows 30 lookups per IP per 10 minutes on that server process.
 - `pipeline_fec.js` — Listed in `.gitignore` and not present in this checkout, so it was not edited here. If a local copy still has a key pasted into the file, replace it with `FEC_API_KEY` before running it.
 - There is no `.env.example` in the repo. The name to set is `FEC_API_KEY`.
 
