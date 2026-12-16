@@ -61,6 +61,7 @@ if not SUPABASE_URL or not SUPABASE_KEY:
 # [20] MEMO_TEXT
 # [21] SUB_ID
 
+# Keep these codes in sync with lib/donorIndustries.js.
 CATCODE5_TO_DIMENSION = {
     "E1100": "climate", "E1110": "climate", "E1120": "climate",
     "E1140": "climate", "E1150": "climate", "E1160": "climate",

@@ -43,6 +43,10 @@ Work on branch `security-fixes`. Nothing here was merged or deployed. Values of 
 - `lib/refreshVotes.js`, `pages/api/cron/refresh-votes.js`, `scripts/refresh-votes.js`, `vercel.json`, `supabase/refresh_votes.sql` — A daily job writes federal roll calls into the existing `bill_votes` table. House votes come from Congress.gov (`CONGRESS_API_KEY`). Congress.gov does not publish Senate roll calls, so Senate votes come from the Senate's public roll-call feed and are matched to politicians already in the database. LegiScan (`LEGISCAN_API_KEY`) is used only if that Senate feed fails. The cron route rejects any request that does not send `Authorization: Bearer` plus `CRON_SECRET`. Vercel runs it once a day at 11:00 UTC. The same job can be run from the command line for a catch-up. Running it twice upserts the same `(govtrack_vote_id, bioguide_id)` row instead of inserting a duplicate.
 - Writes use `SUPABASE_SERVICE_ROLE_KEY` on the server. The browser never sees that key or the Congress.gov key.
 
+## Donor Alignment Score
+
+- `lib/das.js`, `lib/donorIndustries.js`, `scripts/recalculate-das.js`, `supabase/das.sql` — DAS is the share of scored votes that matched donor money on that issue, not donation size. Details are in `BELIEF_ENGINE_CHANGES.md`. Matt runs `supabase/das.sql`, then `node scripts/recalculate-das.js`.
+
 ## Belief engine
 
 - `BELIEF_ENGINE_CHANGES.md` — Daily questions are the main score, the save path is fixed, the 12-question quiz is optional, and Living Beliefs is scaffolded. Matt runs `supabase/belief_answers.sql` and `supabase/living_beliefs.sql`.

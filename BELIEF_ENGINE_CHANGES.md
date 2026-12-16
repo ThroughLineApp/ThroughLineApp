@@ -79,6 +79,20 @@ In the Supabase SQL editor, from this branch, in this order. Each script is safe
 
 If a script prints a notice about duplicate rows, remove those duplicates and run that script again.
 
+## Donor Alignment Score
+
+The old scripts measured donation size. `pipeline_das.js` ranked members by how many large donations they had. `recalculate_das.js` added a log-scale of `corruption_contribution`, average gift size, and event count. Neither was called by the app. Both now start `scripts/recalculate-das.js`, and the only formula is `lib/das.js`.
+
+A scored vote is a `bill_votes` row joined to a `throughline_events` row with a `dimension`, using the bill title and vote date. `bill_votes` has no dimension column. The issue tags that exist are `throughline_events.dimension` and `pac_donors.dimension` / `pac_donors.catcode`.
+
+Donor money is classified with the OpenSecrets-style catcodes already in the importers (`lib/donorIndustries.js`). If the catcode is missing, an existing dimension is used. If that is missing, FEC organization type `L` (labor) maps to economic, because labor was already treated as economic. Corporation, membership, trade, cooperative, and non-stock corporation codes do not name one of the 12 issues, so those dollars are unclassified.
+
+For each issue-tagged vote, the side with more classified donor dollars is the direction the money pointed. DAS is the share of a member's scored yea/nay votes on that side. It is stored in `donor_alignment_score` only when there are at least 10 scored votes and at least 25% of the money is classified. Otherwise the columns are null and the page says "Not enough data yet". `das_scored_votes` and `das_classified_pct` are added by `supabase/das.sql`.
+
+The wording is "Votes lined up with top donors' interests X% of the time (N votes)", plus a line that this is a match, not proof donations caused the votes. Committee ids link to the FEC committee page.
+
+Run `node scripts/test-das.js`. Then run `supabase/das.sql`, then `node scripts/recalculate-das.js`.
+
 ## Open questions
 
 - The live `questions.id` type is not in the repo. The new `user_question_responses` table uses `uuid` for `question_id` only when the table itself is missing. If the live table already exists, its column types are left alone.

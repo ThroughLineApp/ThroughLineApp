@@ -8,7 +8,7 @@ export default async function handler(req, res) {
 
   const { data, error } = await supabase
     .from("pac_donors")
-    .select("pac_name, total_amount, dimension")
+    .select("pac_id, pac_name, total_amount, dimension")
     .eq("politician_id", politician_id)
     .order("total_amount", { ascending: false })
     .limit(Number(limit));

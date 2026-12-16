@@ -886,17 +886,11 @@ function Card5Explainer({ onNext }) {
           The Donor Alignment Score (DAS)
         </div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text2, lineHeight: 1.6, marginBottom: 14 }}>
-          Every politician gets a score from 0–100 measuring how often their votes align with their donors' financial interests.
+          When there are enough scored votes, DAS is the share that lined up with the industries that funded the member. Below 10 scored votes, or when less than a quarter of the money can be classified, the page says not enough data.
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          <ScoreBadge score="0–33" label="Low" color={T.green} />
-          <ScoreBadge score="34–66" label="Moderate" color={T.gold} />
-          <ScoreBadge score="67–100" label="High" color={T.red} />
-        </div>
-
         {expanded && (
           <div style={{ marginTop: 14, fontFamily: "'Figtree', sans-serif", fontSize: 12, color: T.text2, lineHeight: 1.6 }}>
-            Score factors: donation amount, proximity to vote (days before), PAC industry vs bill subject match, and multi-source confirmation. Every data point links back to FEC.gov or the official congressional vote record. We never show a score without a verifiable source.
+            This shows a match between votes and donors&apos; interests, not proof donations caused the votes. A vote counts only when the bill is already tagged with one of the 12 issues and the member&apos;s recorded position is yea or nay.
           </div>
         )}
 
@@ -1107,7 +1101,7 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
     let cancelled = false;
     supabase
       .from("politicians")
-      .select("name, party, state, slug, donor_alignment_score")
+      .select("name, party, state, slug, donor_alignment_score, das_scored_votes")
       .in("slug", ["ted-cruz", "thomas-massie", "nancy-pelosi"])
       .then(({ data }) => {
         if (cancelled || !data?.length) return;
@@ -1121,6 +1115,7 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
             party: row.party || s.party,
             state: row.state || s.state,
             das: row.donor_alignment_score ?? null,
+            das_scored_votes: row.das_scored_votes ?? null,
           };
         }));
       });
@@ -1171,7 +1166,7 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
                   <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 14, color: T.text }}>{p.name}</div>
                   <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2 }}>
                     <span style={{ color: partyColor(p.party) }}>{p.party}</span> · {p.state} ·{" "}
-                    <span style={{ color: dasColor(p.das) }}>{p.das == null ? "Not enough data yet" : `DAS ${p.das}`}</span>
+                    <span style={{ color: T.text2 }}>{p.das_scored_votes >= 10 && p.das != null ? `Votes lined up with top donors' interests ${p.das}% of the time (${p.das_scored_votes} votes)` : "Not enough data yet"}</span>
                   </div>
                 </div>
               </div>

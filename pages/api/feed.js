@@ -90,7 +90,7 @@ export default async function handler(req, res) {
           donation_amount, donation_date, bill_name, bill_name_enriched,
           bill_link, vote_date, how_voted, days_between, vote_impact,
           dimension, corruption_contribution,
-          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score)
+          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes)
         `)
         .not("donation_date", "is", null)
         .not("vote_date", "is", null);
@@ -165,6 +165,7 @@ export default async function handler(req, res) {
       politician_slug:         row.politicians.slug,
       politician_bioguide_id:  row.politicians.bioguide_id,
       donor_alignment_score:   row.politicians.donor_alignment_score,
+      das_scored_votes:        row.politicians.das_scored_votes,
       donor_name: (() => {
         const name = row.donor_pac_name || row.donor_name;
         if (isRawPacId(name)) {

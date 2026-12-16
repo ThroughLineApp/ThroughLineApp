@@ -7,8 +7,10 @@ import AuthModal from "../../components/AuthModal";
 import Nav from "../../components/Nav";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
 import beliefScoring from "../../lib/beliefScoring";
+import dasLib from "../../lib/das";
 
 const { userDimensionScores, hasDimensionScores } = beliefScoring;
+const { dasDisplay, DAS_NOTE } = dasLib;
 
 const C = {
   bg:            "#0a0b0d",
@@ -80,12 +82,9 @@ const GLOBAL_STYLES = `
 `;
 
 function dasColor(score) {
-  if (score === null || score === undefined) return C.parchmentDim;
-  if (score <= 33) return C.green;
-  if (score <= 66) return C.gold;
-  return C.red;
+  if (score == null) return C.parchmentDim;
+  return C.gold;
 }
-
 function avgDonationColor(avg) {
   if (!avg) return C.parchmentDim;
   if (avg < 50)  return C.green;
@@ -486,11 +485,9 @@ function TabThroughline({ politicianId }) {
               {tl.throughline_summary}
             </div>
           )}
-          {tl.corruption_contribution != null && (
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, color: C.red, letterSpacing: "0.1em" }}>
-              +{Math.round(Number(tl.corruption_contribution))} POINTS TO DONOR ALIGNMENT SCORE
-            </div>
-          )}
+          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, lineHeight: 1.5 }}>
+            {DAS_NOTE}
+          </div>
         </div>
       )}
 
@@ -841,7 +838,8 @@ export default function PoliticianPage({ politician }) {
   const partyLabel = party === "D" ? "Democrat" : party === "R" ? "Republican" : "Independent";
   const initials   = name.split(" ").map(w => w[0]).slice(0, 2).join("");
   const photoUrl   = bioguide_id ? `https://bioguide.congress.gov/bioguide/photo/${bioguide_id[0]}/${bioguide_id}.jpg` : null;
-  const das        = donor_alignment_score;
+  const dasView     = dasDisplay(politician);
+  const das         = dasView.ready ? dasView.score : null;
   const following  = isFollowingPolitician(politician.id);
 
   const handleFollow = async () => { if (following) await unfollowPolitician(politician.id); else await followPolitician(politician.id); };
@@ -947,10 +945,11 @@ export default function PoliticianPage({ politician }) {
           </div>
           <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 12, textAlign: "center" }}>
             <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Donor Alignment Score</div>
-            {das !== null && das !== undefined
-              ? <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 22, color: dasColor(das) }}>{das}</div>
-              : <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>— PENDING</div>
+            {dasView.ready
+              ? <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 22, color: dasColor(das) }}>{das}%</div>
+              : <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>Not enough data yet</div>
             }
+            <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 10, color: C.parchmentDim, marginTop: 6, lineHeight: 1.4 }}>{dasView.ready ? dasView.text : DAS_NOTE}</div>
           </div>
         </div>
 

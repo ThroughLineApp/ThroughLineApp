@@ -301,11 +301,9 @@ export default function ReceiptPage({ event, politician }) {
               <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 15, color: C.text, lineHeight: 1.8 }}>
                 {event.throughline_summary}
               </div>
-              {event.corruption_contribution != null && (
-                <div style={{ fontFamily: "Arial Black", fontSize: 11, color: C.red, letterSpacing: "0.1em", marginTop: 12 }}>
-                  +{Math.round(Number(event.corruption_contribution))} POINTS TO DONOR ALIGNMENT SCORE
-                </div>
-              )}
+              <div style={{ fontFamily: "Arial", fontSize: 12, color: C.text2, lineHeight: 1.5, marginTop: 12 }}>
+                This shows a match between votes and donors&apos; interests, not proof donations caused the votes.
+              </div>
             </div>
           )}
 

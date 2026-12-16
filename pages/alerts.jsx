@@ -15,6 +15,9 @@ import Head from "next/head";
 import Nav from "../components/Nav";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import dasLib from "../lib/das";
+
+const { fecCommitteeUrl, DAS_NOTE } = dasLib;
 import { topicsFromProfile } from "../lib/feedUtils";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -279,7 +282,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
       }}>
         Funded by:{" "}
         <a
-          href={`https://www.fec.gov/data/committee/?name=${encodeURIComponent(event.donor_name || "")}`}
+          href={fecCommitteeUrl(event.donor_name) || `https://www.fec.gov/data/committee/?name=${encodeURIComponent(event.donor_name || "")}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={e => e.stopPropagation()}
@@ -289,6 +292,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
         >
           {event.donor_name}
         </a>
+        <div style={{ marginTop: 6, lineHeight: 1.4 }}>{DAS_NOTE}</div>
       </div>
 
       {/* ROW 6 — Action strip */}

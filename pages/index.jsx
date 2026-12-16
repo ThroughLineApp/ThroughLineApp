@@ -4,8 +4,10 @@ import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
 
 const { userDimensionScores } = beliefScoring;
+const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -84,9 +86,8 @@ function partyLabel(party) {
 }
 
 function dasColor(score) {
-  if (score <= 33) return "#4ca87c";
-  if (score <= 66) return "#c9a84c";
-  return "#c94c4c";
+  if (score == null) return C.parchmentDim;
+  return C.gold;
 }
 
 function bioguidePhotoUrl(bioguide_id) {
@@ -102,7 +103,8 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
   const pol = event.politicians || {};
   const photoUrl = bioguidePhotoUrl(pol.bioguide_id);
   const pColor = partyColor(pol.party);
-  const das = pol.donor_alignment_score;
+  const dasView = dasDisplay(pol);
+  const das = dasView.ready ? dasView.score : null;
 
   // Resolved donor display name — look up PAC name from map, fall back to donor_name
   const donorDisplay = pacNameMap?.[event.donor_name] ||
@@ -258,13 +260,11 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
       )}
 
       {/* DAS impact line */}
-      {event.corruption_contribution != null && (
-        <div style={{
-          fontFamily: "'Figtree', sans-serif",
-          fontSize: 11, color: C.red,
-          marginTop: 6,
-        }}>+{event.corruption_contribution} pts to Donor Alignment Score</div>
-      )}
+      <div style={{
+        fontFamily: "'Figtree', sans-serif",
+        fontSize: 11, color: C.parchmentDim,
+        marginTop: 6, lineHeight: 1.4,
+      }}>{dasView.text}. {dasView.ready ? DAS_NOTE : ""}</div>
 
       {/* Ideology match line */}
       {userCaresDimension && (
@@ -455,7 +455,7 @@ export default function FeedPage() {
         if (!user) {
           const { data: globalEvents, error: globalError } = await supabase
             .from("throughline_events")
-            .select("*, politicians!inner(id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score)")
+            .select("*, politicians!inner(id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes)")
             .not("dimension", "is", null)
             .order("vote_date", { ascending: false })
             .limit(20);
@@ -500,7 +500,7 @@ export default function FeedPage() {
         if (politicianIds.length > 0) {
           const { data: politicianRows } = await supabase
             .from("politicians")
-            .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score")
+            .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes")
             .in("id", politicianIds);
           if (politicianRows) {
             politicianRows.forEach(p => { politicianMap[p.id] = p; });

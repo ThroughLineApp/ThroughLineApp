@@ -5,8 +5,10 @@ import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
 import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
 
 const { userDimensionScores } = beliefScoring;
+const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -194,7 +196,7 @@ export default function ProfilePage() {
     setLoadingPols(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
       .in("id", profile.followed_politicians)
       .then(({ data }) => { setFollowedPols(data || []); setLoadingPols(false); });
   }, [JSON.stringify(profile?.followed_politicians)]);
@@ -205,7 +207,7 @@ export default function ProfilePage() {
     setLoadingReps(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
       .in("bioguide_id", profile.my_reps)
       .then(({ data }) => { setMyReps(data || []); setLoadingReps(false); });
   }, [JSON.stringify(profile?.my_reps)]);
@@ -241,7 +243,7 @@ export default function ProfilePage() {
   const profileType = deriveProfile(scores);
 
   const partyColor = p => p === "D" ? C.blue : p === "R" ? C.red : C.purple;
-  const dasColor   = s => s == null ? C.parchmentDim : s <= 33 ? C.green : s <= 66 ? C.gold : C.red;
+  const dasColor   = s => s == null ? C.parchmentDim : C.gold;
 
   const followedTopics = topicsFromProfile(profile);
 
@@ -370,7 +372,8 @@ export default function ProfilePage() {
       ? `https://bioguide.congress.gov/bioguide/photo/${pol.bioguide_id[0].toUpperCase()}/${pol.bioguide_id}.jpg`
       : null;
     const initials = pol.name.split(" ").map(w => w[0]).slice(0, 2).join("");
-    const das = pol.donor_alignment_score;
+    const dasView = dasDisplay(pol);
+    const das = dasView.ready ? dasView.score : null;
     const chamberLabel = pol.chamber === "Senate" ? "Sen." : "Rep.";
     return (
       <div
@@ -393,12 +396,10 @@ export default function ProfilePage() {
               {" · "}{pol.state}{" · "}{chamberLabel}
             </div>
           </div>
-          {das != null && (
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
-              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: 20, color: dasColor(das) }}>{das}</div>
-            </div>
-          )}
+          <div style={{ textAlign: "center", flexShrink: 0, maxWidth: 120 }}>
+            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
+            <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 11, color: dasView.ready ? C.gold : C.parchmentDim, lineHeight: 1.3 }}>{dasView.text}</div>
+          </div>
         </div>
         {showUnfollow && (
           <button
