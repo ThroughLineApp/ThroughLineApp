@@ -205,6 +205,7 @@ export default function BeliefQuestionCard({ user, profile }) {
           </div>
         </div>
       ) : (
+        <>
         {saveError && (
           <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
             {saveError}
@@ -232,6 +233,7 @@ export default function BeliefQuestionCard({ user, profile }) {
             );
           })}
         </div>
+        </>
       )}
     </div>
   );
