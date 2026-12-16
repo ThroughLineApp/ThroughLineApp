@@ -154,7 +154,7 @@ function ThumbprintOverlay({ userScores, polScores, size = 220 }) {
       {DIMS.map((_,i) => { const a=(Math.PI*2*i)/DIMS.length-Math.PI/2; return <line key={i} x1={cx} y1={cy} x2={cx+r*Math.cos(a)} y2={cy+r*Math.sin(a)} stroke="rgba(201,168,76,0.08)" strokeWidth="1"/>; })}
       {polPts.length >= 3 && <polygon points={polPts.map(p=>p.join(",")).join(" ")} fill="rgba(201,76,76,0.08)" stroke="rgba(201,76,76,0.5)" strokeWidth="1.5" strokeLinejoin="round"/>}
       {userPts.length >= 3 && <polygon points={userPts.map(p=>p.join(",")).join(" ")} fill="rgba(76,168,124,0.1)" stroke="#4ca87c" strokeWidth="2" strokeLinejoin="round"
-        style={{ strokeDasharray:1400, strokeDashoffset:1400, animation:"thumbDraw 1.8s ease forwards 0.3s" }}/>
+        style={{ strokeDasharray:1400, strokeDashoffset:1400, animation:"thumbDraw 1.8s ease forwards 0.3s" }}/>}
       {DIMS.map((dim,i) => { const a=(Math.PI*2*i)/DIMS.length-Math.PI/2; const lr=r+20; return (
         <text key={dim} x={cx+lr*Math.cos(a)} y={cy+lr*Math.sin(a)} textAnchor="middle" dominantBaseline="middle"
           fontSize="7" fontFamily="'Barlow Condensed',sans-serif" fontWeight="700" fill={DIMENSION_COLORS[dim]} opacity={0.7}
