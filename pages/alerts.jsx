@@ -15,6 +15,7 @@ import Head from "next/head";
 import Nav from "../components/Nav";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -344,7 +345,7 @@ export default function AlertsPage() {
   const [alertsLastSeen, setAlertsLastSeen] = useState(null);
 
   const followedPols   = profile?.followed_politicians || [];
-  const followedIssues = profile?.followed_issues      || [];
+  const followedIssues = topicsFromProfile(profile);
   const hasFollowedPols = followedPols.length > 0;
 
   // ── Fetch events ───────────────────────────────────────────────────────────

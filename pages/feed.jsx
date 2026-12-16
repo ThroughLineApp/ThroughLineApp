@@ -5,7 +5,7 @@ import Nav from "../components/Nav";
 import ReceiptCard from "../components/ReceiptCard";
 import QuizNudgeCard from "../components/QuizNudgeCard";
 import BeliefQuestionCard from "../components/BeliefQuestionCard";
-import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS } from "../lib/feedUtils";
+import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS, topicsFromProfile } from "../lib/feedUtils";
 import { useAuth } from "../lib/auth";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
@@ -29,7 +29,11 @@ const T = {
 // ── Main Feed Page ─────────────────────────────────────────────────────────────
 export default function FeedPage() {
   const router = useRouter();
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading, followIssue, unfollowIssue, requireAuth } = useAuth();
+  const followedTopics = topicsFromProfile(profile);
+  const topicsKey = followedTopics.join("|");
+  const [topicMode, setTopicMode] = useState("all");
+  const topicDefaulted = useRef(false);
 
   const [landingDone, setLandingDone] = useState(false);
   const [receipts, setReceipts] = useState([]);
@@ -87,6 +91,10 @@ export default function FeedPage() {
       if (user && profile?.followed_politicians?.length > 0) {
         params.set("follows", profile.followed_politicians.join(","));
       }
+      if (topicMode === "following" && followedTopics.length > 0) {
+        params.set("topicMode", "following");
+        params.set("topics", followedTopics.join(","));
+      }
       if (user && profile) {
         const DIMS = ["economic","healthcare","climate","criminal","immigration","foreign","education","freedom","guns","housing","tech","voting"];
         const scores = {};
@@ -112,11 +120,26 @@ export default function FeedPage() {
     } finally {
       setLoading(false);
     }
-  }, [loading, savedZip, user, profile]);
+  }, [loading, savedZip, user, profile, topicMode, topicsKey]);
 
   useEffect(() => {
-    if (landingDone) fetchReceipts(0);
-  }, [landingDone, savedZip, user?.id]);
+    if (authLoading) return;
+    if (!user || followedTopics.length === 0) {
+      setTopicMode("all");
+      topicDefaulted.current = false;
+      return;
+    }
+    if (!topicDefaulted.current) {
+      setTopicMode("following");
+      topicDefaulted.current = true;
+    }
+  }, [authLoading, user?.id, topicsKey]);
+
+  useEffect(() => {
+    if (!landingDone || authLoading) return;
+    setPage(0);
+    fetchReceipts(0);
+  }, [landingDone, savedZip, user?.id, topicMode, topicsKey, authLoading]);
 
   // ── Infinite scroll ───────────────────────────────────────────────────────
   useEffect(() => {
@@ -215,6 +238,14 @@ export default function FeedPage() {
           }}
           followedInSession={followedInSession}
           onFollow={(name) => setFollowedInSession(prev => ({ ...prev, [name]: true }))}
+          followedTopics={followedTopics}
+          onToggleTopic={async (key, shouldFollow) => {
+            if (!user) {
+              requireAuth("Sign in to follow topics and shape your feed.");
+              return false;
+            }
+            return shouldFollow ? followIssue(key) : unfollowIssue(key);
+          }}
           onSignupPrompt={setSignupPrompt}
         />
       ) : (
@@ -233,10 +264,41 @@ export default function FeedPage() {
               marginBottom: 4,
             }}>The Receipt Feed</div>
             <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text2 }}>
-              {user && profile?.followed_politicians?.length > 0
+              {topicMode === "following" && followedTopics.length > 0
+                ? "Receipts in the topics you follow"
+                : user && profile?.followed_politicians?.length > 0
                 ? "Politicians you follow — latest donation-to-vote connections"
                 : "Highest-dollar donation-to-vote connections, nationwide"}
             </div>
+            {user && followedTopics.length > 0 && (
+              <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+                {[
+                  { id: "following", label: "Following" },
+                  { id: "all", label: "All" },
+                ].map(choice => {
+                  const active = topicMode === choice.id;
+                  return (
+                    <button
+                      key={choice.id}
+                      onClick={() => setTopicMode(choice.id)}
+                      style={{
+                        fontFamily: "'Figtree', sans-serif",
+                        fontSize: 13,
+                        fontWeight: active ? 700 : 400,
+                        color: active ? "#0A0B0D" : T.text2,
+                        background: active ? T.gold : "transparent",
+                        border: `1px solid ${active ? T.gold : T.border}`,
+                        borderRadius: 20,
+                        padding: "6px 14px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {choice.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Upcoming events strip */}
@@ -285,7 +347,9 @@ export default function FeedPage() {
               fontFamily: "'Figtree', sans-serif", fontSize: 14, color: T.text2,
               lineHeight: 1.6,
             }}>
-              Not enough data yet. Receipts show up here when a donation is matched to a vote.
+              {topicMode === "following" && followedTopics.length > 0
+                ? "No receipts in the topics you follow yet. Switch to All to see the full feed."
+                : "Not enough data yet. Receipts show up here when a donation is matched to a vote."}
             </div>
           )}
 
@@ -318,7 +382,7 @@ export default function FeedPage() {
 // LANDING SEQUENCE — 10 cards
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function LandingSequence({ onComplete, zip, setZip, onZipSave, followedInSession, onFollow, onSignupPrompt }) {
+function LandingSequence({ onComplete, zip, setZip, onZipSave, followedInSession, onFollow, followedTopics, onToggleTopic, onSignupPrompt }) {
   const [activeCard, setActiveCard] = useState(0);
   const scrollRef = useRef(null);
   const touchStartX = useRef(null);
@@ -355,7 +419,7 @@ function LandingSequence({ onComplete, zip, setZip, onZipSave, followedInSession
     <Card6Quiz key="c6" onNext={goNext} />,
     <Card7Local key="c7" onNext={goNext} zip={zip} setZip={setZip} onZipSave={onZipSave} />,
     <Card8Follow key="c8" onNext={goNext} followedInSession={followedInSession} onFollow={onFollow} />,
-    <Card9Issues key="c9" onNext={goNext} />,
+    <Card9Issues key="c9" onNext={goNext} followedTopics={followedTopics} onToggleTopic={onToggleTopic} />,
     <Card10Signin key="c10" onNext={onComplete} onSignup={onSignupPrompt} />,
   ];
 
@@ -1126,8 +1190,7 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
 }
 
 // ── Card 9: Follow Issues ────────────────────────────────────────────────────
-function Card9Issues({ onNext }) {
-  const [selected, setSelected] = useState([]);
+function Card9Issues({ onNext, followedTopics = [], onToggleTopic }) {
   const issues = [
     { key: "healthcare", label: "Healthcare", color: T.red },
     { key: "climate", label: "Climate", color: T.green },
@@ -1141,8 +1204,10 @@ function Card9Issues({ onNext }) {
     { key: "housing", label: "Housing", color: T.green },
   ];
 
+  const selected = followedTopics;
   const toggle = (key) => {
-    setSelected(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
+    const shouldFollow = !selected.includes(key);
+    onToggleTopic?.(key, shouldFollow);
   };
 
   return (
@@ -1158,7 +1223,7 @@ function Card9Issues({ onNext }) {
           marginBottom: 12,
         }}>What do you care about?</div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 14, color: T.text2, lineHeight: 1.5 }}>
-          Select issues to filter your feed. No sign-in required.
+          Sign in to save topics. They stay on your account and filter the feed.
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
 import ZipPrompt from "../components/ZipPrompt";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -799,7 +800,7 @@ export default function QuizPage(){
 
       const ids = ["voter"];
       if ((profile?.followed_politicians?.length || 0) >= 5) ids.push("activist");
-      if ((profile?.followed_issues?.length || 0) >= 3) ids.push("engaged");
+      if (topicsFromProfile(profile).length >= 3) ids.push("engaged");
       try {
         if (user?.id) {
           const { count } = await supabase

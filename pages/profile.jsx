@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
 import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -238,6 +239,8 @@ export default function ProfilePage() {
 
   const partyColor = p => p === "D" ? C.blue : p === "R" ? C.red : C.purple;
   const dasColor   = s => s == null ? C.parchmentDim : s <= 33 ? C.green : s <= 66 ? C.gold : C.red;
+
+  const followedTopics = topicsFromProfile(profile);
 
   const handleUnfollowPol   = async (slug)  => { await unfollowPolitician(slug); };
   const handleUnfollowIssue = async (issue) => { await unfollowIssue(issue); };
@@ -539,8 +542,8 @@ export default function ProfilePage() {
 
           {/* ── SECTION 6: Issues You Follow ── */}
           <div style={{ marginBottom: 44, animation: "fadeSlideIn 0.5s ease forwards 0.25s", opacity: 0 }}>
-            <SectionLabel text={`Following · ${profile?.followed_issues?.length || 0} Issues`} />
-            {!profile?.followed_issues?.length ? (
+            <SectionLabel text={`Following · ${followedTopics.length} Issues`} />
+            {!followedTopics.length ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
                 <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
                   You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
@@ -552,7 +555,7 @@ export default function ProfilePage() {
               </div>
             ) : (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {profile.followed_issues.map(issue => {
+                {followedTopics.map(issue => {
                   const s = ISSUE_COLORS[issue] || { color: C.gold, border: C.goldBorder, bg: "rgba(201,168,76,0.08)" };
                   return (
                     <div key={issue} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 12px 8px 16px", borderRadius: 4, border: `1.5px solid ${s.border}`, background: s.bg }}>

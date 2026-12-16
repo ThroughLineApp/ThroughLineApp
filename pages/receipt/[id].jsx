@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
+import { topicsFromProfile } from "../../lib/feedUtils";
 import AuthModal from "../../components/AuthModal";
 import Nav from "../../components/Nav";
 
@@ -70,15 +71,15 @@ function formatDate(s) {
 
 export default function ReceiptPage({ event, politician }) {
   const router = useRouter();
-  const { user, profile, requireAuth, showAuthModal, authMessage, setShowAuthModal } = useAuth();
+  const { user, profile, requireAuth, followIssue, unfollowIssue, showAuthModal, authMessage, setShowAuthModal } = useAuth();
   const [quizResult, setQuizResult]   = useState(null);
   const [followedDim, setFollowedDim] = useState(false);
   const [copyDone, setCopyDone]       = useState(false);
 
   // Sync follow state from profile
   useEffect(() => {
-    if (event?.dimension && profile?.followed_dimensions) {
-      setFollowedDim((profile.followed_dimensions || []).includes(event.dimension));
+    if (event?.dimension) {
+      setFollowedDim(topicsFromProfile(profile).includes(event.dimension));
     }
   }, [profile, event]);
 
@@ -132,12 +133,10 @@ export default function ReceiptPage({ event, politician }) {
 
   const handleFollowDim = async () => {
     if (!user) { requireAuth("Sign in to follow issues and get alerts."); return; }
-    const current = profile?.followed_dimensions || [];
-    const updated = followedDim
-      ? current.filter(d => d !== event.dimension)
-      : [...current, event.dimension];
-    const { error } = await supabase.from("profiles").update({ followed_dimensions: updated }).eq("id", user.id);
-    if (!error) setFollowedDim(!followedDim);
+    const ok = followedDim
+      ? await unfollowIssue(event.dimension)
+      : await followIssue(event.dimension);
+    if (ok) setFollowedDim(!followedDim);
   };
 
   const handleCopy = async () => {

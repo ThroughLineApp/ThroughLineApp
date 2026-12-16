@@ -474,6 +474,15 @@ BEGIN
 
   EXECUTE 'ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY';
 
+  -- Topic follows are stored on the profile, not a separate table.
+  -- followed_dimensions is the column the app writes. followed_issues is
+  -- left in place so older follows can still be read. This does not copy
+  -- or delete that older column.
+  IF pg_temp.tl_column_type('profiles', 'followed_dimensions') IS NULL THEN
+    EXECUTE 'ALTER TABLE public.profiles ADD COLUMN followed_dimensions text[]';
+    RAISE NOTICE 'added profiles.followed_dimensions';
+  END IF;
+
   typ := pg_temp.tl_column_type('profiles', 'id');
   owns := pg_temp.tl_owns('id', typ);
   IF owns IS NULL THEN

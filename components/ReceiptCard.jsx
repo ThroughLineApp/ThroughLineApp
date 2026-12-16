@@ -6,6 +6,8 @@ import {
   partyColor,
 } from "../lib/feedUtils";
 import supabase from "../lib/supabase";
+import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -160,6 +162,7 @@ const ARTICLES = {
 // ═════════════════════════════════════════════════════════════════════════════
 export default function ReceiptCard({ event, isMyRep = false }) {
   const router = useRouter();
+  const { user, profile, followIssue, unfollowIssue, requireAuth } = useAuth();
   const [activeIssue, setActiveIssue] = useState(null);
   const [showDasModal, setShowDasModal] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -192,6 +195,11 @@ export default function ReceiptCard({ event, isMyRep = false }) {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    if (!activeIssue) return;
+    setFollowingIssue(topicsFromProfile(profile).includes(activeIssue));
+  }, [activeIssue, profile]);
 
   // Fetch top donors when DAS modal opens (lazy)
   useEffect(() => {
@@ -407,21 +415,13 @@ export default function ReceiptCard({ event, isMyRep = false }) {
   }
 
   const handleFollowIssue = async (dim) => {
-    const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      setFollowingIssue(false);
+      requireAuth("Sign in to follow topics and shape your feed.");
       return;
     }
-    const { data: prof } = await supabase
-      .from("profiles")
-      .select("followed_dimensions")
-      .eq("id", user.id)
-      .single();
-    const current = prof?.followed_dimensions || [];
-    if (current.includes(dim)) { setFollowingIssue(true); return; }
-    const updated = [...current, dim];
-    await supabase.from("profiles").update({ followed_dimensions: updated }).eq("id", user.id);
-    setFollowingIssue(true);
+    const already = topicsFromProfile(profile).includes(dim);
+    const ok = already ? await unfollowIssue(dim) : await followIssue(dim);
+    if (ok) setFollowingIssue(!already);
   };
 
   // ── Layer 1: Main Card ────────────────────────────────────────────────────
