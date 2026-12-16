@@ -91,10 +91,17 @@ function avgDonationColor(avg) {
 }
 
 function formatAmount(amt) {
-  if (!amt) return "$0";
+  if (amt == null) return "—";
   if (amt >= 1000000) return `$${(amt / 1000000).toFixed(1)}M`;
   if (amt >= 1000)    return `$${(amt / 1000).toFixed(0)}K`;
-  return `$${amt.toLocaleString()}`;
+  return `$${Number(amt).toLocaleString()}`;
+}
+
+function formatCoverage(dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr.length === 10 ? `${dateStr}T12:00:00Z` : dateStr);
+  if (isNaN(d)) return null;
+  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 function formatDate(dateStr) {
@@ -123,17 +130,20 @@ function computeMatch(userScores, polScores) {
 function ThumbprintOverlay({ userScores, polScores, size = 220 }) {
   const cx = size / 2, cy = size / 2, r = size * 0.38;
 
-  const userPts = DIMS.map((dim, i) => {
-    const angle = (Math.PI * 2 * i) / DIMS.length - Math.PI / 2;
-    const rad = ((userScores[dim] ?? 50) / 100) * r;
-    return [cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)];
-  });
-
-  const polPts = DIMS.map((dim, i) => {
-    const angle = (Math.PI * 2 * i) / DIMS.length - Math.PI / 2;
-    const rad = ((polScores[dim] ?? 50) / 100) * r;
-    return [cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)];
-  });
+  const pointsFor = (scores) => {
+    if (!scores) return [];
+    const pts = [];
+    DIMS.forEach((dim, i) => {
+      const score = scores[dim];
+      if (score == null || Number.isNaN(Number(score))) return;
+      const angle = (Math.PI * 2 * i) / DIMS.length - Math.PI / 2;
+      const rad = (Number(score) / 100) * r;
+      pts.push([cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)]);
+    });
+    return pts;
+  };
+  const userPts = pointsFor(userScores);
+  const polPts = pointsFor(polScores);
 
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
@@ -142,8 +152,8 @@ function ThumbprintOverlay({ userScores, polScores, size = 220 }) {
         return <polygon key={ring} points={rp.map(p=>p.join(",")).join(" ")} fill="none" stroke="rgba(201,168,76,0.07)" strokeWidth="1"/>;
       })}
       {DIMS.map((_,i) => { const a=(Math.PI*2*i)/DIMS.length-Math.PI/2; return <line key={i} x1={cx} y1={cy} x2={cx+r*Math.cos(a)} y2={cy+r*Math.sin(a)} stroke="rgba(201,168,76,0.08)" strokeWidth="1"/>; })}
-      <polygon points={polPts.map(p=>p.join(",")).join(" ")} fill="rgba(201,76,76,0.08)" stroke="rgba(201,76,76,0.5)" strokeWidth="1.5" strokeLinejoin="round"/>
-      <polygon points={userPts.map(p=>p.join(",")).join(" ")} fill="rgba(76,168,124,0.1)" stroke="#4ca87c" strokeWidth="2" strokeLinejoin="round"
+      {polPts.length >= 3 && <polygon points={polPts.map(p=>p.join(",")).join(" ")} fill="rgba(201,76,76,0.08)" stroke="rgba(201,76,76,0.5)" strokeWidth="1.5" strokeLinejoin="round"/>}
+      {userPts.length >= 3 && <polygon points={userPts.map(p=>p.join(",")).join(" ")} fill="rgba(76,168,124,0.1)" stroke="#4ca87c" strokeWidth="2" strokeLinejoin="round"
         style={{ strokeDasharray:1400, strokeDashoffset:1400, animation:"thumbDraw 1.8s ease forwards 0.3s" }}/>
       {DIMS.map((dim,i) => { const a=(Math.PI*2*i)/DIMS.length-Math.PI/2; const lr=r+20; return (
         <text key={dim} x={cx+lr*Math.cos(a)} y={cy+lr*Math.sin(a)} textAnchor="middle" dominantBaseline="middle"
@@ -521,13 +531,6 @@ function TabCompare({ onRequireAuth, politician }) {
       .then(({ data }) => { setQuizResult(data || null); setLoading(false); });
   }, [user, profile?.quiz_result_id]);
 
-  const statedVsActual = [
-    { issue: "Drug pricing",   stated: "Supports price controls",         actual: "Voted against Medicare negotiation", match: false },
-    { issue: "Infrastructure", stated: "Supports investment",             actual: "Voted YES on bipartisan bill",        match: true  },
-    { issue: "Clean energy",   stated: "Supports energy independence",    actual: "Voted against clean energy credits",  match: false },
-    { issue: "Banking reform", stated: "Supports strong financial rules", actual: "Voted NO on consumer protections",    match: false },
-  ];
-
   const userScores = quizResult ? {
     economic: quizResult.score_economic, healthcare: quizResult.score_healthcare,
     climate: quizResult.score_climate, criminal: quizResult.score_criminal,
@@ -552,43 +555,18 @@ function TabCompare({ onRequireAuth, politician }) {
   return (
     <div style={{ paddingBottom: 40 }}>
       <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12, textTransform: "uppercase" }}>Stated Position vs. Actual Votes</div>
-      <div style={{ marginBottom: 32 }}>
-        {statedVsActual.map((row, i) => (
-          <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 0, borderBottom: `1px solid ${C.goldBorderDim}`, padding: "12px 0", alignItems: "start" }}>
-            <div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13, color: C.gold, marginBottom: 3 }}>{row.issue}</div>
-              <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, lineHeight: 1.5 }}>{row.stated}</div>
-            </div>
-            <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchment, lineHeight: 1.5, paddingLeft: 16 }}>{row.actual}</div>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 11, letterSpacing: "0.1em", padding: "3px 10px", borderRadius: 2, background: row.match ? "rgba(76,168,124,0.12)" : "rgba(201,76,76,0.12)", color: row.match ? C.green : C.red, border: `1px solid ${row.match ? C.green : C.red}44`, whiteSpace: "nowrap" }}>
-              {row.match ? "ALIGNED" : "MISMATCH"}
-            </div>
-          </div>
-        ))}
+      <div style={{ marginBottom: 32, padding: "20px 16px", background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2 }}>
+        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 16, color: C.parchment, marginBottom: 6 }}>Not enough data yet</div>
+        <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, lineHeight: 1.6 }}>We do not have this politician's stated positions matched to their votes. Nothing is shown here until that record exists.</div>
       </div>
 
       {!user ? (
-        <div style={{ position: "relative", borderRadius: 2, overflow: "hidden" }}>
-          <div style={{ filter: "blur(4px)", pointerEvents: "none", padding: 20, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}` }}>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 48, color: C.gold, textAlign: "center" }}>78%</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
-              {["Economic Policy", "Healthcare", "Climate & Energy"].map(d => (
-                <div key={d} style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim, width: 120, flexShrink: 0 }}>{d}</div>
-                  <div style={{ flex: 1, height: 4, background: C.bgCard, borderRadius: 2 }}><div style={{ width: "60%", height: "100%", background: C.gold, borderRadius: 2 }} /></div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(10,11,13,0.75)" }}>
-            <div style={{ textAlign: "center", padding: 24 }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician<br />actually represent <em>you?</em></div>
-              <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, marginBottom: 18 }}>Sign in and take the quiz to see your personal match score.</div>
-              <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
-                <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>TAKE THE QUIZ</button>
-                <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={onRequireAuth}>SIGN IN</button>
-              </div>
-            </div>
+        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center" }}>
+          <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician<br />actually represent <em>you?</em></div>
+          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, marginBottom: 18 }}>Sign in and take the quiz to see your personal match score.</div>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+            <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>TAKE THE QUIZ</button>
+            <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={onRequireAuth}>SIGN IN</button>
           </div>
         </div>
       ) : !profile?.quiz_result_id ? (
@@ -603,11 +581,10 @@ function TabCompare({ onRequireAuth, politician }) {
         <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, animation: "fadeSlideIn 0.4s ease forwards" }}>
           <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>YOUR THUMBPRINT VS. THIS POLITICIAN</div>
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-            <ThumbprintOverlay userScores={userScores} polScores={Object.fromEntries(DIMS.map(d => [d, 50]))} size={200} />
+            <ThumbprintOverlay userScores={userScores} polScores={polScores} size={200} />
           </div>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", marginBottom: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim }}><div style={{ width: 12, height: 2, background: C.green }} /> Your values</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim }}><div style={{ width: 12, height: 2, background: C.red, opacity: 0.6 }} /> Their votes</div>
           </div>
           <div style={{ textAlign: "center", padding: "12px 16px", background: C.bgCard, borderRadius: 2, border: `1px solid ${C.goldBorderDim}` }}>
             <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, color: C.gold, marginBottom: 4 }}>MATCH SCORE PENDING</div>
@@ -617,17 +594,17 @@ function TabCompare({ onRequireAuth, politician }) {
             <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12 }}>YOUR SCORES ACROSS 12 DIMENSIONS</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 16px" }}>
               {DIMS.map(dim => {
-                const score = userScores[dim] ?? 50;
+                const score = userScores[dim];
                 const color = DIMENSION_COLORS[dim];
                 return (
                   <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0", borderBottom: "1px solid rgba(201,168,76,0.05)" }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}>
                         <span style={{ fontFamily: "'Figtree', sans-serif", fontSize: 10, color: C.parchmentDim }}>{DIMENSION_LABELS[dim]}</span>
-                        <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, color, marginLeft: 4 }}>{Math.round(score)}</span>
+                        <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, color, marginLeft: 4 }}>{score == null ? "—" : Math.round(score)}</span>
                       </div>
                       <div style={{ height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
-                        <div style={{ height: "100%", width: `${score}%`, background: color, borderRadius: 2 }} />
+                        {score != null && <div style={{ height: "100%", width: `${score}%`, background: color, borderRadius: 2 }} />}
                       </div>
                     </div>
                   </div>
@@ -654,10 +631,17 @@ function TabCompare({ onRequireAuth, politician }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 16px" }}>
             {DIMS.map(dim => {
-              const uScore = userScores[dim] ?? 50;
-              const pScore = polScores[dim] ?? 50;
+              const uScore = userScores[dim];
+              const pScore = polScores[dim];
+              if (uScore == null || pScore == null) {
+                return (
+                  <div key={dim} style={{ padding: "8px 10px", background: C.bgCard, borderRadius: 2, border: `1px solid ${C.goldBorderDim}` }}>
+                    <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 10, color: C.parchmentDim, marginBottom: 4 }}>{DIMENSION_LABELS[dim]}</div>
+                    <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim }}>Not enough data yet</div>
+                  </div>
+                );
+              }
               const diff = Math.abs(uScore - pScore);
-              const color = DIMENSION_COLORS[dim];
               const aligned = diff < 20;
               return (
                 <div key={dim} style={{ padding: "8px 10px", background: C.bgCard, borderRadius: 2, border: `1px solid ${aligned ? "rgba(76,168,124,0.15)" : "rgba(201,76,76,0.1)"}` }}>
@@ -814,16 +798,21 @@ export default function PoliticianPage({ politician }) {
 
   // Real avg donation from throughline_events
   const [avgDonation, setAvgDonation] = useState(null);
+  const [latestDonation, setLatestDonation] = useState(null);
   useEffect(() => {
     if (!politician?.id) return;
     supabase
       .from("throughline_events")
-      .select("donation_amount")
+      .select("donation_amount, donation_date")
       .eq("politician_id", politician.id)
       .then(({ data }) => {
         if (!data || data.length === 0) return;
-        const avg = data.reduce((s, r) => s + (r.donation_amount || 0), 0) / data.length;
-        setAvgDonation(Math.round(avg));
+        const amounts = data.map(r => r.donation_amount).filter(n => n != null);
+        if (amounts.length) {
+          setAvgDonation(Math.round(amounts.reduce((s, n) => s + n, 0) / amounts.length));
+        }
+        const dates = data.map(r => r.donation_date).filter(Boolean).sort();
+        if (dates.length) setLatestDonation(dates[dates.length - 1]);
       });
   }, [politician?.id]);
 
@@ -956,7 +945,9 @@ export default function PoliticianPage({ politician }) {
 
         {/* FOLLOWER ROW */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 20px", borderBottom: `1px solid ${C.goldBorderDim}`, gap: 12 }}>
-          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim }}>3,847 followers · FEC data through Q4 2024</div>
+          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim }}>
+            {formatCoverage(latestDonation) ? `Donation matches through ${formatCoverage(latestDonation)}` : "Not enough donation data yet"}
+          </div>
           {followButton}
         </div>
 

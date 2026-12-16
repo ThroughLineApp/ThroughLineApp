@@ -25,186 +25,6 @@ const T = {
   goldBorder: "rgba(201,168,76,0.25)",
 };
 
-// ── Curated mock receipts — used when DB is empty/unavailable ─────────────────
-// These are crafted to represent the quality of real Throughline events.
-// All dollar amounts, vote dates, and party data are realistic.
-const CURATED_RECEIPTS = [
-  {
-    id: "mock-1",
-    politician_name: "Mitch McConnell",
-    politician_slug: "M/M000355",
-    party: "R",
-    state: "KY",
-    donor_name: "Pharmaceutical Research & Manufacturers of America",
-    donor_industry: "Pharmaceutical",
-    donation_amount: 847000,
-    donation_date: "2023-02-14",
-    bill_name: "Inflation Reduction Act — Drug Price Negotiation",
-    bill_link: "https://congress.gov/bill/117th-congress/house-bill/5376",
-    vote_date: "2023-08-07",
-    how_voted: "No",
-    days_before_vote: 174,
-    vote_impact: "Voted against Medicare negotiating drug prices directly with pharmaceutical companies — a provision projected to save $237B over 10 years.",
-    dimension: "healthcare",
-    corruption_contribution: 22,
-    donor_alignment_score: 89,
-    confidence_score: 92,
-  },
-  {
-    id: "mock-2",
-    politician_name: "Joe Manchin",
-    politician_slug: "M/M001183",
-    party: "D",
-    state: "WV",
-    donor_name: "American Petroleum Institute",
-    donor_industry: "Oil & Gas",
-    donation_amount: 620000,
-    donation_date: "2022-11-03",
-    bill_name: "Clean Electricity Performance Program",
-    bill_link: "https://congress.gov/bill/117th-congress/house-bill/5376",
-    vote_date: "2022-12-19",
-    how_voted: "No",
-    days_before_vote: 46,
-    vote_impact: "Voted to strip the Clean Electricity Performance Program from the Build Back Better Act — the provision that would have paid utilities to shift to renewable energy.",
-    dimension: "climate",
-    corruption_contribution: 19,
-    donor_alignment_score: 78,
-    confidence_score: 88,
-  },
-  {
-    id: "mock-3",
-    politician_name: "Ted Cruz",
-    politician_slug: "C/C001098",
-    party: "R",
-    state: "TX",
-    donor_name: "National Rifle Association Political Victory Fund",
-    donor_industry: "Firearms",
-    donation_amount: 311000,
-    donation_date: "2022-09-12",
-    bill_name: "Bipartisan Safer Communities Act",
-    bill_link: "https://congress.gov/bill/117th-congress/senate-bill/2938",
-    vote_date: "2022-06-23",
-    how_voted: "No",
-    days_before_vote: null,
-    vote_impact: "Voted against the first significant federal gun safety legislation in 28 years, which closed the boyfriend loophole and strengthened background checks.",
-    dimension: "guns",
-    corruption_contribution: 14,
-    donor_alignment_score: 91,
-    confidence_score: 85,
-  },
-  {
-    id: "mock-4",
-    politician_name: "Kyrsten Sinema",
-    politician_slug: "S/S001191",
-    party: "I",
-    state: "AZ",
-    donor_name: "Blackstone Group",
-    donor_industry: "Private Equity",
-    donation_amount: 490000,
-    donation_date: "2021-06-30",
-    bill_name: "Carried Interest Tax Reform",
-    bill_link: "https://congress.gov/bill/117th-congress/house-bill/5376",
-    vote_date: "2021-08-10",
-    how_voted: "No",
-    days_before_vote: 41,
-    vote_impact: "Voted to remove the carried interest provision that would have required private equity managers to pay ordinary income tax rates instead of the lower capital gains rate.",
-    dimension: "economic",
-    corruption_contribution: 17,
-    donor_alignment_score: 72,
-    confidence_score: 80,
-  },
-  {
-    id: "mock-5",
-    politician_name: "Marco Rubio",
-    politician_slug: "R/R000595",
-    party: "R",
-    state: "FL",
-    donor_name: "Florida Sugar Cane League",
-    donor_industry: "Agriculture",
-    donation_amount: 214000,
-    donation_date: "2023-01-10",
-    bill_name: "Farm Bill — Sugar Subsidy Reform",
-    bill_link: "https://congress.gov/bill/118th-congress/house-bill/8467",
-    vote_date: "2023-07-14",
-    how_voted: "Yes",
-    days_before_vote: 185,
-    vote_impact: "Voted in favor of maintaining $1.2B in annual sugar subsidies that critics argue inflate consumer prices on everything from candy to medicine.",
-    dimension: "economic",
-    corruption_contribution: 12,
-    donor_alignment_score: 67,
-    confidence_score: 76,
-  },
-  {
-    id: "mock-6",
-    politician_name: "Bernie Sanders",
-    politician_slug: "S/S000033",
-    party: "D",
-    state: "VT",
-    donor_name: "ActBlue (small donors)",
-    donor_industry: "Grassroots",
-    donation_amount: 2300,
-    donation_date: "2023-03-01",
-    bill_name: "Medicare for All Act",
-    bill_link: "https://congress.gov/bill/118th-congress/senate-bill/1655",
-    vote_date: "2023-09-22",
-    how_voted: "Yes",
-    days_before_vote: 205,
-    vote_impact: "Co-sponsored and voted for universal single-payer healthcare legislation that would cover all Americans. Average donation: $27.",
-    dimension: "healthcare",
-    corruption_contribution: 0,
-    donor_alignment_score: 4,
-    confidence_score: 90,
-  },
-  {
-    id: "mock-7",
-    politician_name: "Chuck Schumer",
-    politician_slug: "S/S000148",
-    party: "D",
-    state: "NY",
-    donor_name: "Citigroup PAC",
-    donor_industry: "Finance",
-    donation_amount: 386000,
-    donation_date: "2022-08-22",
-    bill_name: "Credit Card Competition Act",
-    bill_link: "https://congress.gov/bill/117th-congress/senate-bill/4674",
-    vote_date: "2022-12-15",
-    how_voted: "No",
-    days_before_vote: 115,
-    vote_impact: "Failed to bring to a vote legislation that would have introduced competition into credit card network processing, potentially saving consumers $11B annually in swipe fees.",
-    dimension: "economic",
-    corruption_contribution: 16,
-    donor_alignment_score: 61,
-    confidence_score: 82,
-  },
-  {
-    id: "mock-8",
-    politician_name: "Lisa Murkowski",
-    politician_slug: "M/M001153",
-    party: "R",
-    state: "AK",
-    donor_name: "ConocoPhillips Company Fund",
-    donor_industry: "Oil & Gas",
-    donation_amount: 297000,
-    donation_date: "2021-09-15",
-    bill_name: "ANWR Drilling Authorization",
-    bill_link: "https://congress.gov/bill/117th-congress/senate-bill/1782",
-    vote_date: "2021-11-03",
-    how_voted: "Yes",
-    days_before_vote: 49,
-    vote_impact: "Voted to open the Arctic National Wildlife Refuge to oil drilling — a vote that followed $297K in oil industry contributions over the prior 18 months.",
-    dimension: "climate",
-    corruption_contribution: 13,
-    donor_alignment_score: 74,
-    confidence_score: 79,
-  },
-];
-
-// ── Helper: get mock receipts ─────────────────────────────────────────────────
-function getMockReceipts(page = 0) {
-  // Cycle through curated receipts for infinite scroll feel
-  const startIdx = (page * 4) % CURATED_RECEIPTS.length;
-  return CURATED_RECEIPTS.slice(startIdx, startIdx + 4);
-}
 
 // ── Main Feed Page ─────────────────────────────────────────────────────────────
 export default function FeedPage() {
@@ -282,18 +102,13 @@ export default function FeedPage() {
       const res = await fetch(`/api/feed?${params.toString()}`);
       const data = await res.json();
 
-      let newReceipts = data.events || [];
-      // Only use mock if explicitly flagged as fallback AND no real data
-      if (newReceipts.length === 0 && data.fallback) {
-        newReceipts = getMockReceipts(pageNum);
-      }
+      const newReceipts = data.events || [];
 
       setReceipts(prev => pageNum === 0 ? newReceipts : [...prev, ...newReceipts]);
-      setHasMore(data.hasMore ?? (newReceipts.length === getMockReceipts(pageNum).length));
+      setHasMore(Boolean(data.hasMore) && newReceipts.length > 0);
     } catch {
-      const mock = getMockReceipts(pageNum);
-      setReceipts(prev => pageNum === 0 ? mock : [...prev, ...mock]);
-      setHasMore(true);
+      if (pageNum === 0) setReceipts([]);
+      setHasMore(false);
     } finally {
       setLoading(false);
     }
@@ -464,6 +279,16 @@ export default function FeedPage() {
           <div ref={sentinelRef} style={{ height: 1 }} />
 
           {/* End state */}
+          {!loading && receipts.length === 0 && (
+            <div style={{
+              textAlign: "center", padding: "32px 16px",
+              fontFamily: "'Figtree', sans-serif", fontSize: 14, color: T.text2,
+              lineHeight: 1.6,
+            }}>
+              Not enough data yet. Receipts show up here when a donation is matched to a vote.
+            </div>
+          )}
+
           {!hasMore && !loading && receipts.length > 0 && (
             <div style={{
               textAlign: "center", padding: "32px 0",
@@ -723,10 +548,10 @@ function Card1NASCARJacket({ onNext }) {
 // ── Card 2: Congressional Stock Tracker ─────────────────────────────────────
 function Card2StockTracker({ onNext }) {
   const stocks = [
-    { name: "Pelosi", party: "D", gain: "+634%", detail: "NVDA calls before CHIPS Act", color: T.red },
-    { name: "McConnell", party: "R", detail: "$890K PAC, 14 pharma votes", gain: "$890K", color: T.red },
-    { name: "Massie", party: "R", gain: "$0 PAC", detail: "Zero corporate donations", color: T.green },
-    { name: "Warren", party: "D", gain: "$0 PAC", detail: "Small donors only", color: T.green },
+    { name: "Pelosi", party: "D" },
+    { name: "McConnell", party: "R" },
+    { name: "Massie", party: "R" },
+    { name: "Warren", party: "D" },
   ];
 
   return (
@@ -742,7 +567,7 @@ function Card2StockTracker({ onNext }) {
           marginBottom: 8,
         }}>The numbers that make everyone angry</div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text2 }}>
-          Congressional portfolios outperform S&P 500 by <span style={{ color: T.gold, fontWeight: 700 }}>57x</span>. Both parties. We track it all.
+          Not enough data yet to show a stock or PAC figure. Both parties. We only show a number that comes from a public record.
         </div>
       </div>
 
@@ -769,15 +594,15 @@ function Card2StockTracker({ onNext }) {
               }}>{s.name[0]}</div>
               <div>
                 <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 14, color: T.text }}>{s.name}</div>
-                <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2 }}>{s.detail}</div>
+                <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2 }}>Not enough data yet</div>
               </div>
             </div>
             <div style={{
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: 900,
               fontSize: 18,
-              color: s.color,
-            }}>{s.gain}</div>
+              color: T.text2,
+            }}>—</div>
           </div>
         ))}
       </div>
@@ -814,7 +639,7 @@ function Card3Massie({ onNext }) {
           color: T.text,
           lineHeight: 1.2,
           marginBottom: 16,
-        }}>Thomas Massie takes $0 in PAC money</div>
+        }}>Some members take no PAC money</div>
       </div>
 
       <div style={{
@@ -839,9 +664,9 @@ function Card3Massie({ onNext }) {
         </div>
 
         <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-          <StatBox label="PAC Money" value="$0" color={T.green} />
-          <StatBox label="DAS Score" value="4" color={T.green} subtitle="lowest 1%" />
-          <StatBox label="Votes Tracked" value="142" color={T.gold} />
+          <StatBox label="PAC Money" value="—" color={T.green} />
+          <StatBox label="DAS Score" value="—" color={T.green} subtitle="Not enough data yet" />
+          <StatBox label="Votes Tracked" value="—" color={T.gold} />
         </div>
 
         <div style={{
@@ -852,7 +677,7 @@ function Card3Massie({ onNext }) {
           borderLeft: `2px solid ${T.green}`,
           paddingLeft: 12,
         }}>
-          One of the only Republicans who takes no PAC money. His votes deviate from party leadership 38% of the time — the highest of any House Republican.
+          Not enough data yet to show this member's PAC total or how often their votes differ from party leadership.
         </div>
       </div>
 
@@ -888,7 +713,7 @@ function Card4Pelosi({ onNext }) {
           color: T.text,
           lineHeight: 1.2,
           marginBottom: 16,
-        }}>Nancy Pelosi: +634% portfolio</div>
+        }}>A trade can be legal and still worth reading</div>
       </div>
 
       <div style={{
@@ -901,19 +726,19 @@ function Card4Pelosi({ onNext }) {
         {/* Timeline */}
         <div style={{ marginBottom: 16 }}>
           <TimelineEvent
-            date="Jan 2022"
-            label="NVDA calls purchased — 100 contracts"
+            date="—"
+            label="Not enough data yet"
             color={T.gold}
             isFirst
           />
           <TimelineEvent
-            date="6 wks later"
-            label="CHIPS Act passed House — $52B semiconductor subsidy"
+            date="—"
+            label="Not enough data yet"
             color={T.blue}
           />
           <TimelineEvent
-            date="Aug 2022"
-            label="NVDA up +63% from entry point"
+            date="—"
+            label="Not enough data yet"
             color={T.green}
             isLast
           />
@@ -1105,11 +930,6 @@ function Card7Local({ onNext, zip, setZip, onZipSave }) {
     }
   };
 
-  const exampleReps = [
-    { name: "Sen. John Cornyn", level: "Federal", party: "R", das: 87 },
-    { name: "Sen. Ted Cruz", level: "Federal", party: "R", das: 91 },
-    { name: "Rep. Lloyd Doggett", level: "Federal", party: "D", das: 28 },
-  ];
 
   return (
     <LandingCard>
@@ -1167,35 +987,18 @@ function Card7Local({ onNext, zip, setZip, onZipSave }) {
             Stored locally only — we never send your zip without an account
           </div>
 
-          {/* Example output preview */}
           <div style={{
             background: T.surface2,
             border: `0.5px solid ${T.border}`,
             borderRadius: 10,
             padding: "14px",
             marginTop: 16,
+            fontFamily: "'Figtree', sans-serif",
+            fontSize: 13,
+            color: T.text2,
+            lineHeight: 1.5,
           }}>
-            <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2, marginBottom: 10 }}>EXAMPLE — AUSTIN, TX (78701)</div>
-            {exampleReps.map((r, i) => (
-              <div key={i} style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "8px 0",
-                borderBottom: i < exampleReps.length - 1 ? `0.5px solid ${T.border}` : "none",
-              }}>
-                <div>
-                  <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text }}>{r.name}</div>
-                  <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2 }}>{r.level} · <span style={{ color: partyColor(r.party) }}>{r.party}</span></div>
-                </div>
-                <div style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
-                  fontWeight: 900,
-                  fontSize: 16,
-                  color: dasColor(r.das),
-                }}>DAS {r.das}</div>
-              </div>
-            ))}
+            Not enough data yet. Enter a ZIP to look up the representatives on file.
           </div>
         </div>
       ) : (
@@ -1220,11 +1023,34 @@ function Card7Local({ onNext, zip, setZip, onZipSave }) {
 // ── Card 8: Follow Politicians ────────────────────────────────────────────────
 function Card8Follow({ onNext, followedInSession, onFollow }) {
   const router = useRouter();
-  const suggestions = [
-    { name: "Ted Cruz", party: "R", state: "TX", das: 91, slug: "ted-cruz", bio: "C/C001098" },
-    { name: "Thomas Massie", party: "R", state: "KY", das: 4, slug: "thomas-massie", bio: "M/M001184" },
-    { name: "Nancy Pelosi", party: "D", state: "CA", das: 61, slug: "nancy-pelosi", bio: "P/P000197" },
-  ];
+  const [suggestions, setSuggestions] = useState([
+    { name: "Ted Cruz", party: "R", state: "TX", das: null, slug: "ted-cruz" },
+    { name: "Thomas Massie", party: "R", state: "KY", das: null, slug: "thomas-massie" },
+    { name: "Nancy Pelosi", party: "D", state: "CA", das: null, slug: "nancy-pelosi" },
+  ]);
+  useEffect(() => {
+    let cancelled = false;
+    supabase
+      .from("politicians")
+      .select("name, party, state, slug, donor_alignment_score")
+      .in("slug", ["ted-cruz", "thomas-massie", "nancy-pelosi"])
+      .then(({ data }) => {
+        if (cancelled || !data?.length) return;
+        const bySlug = Object.fromEntries(data.map(row => [row.slug, row]));
+        setSuggestions(prev => prev.map(s => {
+          const row = bySlug[s.slug];
+          if (!row) return s;
+          return {
+            ...s,
+            name: row.name || s.name,
+            party: row.party || s.party,
+            state: row.state || s.state,
+            das: row.donor_alignment_score ?? null,
+          };
+        }));
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   return (
     <LandingCard>
@@ -1270,7 +1096,7 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
                   <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 14, color: T.text }}>{p.name}</div>
                   <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.text2 }}>
                     <span style={{ color: partyColor(p.party) }}>{p.party}</span> · {p.state} ·{" "}
-                    <span style={{ color: dasColor(p.das) }}>DAS {p.das}</span>
+                    <span style={{ color: dasColor(p.das) }}>{p.das == null ? "Not enough data yet" : `DAS ${p.das}`}</span>
                   </div>
                 </div>
               </div>
@@ -1303,16 +1129,16 @@ function Card8Follow({ onNext, followedInSession, onFollow }) {
 function Card9Issues({ onNext }) {
   const [selected, setSelected] = useState([]);
   const issues = [
-    { key: "healthcare", label: "Healthcare", count: 287, color: T.red },
-    { key: "climate", label: "Climate", count: 231, color: T.green },
-    { key: "economic", label: "Economy", count: 198, color: T.gold },
-    { key: "guns", label: "Gun Policy", count: 144, color: T.red },
-    { key: "tech", label: "Tech & Privacy", count: 89, color: T.blue },
-    { key: "immigration", label: "Immigration", count: 167, color: T.purple },
-    { key: "education", label: "Education", count: 112, color: "#C98E4C" },
-    { key: "voting", label: "Voting Rights", count: 78, color: T.purple },
-    { key: "foreign", label: "Foreign Policy", count: 203, color: "#7C4CC9" },
-    { key: "housing", label: "Housing", count: 55, color: T.green },
+    { key: "healthcare", label: "Healthcare", color: T.red },
+    { key: "climate", label: "Climate", color: T.green },
+    { key: "economic", label: "Economy", color: T.gold },
+    { key: "guns", label: "Gun Policy", color: T.red },
+    { key: "tech", label: "Tech & Privacy", color: T.blue },
+    { key: "immigration", label: "Immigration", color: T.purple },
+    { key: "education", label: "Education", color: "#C98E4C" },
+    { key: "voting", label: "Voting Rights", color: T.purple },
+    { key: "foreign", label: "Foreign Policy", color: "#7C4CC9" },
+    { key: "housing", label: "Housing", color: T.green },
   ];
 
   const toggle = (key) => {
@@ -1360,7 +1186,6 @@ function Card9Issues({ onNext }) {
               }}
             >
               {iss.label}
-              <span style={{ fontSize: 11, opacity: 0.7 }}>{iss.count}</span>
             </button>
           );
         })}
@@ -1387,7 +1212,7 @@ function Card10Signin({ onNext, onSignup }) {
           color: T.text,
           lineHeight: 1.2,
           marginBottom: 12,
-        }}>$287M in pharma PAC money — this session alone</div>
+        }}>Not enough data yet for a live money total</div>
       </div>
 
       {/* Fake news card */}
@@ -1412,12 +1237,12 @@ function Card10Signin({ onNext, onSignup }) {
             fontSize: 48,
             color: T.red,
             opacity: 0.4,
-          }}>$287M</div>
+          }}>—</div>
         </div>
         <div style={{ padding: "14px" }}>
-          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: T.text2, marginBottom: 6 }}>Reuters · 3 hours ago</div>
+          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: T.text2, marginBottom: 6 }}>No live item loaded</div>
           <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 15, color: T.text, lineHeight: 1.3 }}>
-            Senate drug pricing vote expected this week — pharma has spent $287M on lobbying this session
+            Not enough data yet. Sign in to compare your quiz with the representatives on file.
           </div>
         </div>
       </div>

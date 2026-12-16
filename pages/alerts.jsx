@@ -51,7 +51,7 @@ const DIM_LABELS = {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function formatAmount(amount) {
-  if (!amount && amount !== 0) return "$0";
+  if (amount == null) return "—";
   if (amount >= 1_000_000) return `$${(amount / 1_000_000).toFixed(1)}M`;
   if (amount >= 1_000)     return `$${Math.round(amount / 1_000)}K`;
   return `$${Number(amount).toLocaleString()}`;
