@@ -4,6 +4,9 @@ import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
+import beliefScoring from "../lib/beliefScoring";
+
+const { userDimensionScores } = beliefScoring;
 import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -85,7 +88,7 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
     return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
   };
   const pts = DIMS.map((dim, i) => {
-    const rr = ((scores[dim] ?? 50) / 100) * r;
+    const rr = ((scores?.[dim] == null ? 0 : scores[dim]) / 100) * r;
     return pt(i, rr);
   });
   return (
@@ -125,8 +128,9 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
 
 /* ─── deriveProfile — gives an archetype label from top scores ─ */
 function deriveProfile(scores) {
-  if (!scores) return { name: "Your Political Thumbprint", tagline: "Take the quiz to see your political profile." };
-  const sorted = DIMS.slice().sort((a, b) => (scores[b] ?? 50) - (scores[a] ?? 50));
+  if (!scores) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
+  const sorted = DIMS.filter((dim) => scores[dim] != null).sort((a, b) => scores[b] - scores[a]);
+  if (!sorted.length) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
   const top = sorted[0];
   const map = {
     economic:   { name: "Economic Thinker",     tagline: "You prioritize fiscal and economic policy above all else." },
@@ -232,9 +236,8 @@ export default function ProfilePage() {
       });
   }, [user?.id, friendsVersion]);
 
-  /* Scores from profile columns */
-  const hasQuiz = DIMS.some(d => profile?.[`score_${d}`] != null);
-  const scores = hasQuiz ? Object.fromEntries(DIMS.map(d => [d, profile[`score_${d}`] ?? 50])) : null;
+  const scores = userDimensionScores(profile);
+  const hasQuiz = scores != null;
   const profileType = deriveProfile(scores);
 
   const partyColor = p => p === "D" ? C.blue : p === "R" ? C.red : C.purple;
@@ -457,16 +460,16 @@ export default function ProfilePage() {
                 <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>DIMENSION SCORES</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {DIMS.map(dim => {
-                    const score = scores[dim] ?? 50;
+                    const score = scores[dim];
                     const color = DIMENSION_COLORS[dim];
                     return (
                       <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <span style={{ fontSize: 11, color, flexShrink: 0, width: 14, textAlign: "center" }}>{DIMENSION_ICONS[dim]}</span>
                         <span style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 500, fontSize: 11, color: C.parchmentDim, width: 116, flexShrink: 0 }}>{DIMENSION_LABELS[dim]}</span>
                         <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
-                          <div style={{ "--bar-w": `${score}%`, height: "100%", width: `${score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
+                          <div style={{ "--bar-w": `${score == null ? 0 : score}%`, height: "100%", width: `${score == null ? 0 : score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
                         </div>
-                        <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{Math.round(score)}</span>
+                        <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{score == null ? "—" : Math.round(score)}</span>
                       </div>
                     );
                   })}

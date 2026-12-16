@@ -6,6 +6,9 @@ import { useAuth } from "../../lib/auth";
 import AuthModal from "../../components/AuthModal";
 import Nav from "../../components/Nav";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
+import beliefScoring from "../../lib/beliefScoring";
+
+const { userDimensionScores, hasDimensionScores } = beliefScoring;
 
 const C = {
   bg:            "#0a0b0d",
@@ -521,24 +524,7 @@ function TabThroughline({ politicianId }) {
 function TabCompare({ onRequireAuth, politician }) {
   const { user, profile } = useAuth();
   const router = useRouter();
-  const [quizResult, setQuizResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (!user || !profile?.quiz_result_id) return;
-    setLoading(true);
-    supabase.from("quiz_results").select("*").eq("id", profile.quiz_result_id).single()
-      .then(({ data }) => { setQuizResult(data || null); setLoading(false); });
-  }, [user, profile?.quiz_result_id]);
-
-  const userScores = quizResult ? {
-    economic: quizResult.score_economic, healthcare: quizResult.score_healthcare,
-    climate: quizResult.score_climate, criminal: quizResult.score_criminal,
-    immigration: quizResult.score_immigration, foreign: quizResult.score_foreign,
-    education: quizResult.score_education, freedom: quizResult.score_freedom,
-    guns: quizResult.score_guns, housing: quizResult.score_housing,
-    tech: quizResult.score_tech, voting: quizResult.score_voting,
-  } : null;
+  const userScores = userDimensionScores(profile);
 
   const polScores = politician ? {
     economic: politician.score_economic, healthcare: politician.score_healthcare,
@@ -569,14 +555,12 @@ function TabCompare({ onRequireAuth, politician }) {
             <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={onRequireAuth}>SIGN IN</button>
           </div>
         </div>
-      ) : !profile?.quiz_result_id ? (
+      ) : !hasDimensionScores(profile) ? (
         <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center" }}>
           <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician represent <em>you?</em></div>
           <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 12, color: C.parchmentDim, marginBottom: 18, lineHeight: 1.6 }}>Take the quiz to see your personal match score across all 12 policy dimensions.</div>
           <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>TAKE THE QUIZ</button>
         </div>
-      ) : loading ? (
-        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center", fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim }}>Loading your match…</div>
       ) : userScores && !hasPolScores ? (
         <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, animation: "fadeSlideIn 0.4s ease forwards" }}>
           <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>YOUR THUMBPRINT VS. THIS POLITICIAN</div>
@@ -816,21 +800,7 @@ export default function PoliticianPage({ politician }) {
       });
   }, [politician?.id]);
 
-  const [quizResult, setQuizResult] = useState(null);
-  useEffect(() => {
-    if (!user || !profile?.quiz_result_id) return;
-    supabase.from("quiz_results").select("*").eq("id", profile.quiz_result_id).single()
-      .then(({ data }) => setQuizResult(data || null));
-  }, [user, profile?.quiz_result_id]);
-
-  const userScores = quizResult ? {
-    economic: quizResult.score_economic, healthcare: quizResult.score_healthcare,
-    climate: quizResult.score_climate, criminal: quizResult.score_criminal,
-    immigration: quizResult.score_immigration, foreign: quizResult.score_foreign,
-    education: quizResult.score_education, freedom: quizResult.score_freedom,
-    guns: quizResult.score_guns, housing: quizResult.score_housing,
-    tech: quizResult.score_tech, voting: quizResult.score_voting,
-  } : null;
+  const userScores = userDimensionScores(profile);
 
   const polScores = politician ? {
     economic: politician.score_economic, healthcare: politician.score_healthcare,
@@ -954,12 +924,12 @@ export default function PoliticianPage({ politician }) {
         {/* STAT CARDS */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, padding: "16px 20px" }}>
           <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 12, textAlign: "center", cursor: matchPct !== null ? "default" : "pointer" }}
-            onClick={() => { if (!user || !profile?.quiz_result_id) setActiveTab("compare"); }}
+            onClick={() => { if (!hasDimensionScores(profile)) setActiveTab("compare"); }}
           >
             <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Your Match</div>
             {matchPct !== null ? (
               <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 22, color: matchPct >= 60 ? C.green : matchPct >= 40 ? C.gold : C.red }}>{matchPct}%</div>
-            ) : user && profile?.quiz_result_id ? (
+            ) : user && hasDimensionScores(profile) ? (
               <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 11, color: C.parchmentDim }}>DATA PENDING</div>
             ) : (
               <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 11, color: C.parchmentDim }}>🔒 TAKE QUIZ</div>

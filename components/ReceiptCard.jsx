@@ -8,6 +8,9 @@ import {
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
+import beliefScoring from "../lib/beliefScoring";
+
+const { userDimensionScores } = beliefScoring;
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -73,13 +76,8 @@ function getInitials(name) {
   return (name || "?").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
 }
 
-// Build dimension scores map from profiles individual score_* columns
 function buildDimScores(row) {
-  if (!row) return null;
-  const map = {};
-  const dims = ["economic","healthcare","climate","criminal","immigration","foreign","education","freedom","guns","housing","tech","voting"];
-  dims.forEach(d => { if (row[`score_${d}`] != null) map[d] = row[`score_${d}`]; });
-  return Object.keys(map).length > 0 ? map : null;
+  return userDimensionScores(row);
 }
 
 // Chip dimension priority order (card's dimension will be prepended)

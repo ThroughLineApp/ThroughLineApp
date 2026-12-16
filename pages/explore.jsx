@@ -3,6 +3,9 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import beliefScoring from "../lib/beliefScoring";
+
+const { userDimensionScores } = beliefScoring;
 import Nav from "../components/Nav";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
@@ -407,22 +410,8 @@ export default function ExplorePage() {
   const [stateFilter,   setStateFilter]   = useState("All States");
   const [sortBy,        setSortBy]        = useState("prominence");
 
-  // Build quiz scores from profile columns — check score_ columns directly
-  const hasQuiz = DIMS.some(d => profile?.[`score_${d}`] != null);
-  const quizScores = hasQuiz ? {
-    economic:    profile.score_economic,
-    healthcare:  profile.score_healthcare,
-    climate:     profile.score_climate,
-    criminal:    profile.score_criminal,
-    immigration: profile.score_immigration,
-    foreign:     profile.score_foreign,
-    education:   profile.score_education,
-    freedom:     profile.score_freedom,
-    guns:        profile.score_guns,
-    housing:     profile.score_housing,
-    tech:        profile.score_tech,
-    voting:      profile.score_voting,
-  } : null;
+  const quizScores = userDimensionScores(profile);
+  const hasQuiz = quizScores != null;
 
   // Mobile detection
   useEffect(() => {

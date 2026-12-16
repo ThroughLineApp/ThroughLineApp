@@ -774,21 +774,20 @@ export default function QuizPage(){
                 quiz_result_id: saved.id,
                 quiz_level: 1,
                 quiz_completed: true,
-                score_economic: full.economic,
-                score_healthcare: full.healthcare,
-                score_climate: full.climate,
-                score_criminal: full.criminal,
-                score_immigration: full.immigration,
-                score_foreign: full.foreign,
-                score_education: full.education,
-                score_freedom: full.freedom,
-                score_guns: full.guns,
-                score_housing: full.housing,
-                score_tech: full.tech,
-                score_voting: full.voting,
               })
               .eq("id", user.id);
             console.log("profiles update:", pe);
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.access_token) {
+              await fetch("/api/belief-question", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+                body: JSON.stringify({ recompute: true }),
+              });
+            }
           }
           try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
         }
@@ -870,23 +869,24 @@ export default function QuizPage(){
           setShowSave(true);
         } else {
           const { data: saved } = await supabase.from("quiz_results").upsert(row, { onConflict: "user_id,quiz_level" }).select().single();
-          if (saved) await supabase.from("profiles").update({
-            quiz_result_id: saved.id,
-            quiz_level: 2,
-            quiz_completed: true,
-            score_economic: refined.economic ?? 50,
-            score_healthcare: refined.healthcare ?? 50,
-            score_climate: refined.climate ?? 50,
-            score_criminal: refined.criminal ?? 50,
-            score_immigration: refined.immigration ?? 50,
-            score_foreign: refined.foreign ?? 50,
-            score_education: refined.education ?? 50,
-            score_freedom: refined.freedom ?? 50,
-            score_guns: refined.guns ?? 50,
-            score_housing: refined.housing ?? 50,
-            score_tech: refined.tech ?? 50,
-            score_voting: refined.voting ?? 50,
-          }).eq("id", user.id);
+          if (saved) {
+            await supabase.from("profiles").update({
+              quiz_result_id: saved.id,
+              quiz_level: 2,
+              quiz_completed: true,
+            }).eq("id", user.id);
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.access_token) {
+              await fetch("/api/belief-question", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+                body: JSON.stringify({ recompute: true }),
+              });
+            }
+          }
           try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
         }
       } catch (e) {

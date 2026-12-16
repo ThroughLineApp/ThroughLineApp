@@ -1,5 +1,8 @@
 // pages/api/belief-question.js
 import { createClient } from "@supabase/supabase-js";
+import beliefSave from "../../lib/beliefSave";
+
+const { saveBeliefAnswer, recomputeUserScores } = beliefSave;
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -15,82 +18,6 @@ async function userFromRequest(req) {
   const { data, error } = await supabase.auth.getUser(token);
   if (error || !data?.user) return null;
   return data.user;
-}
-
-const RESPONSE_SCORES = {
-  strongly_agree: 15,
-  agree: 8,
-  neutral: 0,
-  disagree: -8,
-  strongly_disagree: -15,
-};
-
-const DIMENSION_COLUMNS = {
-  economic: "score_economic",
-  healthcare: "score_healthcare",
-  climate: "score_climate",
-  criminal: "score_criminal",
-  immigration: "score_immigration",
-  foreign: "score_foreign",
-  education: "score_education",
-  freedom: "score_freedom",
-  guns: "score_guns",
-  housing: "score_housing",
-  tech: "score_tech",
-  voting: "score_voting",
-};
-
-async function recalculateScores(user_id) {
-  // Fetch all responses for this user with dimension info
-  const { data: responses, error: rErr } = await supabase
-    .from("user_question_responses")
-    .select("response, questions(dimension)")
-    .eq("user_id", user_id);
-
-  if (rErr || !responses?.length) return;
-
-  // Fetch current quiz seed scores from profiles
-  const { data: profile, error: pErr } = await supabase
-    .from("profiles")
-    .select("score_economic,score_healthcare,score_climate,score_criminal,score_immigration,score_foreign,score_education,score_freedom,score_guns,score_housing,score_tech,score_voting")
-    .eq("id", user_id)
-    .single();
-
-  if (pErr || !profile) return;
-
-  // Group belief answers by dimension
-  const byDimension = {};
-  for (const row of responses) {
-    const dim = row.questions?.dimension;
-    if (!dim) continue;
-    if (!byDimension[dim]) byDimension[dim] = [];
-    byDimension[dim].push(RESPONSE_SCORES[row.response] ?? 0);
-  }
-
-  // Compute blended scores
-  const updates = {};
-  for (const [dim, col] of Object.entries(DIMENSION_COLUMNS)) {
-    const answers = byDimension[dim] || [];
-    const count = answers.length;
-    if (count === 0) continue;
-
-    const beliefAvg = answers.reduce((s, v) => s + v, 0) / count;
-    // Quiz seed is on 0-100 scale, normalize to -20..20 for blending
-    const seedRaw = profile[col] ?? 50;
-    const seedNormalized = ((seedRaw - 50) / 50) * 20;
-
-    // Seed weight decays from 10 to 0 as belief count grows (min 0)
-    const seedWeight = Math.max(0, 10 - count);
-    const beliefWeight = count;
-    const blended = (seedNormalized * seedWeight + beliefAvg * beliefWeight) / (seedWeight + beliefWeight);
-
-    // Convert back to 0-100 scale
-    updates[col] = Math.round(((blended / 20) * 50) + 50);
-  }
-
-  if (Object.keys(updates).length === 0) return;
-
-  await supabase.from("profiles").update(updates).eq("id", user_id);
 }
 
 export default async function handler(req, res) {
@@ -178,34 +105,25 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Sign in required" });
     }
 
-    const { question_id, response } = req.body || {};
-    const user_id = user.id;
-
-    if (!question_id || !response) {
-      return res.status(400).json({ error: "Missing question_id or response" });
+    const { question_id, response, recompute } = req.body || {};
+    if (recompute === true) {
+      const scored = await recomputeUserScores(supabase, user.id);
+      if (scored.error) {
+        console.error("belief-question recompute error:", scored.error);
+        return res.status(500).json({ error: scored.error });
+      }
+      return res.status(200).json({ success: true });
     }
 
-    const VALID = ["strongly_agree", "agree", "neutral", "disagree", "strongly_disagree"];
-    if (!VALID.includes(response)) {
-      return res.status(400).json({ error: "Invalid response value" });
+    const result = await saveBeliefAnswer(supabase, {
+      userId: user.id,
+      questionId: question_id,
+      response,
+    });
+    if (result.status >= 500) {
+      console.error("belief-question POST error:", result.body.error);
     }
-
-    const { error } = await supabase
-      .from("user_question_responses")
-      .upsert(
-        { user_id, question_id, response, answered_at: new Date().toISOString() },
-        { onConflict: "user_id,question_id" }
-      );
-
-    if (error) {
-      console.error("belief-question POST error:", JSON.stringify(error));
-      return res.status(500).json({ error: error.message, details: JSON.stringify(error) });
-    }
-
-    // Recalculate and update profile scores after successful save
-    await recalculateScores(user_id);
-
-    return res.status(200).json({ success: true });
+    return res.status(result.status).json(result.body);
   }
 
   return res.status(405).end();

@@ -3,6 +3,9 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import beliefScoring from "../lib/beliefScoring";
+
+const { userDimensionScores } = beliefScoring;
 import Nav from "../components/Nav";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -416,26 +419,8 @@ export default function FeedPage() {
   const [feedError, setFeedError] = useState(null);
   const [pacNameMap, setPacNameMap] = useState({});
 
-  // Build quiz scores object from profile columns (0–100 scale)
-  const quizScores =
-    profile && profile.quiz_level >= 1
-      ? {
-          economic: profile.score_economic,
-          healthcare: profile.score_healthcare,
-          climate: profile.score_climate,
-          criminal: profile.score_criminal,
-          immigration: profile.score_immigration,
-          foreign: profile.score_foreign,
-          education: profile.score_education,
-          freedom: profile.score_freedom,
-          guns: profile.score_guns,
-          housing: profile.score_housing,
-          tech: profile.score_tech,
-          voting: profile.score_voting,
-        }
-      : null;
-
-  const hasQuiz = quizScores != null && Object.values(quizScores).some((v) => v != null);
+  const quizScores = userDimensionScores(profile);
+  const hasQuiz = quizScores != null;
 
   useEffect(() => {
     if (authLoading) return; // wait for auth state to resolve
