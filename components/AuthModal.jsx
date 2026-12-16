@@ -43,31 +43,37 @@ export default function AuthModal({ message, onDismiss }) {
     if (!password || password.length < 6) { setError("Password must be 6+ characters."); return; }
     setLoading(true);
 
-    let emailToUse = trimmedId;
     if (!trimmedId.includes("@")) {
-      // Treat as username — look up the email via server route
       try {
         const res = await fetch("/api/auth/username", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "resolve", username: trimmedId }),
+          body: JSON.stringify({ action: "signin", username: trimmedId, password }),
         });
-        if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.access_token || !data.refresh_token) {
           setLoading(false);
-          setError("No account found with that username.");
+          setError("Sign in failed. Please try again.");
           return;
         }
-        const data = await res.json();
-        emailToUse = data.email;
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+        });
+        if (sessionError) {
+          setLoading(false);
+          setError("Sign in failed. Please try again.");
+          return;
+        }
       } catch {
         setLoading(false);
         setError("Sign in failed. Please try again.");
         return;
       }
+    } else {
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email: trimmedId, password });
+      if (signInError) { setLoading(false); setError(signInError.message); return; }
     }
-
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email: emailToUse, password });
-    if (signInError) { setLoading(false); setError(signInError.message); return; }
     const { data: { user: signedInUser } } = await supabase.auth.getUser();
     if (!signedInUser) {
       setLoading(false);
