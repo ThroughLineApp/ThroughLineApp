@@ -621,9 +621,6 @@ function SectionLabel({ text }) {
 // looks up the committee name from the FEC API, updates local state immediately,
 // then fires a background POST to /api/enrich-pac-name to persist it server-side.
 async function enrichPacNames(doMap, setDonorsMap) {
-  const FEC_KEY = process.env.NEXT_PUBLIC_FEC_API_KEY;
-  if (!FEC_KEY) return;
-
   // Collect unique pac_ids that need names, tracking which polIds reference each
   const pacToPolIds = {}; // { pac_id: [polId, ...] }
   Object.entries(doMap).forEach(([polId, donors]) => {
@@ -641,9 +638,7 @@ async function enrichPacNames(doMap, setDonorsMap) {
   await Promise.allSettled(
     uniquePacIds.map(async (pac_id) => {
       try {
-        const res = await fetch(
-          `https://api.open.fec.gov/v1/committee/${pac_id}/?api_key=${FEC_KEY}`
-        );
+        const res = await fetch(`/api/fec-committee?pac_id=${encodeURIComponent(pac_id)}`);
         if (!res.ok) return;
         const json = await res.json();
         const name = json.name;
