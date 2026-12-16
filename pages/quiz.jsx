@@ -704,10 +704,15 @@ export default function QuizPage(){
     const entries=Object.entries(written).filter(([,v])=>v&&v.trim());
     if(entries.length===0)return scores;
     try{
+      const { data: { session } } = await supabase.auth.getSession();
       const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("AI timeout")),2500));
       const res=await Promise.race([
         fetch("/api/ai-refine",{
-          method:"POST",headers:{"Content-Type":"application/json"},
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json",
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          },
           body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:400,messages:[{role:"user",content:`Adjust political scores (0=most conservative, 100=most progressive) based on written quiz responses.\nCurrent scores: ${Object.entries(scores).map(([k,v])=>`${k}:${v}`).join(", ")}\nWritten responses: ${entries.map(([k,v])=>`${k}: "${v}"`).join(" | ")}\nReturn ONLY a JSON object adjusting scores for the written dimensions. Example: {"economic":65}\nNo markdown. No explanation. Just JSON.`}]})
         }),
         timeout
