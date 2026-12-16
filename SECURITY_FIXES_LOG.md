@@ -38,9 +38,16 @@ Work on branch `security-fixes`. Nothing here was merged or deployed. Values of 
 - `pipeline_fec.js` — Listed in `.gitignore` and not present in this checkout, so it was not edited here. If a local copy still has a key pasted into the file, replace it with `FEC_API_KEY` before running it.
 - There is no `.env.example` in the repo. The name to set is `FEC_API_KEY`.
 
+## Daily roll-call votes
+
+- `lib/refreshVotes.js`, `pages/api/cron/refresh-votes.js`, `scripts/refresh-votes.js`, `vercel.json`, `supabase/refresh_votes.sql` — A daily job writes federal roll calls into the existing `bill_votes` table. House votes come from Congress.gov (`CONGRESS_API_KEY`). Congress.gov does not publish Senate roll calls, so Senate votes come from the Senate's public roll-call feed and are matched to politicians already in the database. LegiScan (`LEGISCAN_API_KEY`) is used only if that Senate feed fails. The cron route rejects any request that does not send `Authorization: Bearer` plus `CRON_SECRET`. Vercel runs it once a day at 11:00 UTC. The same job can be run from the command line for a catch-up. Running it twice upserts the same `(govtrack_vote_id, bioguide_id)` row instead of inserting a duplicate.
+- Writes use `SUPABASE_SERVICE_ROLE_KEY` on the server. The browser never sees that key or the Congress.gov key.
+
 ## Still open / Matt to do
 
 - Run `supabase/security_fixes.sql` in the Supabase SQL editor. It is safe to run twice. Do not deploy from this branch until that has succeeded.
+- Run `supabase/refresh_votes.sql` in the Supabase SQL editor if `bill_votes` is missing or does not yet have a unique key on `(govtrack_vote_id, bioguide_id)`. It is safe to run twice. If it prints a notice about duplicate rows, remove those duplicates and run it again.
+- Set `CRON_SECRET` in the Vercel project (a long random string). Vercel sends it as `Authorization: Bearer <CRON_SECRET>` when the daily job runs. The route stays closed until this is set. The server also needs `CONGRESS_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_SUPABASE_URL`. Set `LEGISCAN_API_KEY` as well so the Senate fallback has a key if the Senate feed is down.
 - Rotate the FEC API key at api.data.gov. The old value is still in git history.
 - Rotate the Congress.gov key and the LegiScan key. Both were in the handoff document that used to be committed.
 - Revoke the legacy Supabase JWT service-role secret in the Supabase dashboard and put the new value only in server environment variables. The old token was committed and is still in git history, so it can bypass row level security until it is revoked.
