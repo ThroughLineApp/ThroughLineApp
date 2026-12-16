@@ -66,6 +66,7 @@ export default function EventCard({ event }) {
   const { user, requireAuth } = useAuth();
   const [saved, setSaved]     = useState(false);
   const [saving, setSaving]   = useState(false);
+  const [saveMsg, setSaveMsg] = useState(null);
   const [flagged, setFlagged] = useState(false);
   const [flagMsg, setFlagMsg] = useState(null);
 
@@ -88,7 +89,12 @@ export default function EventCard({ event }) {
     const { error } = await supabase
       .from("event_saves")
       .insert({ user_id: user.id, event_id: event.id });
-    if (!error) setSaved(true);
+    if (error) {
+      setSaveMsg(error.code === "23505" ? "Already saved" : "Couldn't save");
+      setTimeout(() => setSaveMsg(null), 2500);
+    } else {
+      setSaved(true);
+    }
     setSaving(false);
   };
 
@@ -101,22 +107,15 @@ export default function EventCard({ event }) {
       .insert({ user_id: user.id, event_id: event.id });
 
     if (flagError) {
-      setFlagMsg("Already reported");
+      // 23505 is the unique (user, event) constraint. Any other error, including
+      // a permissions failure, is not "already reported".
+      setFlagMsg(flagError.code === "23505" ? "Already reported" : "Couldn't report");
       setTimeout(() => setFlagMsg(null), 2500);
       return;
     }
 
-    // Increment flag_count
-    const { data: current } = await supabase
-      .from("events")
-      .select("flag_count")
-      .eq("id", event.id)
-      .single();
-    await supabase
-      .from("events")
-      .update({ flag_count: (current?.flag_count || 0) + 1 })
-      .eq("id", event.id);
-
+    // flag_count is incremented in the database by tl_sec_event_flags_increment
+    // (supabase/security_fixes.sql). The browser must not update events.
     setFlagged(true);
     setFlagMsg("Reported");
     setTimeout(() => setFlagMsg(null), 2500);
@@ -256,23 +255,30 @@ export default function EventCard({ event }) {
         paddingTop: 12,
       }}>
         {/* Save / RSVP */}
-        <button
-          onClick={handleSave}
-          style={{
-            fontFamily: "Arial Black",
-            fontSize: 11,
-            letterSpacing: "0.06em",
-            padding: "7px 16px",
-            borderRadius: 8,
-            cursor: saved ? "default" : "pointer",
-            background: saved ? C.green + "18" : C.gold,
-            color: saved ? C.green : "#0a0b0d",
-            border: saved ? `1px solid ${C.green}44` : "none",
-            opacity: saving ? 0.6 : 1,
-          }}
-        >
-          {saved ? "SAVED ✓" : saving ? "SAVING…" : "SAVE / RSVP"}
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button
+            onClick={handleSave}
+            style={{
+              fontFamily: "Arial Black",
+              fontSize: 11,
+              letterSpacing: "0.06em",
+              padding: "7px 16px",
+              borderRadius: 8,
+              cursor: saved ? "default" : "pointer",
+              background: saved ? C.green + "18" : C.gold,
+              color: saved ? C.green : "#0a0b0d",
+              border: saved ? `1px solid ${C.green}44` : "none",
+              opacity: saving ? 0.6 : 1,
+            }}
+          >
+            {saved ? "SAVED ✓" : saving ? "SAVING…" : "SAVE / RSVP"}
+          </button>
+          {saveMsg && (
+            <span style={{ fontFamily: "Arial", fontSize: 10, color: C.text2 }}>
+              {saveMsg}
+            </span>
+          )}
+        </div>
 
         {/* Flag button */}
         <div style={{ position: "relative" }}>

@@ -48,7 +48,11 @@ export default function BeliefQuestionCard({ user, profile }) {
     const uid = overrideUserId ?? user?.id;
     let url = uid ? `/api/belief-question?user_id=${uid}` : `/api/belief-question`;
     if (preferDimension) url += `${uid ? "&" : "?"}prefer_dimension=${preferDimension}`;
-    fetch(url)
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const headers = {};
+      if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+      return fetch(url, { headers });
+    })
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then((data) => {
         if (data.error) setError(data.error);
@@ -72,10 +76,14 @@ export default function BeliefQuestionCard({ user, profile }) {
     }
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
       const res = await fetch("/api/belief-question", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: user.id, question_id: question.id, response: value }),
+        headers: {
+          "Content-Type": "application/json",
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
+        body: JSON.stringify({ question_id: question.id, response: value }),
       });
       const data = await res.json();
       if (data.success) {

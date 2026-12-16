@@ -13,9 +13,30 @@ import ssl
 import time
 from collections import defaultdict
 
-SUPABASE_URL = "https://busiguukyesnvgriktbu.supabase.co"
-SUPABASE_KEY = "sb_publishable_ISiDLfrT9y1mXTAn0IA2YA_jrGAz9fy"
-FEC_API_KEY  = "2o71tf1UbC12kFd9m81dssecJdTWykab9B092imr"
+import os
+
+def _load_env(path=".env.local"):
+    env = {}
+    try:
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, val = line.partition("=")
+                env[k.strip()] = val.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    for k, val in os.environ.items():
+        env.setdefault(k, val)
+    return env
+
+_env = _load_env()
+SUPABASE_URL = _env.get("NEXT_PUBLIC_SUPABASE_URL", "")
+SUPABASE_KEY = _env.get("SUPABASE_SERVICE_ROLE_KEY", "")
+FEC_API_KEY = _env.get("FEC_API_KEY", "")
+if not SUPABASE_URL or not SUPABASE_KEY or not FEC_API_KEY:
+    raise SystemExit("Missing " + ", ".join(k for k, v in {"SUPABASE_URL": SUPABASE_URL, "SUPABASE_KEY": SUPABASE_KEY, "FEC_API_KEY": FEC_API_KEY}.items() if not v) + " in .env.local")
 
 # Keywords in PAC names → Throughline dimension
 # Checked against longest match first (more specific wins)

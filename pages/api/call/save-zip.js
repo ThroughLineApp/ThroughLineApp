@@ -21,6 +21,21 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "A 5-digit ZIP code is required" });
   }
 
+  // Only write a profile when the session matches user_id. The service role
+  // bypasses row level security, so the body alone cannot choose the row.
+  let profileId = null;
+  if (user_id) {
+    const header = req.headers.authorization || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
+    const { data, error: authError } = token
+      ? await supabaseAdmin.auth.getUser(token)
+      : { data: { user: null }, error: null };
+    if (authError || !data?.user || data.user.id !== user_id) {
+      return res.status(401).json({ error: "Sign in to save your ZIP code" });
+    }
+    profileId = data.user.id;
+  }
+
   try {
     const { senators, rep } = lookupRepsForZip(String(zip_code));
     const bioguide_ids = [...(senators || []), rep]
@@ -29,12 +44,12 @@ export default async function handler(req, res) {
       .filter(Boolean);
 
     // Only write to DB if we have a logged-in user
-    if (user_id) {
+    if (profileId) {
       const { error } = await supabaseAdmin
         .from("profiles")
         .upsert(
           {
-            id:          user_id,
+            id:          profileId,
             zip_code:    String(zip_code),
             my_reps:     bioguide_ids,
             zip_set_at:  new Date().toISOString(),

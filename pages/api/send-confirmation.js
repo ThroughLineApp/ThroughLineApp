@@ -4,7 +4,6 @@ export default async function handler(req, res) {
   const { email } = req.body;
   console.log('send-confirmation called for:', email);
   console.log('RESEND_API_KEY exists:', !!process.env.RESEND_API_KEY);
-  console.log('RESEND_API_KEY prefix:', process.env.RESEND_API_KEY?.substring(0, 8));
 
   if (!email) return res.status(400).json({ error: 'Email required' });
 

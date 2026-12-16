@@ -752,14 +752,16 @@ export default function QuizPage(){
           score_tech: full.tech, score_voting: full.voting,
           profile_summary: ps
         };
-        const { data: saved, error: se } = await supabase
-          .from("quiz_results")
-          .upsert(row, { onConflict: "user_id,quiz_level" })
-          .select()
-          .single();
-        console.log("quiz_results save:", saved, se);
-        if (!se && saved) {
-          if (user?.id) {
+        if (!user?.id) {
+          setShowSave(true);
+        } else {
+          const { data: saved, error: se } = await supabase
+            .from("quiz_results")
+            .upsert(row, { onConflict: "user_id,quiz_level" })
+            .select()
+            .single();
+          console.log("quiz_results save:", saved, se);
+          if (!se && saved) {
             const { error: pe } = await supabase
               .from("profiles")
               .update({
@@ -781,11 +783,9 @@ export default function QuizPage(){
               })
               .eq("id", user.id);
             console.log("profiles update:", pe);
-          } else {
-            setShowSave(true);
           }
+          try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
         }
-        try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
       } catch (e) {
         console.log("Save error:", e.message);
       } finally {
@@ -860,25 +860,29 @@ export default function QuizPage(){
           score_tech: refined.tech ?? 50, score_voting: refined.voting ?? 50,
           profile_summary: ps
         };
-        const { data: saved } = await supabase.from("quiz_results").upsert(row, { onConflict: "user_id,quiz_level" }).select().single();
-        if (saved && user?.id) await supabase.from("profiles").update({
-          quiz_result_id: saved.id,
-          quiz_level: 2,
-          quiz_completed: true,
-          score_economic: refined.economic ?? 50,
-          score_healthcare: refined.healthcare ?? 50,
-          score_climate: refined.climate ?? 50,
-          score_criminal: refined.criminal ?? 50,
-          score_immigration: refined.immigration ?? 50,
-          score_foreign: refined.foreign ?? 50,
-          score_education: refined.education ?? 50,
-          score_freedom: refined.freedom ?? 50,
-          score_guns: refined.guns ?? 50,
-          score_housing: refined.housing ?? 50,
-          score_tech: refined.tech ?? 50,
-          score_voting: refined.voting ?? 50,
-        }).eq("id", user.id);
-        try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
+        if (!user?.id) {
+          setShowSave(true);
+        } else {
+          const { data: saved } = await supabase.from("quiz_results").upsert(row, { onConflict: "user_id,quiz_level" }).select().single();
+          if (saved) await supabase.from("profiles").update({
+            quiz_result_id: saved.id,
+            quiz_level: 2,
+            quiz_completed: true,
+            score_economic: refined.economic ?? 50,
+            score_healthcare: refined.healthcare ?? 50,
+            score_climate: refined.climate ?? 50,
+            score_criminal: refined.criminal ?? 50,
+            score_immigration: refined.immigration ?? 50,
+            score_foreign: refined.foreign ?? 50,
+            score_education: refined.education ?? 50,
+            score_freedom: refined.freedom ?? 50,
+            score_guns: refined.guns ?? 50,
+            score_housing: refined.housing ?? 50,
+            score_tech: refined.tech ?? 50,
+            score_voting: refined.voting ?? 50,
+          }).eq("id", user.id);
+          try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
+        }
       } catch (e) {
         console.log("L2 save error:", e.message);
       } finally {

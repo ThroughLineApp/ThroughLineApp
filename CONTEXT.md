@@ -14,7 +14,7 @@ Business model: free app, no ads. Monetized through media licensing + premium PD
 - Framework: Next.js, Pages Router ONLY (never App Router)
 - Project location: C:\Users\mrhea\Projects\throughline-next
 - Database: Supabase — busiguukyesnvgriktbu.supabase.co
-- Anon key: sb_publishable_ISiDLfrT9y1mXTAn0IA2YA_jrGAz9fy
+- Anon key: [REDACTED — see .env.local, do not commit]
 - Hosting: Vercel
 - OS: Windows, VS Code integrated terminal
 - Use Remove-Item not rm -rf

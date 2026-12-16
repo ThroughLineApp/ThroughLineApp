@@ -1,10 +1,16 @@
 const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config({ path: '.env.local' });
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!SUPABASE_URL || !SERVICE_KEY) {
+  console.error('Need NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local');
+  process.exit(1);
+}
+
+// prominence_score lives on politicians. The anon key can no longer update that table.
+const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
 const LEADERSHIP_NAMES = [
   'Mike Johnson', 'Hakeem Jeffries', 'John Thune', 'Chuck Schumer',

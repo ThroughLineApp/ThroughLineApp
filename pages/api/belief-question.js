@@ -6,6 +6,17 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
+// The service role bypasses row level security, so the caller has to be the
+// signed-in user. A user id in the query or body is not proof of identity.
+async function userFromRequest(req) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
+  if (!token) return null;
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) return null;
+  return data.user;
+}
+
 const RESPONSE_SCORES = {
   strongly_agree: 15,
   agree: 8,
@@ -84,7 +95,11 @@ async function recalculateScores(user_id) {
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
-    const { user_id } = req.query;
+    const user = await userFromRequest(req);
+    const requestedId = typeof req.query.user_id === "string" ? req.query.user_id : "";
+    // Ignore a user id that does not match the session so one person cannot
+    // read someone else's answered questions.
+    const user_id = user && (!requestedId || requestedId === user.id) ? user.id : null;
 
     let answeredIds = [];
     let lastAnsweredQuestionId = null;
@@ -158,10 +173,16 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST") {
-    const { user_id, question_id, response } = req.body || {};
+    const user = await userFromRequest(req);
+    if (!user) {
+      return res.status(401).json({ error: "Sign in required" });
+    }
 
-    if (!user_id || !question_id || !response) {
-      return res.status(400).json({ error: "Missing user_id, question_id, or response" });
+    const { question_id, response } = req.body || {};
+    const user_id = user.id;
+
+    if (!question_id || !response) {
+      return res.status(400).json({ error: "Missing question_id or response" });
     }
 
     const VALID = ["strongly_agree", "agree", "neutral", "disagree", "strongly_disagree"];
