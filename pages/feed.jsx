@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import ReceiptCard from "../components/ReceiptCard";
 import QuizNudgeCard from "../components/QuizNudgeCard";
 import BeliefQuestionCard from "../components/BeliefQuestionCard";
+import LivingBeliefCard from "../components/LivingBeliefCard";
 import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS, topicsFromProfile } from "../lib/feedUtils";
 import { useAuth } from "../lib/auth";
 
@@ -196,20 +197,23 @@ export default function FeedPage() {
     if (authLoading) return receipts;
     const cards = [...receipts];
     if (user) {
-      // Insert belief card at position 0, then every 10 receipt cards after
-      const positions = [];
+      // Daily questions at 0, 10, 20... Living Beliefs at 5, 15, 25...
+      const inserts = [];
       let receiptCount = 0;
       for (let i = 0; i < cards.length; i++) {
         if (receiptCount === 0 || receiptCount % 10 === 0) {
-          positions.push(i);
+          inserts.push({ i, type: "belief_question" });
+        }
+        if (receiptCount % 10 === 5) {
+          inserts.push({ i, type: "living_belief" });
         }
         receiptCount++;
       }
-      // Insert in reverse so earlier positions don't shift
-      for (let i = positions.length - 1; i >= 0; i--) {
-        cards.splice(positions[i], 0, {
-          __type: "belief_question",
-          id: `belief-question-${positions[i]}`,
+      inserts.sort((a, b) => b.i - a.i);
+      for (const item of inserts) {
+        cards.splice(item.i, 0, {
+          __type: item.type,
+          id: `${item.type}-${item.i}`,
         });
       }
     } else {
@@ -312,6 +316,13 @@ export default function FeedPage() {
               return (
                 <div key={item.id} style={{ marginBottom: 16 }}>
                   <BeliefQuestionCard user={user} profile={profile} />
+                </div>
+              );
+            }
+            if (item.__type === "living_belief") {
+              return (
+                <div key={item.id} style={{ marginBottom: 16 }}>
+                  <LivingBeliefCard user={user} />
                 </div>
               );
             }
