@@ -585,7 +585,7 @@ export default function AlertsPage() {
                       border: "1px solid #c9a84c", borderRadius: 4,
                       padding: "10px 24px", cursor: "pointer",
                     }}
-                  >TAKE THE QUIZ</button>
+                  >OPTIONAL QUIZ</button>
                 </div>
               </div>
             ) : !hasFollowedPols ? (

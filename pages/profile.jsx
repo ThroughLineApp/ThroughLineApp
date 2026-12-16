@@ -490,15 +490,21 @@ export default function ProfilePage() {
             ) : (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "32px 24px", textAlign: "center" }}>
                 <div style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: 20, color: C.parchment, marginBottom: 10, lineHeight: 1.4 }}>
-                  You haven't taken the quiz yet.
+                  Your profile starts in the feed.
                 </div>
                 <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 22, maxWidth: 380, margin: "0 auto 22px" }}>
-                  Answer 12 questions to map your beliefs across every major policy dimension and find the politicians who actually represent you.
+                  Answer the daily questions and your issue scores show up here. The 12-question quiz is an optional faster start.
                 </div>
-                <button
-                  onClick={() => router.push("/quiz")}
-                  style={{ ...PRIMARY, fontSize: 15, padding: "13px 36px" }}
-                >TAKE THE QUIZ →</button>
+                <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+                  <button
+                    onClick={() => router.push("/feed")}
+                    style={{ ...PRIMARY, fontSize: 15, padding: "13px 28px" }}
+                  >GO TO THE FEED</button>
+                  <button
+                    onClick={() => router.push("/quiz")}
+                    style={{ ...SECONDARY, fontSize: 15, padding: "13px 28px" }}
+                  >OPTIONAL QUIZ</button>
+                </div>
               </div>
             )}
           </div>

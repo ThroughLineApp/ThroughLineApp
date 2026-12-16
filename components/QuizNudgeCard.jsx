@@ -119,7 +119,7 @@ export default function QuizNudgeCard({ onDismiss }) {
               fontSize: 13,
               color: T.text2,
               lineHeight: 1.5,
-            }}>12 questions. 12 dimensions. Your political shape compared to every senator and rep in our database.</div>
+            }}>Optional. Twelve questions is a fast start. You can skip this and answer one question at a time in the feed.</div>
           </div>
         </div>
 

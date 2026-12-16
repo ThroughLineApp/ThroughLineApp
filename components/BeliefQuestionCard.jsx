@@ -115,51 +115,9 @@ export default function BeliefQuestionCard({ user, profile }) {
     fetchQuestion(user?.id, lastDimension);
   };
 
-  const quizCta = () => {
-    if (!profile?.quiz_completed) {
-      return { label: "TAKE THE QUIZ →", href: "/quiz" };
-    }
-    if ((profile?.quiz_level ?? 0) < 2) {
-      return { label: "CONTINUE TO LEVEL 2 →", href: "/quiz" };
-    }
-    return { label: "VIEW YOUR THUMBPRINT →", href: "/quiz" };
-  };
-
   if (loading) return null;
   if (error) return null;
   if (!question && !answered) return null;
-
-  // After 3 session answers, show quiz prompt instead of chaining further
-  if (answered && sessionCount >= 3) {
-    const cta = quizCta();
-    return (
-      <div style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 8, padding: 20, marginBottom: 16 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-          <div style={{ width: 6, height: 6, borderRadius: "50%", background: T.gold }} />
-          <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 11, letterSpacing: "0.2em", color: T.text2, textTransform: "uppercase" }}>
-            Your Daily Question
-          </span>
-        </div>
-        <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 16, color: T.gold, marginBottom: 8 }}>
-          Your thumbprint is evolving.
-        </div>
-        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 13, color: T.text2, marginBottom: 20, lineHeight: 1.5 }}>
-          You've answered {sessionCount} questions this session. Keep going to sharpen your political identity.
-        </div>
-        <button
-          onClick={() => router.push(cta.href)}
-          style={{
-            background: T.gold, border: "none", color: T.dark,
-            fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700,
-            fontSize: 13, letterSpacing: "0.1em", padding: "10px 20px",
-            borderRadius: 4, cursor: "pointer",
-          }}
-        >
-          {cta.label}
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 8, padding: 20, marginBottom: 16 }}>
@@ -217,9 +175,20 @@ export default function BeliefQuestionCard({ user, profile }) {
                 borderRadius: 4, cursor: "pointer",
               }}
             >
-              DONE FOR NOW
-            </button>
-          </div>
+            DONE FOR NOW
+          </button>
+          <button
+            onClick={() => router.push("/quiz")}
+            style={{
+              background: "transparent", border: "none", color: T.text2,
+              fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12,
+              letterSpacing: "0.08em", padding: "8px 4px",
+              cursor: "pointer", textDecoration: "underline",
+            }}
+          >
+            OPTIONAL QUIZ
+          </button>
+        </div>
         </div>
       ) : showAuthNudge ? (
         <div style={{ marginTop: 20 }}>

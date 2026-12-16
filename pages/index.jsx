@@ -325,6 +325,17 @@ function YourRepCard({ event, userDimensions, router, pacNameMap }) {
 
 // ── QuizPromptCard ────────────────────────────────────────────────────────────
 function QuizPromptCard({ router }) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("throughline_quiz_prompt_dismissed") === "1") setHidden(true);
+    } catch (_) {}
+  }, []);
+  if (hidden) return null;
+  const skip = () => {
+    try { localStorage.setItem("throughline_quiz_prompt_dismissed", "1"); } catch (_) {}
+    setHidden(true);
+  };
   return (
     <div style={{
       background: C.card,
@@ -350,12 +361,12 @@ function QuizPromptCard({ router }) {
         fontFamily: "'Barlow Condensed', sans-serif",
         fontSize: 22, fontWeight: 700,
         color: C.parchment, marginBottom: 8,
-      }}>Your feed is running on raw data.</div>
+      }}>Want a faster start?</div>
       <div style={{
         fontFamily: "'Figtree', sans-serif",
         fontSize: 13, color: C.parchmentDim,
         lineHeight: 1.5,
-      }}>12 questions unlock your political thumbprint and personalize everything you see.</div>
+      }}>Daily questions in the feed build your profile. The 12-question quiz is optional.</div>
       <button
         onClick={() => router.push("/quiz")}
         style={{
@@ -371,7 +382,20 @@ function QuizPromptCard({ router }) {
           padding: 14,
           cursor: "pointer",
         }}
-      >TAKE THE QUIZ →</button>
+      >TAKE THE OPTIONAL QUIZ</button>
+      <button
+        onClick={skip}
+        style={{
+          marginTop: 10,
+          background: "transparent",
+          border: "none",
+          color: C.parchmentDim,
+          fontFamily: "'Figtree', sans-serif",
+          fontSize: 13,
+          cursor: "pointer",
+          textDecoration: "underline",
+        }}
+      >Skip for now</button>
     </div>
   );
 }
