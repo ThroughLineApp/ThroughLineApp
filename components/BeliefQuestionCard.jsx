@@ -35,6 +35,7 @@ export default function BeliefQuestionCard({ user, profile }) {
   const [answered,         setAnswered]         = useState(false);
   const [selectedResponse, setSelectedResponse] = useState(null);
   const [error,            setError]            = useState(null);
+  const [saveError,        setSaveError]        = useState(null);
   const [showAuthNudge,    setShowAuthNudge]    = useState(false);
   const [showThumbprint,   setShowThumbprint]   = useState(false);
   const [sessionCount,     setSessionCount]     = useState(sessionAnswerCount);
@@ -69,6 +70,7 @@ export default function BeliefQuestionCard({ user, profile }) {
   const handleAnswer = async (value) => {
     if (answered || selectedResponse) return;
     setSelectedResponse(value);
+    setSaveError(null);
 
     if (!user?.id) {
       setShowAuthNudge(true);
@@ -85,23 +87,24 @@ export default function BeliefQuestionCard({ user, profile }) {
         },
         body: JSON.stringify({ question_id: question.id, response: value }),
       });
-      const data = await res.json();
-      if (data.success) {
-        sessionAnswerCount += 1;
-        setSessionCount(sessionAnswerCount);
-        setLastDimension(question.dimension);
-        setAnswered(true);
-
-        // Show thumbprint message every 3 answers
-        if (sessionAnswerCount % 3 === 0) {
-          setShowThumbprint(true);
-          setTimeout(() => setShowThumbprint(false), 3000);
-        }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setSaveError(data.error || "Couldn't save this answer. Try again.");
+        setSelectedResponse(null);
+        return;
       }
-    } catch (_) {
-      setAnswered(true);
       sessionAnswerCount += 1;
       setSessionCount(sessionAnswerCount);
+      setLastDimension(question.dimension);
+      setAnswered(true);
+
+      if (sessionAnswerCount % 3 === 0) {
+        setShowThumbprint(true);
+        setTimeout(() => setShowThumbprint(false), 3000);
+      }
+    } catch (_) {
+      setSaveError("Couldn't save this answer. Try again.");
+      setSelectedResponse(null);
     }
   };
 
@@ -233,6 +236,11 @@ export default function BeliefQuestionCard({ user, profile }) {
           </div>
         </div>
       ) : (
+        {saveError && (
+          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
+            {saveError}
+          </div>
+        )}
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
           {RESPONSES.map(({ label, value }) => {
             const isSelected = selectedResponse === value;

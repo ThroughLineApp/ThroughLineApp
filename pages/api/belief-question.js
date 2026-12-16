@@ -4,6 +4,24 @@ import beliefSave from "../../lib/beliefSave";
 
 const { saveBeliefAnswer, recomputeUserScores } = beliefSave;
 
+// This route did not have a rate limit. Answers are capped the same way as
+// the other session routes: one server process, not a shared counter.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_SAVES = 30;
+const recentSaves = new Map();
+
+function withinRateLimit(userId) {
+  const now = Date.now();
+  const recent = (recentSaves.get(userId) || []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_SAVES) {
+    recentSaves.set(userId, recent);
+    return false;
+  }
+  recent.push(now);
+  recentSaves.set(userId, recent);
+  return true;
+}
+
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -105,6 +123,11 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Sign in required" });
     }
 
+    if (!withinRateLimit(user.id)) {
+      return res.status(429).json({ error: "Too many answers. Try again in a few minutes." });
+    }
+
+    // user_id in the body is ignored. user.id is the session user.
     const { question_id, response, recompute } = req.body || {};
     if (recompute === true) {
       const scored = await recomputeUserScores(supabase, user.id);
@@ -122,6 +145,7 @@ export default async function handler(req, res) {
     });
     if (result.status >= 500) {
       console.error("belief-question POST error:", result.body.error);
+      return res.status(500).json({ error: "Could not save this answer." });
     }
     return res.status(result.status).json(result.body);
   }
