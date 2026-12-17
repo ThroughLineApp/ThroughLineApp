@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import Head from "next/head";
 import supabase from "../lib/supabase";
+import SeoHead from "../components/SeoHead";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
 import beliefScoring from "../lib/beliefScoring";
@@ -417,10 +417,7 @@ export default function ProfilePage() {
       WebkitOverflowScrolling: "touch",
     }}>
       <Nav />
-      <Head>
-        <title>My Profile · Throughline</title>
-        <meta name="description" content="Your political thumbprint and followed politicians on Throughline." />
-      </Head>
+      <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
 
       <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "'Figtree',sans-serif" }}>

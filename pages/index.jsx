@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import Head from "next/head";
 import { useAuth } from "../lib/auth";
+import SeoHead from "../components/SeoHead";
 import { zipToState } from "../lib/feedUtils";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
@@ -485,13 +485,7 @@ export default function FeedPage() {
       overflowX: "visible",
       overflowY: "visible",
     }}>
-      <Head>
-        <title>Throughline — Every vote has a price. We show you the receipt.</title>
-        <meta
-          name="description"
-          content="Track the money behind every congressional vote. See which politicians vote for their donors."
-        />
-      </Head>
+      <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
 
       <Nav />

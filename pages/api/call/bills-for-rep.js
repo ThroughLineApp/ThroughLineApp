@@ -5,6 +5,7 @@
 // SOURCE 2: Congress.gov sponsored-legislation (fallback supplement if <3 results)
 
 import { createClient } from "@supabase/supabase-js";
+import { isCanonicalCongressBillUrl, normalizeCongressBillUrl } from "../../../lib/billLinks";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -78,10 +79,10 @@ async function fromThroughlineEvents(bioguide) {
     if (seen.has(row.bill_id)) continue;
     seen.add(row.bill_id);
 
-    // Attempt a congress.gov URL if the bill_id looks like a slug
-    const billUrl = row.bill_id && /[a-z]/.test(row.bill_id)
-      ? `https://congress.gov/bill/${row.bill_id}`
-      : null;
+    const built = row.bill_id ? normalizeCongressBillUrl(`https://www.congress.gov/bill/${row.bill_id}`) : null;
+    const billUrl = isCanonicalCongressBillUrl(built)
+      ? built
+      : (row.bill_id && /[a-z]/.test(row.bill_id) ? `https://www.congress.gov/bill/${row.bill_id}` : null);
 
     bills.push({
       bill_id:     row.bill_id,
@@ -127,7 +128,7 @@ async function fromSponsoredLegislation(bioguide) {
       vote_date:   item.introducedDate || null,
       how_voted:   "SPONSORED",
       dimension:   guessDimension(item.title),
-      bill_url:    item.url || null,
+      bill_url:    normalizeCongressBillUrl(item.url) || item.url || null,
       source:      "congress",
     }));
 }

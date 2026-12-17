@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import supabase from "../lib/supabase";
+import SeoHead from "../components/SeoHead";
 
 const C = {
   bg: "#0a0b0d", bgCard: "#11131a", bgDeep: "#0d0f14",
@@ -44,6 +45,7 @@ export default function ResetPassword() {
 
   return (
     <div style={{ background: C.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+      <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorder}`, borderRadius: 2, padding: "32px 28px", maxWidth: 340, width: "100%", textAlign: "center" }}>
         <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>THROUGHLINE</div>

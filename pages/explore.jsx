@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/router";
-import Head from "next/head";
 import supabase from "../lib/supabase";
+import SeoHead from "../components/SeoHead";
 import { useAuth } from "../lib/auth";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
@@ -544,10 +544,7 @@ export default function ExplorePage() {
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
     <div style={{ minHeight:"100vh", background:C.bg, paddingBottom:80, transform:"none", overflowX:"visible", overflowY:"visible" }}>
-      <Head>
-        <title>Explore Politicians — Throughline</title>
-        <meta name="description" content="Explore every member of Congress. See their donor alignment score, match percentage, and funding sources." />
-      </Head>
+      <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
 
       <Nav />
