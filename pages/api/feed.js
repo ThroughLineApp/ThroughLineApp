@@ -1,5 +1,5 @@
 import supabase from "../../lib/supabase";
-import { prepareFeed, selectFeedByTopics } from "../../lib/feedUtils";
+import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
@@ -60,6 +60,21 @@ function pageSizeFrom(value) {
   return Math.min(n, PAGE_SIZE_MAX);
 }
 
+function dedupeById(rows) {
+  const seen = new Set();
+  const out = [];
+  for (const row of rows) {
+    if (!row) continue;
+    const key = row.id != null && row.id !== "" ? String(row.id) : "";
+    if (key) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
 function shapeRow(row) {
   return {
     id:                      row.id,
@@ -117,44 +132,61 @@ export default async function handler(req, res) {
     const topics = typeof req.query.topics === "string"
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
-    const filteringTopics = topicMode === "following" && topics.length > 0;
-    const pool = filteringTopics ? TOPIC_POOL : POOL;
 
-    // Pull one recent pool and rank it here. Paging the raw table first let the
-    // same bill repeat on every page and buried well-known members under whoever
-    // voted most recently.
-    let rows = [];
-    let offset = 0;
-    while (offset < pool) {
-      let query = supabase
-        .from("feed_events_deduped")
-        .select(`
-          id, politician_id, donor_name, donor_industry, donor_pac_name,
-          donation_amount, donation_date, bill_name, bill_name_enriched,
-          bill_link, vote_date, how_voted, days_between, vote_impact,
-          dimension, corruption_contribution,
-          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)
-        `)
-        .not("donation_date", "is", null)
-        .not("vote_date", "is", null);
+    // Each follow source is its own recent pool, then unioned and ranked by
+    // vote date. A topic query must not also filter politician_id: that
+    // intersection dropped every topic match from someone the user does not follow.
+    const sources = feedFollowQueries({
+      politicians: followsArray,
+      topics,
+      mode: topicMode,
+    });
 
-      if (followsArray.length > 0) {
-        query = query.in("politician_id", followsArray);
+    async function fetchSource(source) {
+      const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
+      let rows = [];
+      let offset = 0;
+      while (offset < pool) {
+        let query = supabase
+          .from("feed_events_deduped")
+          .select(`
+            id, politician_id, donor_name, donor_industry, donor_pac_name,
+            donation_amount, donation_date, bill_name, bill_name_enriched,
+            bill_link, vote_date, how_voted, days_between, vote_impact,
+            dimension, corruption_contribution,
+            politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)
+          `)
+          .not("donation_date", "is", null)
+          .not("vote_date", "is", null);
+
+        if (source.topics.length > 0) {
+          // Topic matches from any politician. Do not also filter politician_id.
+          query = query.in("dimension", source.topics);
+        } else if (source.politicians.length > 0) {
+          query = query.in("politician_id", source.politicians);
+        }
+
+        const end = Math.min(offset + BATCH, pool) - 1;
+        const { data, error } = await query
+          .order("vote_date", { ascending: false })
+          .range(offset, end);
+        if (error) throw error;
+
+        const chunk = data || [];
+        rows = rows.concat(chunk);
+        if (chunk.length < (end - offset + 1)) break;
+        offset += BATCH;
       }
-
-      const end = Math.min(offset + BATCH, pool) - 1;
-      const { data, error } = await query
-        .order("vote_date", { ascending: false })
-        .range(offset, end);
-      if (error) throw error;
-
-      const chunk = data || [];
-      rows = rows.concat(chunk);
-      if (chunk.length < (end - offset + 1)) break;
-      offset += BATCH;
+      return rows;
     }
 
-    const filtered = selectFeedByTopics(rows, { topics, mode: topicMode });
+    const fetched = await Promise.all(sources.map((source) => fetchSource(source)));
+    const rows = dedupeById(fetched.flat());
+    const filtered = selectFeedByFollows(rows, {
+      politicians: followsArray,
+      topics,
+      mode: topicMode,
+    });
     const prepared = prepareFeed(filtered, { state, page, pageSize });
 
     return res.status(200).json({

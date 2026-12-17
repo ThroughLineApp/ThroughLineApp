@@ -514,7 +514,7 @@ export default function FeedPage() {
             fontFamily: "'Figtree', sans-serif",
             fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginTop: 4,
           }}>
-            Money in, votes out — recent congressional receipts, led by well-known members and your own delegation.
+            Money in, votes out — the newest congressional receipts, with your delegation first.
           </div>
         </div>
         {feedLoading ? (

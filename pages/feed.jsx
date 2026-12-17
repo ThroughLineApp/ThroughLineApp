@@ -265,13 +265,15 @@ export default function FeedPage() {
               marginBottom: 4,
             }}>The Receipt Feed</div>
             <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text2 }}>
-              {topicMode === "following" && followedTopics.length > 0
+              {topicMode === "following" && followedTopics.length > 0 && profile?.followed_politicians?.length > 0
+                ? "Newest votes from people you follow, plus receipts in the topics you follow"
+                : topicMode === "following" && followedTopics.length > 0
                 ? "Receipts in the topics you follow"
                 : user && profile?.followed_politicians?.length > 0
-                ? "People you follow — newest votes from the better-known members first"
+                ? "People you follow — newest votes first"
                 : savedZip
-                ? "Recent congressional receipts — your delegation and well-known members first"
-                : "Recent congressional receipts — well-known members of Congress first"}
+                ? "Recent congressional receipts — your delegation first"
+                : "Recent congressional receipts — newest votes first"}
             </div>
             {user && followedTopics.length > 0 && (
               <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
@@ -357,7 +359,9 @@ export default function FeedPage() {
               fontFamily: "'Figtree', sans-serif", fontSize: 14, color: T.text2,
               lineHeight: 1.6,
             }}>
-              {topicMode === "following" && followedTopics.length > 0
+              {topicMode === "following" && followedTopics.length > 0 && profile?.followed_politicians?.length > 0
+                ? "No receipts from the people or topics you follow yet. Switch to All to see every topic from people you follow."
+                : topicMode === "following" && followedTopics.length > 0
                 ? "No receipts in the topics you follow yet. Switch to All to see the full feed."
                 : "Not enough data yet. Receipts show up here when a donation is matched to a vote."}
             </div>
