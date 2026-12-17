@@ -1,11 +1,68 @@
 import supabase from "../../lib/supabase";
-import { prepareFeed, selectFeedByTopics } from "../../lib/feedUtils";
+import { prepareFeed, selectFeedForFollows } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
 const POOL = 800;
 const TOPIC_POOL = 1600;
 const BATCH = 400;
+
+const EVENT_COLUMNS = [
+  "id", "politician_id", "donor_name", "donor_industry", "donor_pac_name",
+  "donation_amount", "donation_date", "bill_name", "bill_name_enriched",
+  "bill_link", "vote_date", "how_voted", "days_between", "vote_impact",
+  "dimension", "corruption_contribution",
+];
+const POLITICIAN_COLUMNS = "politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)";
+
+function feedSelect(includeTags) {
+  const columns = includeTags ? [...EVENT_COLUMNS, "issue_tags"] : EVENT_COLUMNS;
+  return [...columns, POLITICIAN_COLUMNS].join(", ");
+}
+
+function missingIssueTags(error) {
+  const message = `${error?.message || ""} ${error?.code || ""}`;
+  return /issue_tags/i.test(message) && /column|schema cache|does not exist|could not find/i.test(message);
+}
+
+function mergeRows(primary, extra) {
+  const seen = new Set();
+  const out = [];
+  for (const row of [...(primary || []), ...(extra || [])]) {
+    if (!row) continue;
+    const key = row.id != null && row.id !== ""
+      ? `id:${row.id}`
+      : `row:${row.politician_id}|${row.bill_link}|${row.donor_name}|${row.vote_date}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(row);
+  }
+  return out;
+}
+
+async function loadPool({ follows = [], pool = POOL, includeTags = true } = {}) {
+  const select = feedSelect(includeTags);
+  let rows = [];
+  let offset = 0;
+  while (offset < pool) {
+    let query = supabase
+      .from("feed_events_deduped")
+      .select(select)
+      .not("donation_date", "is", null)
+      .not("vote_date", "is", null);
+    if (follows.length > 0) query = query.in("politician_id", follows);
+    const end = Math.min(offset + BATCH, pool) - 1;
+    const { data, error } = await query
+      .order("vote_date", { ascending: false })
+      .range(offset, end);
+    if (error) throw error;
+    const chunk = data || [];
+    rows = rows.concat(chunk);
+    if (chunk.length < (end - offset + 1)) break;
+    offset += BATCH;
+  }
+  return rows;
+}
 
 function isRawPacId(str) {
   return /^C\d{8}$/.test(str ?? "");
@@ -92,6 +149,7 @@ function shapeRow(row) {
     days_between:            row.days_between,
     vote_impact:             row.vote_impact || buildFallbackImpact(row),
     dimension:               row.dimension,
+    issue_tags:              Array.isArray(row.issue_tags) ? row.issue_tags : [],
     corruption_contribution: row.corruption_contribution,
   };
 }
@@ -120,41 +178,33 @@ export default async function handler(req, res) {
     const filteringTopics = topicMode === "following" && topics.length > 0;
     const pool = filteringTopics ? TOPIC_POOL : POOL;
 
-    // Pull one recent pool and rank it here. Paging the raw table first let the
-    // same bill repeat on every page and buried well-known members under whoever
-    // voted most recently.
-    let rows = [];
-    let offset = 0;
-    while (offset < pool) {
-      let query = supabase
-        .from("feed_events_deduped")
-        .select(`
-          id, politician_id, donor_name, donor_industry, donor_pac_name,
-          donation_amount, donation_date, bill_name, bill_name_enriched,
-          bill_link, vote_date, how_voted, days_between, vote_impact,
-          dimension, corruption_contribution,
-          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)
-        `)
-        .not("donation_date", "is", null)
-        .not("vote_date", "is", null);
-
-      if (followsArray.length > 0) {
-        query = query.in("politician_id", followsArray);
+    // Recent rows stay ordered by vote_date. Ranking after that is unchanged.
+    // When topics are on, politician follows are not applied in SQL: a card
+    // from someone the user does not follow still qualifies if its issue tags
+    // match. The two lists are a union.
+    async function load(includeTags) {
+      if (!filteringTopics) {
+        return loadPool({ follows: followsArray, pool, includeTags });
       }
-
-      const end = Math.min(offset + BATCH, pool) - 1;
-      const { data, error } = await query
-        .order("vote_date", { ascending: false })
-        .range(offset, end);
-      if (error) throw error;
-
-      const chunk = data || [];
-      rows = rows.concat(chunk);
-      if (chunk.length < (end - offset + 1)) break;
-      offset += BATCH;
+      const recent = await loadPool({ follows: [], pool, includeTags });
+      if (!followsArray.length) return recent;
+      const followed = await loadPool({ follows: followsArray, pool: POOL, includeTags });
+      return mergeRows(recent, followed);
     }
 
-    const filtered = selectFeedByTopics(rows, { topics, mode: topicMode });
+    let rows;
+    try {
+      rows = await load(true);
+    } catch (err) {
+      if (!missingIssueTags(err)) throw err;
+      rows = await load(false);
+    }
+
+    const filtered = selectFeedForFollows(rows, {
+      follows: followsArray,
+      topics,
+      mode: topicMode,
+    });
     const prepared = prepareFeed(filtered, { state, page, pageSize });
 
     return res.status(200).json({

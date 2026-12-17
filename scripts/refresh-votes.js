@@ -16,7 +16,8 @@
 // take a long time.
 //
 // Uses SUPABASE_SERVICE_ROLE_KEY and CONGRESS_API_KEY from .env.local.
-// No LLM calls.
+// Issue tags are cached per bill. ANTHROPIC_API_KEY is optional and is used
+// only when the rules find no tag.
 
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });

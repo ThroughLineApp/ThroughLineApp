@@ -266,7 +266,9 @@ export default function FeedPage() {
             }}>The Receipt Feed</div>
             <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: T.text2 }}>
               {topicMode === "following" && followedTopics.length > 0
-                ? "Receipts in the topics you follow"
+                ? (profile?.followed_politicians?.length > 0
+                  ? "People you follow, plus receipts in the topics you follow"
+                  : "Receipts in the topics you follow")
                 : user && profile?.followed_politicians?.length > 0
                 ? "People you follow — newest votes from the better-known members first"
                 : savedZip
