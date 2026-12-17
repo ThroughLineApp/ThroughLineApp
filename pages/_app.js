@@ -5,6 +5,7 @@ import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { AuthProvider, useAuth } from "../lib/auth";
 import AuthModal from "../components/AuthModal";
 import SeoHead, { ROUTE_SEO } from "../components/SeoHead";
+import SiteFooter from "../components/SiteFooter";
 import { shouldOpenAuthFromQuery, stripAuthQuery } from "../lib/authFlow";
 
 const inter = Inter({
@@ -103,6 +104,7 @@ export default function App({ Component, pageProps }) {
       <AppSeo />
       <GlobalModals />
       <Component {...pageProps} />
+      <SiteFooter />
       </div>
     </AuthProvider>
   );
