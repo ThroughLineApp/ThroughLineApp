@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useAuth } from "../lib/auth";
 import SeoHead from "../components/SeoHead";
-import { zipToState } from "../lib/feedUtils";
+import { topicsFromProfile, zipToState } from "../lib/feedUtils";
+import { alignmentNote, feedCardAlignment } from "../lib/feedAlignment";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -95,6 +96,8 @@ function fromApiEvent(event) {
     how_voted: event.how_voted,
     bill_name: event.bill_name,
     dimension: event.dimension,
+    issue_tags: event.issue_tags,
+    politician_scores: event.politician_scores,
     politicians: {
       name: event.politician_name,
       party: event.politician_party,
@@ -120,7 +123,7 @@ function bioguidePhotoUrl(bioguide_id) {
 }
 
 // ── CorruptionCard ────────────────────────────────────────────────────────────
-function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMap }) {
+function CorruptionCard({ event, userDimensions, followedTopics, followedPoliticians, router, noLeftBorder, pacNameMap }) {
   const [imgError, setImgError] = useState(false);
   const [hovered, setHovered] = useState(false);
   const pol = event.politicians || {};
@@ -169,16 +172,24 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
     userDimensions &&
     event.dimension &&
     userDimensions[event.dimension] != null;
+  const alignment = feedCardAlignment(event, {
+    topics: followedTopics,
+    politicians: followedPoliticians,
+    userScores: userDimensions,
+  });
+  const alignmentNoteText = alignmentNote(alignment);
+  const accent = alignment.tone === "aligned" ? C.green : alignment.tone === "misaligned" ? C.red : "#c9a84c";
 
   return (
     <div
+      data-alignment={alignment.tone}
       onClick={() => pol.slug && router.push("/politician/" + pol.slug)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         background: hovered ? C.cardHover : C.card,
         borderRadius: noLeftBorder ? 0 : 8,
-        borderLeft: noLeftBorder ? "none" : "3px solid #c9a84c",
+        borderLeft: noLeftBorder ? "none" : `3px solid ${accent}`,
         overflow: "hidden",
         padding: 16,
         cursor: pol.slug ? "pointer" : "default",
@@ -266,19 +277,38 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
       )}
 
       {/* Dimension pill */}
-      {event.dimension && (
-        <div style={{ marginTop: 10 }}>
-          <span style={{
-            display: "inline-block",
-            background: dimColor + "22",
-            border: `1px solid ${dimColor}44`,
-            color: dimColor,
-            fontFamily: "'Barlow Condensed', sans-serif",
-            fontSize: 10, fontWeight: 700,
-            letterSpacing: "0.1em",
-            padding: "2px 8px", borderRadius: 10,
-            textTransform: "uppercase",
-          }}>{dimLabel}</span>
+      {(event.dimension || alignment.tone !== "neutral") && (
+        <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {event.dimension && (
+            <span style={{
+              display: "inline-block",
+              background: dimColor + "22",
+              border: `1px solid ${dimColor}44`,
+              color: dimColor,
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontSize: 10, fontWeight: 700,
+              letterSpacing: "0.1em",
+              padding: "2px 8px", borderRadius: 10,
+              textTransform: "uppercase",
+            }}>{dimLabel}</span>
+          )}
+          {alignment.tone !== "neutral" && (
+            <span
+              title={alignmentNoteText}
+              aria-label={alignmentNoteText}
+              style={{
+                display: "inline-block",
+                background: alignment.tone === "aligned" ? "rgba(76,168,124,0.12)" : "rgba(201,76,76,0.12)",
+                border: `1px solid ${alignment.tone === "aligned" ? "rgba(76,168,124,0.35)" : "rgba(201,76,76,0.35)"}`,
+                color: accent,
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontSize: 10, fontWeight: 700,
+                letterSpacing: "0.1em",
+                padding: "2px 8px", borderRadius: 10,
+                textTransform: "uppercase",
+              }}
+            >{alignment.label}</span>
+          )}
         </div>
       )}
 
@@ -573,6 +603,8 @@ export default function FeedPage() {
                   key={card.event.id || idx}
                   event={card.event}
                   userDimensions={quizScores}
+                  followedTopics={topicsFromProfile(profile)}
+                  followedPoliticians={profile?.followed_politicians}
                   router={router}
                 />
               );

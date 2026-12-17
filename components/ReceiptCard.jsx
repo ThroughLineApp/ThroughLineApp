@@ -4,13 +4,14 @@ import {
   formatAmountFull,
   DIMENSION_LABELS,
   partyColor,
+  topicsFromProfile,
 } from "../lib/feedUtils";
 import { billHref, normalizeCongressBillUrl } from "../lib/billLinks";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
-import { topicsFromProfile } from "../lib/feedUtils";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
+import { alignmentNote, feedCardAlignment, stanceAlignment } from "../lib/feedAlignment";
 
 const { dasDisplay, DAS_NOTE, fecCommitteeUrl } = dasLib;
 
@@ -45,16 +46,6 @@ function dasColorLocal(score) {
   return T.gold;
 }
 
-// Section 7 alignment logic
-function getAlignment(voteIsYes, userScore) {
-  if (userScore === null || userScore === undefined) return "neutral";
-  if (voteIsYes && userScore > 60) return "aligned";
-  if (voteIsYes && userScore < 40) return "conflict";
-  if (!voteIsYes && userScore < 40) return "aligned";
-  if (!voteIsYes && userScore > 60) return "conflict";
-  return "neutral";
-}
-
 // Derive Clearbit domain from PAC name
 function pacToDomain(name) {
   if (!name) return null;
@@ -81,15 +72,6 @@ function getInitials(name) {
 function buildDimScores(row) {
   return userDimensionScores(row);
 }
-
-// Chip dimension priority order (card's dimension will be prepended)
-const CHIP_PRIORITY = ["economic","healthcare","climate","immigration","guns","foreign","criminal","education"];
-
-const DIM_EMOJI = {
-  economic: "💰", healthcare: "💊", climate: "🌍", immigration: "🏛️",
-  guns: "🔫", foreign: "🌐", criminal: "⚖️", education: "🎓",
-  freedom: "🗽", housing: "🏠", tech: "💻", voting: "🗳️",
-};
 
 // ── Placeholder articles per dimension ────────────────────────────────────────
 const ARTICLES = {
@@ -212,9 +194,20 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 
   if (!event) return null;
 
+  const userScores = userDimensionScores(profile) || userDimScores;
+  const cardAlignment = feedCardAlignment(event, {
+    topics: topicsFromProfile(profile),
+    politicians: profile?.followed_politicians,
+    userScores,
+  });
+  const alignmentAccent = cardAlignment.tone === "aligned"
+    ? T.green
+    : cardAlignment.tone === "misaligned"
+      ? T.red
+      : null;
+
   const {
     id,
-    politician_id,
     politician_name,
     politician_slug,
     politician_bioguide_id,
@@ -232,7 +225,6 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     bill_name_enriched,
     bill_link,
     vote_impact,
-    dimension,
     corruption_contribution,
     source_url,
   } = event;
@@ -255,7 +247,15 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     ? new Date(vote_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
     : null;
 
-  const dimAlignment = dimension ? getAlignment(voteIsYes, userDimScores?.[dimension]) : "neutral";
+  const handleFollowIssue = async (dim) => {
+    if (!user) {
+      requireAuth("Sign in to follow topics and shape your feed.");
+      return;
+    }
+    const already = topicsFromProfile(profile).includes(dim);
+    const ok = already ? await unfollowIssue(dim) : await followIssue(dim);
+    if (ok) setFollowingIssue(!already);
+  };
 
   const handleCardClick = () => {
     if (politician_slug) {
@@ -293,7 +293,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 
   // ── Layer 2: Issue Detail View ──────────────────────────────────────────────
   if (activeIssue) {
-    const alignment = getAlignment(voteIsYes, userDimScores?.[activeIssue]);
+    const alignment = stanceAlignment(how_voted, userScores?.[activeIssue]);
     const alignColor = alignment === "aligned" ? T.green : alignment === "conflict" ? T.red : T.text2;
     const dimLabel = DIMENSION_LABELS[activeIssue] || activeIssue;
     const articles = ARTICLES[activeIssue] || ARTICLES.economic;
@@ -416,16 +416,6 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     );
   }
 
-  const handleFollowIssue = async (dim) => {
-    if (!user) {
-      requireAuth("Sign in to follow topics and shape your feed.");
-      return;
-    }
-    const already = topicsFromProfile(profile).includes(dim);
-    const ok = already ? await unfollowIssue(dim) : await followIssue(dim);
-    if (ok) setFollowingIssue(!already);
-  };
-
   // ── Layer 1: Main Card ────────────────────────────────────────────────────
   // Outer wrapper is NOT overflow:hidden so the DAS modal overlay is not clipped
   return (
@@ -433,9 +423,11 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 
       {/* Card shell — overflow:hidden for hero image border-radius clipping */}
       <div
+        data-alignment={cardAlignment.tone}
         style={{
           background: T.surface,
           border: `0.5px solid ${T.border}`,
+          borderLeft: alignmentAccent ? `3px solid ${alignmentAccent}` : `0.5px solid ${T.border}`,
           borderRadius: 12,
           overflow: "hidden",
           cursor: "pointer",
@@ -507,6 +499,41 @@ export default function ReceiptCard({ event, isMyRep = false }) {
             }}>
               {voteLabel}
             </div>
+            {cardAlignment.tone !== "neutral" && (
+              <div
+                role="button"
+                tabIndex={0}
+                title={alignmentNote(cardAlignment)}
+                aria-label={alignmentNote(cardAlignment)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (cardAlignment.issue) setActiveIssue(cardAlignment.issue);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (cardAlignment.issue) setActiveIssue(cardAlignment.issue);
+                }}
+                style={{
+                  background: cardAlignment.tone === "aligned" ? "rgba(76,175,125,0.10)" : "rgba(224,92,75,0.10)",
+                  border: `0.5px solid ${cardAlignment.tone === "aligned" ? "rgba(76,175,125,0.32)" : "rgba(224,92,75,0.32)"}`,
+                  color: alignmentAccent,
+                  fontFamily: "Arial",
+                  fontSize: 9,
+                  fontWeight: "bold",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  padding: "3px 7px",
+                  borderRadius: 999,
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                  cursor: cardAlignment.issue ? "pointer" : "default",
+                }}
+              >
+                {cardAlignment.label}
+              </div>
+            )}
             <div
               onClick={(e) => {
                 e.stopPropagation();
@@ -552,45 +579,6 @@ export default function ReceiptCard({ event, isMyRep = false }) {
                   [FEC]
                 </sup>
               )}
-            </div>
-          )}
-
-          {/* Alignment chip — only shown when user has a strong opinion on this card's dimension */}
-          {dimAlignment !== "neutral" && dimension && (
-            <div onClick={(e) => e.stopPropagation()}>
-              <div style={{
-                fontFamily: "Arial",
-                fontSize: 9,
-                color: T.text2,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                marginBottom: 8,
-              }}>
-                Your alignment on key issues
-              </div>
-              <div style={{ marginBottom: 14 }}>
-                <div
-                  onClick={() => setActiveIssue(dimension)}
-                  style={{
-                    background: dimAlignment === "aligned" ? "rgba(76,175,125,0.12)" : "rgba(224,92,75,0.12)",
-                    border: `0.5px solid ${dimAlignment === "aligned" ? "rgba(76,175,125,0.25)" : "rgba(224,92,75,0.25)"}`,
-                    borderRadius: 8,
-                    padding: "9px 11px",
-                    cursor: "pointer",
-                    display: "inline-block",
-                  }}
-                >
-                  <div style={{ fontFamily: "Arial", fontSize: 12, fontWeight: "bold", color: dimAlignment === "aligned" ? T.green : T.red, marginBottom: 2 }}>
-                    {DIM_EMOJI[dimension] || "📊"} {DIMENSION_LABELS[dimension] || dimension}
-                  </div>
-                  <div style={{ fontFamily: "Arial", fontSize: 10, fontWeight: "bold", color: dimAlignment === "aligned" ? T.green : T.red, marginBottom: 4 }}>
-                    {dimAlignment === "aligned" ? "Aligned" : "Conflict"}
-                  </div>
-                  <div style={{ height: 3, background: "rgba(255,255,255,0.06)", borderRadius: 2, minWidth: 80 }}>
-                    <div style={{ height: 3, width: `${userDimScores?.[dimension] ?? 50}%`, background: dimAlignment === "aligned" ? T.green : T.red, borderRadius: 2 }} />
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
