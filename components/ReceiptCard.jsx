@@ -6,6 +6,7 @@ import {
   partyColor,
   topicsFromProfile,
 } from "../lib/feedUtils";
+import { billHref, normalizeCongressBillUrl } from "../lib/billLinks";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import beliefScoring from "../lib/beliefScoring";
@@ -536,7 +537,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
             <div
               onClick={(e) => {
                 e.stopPropagation();
-                const url = bill_link
+                const url = billHref(bill_link, source_url)
                   || `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(displayBillName || "")}`;
                 window.open(url, "_blank");
               }}
@@ -572,7 +573,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
               {vote_impact}
               {source_url && (
                 <sup
-                  onClick={(e) => { e.stopPropagation(); window.open(source_url, "_blank"); }}
+                  onClick={(e) => { e.stopPropagation(); window.open(normalizeCongressBillUrl(source_url) || source_url, "_blank"); }}
                   style={{ fontFamily: "Arial", fontSize: 9, color: T.gold, cursor: "pointer", marginLeft: 3 }}
                 >
                   [FEC]

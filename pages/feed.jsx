@@ -8,6 +8,7 @@ import BeliefQuestionCard from "../components/BeliefQuestionCard";
 import LivingBeliefCard from "../components/LivingBeliefCard";
 import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS, topicsFromProfile, mergeFeedPages } from "../lib/feedUtils";
 import { useAuth } from "../lib/auth";
+import SeoHead from "../components/SeoHead";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -224,6 +225,7 @@ export default function FeedPage() {
   // ═══════════════════════════════════════════════════════════════════════════
   return (
     <div style={{ minHeight: "100vh", background: T.bg, color: T.text, fontFamily: "'Figtree', sans-serif" }}>
+      <SeoHead social={false} />
 
       <Nav />
 

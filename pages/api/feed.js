@@ -1,4 +1,5 @@
 import supabase from "../../lib/supabase";
+import { billHref } from "../../lib/billLinks";
 import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
@@ -20,14 +21,17 @@ const POLITICIAN_SCORE_COLUMNS = [
 ];
 const POLITICIAN_COLUMNS = `politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score, ${POLITICIAN_SCORE_COLUMNS.join(", ")})`;
 
-function feedSelect(includeTags) {
-  const columns = includeTags ? [...EVENT_COLUMNS, "issue_tags"] : EVENT_COLUMNS;
+function feedSelect(includeTags, includeSourceUrl) {
+  const columns = [...EVENT_COLUMNS];
+  if (includeTags) columns.push("issue_tags");
+  if (includeSourceUrl) columns.push("source_url");
   return [...columns, POLITICIAN_COLUMNS].join(", ");
 }
 
-function missingIssueTags(error) {
+function missingColumn(error, column) {
   const message = `${error?.message || ""} ${error?.code || ""}`;
-  return /issue_tags/i.test(message) && /column|schema cache|does not exist|could not find/i.test(message);
+  const name = new RegExp(column, "i");
+  return name.test(message) && /column|schema cache|does not exist|could not find/i.test(message);
 }
 
 function applyTopicQuery(query, topics, includeTags) {
@@ -43,14 +47,14 @@ function applyTopicQuery(query, topics, includeTags) {
   return query.or(`issue_tags.ov.{${joined}},dimension.in.(${joined})`);
 }
 
-async function fetchSource(source, includeTags) {
+async function fetchSource(source, includeTags, includeSourceUrl) {
   const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
   let rows = [];
   let offset = 0;
   while (offset < pool) {
     let query = supabase
       .from("feed_events_deduped")
-      .select(feedSelect(includeTags))
+      .select(feedSelect(includeTags, includeSourceUrl))
       .not("donation_date", "is", null)
       .not("vote_date", "is", null);
 
@@ -181,7 +185,7 @@ function shapeRow(row) {
     donation_amount:         row.donation_amount,
     donation_date:           row.donation_date,
     bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
-    bill_link:               row.bill_link,
+    bill_link:               billHref(row.bill_link, row.source_url),
     vote_date:               row.vote_date,
     how_voted:               row.how_voted,
     days_between:            row.days_between,
@@ -223,12 +227,21 @@ export default async function handler(req, res) {
       mode: topicMode,
     });
 
+    async function loadRows(includeTags) {
+      try {
+        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true)));
+      } catch (err) {
+        if (!missingColumn(err, "source_url")) throw err;
+        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false)));
+      }
+    }
+
     let fetched;
     try {
-      fetched = await Promise.all(sources.map((source) => fetchSource(source, true)));
+      fetched = await loadRows(true);
     } catch (err) {
-      if (!missingIssueTags(err)) throw err;
-      fetched = await Promise.all(sources.map((source) => fetchSource(source, false)));
+      if (!missingColumn(err, "issue_tags")) throw err;
+      fetched = await loadRows(false);
     }
     const rows = dedupeById(fetched.flat());
     const filtered = selectFeedByFollows(rows, {
