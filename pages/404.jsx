@@ -121,8 +121,8 @@ export default function Custom404() {
             textAlign: "center", lineHeight: 1.6,
             margin: "0 0 40px", maxWidth: 380,
           }}>
-            We track all 538 current members of Congress. Try searching by name,
-            or submit someone to our Worth Watching list.
+            We track all 538 current members of Congress. Search by name,
+            or browse the full list.
           </p>
 
           {/* Search bar */}
@@ -232,7 +232,7 @@ export default function Custom404() {
             background: C.border, margin: "8px 0 32px",
           }} />
 
-          {/* Worth Watching CTA */}
+          {/* Explore CTA */}
           <div style={{
             width: "100%",
             border: `1px solid ${C.border}`,
@@ -243,18 +243,17 @@ export default function Custom404() {
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: 700, fontSize: 13, letterSpacing: "0.2em",
               color: C.gold, marginBottom: 8, textTransform: "uppercase",
-            }}>Don't see who you're looking for?</div>
+            }}>Looking for a member of Congress?</div>
             <p style={{
               fontFamily: "'Inter', sans-serif",
               fontSize: 13, color: C.parchmentDim,
               lineHeight: 1.6, margin: "0 0 16px",
             }}>
-              Submit a local candidate, state legislator, or anyone else you think
-              deserves a receipt. Community submissions help us prioritize who to
-              track next.
+              Throughline covers the House and Senate: donations, votes, and the
+              receipt that connects them.
             </p>
             <button
-              onClick={() => router.push("/")}
+              onClick={() => router.push("/explore")}
               style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: 700, fontSize: 14, letterSpacing: "0.15em",
@@ -262,7 +261,7 @@ export default function Custom404() {
                 border: "none", borderRadius: 2,
                 padding: "10px 24px", cursor: "pointer",
               }}
-            >SUBMIT TO WORTH WATCHING →</button>
+            >EXPLORE POLITICIANS →</button>
           </div>
 
           {/* Back home */}

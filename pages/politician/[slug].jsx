@@ -828,7 +828,7 @@ export default function PoliticianPage({ politician }) {
         <style>{GLOBAL_STYLES}</style>
         <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 32, color: C.parchment }}>NOT FOUND</div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, textAlign: "center" }}>This politician isn't in our database yet.</div>
-        <button onClick={() => router.push("/")} style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave}>← BACK TO SEARCH</button>
+        <button onClick={() => router.push("/explore")} style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave}>← BACK TO EXPLORE</button>
       </div>
     );
   }

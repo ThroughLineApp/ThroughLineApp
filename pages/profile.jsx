@@ -317,6 +317,7 @@ export default function ProfilePage() {
   /* ── Loading / auth gate ── */
   if (loading) return (
     <>
+      <Nav />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim }}>Loading…</div>
@@ -326,13 +327,9 @@ export default function ProfilePage() {
 
   if (!user) return (
     <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "'Figtree',sans-serif" }}>
+      <Nav />
       <style>{GLOBAL_STYLES}</style>
-      <div style={{ maxWidth: 640, margin: "0 auto", padding: "80px 20px 120px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-
-        {/* Wordmark */}
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: 11, letterSpacing: "0.3em", color: C.gold, marginBottom: 48 }}>
-          THROUGHLINE
-        </div>
+      <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 120px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
 
         {/* Ghost thumbprint */}
         <div style={{ opacity: 0.35, marginBottom: 28 }}>
@@ -559,7 +556,7 @@ export default function ProfilePage() {
                   You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
                 </div>
                 <button
-                  onClick={() => router.push("/")}
+                    onClick={() => router.push("/feed")}
                   style={{ ...PRIMARY, fontSize: 13, padding: "10px 24px" }}
                 >GO TO FEED →</button>
               </div>
