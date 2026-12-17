@@ -6,7 +6,7 @@ import ReceiptCard from "../components/ReceiptCard";
 import QuizNudgeCard from "../components/QuizNudgeCard";
 import BeliefQuestionCard from "../components/BeliefQuestionCard";
 import LivingBeliefCard from "../components/LivingBeliefCard";
-import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS, topicsFromProfile } from "../lib/feedUtils";
+import { formatAmountFull, formatAmount, zipToState, partyColor, dasColor, DIMENSION_LABELS, DIMENSION_COLORS, topicsFromProfile, mergeFeedPages } from "../lib/feedUtils";
 import { useAuth } from "../lib/auth";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
@@ -48,6 +48,8 @@ export default function FeedPage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
 
   const sentinelRef = useRef(null);
+  const epochRef = useRef(0);
+  const inFlightRef = useRef(false);
 
   // ── Fetch upcoming events strip (next 7 days) ─────────────────────────────
   useEffect(() => {
@@ -81,13 +83,15 @@ export default function FeedPage() {
 
   // ── Fetch receipts ────────────────────────────────────────────────────────
   const fetchReceipts = useCallback(async (pageNum) => {
-    if (loading) return;
+    if (pageNum > 0 && inFlightRef.current) return;
+    const myEpoch = pageNum === 0 ? ++epochRef.current : epochRef.current;
+    inFlightRef.current = true;
     setLoading(true);
     try {
-      const params = new URLSearchParams({ page: pageNum });
+      const params = new URLSearchParams({ page: String(pageNum) });
       if (savedZip) {
         const st = zipToState(savedZip);
-        if (st) params.set("state", st);
+        if (st && st !== "AA") params.set("state", st);
       }
       if (user && profile?.followed_politicians?.length > 0) {
         params.set("follows", profile.followed_politicians.join(","));
@@ -96,32 +100,25 @@ export default function FeedPage() {
         params.set("topicMode", "following");
         params.set("topics", followedTopics.join(","));
       }
-      if (user && profile) {
-        const DIMS = ["economic","healthcare","climate","criminal","immigration","foreign","education","freedom","guns","housing","tech","voting"];
-        const scores = {};
-        for (const k of DIMS) {
-          const v = profile[`score_${k}`];
-          if (v != null) scores[k] = v;
-        }
-        if (Object.keys(scores).length > 0) {
-          params.set("scores", JSON.stringify(scores));
-        }
-      }
 
       const res = await fetch(`/api/feed?${params.toString()}`);
       const data = await res.json();
+      if (myEpoch !== epochRef.current) return;
 
       const newReceipts = data.events || [];
-
-      setReceipts(prev => pageNum === 0 ? newReceipts : [...prev, ...newReceipts]);
+      setReceipts(prev => mergeFeedPages(pageNum === 0 ? [] : prev, newReceipts));
       setHasMore(Boolean(data.hasMore) && newReceipts.length > 0);
     } catch {
+      if (myEpoch !== epochRef.current) return;
       if (pageNum === 0) setReceipts([]);
       setHasMore(false);
     } finally {
-      setLoading(false);
+      if (myEpoch === epochRef.current) {
+        inFlightRef.current = false;
+        setLoading(false);
+      }
     }
-  }, [loading, savedZip, user, profile, topicMode, topicsKey]);
+  }, [savedZip, user, profile, topicMode, topicsKey]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -271,8 +268,10 @@ export default function FeedPage() {
               {topicMode === "following" && followedTopics.length > 0
                 ? "Receipts in the topics you follow"
                 : user && profile?.followed_politicians?.length > 0
-                ? "Politicians you follow — latest donation-to-vote connections"
-                : "Highest-dollar donation-to-vote connections, nationwide"}
+                ? "People you follow — newest votes from the better-known members first"
+                : savedZip
+                ? "Recent congressional receipts — your delegation and well-known members first"
+                : "Recent congressional receipts — well-known members of Congress first"}
             </div>
             {user && followedTopics.length > 0 && (
               <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
@@ -560,7 +559,7 @@ function Card1NASCARJacket({ onNext }) {
             cursor: "pointer", letterSpacing: "0.02em",
           }}>Take the Quiz →</button>
 
-          <button onClick={() => router.push('/search')} style={{
+          <button onClick={() => router.push('/explore')} style={{
             width: "100%", padding: "14px",
             background: "transparent",
             border: `1px solid ${T.border}`, borderRadius: 12,
@@ -986,7 +985,7 @@ function Card6Quiz({ onNext }) {
   );
 }
 
-// ── Card 7: Local Elections ──────────────────────────────────────────────────
+// ── Card 7: Your members of Congress ─────────────────────────────────────────
 function Card7Local({ onNext, zip, setZip, onZipSave }) {
   const [submitted, setSubmitted] = useState(false);
   const [localZip, setLocalZip] = useState(zip);
@@ -1003,7 +1002,7 @@ function Card7Local({ onNext, zip, setZip, onZipSave }) {
   return (
     <LandingCard>
       <div style={{ marginBottom: 20 }}>
-        <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.teal, letterSpacing: "0.1em", marginBottom: 8 }}>YOUR REPRESENTATIVES</div>
+        <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: T.teal, letterSpacing: "0.1em", marginBottom: 8 }}>YOUR MEMBERS OF CONGRESS</div>
         <div style={{
           fontFamily: "'Barlow Condensed', sans-serif",
           fontWeight: 900,
@@ -1013,7 +1012,7 @@ function Card7Local({ onNext, zip, setZip, onZipSave }) {
           marginBottom: 12,
         }}>Who actually represents you?</div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 14, color: T.text2, lineHeight: 1.6 }}>
-          Enter your zip code. See your full rep stack — federal, state, and local — with their DAS scores.
+          Enter your ZIP. Your senators and U.S. representative move to the front of the feed.
         </div>
       </div>
 

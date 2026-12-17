@@ -5,6 +5,7 @@ import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
 import ZipPrompt from "../components/ZipPrompt";
+import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
 
@@ -417,7 +418,7 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
   const pcolor=p=>p==="D"?C.blue:p==="R"?C.red:C.purple;
   return(
     <div style={{minHeight:"100vh",background:C.bg,color:C.parchment}}>
-      <div style={{maxWidth:580,margin:"0 auto",padding:"44px 24px 80px"}}>
+      <div style={{maxWidth:580,margin:"0 auto",padding:"44px 24px 120px"}}>
         {isReturningUser&&(
           <div style={{marginBottom:24,padding:"12px 18px",background:"rgba(201,168,76,0.08)",border:"1px solid rgba(201,168,76,0.25)",borderRadius:4,display:"flex",alignItems:"center",gap:12,animation:"fadeSlideIn 0.5s ease forwards"}}>
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -502,81 +503,6 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
           <button onClick={onRetake} style={{fontFamily:"'Figtree',sans-serif",fontWeight:400,fontSize:13,color:"#a89d88",background:"transparent",border:"none",textDecoration:"underline",cursor:"pointer",padding:"6px 0"}}>Retake the Quiz</button>
         </div>
       </div>
-    </div>
-  );
-}
-
-function BottomNavBar({ activeTab }) {
-  const router = useRouter();
-  const tabs = [
-    {
-      id: "feed", label: "Feed",
-      onClick: () => router.push("/"),
-      icon: (a) => (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={a ? "#c9a84c" : "#a89d88"} strokeWidth="1.5" strokeLinecap="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-          <polyline points="9,22 9,12 15,12 15,22" />
-        </svg>
-      ),
-    },
-    {
-      id: "explore", label: "Explore",
-      onClick: () => router.push("/explore"),
-      icon: (a) => (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={a ? "#c9a84c" : "#a89d88"} strokeWidth="1.5" strokeLinecap="round">
-          <circle cx="12" cy="12" r="10" />
-          <polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88" />
-        </svg>
-      ),
-    },
-    {
-      id: "local", label: "Local",
-      onClick: () => router.push("/local"),
-      icon: (a) => (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={a ? "#c9a84c" : "#a89d88"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-      ),
-    },
-    {
-      id: "profile", label: "Profile",
-      onClick: () => router.push("/profile"),
-      icon: (a) => (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={a ? "#c9a84c" : "#a89d88"} strokeWidth="1.5" strokeLinecap="round">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" />
-        </svg>
-      ),
-    },
-  ];
-  return (
-    <div style={{
-      position: "fixed", bottom: 0, left: 0, right: 0,
-      background: "#0a0b0d",
-      borderTop: "1px solid rgba(201,168,76,0.15)",
-      zIndex: 9999,
-      display: "flex",
-      paddingBottom: "env(safe-area-inset-bottom, 0px)",
-    }}>
-      {tabs.map(tab => {
-        const active = tab.id === activeTab;
-        return (
-          <button key={tab.id} type="button" onClick={tab.onClick}
-            style={{
-              flex: 1, height: "56px", display: "flex", flexDirection: "column",
-              alignItems: "center", justifyContent: "center",
-              cursor: "pointer", border: "none", background: "transparent",
-            }}>
-            {tab.icon(active)}
-            <span style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: 10, letterSpacing: "0.08em", marginTop: 3,
-              color: active ? "#c9a84c" : "#a89d88", textTransform: "uppercase",
-            }}>{tab.label}</span>
-          </button>
-        );
-      })}
     </div>
   );
 }
@@ -934,11 +860,11 @@ export default function QuizPage(){
     <>
       <Head><title>Your Political Thumbprint · Throughline</title></Head>
       <style>{GLOBAL_STYLES}</style>
-      <div style={{position:"relative",height:"100vh",overflow:"hidden",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"40px 24px",textAlign:"center"}}>
-        <button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation"}}>← Back</button>
+      <Nav />
+      <div style={{position:"relative",minHeight:"calc(100dvh - 64px)",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px 96px",textAlign:"center"}}>
+        <button onClick={()=>router.back()} style={{position:"absolute",top:16,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation"}}>← Back</button>
         <div style={{position:"fixed",top:"28%",left:"50%",transform:"translateX(-50%)",width:600,height:400,background:"radial-gradient(ellipse,rgba(201,168,76,0.04) 0%,transparent 70%)",pointerEvents:"none"}}/>
         <div style={{maxWidth:520,animation:"fadeSlideIn 0.6s ease forwards"}}>
-          <button onClick={()=>router.push("/")} style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:12,letterSpacing:"0.2em",color:C.gold,background:"none",border:"none",cursor:"pointer",marginBottom:44}}>← THROUGHLINE</button>
           <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:18}}>YOUR POLITICAL THUMBPRINT</div>
           <h1 style={{fontFamily:"'Figtree',sans-serif",fontWeight:800,fontSize:"clamp(26px,5.5vw,40px)",color:C.parchment,lineHeight:1.2,marginBottom:18}}>
             What do you actually believe —<br/><span style={{color:C.gold}}>and who votes like you?</span>
@@ -949,7 +875,6 @@ export default function QuizPage(){
           <div style={{fontFamily:"'Figtree',sans-serif",fontSize:12,color:C.parchmentDim,opacity:0.65}}>~5 minutes · No account required · Skip any question</div>
         </div>
       </div>
-      <BottomNavBar activeTab="" />
     </>
   );
 
@@ -966,8 +891,8 @@ export default function QuizPage(){
   if(phase==="l1_badges")return(<><Head><title>Badge Earned · Throughline</title></Head><style>{GLOBAL_STYLES}</style><BadgeScreen earnedBadges={earnedBadges.length>0?earnedBadges:[BADGES[0]]} onContinue={()=>setPhase("l1_results")} continueLabel="See My Results →"/></>);
   if(phase==="l2_badges")return(<><Head><title>Badge Earned · Throughline</title></Head><style>{GLOBAL_STYLES}</style><BadgeScreen earnedBadges={earnedBadges.length>0?earnedBadges:[BADGES[1]]} onContinue={()=>setPhase("l2_results")} continueLabel="See My Refined Results →"/></>);
 
-  if(phase==="l1_results")return(<><Head><title>Your Political Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><ResultsScreen scores={l1Scores} onStartL2={startL2} onRetake={handleRetake} onContinueToL2={startL2} onExplore={()=>router.push("/")} user={user} showSavePrompt={showSave} onSignUp={()=>router.push("/?signup=true")} level={1} isL1={true} isReturningUser={isReturningUser}/><BottomNavBar activeTab="" /></>);
-  if(phase==="l2_results")return(<><Head><title>Your Refined Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><ResultsScreen scores={l2Scores} onStartL2={null} onRetake={handleRetake} onContinueToL2={null} onExplore={()=>router.push("/")} user={user} showSavePrompt={showSave} onSignUp={()=>router.push("/?signup=true")} level={2} isL1={false} isReturningUser={isReturningUser}/><BottomNavBar activeTab="" /></>);
+  if(phase==="l1_results")return(<><Head><title>Your Political Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><Nav /><ResultsScreen scores={l1Scores} onStartL2={startL2} onRetake={handleRetake} onContinueToL2={startL2} onExplore={()=>router.push("/explore")} user={user} showSavePrompt={showSave} onSignUp={()=>router.push("/?signup=true")} level={1} isL1={true} isReturningUser={isReturningUser}/></>);
+  if(phase==="l2_results")return(<><Head><title>Your Refined Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><Nav /><ResultsScreen scores={l2Scores} onStartL2={null} onRetake={handleRetake} onContinueToL2={null} onExplore={()=>router.push("/explore")} user={user} showSavePrompt={showSave} onSignUp={()=>router.push("/?signup=true")} level={2} isL1={false} isReturningUser={isReturningUser}/></>);
 
   if(phase==="l1_question"){const q=shuffledL1[l1QIdx];return(<><Head><title>Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={l1QIdx} q={q} qIndex={l1QIdx} total={shuffledL1.length} level={1} onAnswer={handleL1Answer} onBack={handleL1Back} onSkip={handleL1Skip} skippedCount={l1Skipped} previousAnswer={l1AnswerIndices[shuffledL1[l1QIdx]?.dimension]??null}/></div></>);}
   if(phase==="l2_question"){const q=l2Questions[l2QIdx];return(<><Head><title>Level 2 Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={`l2-${l2QIdx}`} q={q} qIndex={l2QIdx} total={l2Questions.length} level={2} onAnswer={handleL2Answer} onBack={handleL2Back} onSkip={handleL2Skip} skippedCount={l2Skipped} previousAnswer={l2AnswerIndices[l2Questions[l2QIdx]?.dimension]??null}/></div></>);}

@@ -1,7 +1,11 @@
 import supabase from "../../lib/supabase";
-import { selectFeedByTopics } from "../../lib/feedUtils";
+import { prepareFeed, selectFeedByTopics } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
+const PAGE_SIZE_MAX = 30;
+const POOL = 800;
+const TOPIC_POOL = 1600;
+const BATCH = 400;
 
 function isRawPacId(str) {
   return /^C\d{8}$/.test(str ?? "");
@@ -50,19 +54,60 @@ function buildFallbackImpact(row) {
   return `This politician ${voted} on ${bill}, ${days} after receiving ${amount} from this donor.`;
 }
 
+function pageSizeFrom(value) {
+  const n = parseInt(value, 10);
+  if (!Number.isFinite(n) || n <= 0) return PAGE_SIZE;
+  return Math.min(n, PAGE_SIZE_MAX);
+}
+
+function shapeRow(row) {
+  return {
+    id:                      row.id,
+    politician_id:           row.politician_id,
+    politician_name:         row.politicians.name,
+    politician_party:        row.politicians.party,
+    politician_state:        row.politicians.state,
+    politician_chamber:      row.politicians.chamber,
+    politician_slug:         row.politicians.slug,
+    politician_bioguide_id:  row.politicians.bioguide_id,
+    prominence_score:        row.politicians.prominence_score ?? null,
+    donor_alignment_score:   row.politicians.donor_alignment_score,
+    das_scored_votes:        row.politicians.das_scored_votes,
+    donor_name: (() => {
+      const name = row.donor_pac_name || row.donor_name;
+      if (isRawPacId(name)) {
+        return row.donor_industry
+          ? row.donor_industry.charAt(0).toUpperCase() + row.donor_industry.slice(1) + " Industry PAC"
+          : "PAC Donor";
+      }
+      return name;
+    })(),
+    donor_industry:          row.donor_industry,
+    donation_amount:         row.donation_amount,
+    donation_date:           row.donation_date,
+    bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
+    bill_link:               row.bill_link,
+    vote_date:               row.vote_date,
+    how_voted:               row.how_voted,
+    days_between:            row.days_between,
+    vote_impact:             row.vote_impact || buildFallbackImpact(row),
+    dimension:               row.dimension,
+    corruption_contribution: row.corruption_contribution,
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
   try {
-    const { state, follows, page: pageParam = "0" } = req.query;
-    const page = parseInt(pageParam, 10) || 0;
-
-    let userScores = null;
-    if (req.query.scores) {
-      try { userScores = JSON.parse(req.query.scores); } catch (_) {}
-    }
+    const { state: stateParam, follows, page: pageParam = "0" } = req.query;
+    const page = Math.max(0, parseInt(pageParam, 10) || 0);
+    const pageSize = pageSizeFrom(req.query.pageSize);
+    const state = typeof stateParam === "string" && /^[A-Za-z]{2}$/.test(stateParam)
+      ? stateParam.toUpperCase()
+      : null;
 
     const followsArray = follows
       ? follows.split(",").map(s => s.trim()).filter(Boolean)
@@ -73,16 +118,14 @@ export default async function handler(req, res) {
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
     const filteringTopics = topicMode === "following" && topics.length > 0;
+    const pool = filteringTopics ? TOPIC_POOL : POOL;
 
-    // Topic membership is decided only in selectFeedByTopics. When that
-    // filter is on, scan further through the real rows so one page can fill.
-    const batch = filteringTopics ? 80 : PAGE_SIZE * 3;
-    const needed = (page + 1) * PAGE_SIZE + 1;
+    // Pull one recent pool and rank it here. Paging the raw table first let the
+    // same bill repeat on every page and buried well-known members under whoever
+    // voted most recently.
     let rows = [];
-    let offset = filteringTopics ? 0 : page * batch;
-    let scanned = 0;
-
-    while (scanned < (filteringTopics ? 400 : batch)) {
+    let offset = 0;
+    while (offset < pool) {
       let query = supabase
         .from("feed_events_deduped")
         .select(`
@@ -90,107 +133,33 @@ export default async function handler(req, res) {
           donation_amount, donation_date, bill_name, bill_name_enriched,
           bill_link, vote_date, how_voted, days_between, vote_impact,
           dimension, corruption_contribution,
-          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes)
+          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)
         `)
         .not("donation_date", "is", null)
         .not("vote_date", "is", null);
 
       if (followsArray.length > 0) {
         query = query.in("politician_id", followsArray);
-      } else if (state) {
-        query = query.eq("politicians.state", state);
       }
 
+      const end = Math.min(offset + BATCH, pool) - 1;
       const { data, error } = await query
         .order("vote_date", { ascending: false })
-        .range(offset, offset + batch - 1);
+        .range(offset, end);
       if (error) throw error;
 
       const chunk = data || [];
       rows = rows.concat(chunk);
-      scanned += chunk.length;
-      if (!filteringTopics || chunk.length < batch) break;
-
-      const seenSoFar = new Map();
-      for (const row of rows) {
-        const key = `${row.politician_id}|${row.donor_name}`;
-        if (!seenSoFar.has(key) || row.vote_date > seenSoFar.get(key).vote_date) {
-          seenSoFar.set(key, row);
-        }
-      }
-      const matchedSoFar = selectFeedByTopics(Array.from(seenSoFar.values()), { topics, mode: topicMode });
-      if (matchedSoFar.length >= needed) break;
-      offset += batch;
+      if (chunk.length < (end - offset + 1)) break;
+      offset += BATCH;
     }
 
-    // ── Deduplicate: one row per (politician_id, donor_name) ──────────────
-    const seen = new Map();
-    for (const row of rows) {
-      const key = `${row.politician_id}|${row.donor_name}`;
-      if (!seen.has(key)) {
-        seen.set(key, row);
-      } else {
-        const existing = seen.get(key);
-        if (row.vote_date > existing.vote_date) {
-          seen.set(key, row);
-        }
-      }
-    }
-    let deduped = selectFeedByTopics(Array.from(seen.values()), { topics, mode: topicMode });
-
-    // ── Sort by dimension relevance if user scores provided ───────────────
-    if (userScores && typeof userScores === "object") {
-      deduped.sort((a, b) => {
-        const relA = Math.abs((userScores[a.dimension] ?? 50) - 50);
-        const relB = Math.abs((userScores[b.dimension] ?? 50) - 50);
-        return relB - relA;
-      });
-    }
-
-    // ── Slice to PAGE_SIZE ────────────────────────────────────────────────
-    // Following mode scanned from the start, so the page offset is applied here.
-    // All mode already fetched only this page's window.
-    const start = filteringTopics ? page * PAGE_SIZE : 0;
-    const hasMore = deduped.length > start + PAGE_SIZE;
-    const sliced = deduped.slice(start, start + PAGE_SIZE);
-
-    // ── Shape response ────────────────────────────────────────────────────
-    const shaped = sliced.map(row => ({
-      id:                      row.id,
-      politician_id:           row.politician_id,
-      politician_name:         row.politicians.name,
-      politician_party:        row.politicians.party,
-      politician_state:        row.politicians.state,
-      politician_chamber:      row.politicians.chamber,
-      politician_slug:         row.politicians.slug,
-      politician_bioguide_id:  row.politicians.bioguide_id,
-      donor_alignment_score:   row.politicians.donor_alignment_score,
-      das_scored_votes:        row.politicians.das_scored_votes,
-      donor_name: (() => {
-        const name = row.donor_pac_name || row.donor_name;
-        if (isRawPacId(name)) {
-          return row.donor_industry
-            ? row.donor_industry.charAt(0).toUpperCase() + row.donor_industry.slice(1) + " Industry PAC"
-            : "PAC Donor";
-        }
-        return name;
-      })(),
-      donor_industry:          row.donor_industry,
-      donation_amount:         row.donation_amount,
-      donation_date:           row.donation_date,
-      bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
-      bill_link:               row.bill_link,
-      vote_date:               row.vote_date,
-      how_voted:               row.how_voted,
-      days_between:            row.days_between,
-      vote_impact:             row.vote_impact || buildFallbackImpact(row),
-      dimension:               row.dimension,
-      corruption_contribution: row.corruption_contribution,
-    }));
+    const filtered = selectFeedByTopics(rows, { topics, mode: topicMode });
+    const prepared = prepareFeed(filtered, { state, page, pageSize });
 
     return res.status(200).json({
-      events:   shaped,
-      hasMore,
+      events:   prepared.rows.map(shapeRow),
+      hasMore:  prepared.hasMore,
       page,
       fallback: false,
     });

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Head from "next/head";
-import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { zipToState } from "../lib/feedUtils";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -83,6 +83,29 @@ function partyLabel(party) {
   if (party === "D") return "Democrat";
   if (party === "R") return "Republican";
   return "Independent";
+}
+
+function fromApiEvent(event) {
+  return {
+    id: event.id,
+    politician_id: event.politician_id,
+    donor_name: event.donor_name,
+    donation_amount: event.donation_amount,
+    days_between: event.days_between,
+    how_voted: event.how_voted,
+    bill_name: event.bill_name,
+    dimension: event.dimension,
+    politicians: {
+      name: event.politician_name,
+      party: event.politician_party,
+      state: event.politician_state,
+      chamber: event.politician_chamber,
+      slug: event.politician_slug,
+      bioguide_id: event.politician_bioguide_id,
+      donor_alignment_score: event.donor_alignment_score,
+      das_scored_votes: event.das_scored_votes,
+    },
+  };
 }
 
 function dasColor(score) {
@@ -292,37 +315,6 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
   );
 }
 
-// ── YourRepCard ───────────────────────────────────────────────────────────────
-function YourRepCard({ event, userDimensions, router, pacNameMap }) {
-  return (
-    <div style={{
-      borderRadius: 8,
-      overflow: "hidden",
-      border: "1px solid rgba(201,168,76,0.35)",
-    }}>
-      <div style={{
-        height: 28,
-        background: "rgba(201,168,76,0.12)",
-        borderBottom: "1px solid rgba(201,168,76,0.25)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}>
-        <span style={{
-          fontFamily: "'Barlow Condensed', sans-serif",
-          fontSize: 10, fontWeight: 700,
-          color: "#c9a84c", letterSpacing: "0.3em",
-        }}>YOUR REP</span>
-      </div>
-      <CorruptionCard
-        event={event}
-        userDimensions={userDimensions}
-        router={router}
-        noLeftBorder={true}
-        pacNameMap={pacNameMap}
-      />
-    </div>
-  );
-}
-
 // ── QuizPromptCard ────────────────────────────────────────────────────────────
 function QuizPromptCard({ router }) {
   const [hidden, setHidden] = useState(false);
@@ -437,157 +429,54 @@ function SkeletonCard() {
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function FeedPage() {
   const router = useRouter();
-  const { user, profile, loading: authLoading, setShowAuthModal } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
   const [cards, setCards] = useState([]);
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError, setFeedError] = useState(null);
-  const [pacNameMap, setPacNameMap] = useState({});
 
   const quizScores = userDimensionScores(profile);
   const hasQuiz = quizScores != null;
 
   useEffect(() => {
-    if (authLoading) return; // wait for auth state to resolve
+    if (authLoading) return;
+    let cancelled = false;
 
     async function loadFeed() {
+      setFeedLoading(true);
+      setFeedError(null);
       try {
-        // ── Logged-out path: show 20 recent global events directly ──────────
-        if (!user) {
-          const { data: globalEvents, error: globalError } = await supabase
-            .from("throughline_events")
-            .select("*, politicians!inner(id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes)")
-            .not("dimension", "is", null)
-            .order("vote_date", { ascending: false })
-            .limit(20);
-
-          if (globalError) throw globalError;
-
-          const feedCards = (globalEvents || []).map(e => ({ type: "corruption", event: e }));
-          // Splice in quiz prompt at index 2 for logged-out users
-          feedCards.splice(2, 0, { type: "quiz_prompt" });
-          setCards(feedCards);
-          setFeedLoading(false);
-          return;
+        const params = new URLSearchParams({ page: "0", pageSize: "20" });
+        let zip = profile?.zip_code || "";
+        if (!zip) {
+          try { zip = localStorage.getItem("throughline_zip") || ""; } catch (_) {}
         }
+        const state = zipToState(String(zip || ""));
+        if (state && state !== "AA") params.set("state", state);
 
-        // ── Query 1: one best event per politician via RPC ──────────────────
-        const { data: events, error: eventsError } = await supabase
-          .rpc("get_feed_events");
+        const res = await fetch(`/api/feed?${params.toString()}`);
+        const data = await res.json();
+        if (cancelled) return;
+        if (data.fallback) throw new Error("Feed unavailable");
 
-        if (eventsError) throw eventsError;
-
-        // ── Query 2: flat rep events (logged in + my_reps) ──────────────────
-        let rawRepEvents = null;
-        const myReps = profile?.my_reps;
-        if (user && Array.isArray(myReps) && myReps.length > 0) {
-          try {
-            const { data: repEvents } = await supabase
-              .from("throughline_events")
-              .select("id, corruption_contribution, dimension, donor_name, donation_amount, donation_date, bill_name, how_voted, days_between, vote_impact, throughline_summary, politician_id")
-              .not("corruption_contribution", "is", null)
-              .order("corruption_contribution", { ascending: false })
-              .limit(20);
-            rawRepEvents = repEvents;
-          } catch (e) {
-            console.log("Rep event fetch silently failed:", e.message);
-          }
-        }
-
-        // ── Fetch politicians in one separate query ───────────────────────
-        const allRawEvents = [...(events || []), ...(rawRepEvents || [])];
-        const politicianIds = allRawEvents.map(e => e.politician_id).filter(Boolean);
-        const politicianMap = {};
-        if (politicianIds.length > 0) {
-          const { data: politicianRows } = await supabase
-            .from("politicians")
-            .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes")
-            .in("id", politicianIds);
-          if (politicianRows) {
-            politicianRows.forEach(p => { politicianMap[p.id] = p; });
-          }
-        }
-
-        // ── Attach politicians to events (RPC already deduped by politician) ─
-        const enrichedEvents = (events || []).map(e => ({
-          ...e,
-          politicians: politicianMap[e.politician_id] || null,
+        const feedCards = (data.events || []).map((event) => ({
+          type: "corruption",
+          event: fromApiEvent(event),
         }));
-
-        // ── Find rep event from raw rep events ───────────────────────────
-        let repEvent = null;
-        if (rawRepEvents && Array.isArray(myReps) && myReps.length > 0) {
-          const enrichedRepEvents = rawRepEvents.map(e => ({
-            ...e,
-            politicians: politicianMap[e.politician_id] || null,
-          }));
-          const match = enrichedRepEvents.find(
-            (e) => e.politicians && myReps.includes(e.politicians.bioguide_id)
-          );
-          if (match) repEvent = match;
-        }
-
-        // ── PAC name lookup (separate query, won't block feed) ───────────
-        const allEnrichedEvents = [...enrichedEvents, ...(repEvent ? [repEvent] : [])];
-        const pacIds = [...new Set(allEnrichedEvents.map(e => e.donor_name).filter(Boolean))];
-        const resolvedPacNameMap = {};
-        if (pacIds.length > 0) {
-          try {
-            const { data: pacRows } = await supabase
-              .from("pac_donors")
-              .select("pac_id, pac_name")
-              .in("pac_id", pacIds.slice(0, 100));
-            if (pacRows) {
-              pacRows.forEach(row => { if (row.pac_name) resolvedPacNameMap[row.pac_id] = row.pac_name; });
-            }
-          } catch (e) {
-            console.log("PAC name lookup silently failed:", e.message);
-          }
-        }
-        setPacNameMap(resolvedPacNameMap);
-
-        // ── Diagnostic logging ───────────────────────────────────────────
-        console.log("Total unique politicians from RPC:", events?.length);
-        console.log("politicianMap size:", Object.keys(politicianMap).length);
-
-        // RPC returns one row per politician — no JS dedup needed
-        const dedupedEvents = enrichedEvents;
-
-        // ── Ideology weighting (if quiz taken) ────────────────────────────
-        let sorted = dedupedEvents;
-        if (hasQuiz && quizScores) {
-          sorted = sorted
-            .map((e) => {
-              const userScore = quizScores[e.dimension] ?? 50; // 0–100 scale
-              const weight = 1 + (userScore / 100) * 0.8; // 1.0–1.8 multiplier
-              return { ...e, _weightedScore: (e.corruption_contribution || 0) * weight };
-            })
-            .sort((a, b) => b._weightedScore - a._weightedScore);
-        }
-
-        // ── Assemble feed array ───────────────────────────────────────────
-        const feedCards = sorted.map((e) => ({ type: "corruption", event: e }));
-
-        // Insert your-rep card at index 0 if available
-        if (repEvent) {
-          feedCards.unshift({ type: "your_rep", event: repEvent });
-        }
-
-        // Splice quiz prompt at index 2 if user hasn't taken quiz
         if (!hasQuiz) {
-          feedCards.splice(2, 0, { type: "quiz_prompt" });
+          feedCards.splice(Math.min(2, feedCards.length), 0, { type: "quiz_prompt" });
         }
-
         setCards(feedCards);
       } catch (e) {
         console.error("Feed load error:", e.message);
-        setFeedError("Something went wrong loading the feed.");
+        if (!cancelled) setFeedError("Something went wrong loading the feed.");
       } finally {
-        setFeedLoading(false);
+        if (!cancelled) setFeedLoading(false);
       }
     }
 
     loadFeed();
-  }, [authLoading, user?.id]);
+    return () => { cancelled = true; };
+  }, [authLoading, user?.id, profile?.zip_code, hasQuiz]);
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -607,84 +496,27 @@ export default function FeedPage() {
 
       <Nav />
 
-      {/* ── Sticky top bar ──────────────────────────────────────────────────── */}
-      <div style={{
-        position: "fixed", top: 0, left: 0, right: 0,
-        height: 52,
-        background: "#0a0b0d",
-        borderBottom: "1px solid rgba(201,168,76,0.10)",
-        display: "flex", alignItems: "center",
-        justifyContent: "space-between",
-        padding: "0 16px",
-        zIndex: 100,
-      }}>
-        {/* Wordmark */}
-        <div style={{
-          fontFamily: "'Barlow Condensed', sans-serif",
-          fontWeight: 800, fontSize: 15,
-          letterSpacing: "0.25em",
-          color: "#c9a84c",
-        }}>THROUGHLINE</div>
-
-        {/* Right: bell + avatar/sign-in */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          {/* Notification bell — non-functional placeholder */}
-          <button style={{
-            background: "none", border: "none",
-            cursor: "default", padding: 4,
-            color: "#a89d88",
-          }}>
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"
-                stroke="#a89d88" strokeWidth={1.6} strokeLinecap="round" />
-            </svg>
-          </button>
-
-          {/* Avatar or Sign In */}
-          {user ? (
-            <div
-              onClick={() => router.push("/profile")}
-              style={{
-                width: 30, height: 30,
-                borderRadius: "50%",
-                background: "#c9a84c",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: 14, fontWeight: 700,
-                color: "#0a0b0d",
-                cursor: "pointer",
-              }}
-            >
-              {(user.email || "?").charAt(0).toUpperCase()}
-            </div>
-          ) : (
-            <button
-              onClick={() => setShowAuthModal(true)}
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontWeight: 700, fontSize: 12,
-                letterSpacing: "0.1em",
-                color: "#0a0b0d",
-                background: "#c9a84c",
-                border: "none",
-                borderRadius: 3,
-                padding: "5px 12px",
-                cursor: "pointer",
-              }}
-            >SIGN IN</button>
-          )}
-        </div>
-      </div>
-
-      {/* ── Feed column ─────────────────────────────────────────────────────── */}
       <div style={{
         maxWidth: 600,
         margin: "0 auto",
-        paddingTop: 68,
+        paddingTop: 28,
         paddingBottom: "120px",
         paddingLeft: 16,
         paddingRight: 16,
       }}>
+        <div style={{ marginBottom: 16 }}>
+          <div style={{
+            fontFamily: "'Barlow Condensed', sans-serif",
+            fontWeight: 800, fontSize: 28, letterSpacing: "0.04em",
+            color: C.parchment,
+          }}>The receipt feed</div>
+          <div style={{
+            fontFamily: "'Figtree', sans-serif",
+            fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginTop: 4,
+          }}>
+            Money in, votes out — recent congressional receipts, led by well-known members and your own delegation.
+          </div>
+        </div>
         {feedLoading ? (
           // Skeleton loading state
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -732,24 +564,13 @@ export default function FeedPage() {
               fontFamily: "'Barlow Condensed', sans-serif",
               fontSize: 16, fontWeight: 700,
               color: "#e8dfc8", marginBottom: 8,
-            }}>Feed loading…</div>
-            Data is being processed. Check back shortly.
+            }}>No receipts yet</div>
+            Donation-to-vote matches show up here as the congressional record updates.
           </div>
         ) : (
           // Feed cards
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {cards.map((card, idx) => {
-              if (card.type === "your_rep") {
-                return (
-                  <YourRepCard
-                    key={`yr-${card.event.id}`}
-                    event={card.event}
-                    userDimensions={quizScores}
-                    router={router}
-                    pacNameMap={pacNameMap}
-                  />
-                );
-              }
               if (card.type === "quiz_prompt") {
                 return <QuizPromptCard key="quiz-prompt" router={router} />;
               }
@@ -759,7 +580,6 @@ export default function FeedPage() {
                   event={card.event}
                   userDimensions={quizScores}
                   router={router}
-                  pacNameMap={pacNameMap}
                 />
               );
             })}
