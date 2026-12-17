@@ -3,6 +3,11 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
+
+const { userDimensionScores } = beliefScoring;
+const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -81,9 +86,8 @@ function partyLabel(party) {
 }
 
 function dasColor(score) {
-  if (score <= 33) return "#4ca87c";
-  if (score <= 66) return "#c9a84c";
-  return "#c94c4c";
+  if (score == null) return C.parchmentDim;
+  return C.gold;
 }
 
 function bioguidePhotoUrl(bioguide_id) {
@@ -99,7 +103,8 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
   const pol = event.politicians || {};
   const photoUrl = bioguidePhotoUrl(pol.bioguide_id);
   const pColor = partyColor(pol.party);
-  const das = pol.donor_alignment_score;
+  const dasView = dasDisplay(pol);
+  const das = dasView.ready ? dasView.score : null;
 
   // Resolved donor display name — look up PAC name from map, fall back to donor_name
   const donorDisplay = pacNameMap?.[event.donor_name] ||
@@ -255,13 +260,11 @@ function CorruptionCard({ event, userDimensions, router, noLeftBorder, pacNameMa
       )}
 
       {/* DAS impact line */}
-      {event.corruption_contribution != null && (
-        <div style={{
-          fontFamily: "'Figtree', sans-serif",
-          fontSize: 11, color: C.red,
-          marginTop: 6,
-        }}>+{event.corruption_contribution} pts to Donor Alignment Score</div>
-      )}
+      <div style={{
+        fontFamily: "'Figtree', sans-serif",
+        fontSize: 11, color: C.parchmentDim,
+        marginTop: 6, lineHeight: 1.4,
+      }}>{dasView.text}. {dasView.ready ? DAS_NOTE : ""}</div>
 
       {/* Ideology match line */}
       {userCaresDimension && (
@@ -322,6 +325,17 @@ function YourRepCard({ event, userDimensions, router, pacNameMap }) {
 
 // ── QuizPromptCard ────────────────────────────────────────────────────────────
 function QuizPromptCard({ router }) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("throughline_quiz_prompt_dismissed") === "1") setHidden(true);
+    } catch (_) {}
+  }, []);
+  if (hidden) return null;
+  const skip = () => {
+    try { localStorage.setItem("throughline_quiz_prompt_dismissed", "1"); } catch (_) {}
+    setHidden(true);
+  };
   return (
     <div style={{
       background: C.card,
@@ -347,12 +361,12 @@ function QuizPromptCard({ router }) {
         fontFamily: "'Barlow Condensed', sans-serif",
         fontSize: 22, fontWeight: 700,
         color: C.parchment, marginBottom: 8,
-      }}>Your feed is running on raw data.</div>
+      }}>Want a faster start?</div>
       <div style={{
         fontFamily: "'Figtree', sans-serif",
         fontSize: 13, color: C.parchmentDim,
         lineHeight: 1.5,
-      }}>12 questions unlock your political thumbprint and personalize everything you see.</div>
+      }}>Daily questions in the feed build your profile. The 12-question quiz is optional.</div>
       <button
         onClick={() => router.push("/quiz")}
         style={{
@@ -368,7 +382,20 @@ function QuizPromptCard({ router }) {
           padding: 14,
           cursor: "pointer",
         }}
-      >TAKE THE QUIZ →</button>
+      >TAKE THE OPTIONAL QUIZ</button>
+      <button
+        onClick={skip}
+        style={{
+          marginTop: 10,
+          background: "transparent",
+          border: "none",
+          color: C.parchmentDim,
+          fontFamily: "'Figtree', sans-serif",
+          fontSize: 13,
+          cursor: "pointer",
+          textDecoration: "underline",
+        }}
+      >Skip for now</button>
     </div>
   );
 }
@@ -416,26 +443,8 @@ export default function FeedPage() {
   const [feedError, setFeedError] = useState(null);
   const [pacNameMap, setPacNameMap] = useState({});
 
-  // Build quiz scores object from profile columns (0–100 scale)
-  const quizScores =
-    profile && profile.quiz_level >= 1
-      ? {
-          economic: profile.score_economic,
-          healthcare: profile.score_healthcare,
-          climate: profile.score_climate,
-          criminal: profile.score_criminal,
-          immigration: profile.score_immigration,
-          foreign: profile.score_foreign,
-          education: profile.score_education,
-          freedom: profile.score_freedom,
-          guns: profile.score_guns,
-          housing: profile.score_housing,
-          tech: profile.score_tech,
-          voting: profile.score_voting,
-        }
-      : null;
-
-  const hasQuiz = quizScores != null && Object.values(quizScores).some((v) => v != null);
+  const quizScores = userDimensionScores(profile);
+  const hasQuiz = quizScores != null;
 
   useEffect(() => {
     if (authLoading) return; // wait for auth state to resolve
@@ -446,7 +455,7 @@ export default function FeedPage() {
         if (!user) {
           const { data: globalEvents, error: globalError } = await supabase
             .from("throughline_events")
-            .select("*, politicians!inner(id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score)")
+            .select("*, politicians!inner(id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes)")
             .not("dimension", "is", null)
             .order("vote_date", { ascending: false })
             .limit(20);
@@ -491,7 +500,7 @@ export default function FeedPage() {
         if (politicianIds.length > 0) {
           const { data: politicianRows } = await supabase
             .from("politicians")
-            .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score")
+            .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes")
             .in("id", politicianIds);
           if (politicianRows) {
             politicianRows.forEach(p => { politicianMap[p.id] = p; });

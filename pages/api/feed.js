@@ -1,4 +1,5 @@
 import supabase from "../../lib/supabase";
+import { selectFeedByTopics } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
 
@@ -67,33 +68,60 @@ export default async function handler(req, res) {
       ? follows.split(",").map(s => s.trim()).filter(Boolean)
       : [];
 
-    // ── Build query against the view ──────────────────────────────────────
-    let query = supabase
-      .from("feed_events_deduped")
-      .select(`
-        id, politician_id, donor_name, donor_industry, donor_pac_name,
-        donation_amount, donation_date, bill_name, bill_name_enriched,
-        bill_link, vote_date, how_voted, days_between, vote_impact,
-        dimension, corruption_contribution,
-        politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score)
-      `)
-      .not("donation_date", "is", null)
-      .not("vote_date", "is", null);
+    const topicMode = req.query.topicMode === "following" ? "following" : "all";
+    const topics = typeof req.query.topics === "string"
+      ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
+      : [];
+    const filteringTopics = topicMode === "following" && topics.length > 0;
 
-    if (followsArray.length > 0) {
-      query = query.in("politician_id", followsArray);
-    } else if (state) {
-      query = query.eq("politicians.state", state);
+    // Topic membership is decided only in selectFeedByTopics. When that
+    // filter is on, scan further through the real rows so one page can fill.
+    const batch = filteringTopics ? 80 : PAGE_SIZE * 3;
+    const needed = (page + 1) * PAGE_SIZE + 1;
+    let rows = [];
+    let offset = filteringTopics ? 0 : page * batch;
+    let scanned = 0;
+
+    while (scanned < (filteringTopics ? 400 : batch)) {
+      let query = supabase
+        .from("feed_events_deduped")
+        .select(`
+          id, politician_id, donor_name, donor_industry, donor_pac_name,
+          donation_amount, donation_date, bill_name, bill_name_enriched,
+          bill_link, vote_date, how_voted, days_between, vote_impact,
+          dimension, corruption_contribution,
+          politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes)
+        `)
+        .not("donation_date", "is", null)
+        .not("vote_date", "is", null);
+
+      if (followsArray.length > 0) {
+        query = query.in("politician_id", followsArray);
+      } else if (state) {
+        query = query.eq("politicians.state", state);
+      }
+
+      const { data, error } = await query
+        .order("vote_date", { ascending: false })
+        .range(offset, offset + batch - 1);
+      if (error) throw error;
+
+      const chunk = data || [];
+      rows = rows.concat(chunk);
+      scanned += chunk.length;
+      if (!filteringTopics || chunk.length < batch) break;
+
+      const seenSoFar = new Map();
+      for (const row of rows) {
+        const key = `${row.politician_id}|${row.donor_name}`;
+        if (!seenSoFar.has(key) || row.vote_date > seenSoFar.get(key).vote_date) {
+          seenSoFar.set(key, row);
+        }
+      }
+      const matchedSoFar = selectFeedByTopics(Array.from(seenSoFar.values()), { topics, mode: topicMode });
+      if (matchedSoFar.length >= needed) break;
+      offset += batch;
     }
-
-    query = query
-      .order("vote_date", { ascending: false })
-      .range(page * PAGE_SIZE * 3, (page + 1) * PAGE_SIZE * 3 - 1);
-
-    const { data, error } = await query;
-    if (error) throw error;
-
-    const rows = data || [];
 
     // ── Deduplicate: one row per (politician_id, donor_name) ──────────────
     const seen = new Map();
@@ -108,7 +136,7 @@ export default async function handler(req, res) {
         }
       }
     }
-    let deduped = Array.from(seen.values());
+    let deduped = selectFeedByTopics(Array.from(seen.values()), { topics, mode: topicMode });
 
     // ── Sort by dimension relevance if user scores provided ───────────────
     if (userScores && typeof userScores === "object") {
@@ -120,8 +148,11 @@ export default async function handler(req, res) {
     }
 
     // ── Slice to PAGE_SIZE ────────────────────────────────────────────────
-    const hasMore = deduped.length > PAGE_SIZE;
-    const sliced = deduped.slice(0, PAGE_SIZE);
+    // Following mode scanned from the start, so the page offset is applied here.
+    // All mode already fetched only this page's window.
+    const start = filteringTopics ? page * PAGE_SIZE : 0;
+    const hasMore = deduped.length > start + PAGE_SIZE;
+    const sliced = deduped.slice(start, start + PAGE_SIZE);
 
     // ── Shape response ────────────────────────────────────────────────────
     const shaped = sliced.map(row => ({
@@ -134,6 +165,7 @@ export default async function handler(req, res) {
       politician_slug:         row.politicians.slug,
       politician_bioguide_id:  row.politicians.bioguide_id,
       donor_alignment_score:   row.politicians.donor_alignment_score,
+      das_scored_votes:        row.politicians.das_scored_votes,
       donor_name: (() => {
         const name = row.donor_pac_name || row.donor_name;
         if (isRawPacId(name)) {

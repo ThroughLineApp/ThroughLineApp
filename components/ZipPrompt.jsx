@@ -25,7 +25,7 @@ const STYLES = `
 `;
 
 export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
-  const { user } = useAuth();
+  const { user, supabase } = useAuth();
   const [zip, setZip]             = useState("");
   const [loading, setLoading]     = useState(false);
   const [error, setError]         = useState(null);
@@ -78,11 +78,16 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
 
     try {
       const body = { zip_code: zipToUse };
-      if (user?.id) body.user_id = user.id;
+      const headers = { "Content-Type": "application/json" };
+      if (user?.id) {
+        body.user_id = user.id;
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+      }
 
       const res  = await fetch("/api/call/save-zip", {
         method:  "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body:    JSON.stringify(body),
       });
       const data = await res.json();

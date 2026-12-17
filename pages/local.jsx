@@ -8,6 +8,9 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import dasLib from "../lib/das";
+
+const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
@@ -76,11 +79,8 @@ function partyBg(party) {
 
 function dasColor(score) {
   if (score == null) return C.parchmentDim;
-  if (score <= 33) return C.green;
-  if (score <= 66) return C.gold;
-  return C.red;
+  return C.gold;
 }
-
 function dimColor(dimension) {
   return DIMENSION_COLORS[dimension] || C.parchmentDim;
 }
@@ -365,11 +365,6 @@ function EventMiniCard({ event, onTap }) {
           }}>
             {voteLabel}
           </span>
-          {event.corruption_contribution != null && (
-            <span style={{ fontSize: 10, color: C.gold }}>
-              +{event.corruption_contribution} pts
-            </span>
-          )}
         </div>
       </div>
     </button>
@@ -379,7 +374,8 @@ function EventMiniCard({ event, onTap }) {
 // ── RepCard ───────────────────────────────────────────────────────────────────
 function RepCard({ politician, donationData, topDonors, recentEvents, isFollowing, onFollowToggle, router }) {
   const pColor  = partyColor(politician.party);
-  const das     = politician.donor_alignment_score;
+  const dasView = dasDisplay(politician);
+  const das     = dasView.ready ? dasView.score : null;
 
   // Donation bar
   const smallTotal = donationData?.small_dollar_total ?? 0;
@@ -457,14 +453,14 @@ function RepCard({ politician, donationData, topDonors, recentEvents, isFollowin
                 fontSize: 20, fontWeight: 700,
                 color: dasColor(das), lineHeight: 1,
               }}>
-                {das != null ? das : "—"}
+                {dasView.ready ? das : "—"}
               </div>
               <div style={{
                 fontFamily: "'Barlow Condensed',sans-serif",
                 fontSize: 9, letterSpacing: "0.1em",
                 color: C.parchmentDim, marginTop: 2,
               }}>
-                DONOR SCORE
+                {dasView.ready ? "LINED UP" : "NOT ENOUGH DATA"}
               </div>
             </div>
 
@@ -621,9 +617,6 @@ function SectionLabel({ text }) {
 // looks up the committee name from the FEC API, updates local state immediately,
 // then fires a background POST to /api/enrich-pac-name to persist it server-side.
 async function enrichPacNames(doMap, setDonorsMap) {
-  const FEC_KEY = process.env.NEXT_PUBLIC_FEC_API_KEY;
-  if (!FEC_KEY) return;
-
   // Collect unique pac_ids that need names, tracking which polIds reference each
   const pacToPolIds = {}; // { pac_id: [polId, ...] }
   Object.entries(doMap).forEach(([polId, donors]) => {
@@ -641,9 +634,7 @@ async function enrichPacNames(doMap, setDonorsMap) {
   await Promise.allSettled(
     uniquePacIds.map(async (pac_id) => {
       try {
-        const res = await fetch(
-          `https://api.open.fec.gov/v1/committee/${pac_id}/?api_key=${FEC_KEY}`
-        );
+        const res = await fetch(`/api/fec-committee?pac_id=${encodeURIComponent(pac_id)}`);
         if (!res.ok) return;
         const json = await res.json();
         const name = json.name;
@@ -757,7 +748,7 @@ export default function LocalPage() {
       // 2. Query politicians table
       const { data: polData, error: polError } = await supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, top_donor_industry")
         .in("bioguide_id", bioguideIds);
 
       if (polError) throw polError;
@@ -850,7 +841,7 @@ export default function LocalPage() {
       setLoadingReps(true);
       const { data: polData } = await supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, top_donor_industry")
         .in("bioguide_id", bioguideIds);
       const pols = polData || [];
       setReps(pols);

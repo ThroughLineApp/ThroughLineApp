@@ -3,6 +3,9 @@ import { useState } from "react";
 import { useRouter } from "next/router";
 import { createClient } from "@supabase/supabase-js";
 import Nav from "../components/Nav";
+import dasLib from "../lib/das";
+
+const { dasDisplay } = dasLib;
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -37,7 +40,7 @@ export default function Custom404() {
 
     const { data } = await supabase
       .from("politicians")
-      .select("name, party, state, chamber, slug, donor_alignment_score")
+      .select("name, party, state, chamber, slug, donor_alignment_score, das_scored_votes")
       .ilike("name", `%${query.trim()}%`)
       .limit(6);
 
@@ -212,20 +215,10 @@ export default function Custom404() {
                       </div>
 
                       {/* DAS badge */}
-                      {p.donor_alignment_score != null ? (
-                        <div style={{
-                          fontFamily: "'Barlow Condensed', sans-serif",
-                          fontWeight: 700, fontSize: 18,
-                          color: p.donor_alignment_score < 34 ? "#4ca87c"
-                               : p.donor_alignment_score < 67 ? C.gold
-                               : C.red,
-                        }}>{Math.round(p.donor_alignment_score)}</div>
-                      ) : (
-                        <div style={{
-                          fontFamily: "'Inter', sans-serif",
-                          fontSize: 10, color: C.parchmentDim,
-                        }}>—</div>
-                      )}
+                      <div style={{
+                        fontFamily: "'Figtree', sans-serif",
+                        fontSize: 11, color: C.parchmentDim, maxWidth: 140, textAlign: "right",
+                      }}>{dasDisplay(p).text}</div>
                     </div>
                   ))}
                 </div>

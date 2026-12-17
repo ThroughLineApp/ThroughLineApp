@@ -13,8 +13,29 @@ import http.client
 import ssl
 from collections import defaultdict
 
-SUPABASE_URL = "https://busiguukyesnvgriktbu.supabase.co"
-SUPABASE_KEY = "sb_publishable_ISiDLfrT9y1mXTAn0IA2YA_jrGAz9fy"
+import os
+
+def _load_env(path=".env.local"):
+    env = {}
+    try:
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, val = line.partition("=")
+                env[k.strip()] = val.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    for k, val in os.environ.items():
+        env.setdefault(k, val)
+    return env
+
+_env = _load_env()
+SUPABASE_URL = _env.get("NEXT_PUBLIC_SUPABASE_URL", "")
+SUPABASE_KEY = _env.get("SUPABASE_SERVICE_ROLE_KEY", "")
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise SystemExit("Missing " + ", ".join(k for k, v in {"SUPABASE_URL": SUPABASE_URL, "SUPABASE_KEY": SUPABASE_KEY}.items() if not v) + " in .env.local")
 
 # FEC itpas2.txt column indices (pipe-delimited, 22 cols)
 # [0]  CMTE_ID        — PAC/committee making the contribution
@@ -40,6 +61,7 @@ SUPABASE_KEY = "sb_publishable_ISiDLfrT9y1mXTAn0IA2YA_jrGAz9fy"
 # [20] MEMO_TEXT
 # [21] SUB_ID
 
+# Keep these codes in sync with lib/donorIndustries.js.
 CATCODE5_TO_DIMENSION = {
     "E1100": "climate", "E1110": "climate", "E1120": "climate",
     "E1140": "climate", "E1150": "climate", "E1160": "climate",

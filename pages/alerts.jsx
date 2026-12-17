@@ -15,6 +15,10 @@ import Head from "next/head";
 import Nav from "../components/Nav";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import dasLib from "../lib/das";
+
+const { fecCommitteeUrl, DAS_NOTE } = dasLib;
+import { topicsFromProfile } from "../lib/feedUtils";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -51,7 +55,7 @@ const DIM_LABELS = {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function formatAmount(amount) {
-  if (!amount && amount !== 0) return "$0";
+  if (amount == null) return "—";
   if (amount >= 1_000_000) return `$${(amount / 1_000_000).toFixed(1)}M`;
   if (amount >= 1_000)     return `$${Math.round(amount / 1_000)}K`;
   return `$${Number(amount).toLocaleString()}`;
@@ -278,7 +282,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
       }}>
         Funded by:{" "}
         <a
-          href={`https://www.fec.gov/data/committee/?name=${encodeURIComponent(event.donor_name || "")}`}
+          href={fecCommitteeUrl(event.donor_name) || `https://www.fec.gov/data/committee/?name=${encodeURIComponent(event.donor_name || "")}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={e => e.stopPropagation()}
@@ -288,6 +292,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
         >
           {event.donor_name}
         </a>
+        <div style={{ marginTop: 6, lineHeight: 1.4 }}>{DAS_NOTE}</div>
       </div>
 
       {/* ROW 6 — Action strip */}
@@ -344,7 +349,7 @@ export default function AlertsPage() {
   const [alertsLastSeen, setAlertsLastSeen] = useState(null);
 
   const followedPols   = profile?.followed_politicians || [];
-  const followedIssues = profile?.followed_issues      || [];
+  const followedIssues = topicsFromProfile(profile);
   const hasFollowedPols = followedPols.length > 0;
 
   // ── Fetch events ───────────────────────────────────────────────────────────
@@ -584,7 +589,7 @@ export default function AlertsPage() {
                       border: "1px solid #c9a84c", borderRadius: 4,
                       padding: "10px 24px", cursor: "pointer",
                     }}
-                  >TAKE THE QUIZ</button>
+                  >OPTIONAL QUIZ</button>
                 </div>
               </div>
             ) : !hasFollowedPols ? (

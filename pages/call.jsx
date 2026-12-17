@@ -62,7 +62,7 @@ function trunc(str, n) {
 // =============================================================================
 
 export default function CallPage() {
-  const { user, profile } = useAuth();
+  const { user, profile, requireAuth } = useAuth();
   const router = useRouter();
 
   const [step, setStep]               = useState(0);
@@ -152,6 +152,17 @@ export default function CallPage() {
     setScriptLoading(true);
     setScriptError(null);
     try {
+      if (!user) {
+        requireAuth("Sign in to generate a call script.");
+        setScriptLoading(false);
+        return;
+      }
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        requireAuth("Sign in to generate a call script.");
+        setScriptLoading(false);
+        return;
+      }
       const body = {
         rep_name:         selectedRep.name,
         rep_party:        selectedRep.party,
@@ -167,11 +178,13 @@ export default function CallPage() {
         action_type:      actionType,
         bioguide_id:      selectedRep.bioguide_id,
         bill_id:          selectedBill.bill_id,
-        user_id:          user?.id || null,
       };
       const res  = await fetch("/api/call/generate-script", {
         method:  "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body:    JSON.stringify(body),
       });
       const data = await res.json();

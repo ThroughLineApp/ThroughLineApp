@@ -6,6 +6,14 @@ import {
   partyColor,
 } from "../lib/feedUtils";
 import supabase from "../lib/supabase";
+import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
+import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
+
+const { dasDisplay, DAS_NOTE, fecCommitteeUrl } = dasLib;
+
+const { userDimensionScores } = beliefScoring;
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -33,9 +41,7 @@ function bioguideUrl(id) {
 
 function dasColorLocal(score) {
   if (score === null || score === undefined) return T.text2;
-  if (score <= 33) return T.green;
-  if (score <= 66) return T.gold;
-  return T.red;
+  return T.gold;
 }
 
 // Section 7 alignment logic
@@ -71,13 +77,8 @@ function getInitials(name) {
   return (name || "?").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
 }
 
-// Build dimension scores map from profiles individual score_* columns
 function buildDimScores(row) {
-  if (!row) return null;
-  const map = {};
-  const dims = ["economic","healthcare","climate","criminal","immigration","foreign","education","freedom","guns","housing","tech","voting"];
-  dims.forEach(d => { if (row[`score_${d}`] != null) map[d] = row[`score_${d}`]; });
-  return Object.keys(map).length > 0 ? map : null;
+  return userDimensionScores(row);
 }
 
 // Chip dimension priority order (card's dimension will be prepended)
@@ -160,6 +161,7 @@ const ARTICLES = {
 // ═════════════════════════════════════════════════════════════════════════════
 export default function ReceiptCard({ event, isMyRep = false }) {
   const router = useRouter();
+  const { user, profile, followIssue, unfollowIssue, requireAuth } = useAuth();
   const [activeIssue, setActiveIssue] = useState(null);
   const [showDasModal, setShowDasModal] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -193,6 +195,11 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     })();
   }, []);
 
+  useEffect(() => {
+    if (!activeIssue) return;
+    setFollowingIssue(topicsFromProfile(profile).includes(activeIssue));
+  }, [activeIssue, profile]);
+
   // Fetch top donors when DAS modal opens (lazy)
   useEffect(() => {
     if (!showDasModal || !event?.politician_id || donors.length > 0) return;
@@ -213,6 +220,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     politician_party,
     politician_state,
     donor_alignment_score,
+    das_scored_votes,
     donation_amount,
     donor_industry,
     donation_date,
@@ -328,8 +336,9 @@ export default function ReceiptCard({ event, isMyRep = false }) {
           color: T.text2,
           lineHeight: 1.5,
         }}>
-          {firstName} voted {voteIsYes ? "with" : "against"} {donor_industry || "donor"} interests
-          {" "}while receiving {formatAmountFull(donation_amount)} from {donor_industry || "PAC"} donors.
+          {firstName} voted {voteLabel.toLowerCase()} on this {donor_industry || "donor"} issue
+          {donation_amount ? ` after ${formatAmountFull(donation_amount)} from those donors` : ""}.
+          {" "}{DAS_NOTE}
         </div>
 
         <div style={{
@@ -407,21 +416,13 @@ export default function ReceiptCard({ event, isMyRep = false }) {
   }
 
   const handleFollowIssue = async (dim) => {
-    const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      setFollowingIssue(false);
+      requireAuth("Sign in to follow topics and shape your feed.");
       return;
     }
-    const { data: prof } = await supabase
-      .from("profiles")
-      .select("followed_dimensions")
-      .eq("id", user.id)
-      .single();
-    const current = prof?.followed_dimensions || [];
-    if (current.includes(dim)) { setFollowingIssue(true); return; }
-    const updated = [...current, dim];
-    await supabase.from("profiles").update({ followed_dimensions: updated }).eq("id", user.id);
-    setFollowingIssue(true);
+    const already = topicsFromProfile(profile).includes(dim);
+    const ok = already ? await unfollowIssue(dim) : await followIssue(dim);
+    if (ok) setFollowingIssue(!already);
   };
 
   // ── Layer 1: Main Card ────────────────────────────────────────────────────
@@ -447,6 +448,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
           party={politician_party}
           state={politician_state}
           donor_alignment_score={donor_alignment_score}
+          das_scored_votes={das_scored_votes}
           isMyRep={isMyRep}
           onDasClick={(e) => { e.stopPropagation(); setShowDasModal(true); }}
         />
@@ -641,6 +643,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
           politician_name={politician_name}
           bioguide_id={politician_bioguide_id}
           donor_alignment_score={donor_alignment_score}
+          das_scored_votes={das_scored_votes}
           donation_amount={donation_amount}
           donor_industry={donor_industry}
           donors={donors}
@@ -658,12 +661,13 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 }
 
 // ── HeroSection ───────────────────────────────────────────────────────────────
-function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_score, isMyRep, onDasClick }) {
+function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_score, das_scored_votes, isMyRep, onDasClick }) {
   const [imgError, setImgError] = useState(false);
   const ini = getInitials(politician_name);
   const pColor = partyColor(party);
-  const displayScore = donor_alignment_score ?? "—";
-  const scoreColor = dasColorLocal(donor_alignment_score);
+  const das = dasDisplay({ donor_alignment_score, das_scored_votes });
+  const displayScore = das.ready ? das.score : "—";
+  const scoreColor = dasColorLocal(das.ready ? das.score : null);
 
   return (
     <div style={{ width: "100%", height: 260, position: "relative", overflow: "hidden" }}>
@@ -725,8 +729,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
       </div>
 
       {/* DAS badge */}
-      {donor_alignment_score !== null && donor_alignment_score !== undefined && (
-        <div
+      <div
           onClick={onDasClick}
           style={{
             position: "absolute",
@@ -746,10 +749,9 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
             {displayScore}
           </div>
           <div style={{ fontFamily: "Arial", fontSize: 9, color: T.text2, letterSpacing: "0.08em", marginTop: 2 }}>
-            DAS
+            {das.ready ? "DAS" : "NO DAS"}
           </div>
         </div>
-      )}
     </div>
   );
 }
@@ -773,17 +775,18 @@ function DatePill({ label }) {
 
 // ── DasModal ──────────────────────────────────────────────────────────────────
 function DasModal({
-  politician_name, bioguide_id, donor_alignment_score, donation_amount,
-  donor_industry, donors, corruption_contribution,
+  politician_name, bioguide_id, donor_alignment_score, das_scored_votes, donation_amount,
+  donor_industry, donors,
   compareComing, onClose, onCompare,
 }) {
   const [imgError, setImgError] = useState(false);
   const photoUrl = bioguideUrl(bioguide_id);
+  const das = dasDisplay({ donor_alignment_score, das_scored_votes });
   const firstName = (politician_name || "").split(" ")[0];
   const ini = getInitials(politician_name);
-  const displayScore = donor_alignment_score ?? "—";
-  const scoreColor = dasColorLocal(donor_alignment_score);
-  const barPct = donor_alignment_score ?? 0;
+  const displayScore = das.ready ? das.score : "—";
+  const scoreColor = dasColorLocal(das.ready ? das.score : null);
+  const barPct = das.ready ? das.score : 0;
 
   // Top industries from donor records — pac_donors uses `dimension` column
   const topIndustries = donors.length > 0
@@ -874,31 +877,26 @@ function DasModal({
         <div style={{ height: 8, background: "rgba(255,255,255,0.06)", borderRadius: 4, marginBottom: 6 }}>
           <div style={{ height: 8, width: `${barPct}%`, background: scoreColor, borderRadius: 4, transition: "width 0.5s ease" }} />
         </div>
-        <div style={{ fontFamily: "Arial", fontSize: 11, color: T.text2 }}>
-          They voted with donor interests {donor_alignment_score ?? "—"}% of the time
+        <div style={{ fontFamily: "Arial", fontSize: 11, color: T.text2, lineHeight: 1.45 }}>
+          {das.text}. {DAS_NOTE}
         </div>
       </div>
 
       {/* Story text */}
       <div style={{ fontFamily: "Arial", fontSize: 14, color: T.text2, lineHeight: 1.65, marginBottom: 16 }}>
-        We matched every donation {firstName} received against every vote they cast. Their biggest donors are{" "}
-        {topIndustries.length > 0
-          ? topIndustries.map((ind, i) => (
+        {topIndustries.length > 0 ? (
+          <>
+            Classified donors for {firstName} include{" "}
+            {topIndustries.map((ind, i) => (
               <span key={i}>
                 {i > 0 ? (i === topIndustries.length - 1 ? " and " : ", ") : ""}
                 <strong style={{ color: T.gold }}>{ind}</strong>
               </span>
-            ))
-          : <strong style={{ color: T.gold }}>finance</strong>
-        }.{" "}
-        Each time they voted the way those donors wanted, their score went up.
-      </div>
-
-      {/* Stats row */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
-        <StatBox value={corruption_contribution || "—"} label="votes matched donors" color={T.red} />
-        <StatBox value="—" label="votes against donors" color={T.green} />
-        <StatBox value={formatAmountFull(donation_amount)} label="total PAC money" color={T.gold} />
+            ))}.
+          </>
+        ) : (
+          <>This card does not have a classified donor industry.</>
+        )}
       </div>
 
       {/* Donor logos grid */}
@@ -966,11 +964,13 @@ function DonorCard({ donor, bioguide_id }) {
   const domain = pacToDomain(name);
   const ini = getInitials(name);
   const bgColor = hashColor(name);
+  const fecUrl = fecCommitteeUrl(donor.pac_id);
   const osUrl = `https://www.opensecrets.org/members-of-congress/summary?cid=${bioguide_id}`;
+  const link = fecUrl || osUrl;
 
   return (
     <div
-      onClick={() => window.open(osUrl, "_blank")}
+      onClick={() => window.open(link, "_blank")}
       style={{
         background: T.surface2,
         borderRadius: 8,

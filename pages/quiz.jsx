@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
 import ZipPrompt from "../components/ZipPrompt";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -704,10 +705,15 @@ export default function QuizPage(){
     const entries=Object.entries(written).filter(([,v])=>v&&v.trim());
     if(entries.length===0)return scores;
     try{
+      const { data: { session } } = await supabase.auth.getSession();
       const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("AI timeout")),2500));
       const res=await Promise.race([
         fetch("/api/ai-refine",{
-          method:"POST",headers:{"Content-Type":"application/json"},
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json",
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          },
           body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:400,messages:[{role:"user",content:`Adjust political scores (0=most conservative, 100=most progressive) based on written quiz responses.\nCurrent scores: ${Object.entries(scores).map(([k,v])=>`${k}:${v}`).join(", ")}\nWritten responses: ${entries.map(([k,v])=>`${k}: "${v}"`).join(" | ")}\nReturn ONLY a JSON object adjusting scores for the written dimensions. Example: {"economic":65}\nNo markdown. No explanation. Just JSON.`}]})
         }),
         timeout
@@ -752,40 +758,39 @@ export default function QuizPage(){
           score_tech: full.tech, score_voting: full.voting,
           profile_summary: ps
         };
-        const { data: saved, error: se } = await supabase
-          .from("quiz_results")
-          .upsert(row, { onConflict: "user_id,quiz_level" })
-          .select()
-          .single();
-        console.log("quiz_results save:", saved, se);
-        if (!se && saved) {
-          if (user?.id) {
+        if (!user?.id) {
+          setShowSave(true);
+        } else {
+          const { data: saved, error: se } = await supabase
+            .from("quiz_results")
+            .upsert(row, { onConflict: "user_id,quiz_level" })
+            .select()
+            .single();
+          console.log("quiz_results save:", saved, se);
+          if (!se && saved) {
             const { error: pe } = await supabase
               .from("profiles")
               .update({
                 quiz_result_id: saved.id,
                 quiz_level: 1,
                 quiz_completed: true,
-                score_economic: full.economic,
-                score_healthcare: full.healthcare,
-                score_climate: full.climate,
-                score_criminal: full.criminal,
-                score_immigration: full.immigration,
-                score_foreign: full.foreign,
-                score_education: full.education,
-                score_freedom: full.freedom,
-                score_guns: full.guns,
-                score_housing: full.housing,
-                score_tech: full.tech,
-                score_voting: full.voting,
               })
               .eq("id", user.id);
             console.log("profiles update:", pe);
-          } else {
-            setShowSave(true);
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.access_token) {
+              await fetch("/api/belief-question", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+                body: JSON.stringify({ recompute: true }),
+              });
+            }
           }
+          try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
         }
-        try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
       } catch (e) {
         console.log("Save error:", e.message);
       } finally {
@@ -794,7 +799,7 @@ export default function QuizPage(){
 
       const ids = ["voter"];
       if ((profile?.followed_politicians?.length || 0) >= 5) ids.push("activist");
-      if ((profile?.followed_issues?.length || 0) >= 3) ids.push("engaged");
+      if (topicsFromProfile(profile).length >= 3) ids.push("engaged");
       try {
         if (user?.id) {
           const { count } = await supabase
@@ -860,25 +865,30 @@ export default function QuizPage(){
           score_tech: refined.tech ?? 50, score_voting: refined.voting ?? 50,
           profile_summary: ps
         };
-        const { data: saved } = await supabase.from("quiz_results").upsert(row, { onConflict: "user_id,quiz_level" }).select().single();
-        if (saved && user?.id) await supabase.from("profiles").update({
-          quiz_result_id: saved.id,
-          quiz_level: 2,
-          quiz_completed: true,
-          score_economic: refined.economic ?? 50,
-          score_healthcare: refined.healthcare ?? 50,
-          score_climate: refined.climate ?? 50,
-          score_criminal: refined.criminal ?? 50,
-          score_immigration: refined.immigration ?? 50,
-          score_foreign: refined.foreign ?? 50,
-          score_education: refined.education ?? 50,
-          score_freedom: refined.freedom ?? 50,
-          score_guns: refined.guns ?? 50,
-          score_housing: refined.housing ?? 50,
-          score_tech: refined.tech ?? 50,
-          score_voting: refined.voting ?? 50,
-        }).eq("id", user.id);
-        try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
+        if (!user?.id) {
+          setShowSave(true);
+        } else {
+          const { data: saved } = await supabase.from("quiz_results").upsert(row, { onConflict: "user_id,quiz_level" }).select().single();
+          if (saved) {
+            await supabase.from("profiles").update({
+              quiz_result_id: saved.id,
+              quiz_level: 2,
+              quiz_completed: true,
+            }).eq("id", user.id);
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.access_token) {
+              await fetch("/api/belief-question", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+                body: JSON.stringify({ recompute: true }),
+              });
+            }
+          }
+          try { await supabase.from("quiz_history").insert({ ...row }); } catch (e) {}
+        }
       } catch (e) {
         console.log("L2 save error:", e.message);
       } finally {

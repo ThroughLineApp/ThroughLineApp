@@ -3,6 +3,12 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { topicsFromProfile } from "../lib/feedUtils";
+import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
+
+const { userDimensionScores } = beliefScoring;
+const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
@@ -84,7 +90,7 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
     return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
   };
   const pts = DIMS.map((dim, i) => {
-    const rr = ((scores[dim] ?? 50) / 100) * r;
+    const rr = ((scores?.[dim] == null ? 0 : scores[dim]) / 100) * r;
     return pt(i, rr);
   });
   return (
@@ -124,8 +130,9 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
 
 /* ─── deriveProfile — gives an archetype label from top scores ─ */
 function deriveProfile(scores) {
-  if (!scores) return { name: "Your Political Thumbprint", tagline: "Take the quiz to see your political profile." };
-  const sorted = DIMS.slice().sort((a, b) => (scores[b] ?? 50) - (scores[a] ?? 50));
+  if (!scores) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
+  const sorted = DIMS.filter((dim) => scores[dim] != null).sort((a, b) => scores[b] - scores[a]);
+  if (!sorted.length) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
   const top = sorted[0];
   const map = {
     economic:   { name: "Economic Thinker",     tagline: "You prioritize fiscal and economic policy above all else." },
@@ -189,7 +196,7 @@ export default function ProfilePage() {
     setLoadingPols(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
       .in("id", profile.followed_politicians)
       .then(({ data }) => { setFollowedPols(data || []); setLoadingPols(false); });
   }, [JSON.stringify(profile?.followed_politicians)]);
@@ -200,7 +207,7 @@ export default function ProfilePage() {
     setLoadingReps(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
       .in("bioguide_id", profile.my_reps)
       .then(({ data }) => { setMyReps(data || []); setLoadingReps(false); });
   }, [JSON.stringify(profile?.my_reps)]);
@@ -231,13 +238,14 @@ export default function ProfilePage() {
       });
   }, [user?.id, friendsVersion]);
 
-  /* Scores from profile columns */
-  const hasQuiz = DIMS.some(d => profile?.[`score_${d}`] != null);
-  const scores = hasQuiz ? Object.fromEntries(DIMS.map(d => [d, profile[`score_${d}`] ?? 50])) : null;
+  const scores = userDimensionScores(profile);
+  const hasQuiz = scores != null;
   const profileType = deriveProfile(scores);
 
   const partyColor = p => p === "D" ? C.blue : p === "R" ? C.red : C.purple;
-  const dasColor   = s => s == null ? C.parchmentDim : s <= 33 ? C.green : s <= 66 ? C.gold : C.red;
+  const dasColor   = s => s == null ? C.parchmentDim : C.gold;
+
+  const followedTopics = topicsFromProfile(profile);
 
   const handleUnfollowPol   = async (slug)  => { await unfollowPolitician(slug); };
   const handleUnfollowIssue = async (issue) => { await unfollowIssue(issue); };
@@ -364,7 +372,8 @@ export default function ProfilePage() {
       ? `https://bioguide.congress.gov/bioguide/photo/${pol.bioguide_id[0].toUpperCase()}/${pol.bioguide_id}.jpg`
       : null;
     const initials = pol.name.split(" ").map(w => w[0]).slice(0, 2).join("");
-    const das = pol.donor_alignment_score;
+    const dasView = dasDisplay(pol);
+    const das = dasView.ready ? dasView.score : null;
     const chamberLabel = pol.chamber === "Senate" ? "Sen." : "Rep.";
     return (
       <div
@@ -387,12 +396,10 @@ export default function ProfilePage() {
               {" · "}{pol.state}{" · "}{chamberLabel}
             </div>
           </div>
-          {das != null && (
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
-              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: 20, color: dasColor(das) }}>{das}</div>
-            </div>
-          )}
+          <div style={{ textAlign: "center", flexShrink: 0, maxWidth: 120 }}>
+            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
+            <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 11, color: dasView.ready ? C.gold : C.parchmentDim, lineHeight: 1.3 }}>{dasView.text}</div>
+          </div>
         </div>
         {showUnfollow && (
           <button
@@ -454,16 +461,16 @@ export default function ProfilePage() {
                 <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>DIMENSION SCORES</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {DIMS.map(dim => {
-                    const score = scores[dim] ?? 50;
+                    const score = scores[dim];
                     const color = DIMENSION_COLORS[dim];
                     return (
                       <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <span style={{ fontSize: 11, color, flexShrink: 0, width: 14, textAlign: "center" }}>{DIMENSION_ICONS[dim]}</span>
                         <span style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 500, fontSize: 11, color: C.parchmentDim, width: 116, flexShrink: 0 }}>{DIMENSION_LABELS[dim]}</span>
                         <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
-                          <div style={{ "--bar-w": `${score}%`, height: "100%", width: `${score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
+                          <div style={{ "--bar-w": `${score == null ? 0 : score}%`, height: "100%", width: `${score == null ? 0 : score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
                         </div>
-                        <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{Math.round(score)}</span>
+                        <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{score == null ? "—" : Math.round(score)}</span>
                       </div>
                     );
                   })}
@@ -484,15 +491,21 @@ export default function ProfilePage() {
             ) : (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "32px 24px", textAlign: "center" }}>
                 <div style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: 20, color: C.parchment, marginBottom: 10, lineHeight: 1.4 }}>
-                  You haven't taken the quiz yet.
+                  Your profile starts in the feed.
                 </div>
                 <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 22, maxWidth: 380, margin: "0 auto 22px" }}>
-                  Answer 12 questions to map your beliefs across every major policy dimension and find the politicians who actually represent you.
+                  Answer the daily questions and your issue scores show up here. The 12-question quiz is an optional faster start.
                 </div>
-                <button
-                  onClick={() => router.push("/quiz")}
-                  style={{ ...PRIMARY, fontSize: 15, padding: "13px 36px" }}
-                >TAKE THE QUIZ →</button>
+                <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+                  <button
+                    onClick={() => router.push("/feed")}
+                    style={{ ...PRIMARY, fontSize: 15, padding: "13px 28px" }}
+                  >GO TO THE FEED</button>
+                  <button
+                    onClick={() => router.push("/quiz")}
+                    style={{ ...SECONDARY, fontSize: 15, padding: "13px 28px" }}
+                  >OPTIONAL QUIZ</button>
+                </div>
               </div>
             )}
           </div>
@@ -539,8 +552,8 @@ export default function ProfilePage() {
 
           {/* ── SECTION 6: Issues You Follow ── */}
           <div style={{ marginBottom: 44, animation: "fadeSlideIn 0.5s ease forwards 0.25s", opacity: 0 }}>
-            <SectionLabel text={`Following · ${profile?.followed_issues?.length || 0} Issues`} />
-            {!profile?.followed_issues?.length ? (
+            <SectionLabel text={`Following · ${followedTopics.length} Issues`} />
+            {!followedTopics.length ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
                 <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
                   You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
@@ -552,7 +565,7 @@ export default function ProfilePage() {
               </div>
             ) : (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {profile.followed_issues.map(issue => {
+                {followedTopics.map(issue => {
                   const s = ISSUE_COLORS[issue] || { color: C.gold, border: C.goldBorder, bg: "rgba(201,168,76,0.08)" };
                   return (
                     <div key={issue} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 12px 8px 16px", borderRadius: 4, border: `1.5px solid ${s.border}`, background: s.bg }}>

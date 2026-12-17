@@ -12,8 +12,29 @@ import http.client
 import ssl
 from collections import defaultdict
 
-SUPABASE_URL = "https://busiguukyesnvgriktbu.supabase.co"
-SUPABASE_SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1c2lndXVreWVzbnZncmlrdGJ1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MzIwNTQ1MiwiZXhwIjoyMDg4NzgxNDUyfQ.vl-t12YAo8Lzx8aI2y1F3Ppie1nfxhFXJHl_uSeawpU"
+import os
+
+def _load_env(path=".env.local"):
+    env = {}
+    try:
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, val = line.partition("=")
+                env[k.strip()] = val.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    for k, val in os.environ.items():
+        env.setdefault(k, val)
+    return env
+
+_env = _load_env()
+SUPABASE_URL = _env.get("NEXT_PUBLIC_SUPABASE_URL", "")
+SUPABASE_SERVICE_KEY = _env.get("SUPABASE_SERVICE_ROLE_KEY", "")
+if not SUPABASE_URL or not SUPABASE_SERVICE_KEY:
+    raise SystemExit("Missing " + ", ".join(k for k, v in {"SUPABASE_URL": SUPABASE_URL, "SUPABASE_SERVICE_KEY": SUPABASE_SERVICE_KEY}.items() if not v) + " in .env.local")
 
 # Ordered keyword map — first match wins
 # Specific company/org names first, then generic keywords

@@ -3,6 +3,11 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import beliefScoring from "../lib/beliefScoring";
+import dasLib from "../lib/das";
+
+const { userDimensionScores } = beliefScoring;
+const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
@@ -78,9 +83,7 @@ function partyBg(party) {
 
 function dasColor(score) {
   if (score == null) return C.parchmentDim;
-  if (score <= 33) return C.green;
-  if (score <= 66) return C.gold;
-  return C.red;
+  return C.gold;
 }
 
 function bioguidePhotoUrl(bioguide_id) {
@@ -160,7 +163,8 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
   const [imgError, setImgError] = useState(false);
   const photoUrl = bioguidePhotoUrl(politician.bioguide_id);
   const pColor   = partyColor(politician.party);
-  const das      = politician.donor_alignment_score;
+  const dasView  = dasDisplay(politician);
+  const das      = dasView.ready ? dasView.score : null;
 
   // Match %
   const matchPct = calcMatch(quizScores, politician);
@@ -266,9 +270,9 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
               {das}
             </div>
           ) : (
-            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif", paddingTop:4 }}>No data</div>
+            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif", paddingTop:4 }}>Not enough data yet</div>
           )}
-          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>DAS</div>
+          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>{dasView.ready ? dasView.text : "DAS"}</div>
         </div>
 
         {/* Donation source */}
@@ -407,22 +411,8 @@ export default function ExplorePage() {
   const [stateFilter,   setStateFilter]   = useState("All States");
   const [sortBy,        setSortBy]        = useState("prominence");
 
-  // Build quiz scores from profile columns — check score_ columns directly
-  const hasQuiz = DIMS.some(d => profile?.[`score_${d}`] != null);
-  const quizScores = hasQuiz ? {
-    economic:    profile.score_economic,
-    healthcare:  profile.score_healthcare,
-    climate:     profile.score_climate,
-    criminal:    profile.score_criminal,
-    immigration: profile.score_immigration,
-    foreign:     profile.score_foreign,
-    education:   profile.score_education,
-    freedom:     profile.score_freedom,
-    guns:        profile.score_guns,
-    housing:     profile.score_housing,
-    tech:        profile.score_tech,
-    voting:      profile.score_voting,
-  } : null;
+  const quizScores = userDimensionScores(profile);
+  const hasQuiz = quizScores != null;
 
   // Mobile detection
   useEffect(() => {
@@ -447,7 +437,7 @@ export default function ExplorePage() {
     try {
       let query = supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
         .order("prominence_score", { ascending: false })
         .limit(100);
 
