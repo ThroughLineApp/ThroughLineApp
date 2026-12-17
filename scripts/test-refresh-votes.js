@@ -135,6 +135,11 @@ function pairingChecks() {
   assert.strictEqual(named.dimension, "education");
   assert.strictEqual(named.bill_id, "HR 7567");
   assert.strictEqual(named.bill_link, "https://www.congress.gov/bill/119th-congress/house-bill/7567");
+  assert.deepStrictEqual(named.issue_tags, []);
+  const tagged = pairVotesWithDonors([
+    vote({ issue_tags: ["healthcare", "climate"] }),
+  ], indexed);
+  assert.deepStrictEqual(tagged[0].issue_tags, ["healthcare", "climate"]);
   assert.ok(named.days_between > 0);
 
   const raw = yea.find((row) => row.donor_name === "C00000002");

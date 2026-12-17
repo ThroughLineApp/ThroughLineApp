@@ -7,6 +7,69 @@ const POOL = 800;
 const TOPIC_POOL = 1600;
 const BATCH = 400;
 
+const EVENT_COLUMNS = [
+  "id", "politician_id", "donor_name", "donor_industry", "donor_pac_name",
+  "donation_amount", "donation_date", "bill_name", "bill_name_enriched",
+  "bill_link", "vote_date", "how_voted", "days_between", "vote_impact",
+  "dimension", "corruption_contribution",
+];
+const POLITICIAN_COLUMNS = "politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)";
+
+function feedSelect(includeTags) {
+  const columns = includeTags ? [...EVENT_COLUMNS, "issue_tags"] : EVENT_COLUMNS;
+  return [...columns, POLITICIAN_COLUMNS].join(", ");
+}
+
+function missingIssueTags(error) {
+  const message = `${error?.message || ""} ${error?.code || ""}`;
+  return /issue_tags/i.test(message) && /column|schema cache|does not exist|could not find/i.test(message);
+}
+
+function applyTopicQuery(query, topics, includeTags) {
+  const list = topics.map((topic) => String(topic).trim()).filter(Boolean);
+  if (!list.length) return query;
+  const safe = list.every((topic) => /^[A-Za-z0-9_-]+$/.test(topic));
+  if (!safe) return query;
+  if (!includeTags) return query.in("dimension", list);
+  // Overlap is the tag match. Dimension stays in the query so legacy rows
+  // with an empty issue_tags array are still fetched. selectFeedByFollows
+  // drops a row whose tags are non-empty and do not overlap.
+  const joined = list.join(",");
+  return query.or(`issue_tags.ov.{${joined}},dimension.in.(${joined})`);
+}
+
+async function fetchSource(source, includeTags) {
+  const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
+  let rows = [];
+  let offset = 0;
+  while (offset < pool) {
+    let query = supabase
+      .from("feed_events_deduped")
+      .select(feedSelect(includeTags))
+      .not("donation_date", "is", null)
+      .not("vote_date", "is", null);
+
+    if (source.topics.length > 0) {
+      // Topic matches from any politician. Do not also filter politician_id.
+      query = applyTopicQuery(query, source.topics, includeTags);
+    } else if (source.politicians.length > 0) {
+      query = query.in("politician_id", source.politicians);
+    }
+
+    const end = Math.min(offset + BATCH, pool) - 1;
+    const { data, error } = await query
+      .order("vote_date", { ascending: false })
+      .range(offset, end);
+    if (error) throw error;
+
+    const chunk = data || [];
+    rows = rows.concat(chunk);
+    if (chunk.length < (end - offset + 1)) break;
+    offset += BATCH;
+  }
+  return rows;
+}
+
 function isRawPacId(str) {
   return /^C\d{8}$/.test(str ?? "");
 }
@@ -107,6 +170,7 @@ function shapeRow(row) {
     days_between:            row.days_between,
     vote_impact:             row.vote_impact || buildFallbackImpact(row),
     dimension:               row.dimension,
+    issue_tags:              Array.isArray(row.issue_tags) ? row.issue_tags : [],
     corruption_contribution: row.corruption_contribution,
   };
 }
@@ -133,54 +197,22 @@ export default async function handler(req, res) {
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
 
-    // Each follow source is its own recent pool, then unioned and ranked by
-    // vote date. A topic query must not also filter politician_id: that
-    // intersection dropped every topic match from someone the user does not follow.
+    // Each follow source is its own recent pool, ordered by vote_date, then
+    // unioned. A topic query must not also filter politician_id. issue_tags
+    // qualify a card; dimension is only the fallback for an empty tag list.
     const sources = feedFollowQueries({
       politicians: followsArray,
       topics,
       mode: topicMode,
     });
 
-    async function fetchSource(source) {
-      const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
-      let rows = [];
-      let offset = 0;
-      while (offset < pool) {
-        let query = supabase
-          .from("feed_events_deduped")
-          .select(`
-            id, politician_id, donor_name, donor_industry, donor_pac_name,
-            donation_amount, donation_date, bill_name, bill_name_enriched,
-            bill_link, vote_date, how_voted, days_between, vote_impact,
-            dimension, corruption_contribution,
-            politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)
-          `)
-          .not("donation_date", "is", null)
-          .not("vote_date", "is", null);
-
-        if (source.topics.length > 0) {
-          // Topic matches from any politician. Do not also filter politician_id.
-          query = query.in("dimension", source.topics);
-        } else if (source.politicians.length > 0) {
-          query = query.in("politician_id", source.politicians);
-        }
-
-        const end = Math.min(offset + BATCH, pool) - 1;
-        const { data, error } = await query
-          .order("vote_date", { ascending: false })
-          .range(offset, end);
-        if (error) throw error;
-
-        const chunk = data || [];
-        rows = rows.concat(chunk);
-        if (chunk.length < (end - offset + 1)) break;
-        offset += BATCH;
-      }
-      return rows;
+    let fetched;
+    try {
+      fetched = await Promise.all(sources.map((source) => fetchSource(source, true)));
+    } catch (err) {
+      if (!missingIssueTags(err)) throw err;
+      fetched = await Promise.all(sources.map((source) => fetchSource(source, false)));
     }
-
-    const fetched = await Promise.all(sources.map((source) => fetchSource(source)));
     const rows = dedupeById(fetched.flat());
     const filtered = selectFeedByFollows(rows, {
       politicians: followsArray,

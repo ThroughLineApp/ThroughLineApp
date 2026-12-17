@@ -47,6 +47,7 @@ export default async function handler(req, res) {
       maxDonorsPerPolitician: 5,
       budgetMs: 30000,
       allowSkip: true,
+      anthropicApiKey: process.env.ANTHROPIC_API_KEY,
       log: (line) => console.log(`[refresh-votes] ${line}`),
     });
     const errorCount = summary.errors.length + summary.house.errors.length + summary.senate.errors.length;
