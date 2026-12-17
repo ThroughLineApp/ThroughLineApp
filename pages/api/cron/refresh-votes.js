@@ -42,20 +42,24 @@ export default async function handler(req, res) {
       supabase,
       congressApiKey: process.env.CONGRESS_API_KEY,
       legiscanApiKey: process.env.LEGISCAN_API_KEY,
-      backfillDays: 21,
       maxHouse: 8,
       maxSenate: 4,
+      maxDonorsPerPolitician: 5,
+      budgetMs: 30000,
+      allowSkip: true,
       log: (line) => console.log(`[refresh-votes] ${line}`),
     });
     const errorCount = summary.errors.length + summary.house.errors.length + summary.senate.errors.length;
     console.log("[refresh-votes] summary", JSON.stringify({
+      since: summary.since,
+      eventsUpserted: summary.eventsUpserted,
       upserted: summary.upserted,
       house: summary.house.rollCalls,
       senate: summary.senate.rollCalls,
       source: { house: summary.house.source, senate: summary.senate.source },
       errors: errorCount,
     }));
-    const failed = summary.upserted === 0 && errorCount > 0;
+    const failed = (summary.eventsUpserted + summary.upserted) === 0 && errorCount > 0;
     return res.status(failed ? 500 : 200).json(summary);
   } catch (err) {
     console.error("[refresh-votes]", err.message);
