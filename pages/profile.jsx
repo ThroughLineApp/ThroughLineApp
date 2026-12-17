@@ -10,6 +10,7 @@ import dasLib from "../lib/das";
 const { userDimensionScores } = beliefScoring;
 const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
+import CivicInsightsSettings from "../components/CivicInsightsSettings";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 
 /* ─── Design tokens ─────────────────────────────────────────── */
@@ -163,7 +164,7 @@ function SectionLabel({ text }) {
 /* ─── Main page ─────────────────────────────────────────────── */
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, profile, loading, openAuthModal, unfollowPolitician, unfollowIssue } = useAuth();
+  const { user, profile, loading, openAuthModal, unfollowPolitician, unfollowIssue, refreshProfile } = useAuth();
 
   const [followedPols,   setFollowedPols]   = useState([]);
   const [myReps,         setMyReps]         = useState([]);
@@ -728,6 +729,14 @@ export default function ProfilePage() {
                   >{profile?.zip_code ? "Edit" : "Add ZIP"}</button>
                 )}
               </div>
+
+              <div style={{ height: 1, background: "rgba(201,168,76,0.07)" }}/>
+
+              <CivicInsightsSettings
+                user={user}
+                profile={profile}
+                refreshProfile={refreshProfile}
+              />
 
               <div style={{ height: 1, background: "rgba(201,168,76,0.07)" }}/>
 
