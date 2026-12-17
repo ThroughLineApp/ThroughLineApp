@@ -13,7 +13,12 @@ const EVENT_COLUMNS = [
   "bill_link", "vote_date", "how_voted", "days_between", "vote_impact",
   "dimension", "corruption_contribution",
 ];
-const POLITICIAN_COLUMNS = "politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score)";
+const POLITICIAN_SCORE_COLUMNS = [
+  "score_economic", "score_healthcare", "score_climate", "score_criminal",
+  "score_immigration", "score_foreign", "score_education", "score_freedom",
+  "score_guns", "score_housing", "score_tech", "score_voting",
+];
+const POLITICIAN_COLUMNS = `politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score, ${POLITICIAN_SCORE_COLUMNS.join(", ")})`;
 
 function feedSelect(includeTags) {
   const columns = includeTags ? [...EVENT_COLUMNS, "issue_tags"] : EVENT_COLUMNS;
@@ -138,6 +143,17 @@ function dedupeById(rows) {
   return out;
 }
 
+function politicianScores(pol) {
+  const scores = {};
+  if (!pol) return scores;
+  for (const column of POLITICIAN_SCORE_COLUMNS) {
+    const value = pol[column];
+    if (value == null || value === "") continue;
+    scores[column.slice("score_".length)] = value;
+  }
+  return scores;
+}
+
 function shapeRow(row) {
   return {
     id:                      row.id,
@@ -151,6 +167,7 @@ function shapeRow(row) {
     prominence_score:        row.politicians.prominence_score ?? null,
     donor_alignment_score:   row.politicians.donor_alignment_score,
     das_scored_votes:        row.politicians.das_scored_votes,
+    politician_scores:       politicianScores(row.politicians),
     donor_name: (() => {
       const name = row.donor_pac_name || row.donor_name;
       if (isRawPacId(name)) {
