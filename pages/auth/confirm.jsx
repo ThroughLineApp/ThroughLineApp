@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import supabase from "../../lib/supabase";
+import { loadOrCreateProfile } from "../../lib/authFlow";
 
 const C = {
   bg: "#0A0B0D",
@@ -53,19 +54,15 @@ export default function AuthConfirm() {
         return;
       }
 
-      // Get the now-authenticated user and upsert their profile
+      // Create a profile only when this person does not have one yet.
+      // An existing quiz_level and any saved scores stay as they are.
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        // Read username from auth metadata (set during signUp)
-        const username = user.user_metadata?.username || null;
-
-        await supabase.from("profiles").upsert({
-          id: user.id,
-          email: user.email,
-          username: username,
-          quiz_level: 0,
-          created_at: new Date().toISOString(),
-        }, { onConflict: "id", ignoreDuplicates: false });
+        try {
+          await loadOrCreateProfile(supabase, user);
+        } catch (err) {
+          console.error("Profile save failed:", err);
+        }
       }
 
       setUiState("confirmed");

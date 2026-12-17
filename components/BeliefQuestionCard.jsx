@@ -27,7 +27,7 @@ const T = {
 let sessionAnswerCount = 0;
 
 export default function BeliefQuestionCard({ user, profile }) {
-  const { setShowAuthModal } = useAuth();
+  const { openAuthModal } = useAuth();
   const router = useRouter();
 
   const [question,         setQuestion]         = useState(null);
@@ -196,10 +196,10 @@ export default function BeliefQuestionCard({ user, profile }) {
             Sign in to save your answers and track your political profile.
           </div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button onClick={() => setShowAuthModal(true)} style={{ background: T.gold, border: "none", color: T.dark, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
+            <button onClick={() => openAuthModal("signin", "Sign in to save your answers and track your political profile.")} style={{ background: T.gold, border: "none", color: T.dark, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
               SIGN IN
             </button>
-            <button onClick={() => setShowAuthModal(true)} style={{ background: "transparent", border: `1px solid ${T.borderHover}`, color: T.text2, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
+            <button onClick={() => openAuthModal("signup", "Create an account to save your answers and track your political profile.")} style={{ background: "transparent", border: `1px solid ${T.borderHover}`, color: T.text2, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
               CREATE ACCOUNT
             </button>
           </div>

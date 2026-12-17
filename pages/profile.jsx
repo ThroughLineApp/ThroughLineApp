@@ -164,7 +164,7 @@ function SectionLabel({ text }) {
 /* ─── Main page ─────────────────────────────────────────────── */
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, profile, loading, setShowAuthModal, unfollowPolitician, unfollowIssue } = useAuth();
+  const { user, profile, loading, openAuthModal, unfollowPolitician, unfollowIssue } = useAuth();
 
   const [followedPols,   setFollowedPols]   = useState([]);
   const [myReps,         setMyReps]         = useState([]);
@@ -353,7 +353,7 @@ export default function ProfilePage() {
             style={{ ...PRIMARY, fontSize: 14, padding: "14px 24px" }}
           >FIND YOUR SHAPE →</button>
           <button
-            onClick={() => setShowAuthModal(true)}
+            onClick={() => openAuthModal("signin")}
             style={{ ...SECONDARY, fontSize: 14, padding: "14px 24px" }}
           >SIGN IN</button>
         </div>

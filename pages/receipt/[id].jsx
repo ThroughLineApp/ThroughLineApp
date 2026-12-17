@@ -4,7 +4,6 @@ import Head from "next/head";
 import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { topicsFromProfile } from "../../lib/feedUtils";
-import AuthModal from "../../components/AuthModal";
 import Nav from "../../components/Nav";
 import { billHref } from "../../lib/billLinks";
 
@@ -72,7 +71,7 @@ function formatDate(s) {
 
 export default function ReceiptPage({ event, politician }) {
   const router = useRouter();
-  const { user, profile, requireAuth, followIssue, unfollowIssue, showAuthModal, authMessage, setShowAuthModal } = useAuth();
+  const { user, profile, requireAuth, followIssue, unfollowIssue } = useAuth();
   const [quizResult, setQuizResult]   = useState(null);
   const [followedDim, setFollowedDim] = useState(false);
   const [copyDone, setCopyDone]       = useState(false);
@@ -461,7 +460,6 @@ export default function ReceiptPage({ event, politician }) {
         </div>
       </div>
 
-      {showAuthModal && <AuthModal message={authMessage} onDismiss={() => setShowAuthModal(false)} />}
     </>
   );
 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import supabase from "../lib/supabase";
 import SeoHead from "../components/SeoHead";
+import { recoveryLinkFromLocation, shouldShowPasswordReset } from "../lib/authFlow";
 
 const C = {
   bg: "#0a0b0d", bgCard: "#11131a", bgDeep: "#0d0f14",
@@ -15,6 +16,29 @@ const GLOBAL_STYLES = `
   body { background: #0a0b0d; }
 `;
 
+// Captured at module load, before the Supabase client finishes reading the URL.
+// A normal signed-in session is not enough to show the reset form.
+let capturedRecovery = null;
+let recoveryFromEvent = false;
+const recoveryWaiters = new Set();
+
+if (typeof window !== "undefined") {
+  capturedRecovery = recoveryLinkFromLocation({
+    hash: window.location.hash,
+    search: window.location.search,
+  });
+  supabase.auth.onAuthStateChange((event) => {
+    if (event !== "PASSWORD_RECOVERY") return;
+    recoveryFromEvent = true;
+    recoveryWaiters.forEach((notify) => notify());
+  });
+}
+
+function clearRecoveryArrival() {
+  capturedRecovery = null;
+  recoveryFromEvent = false;
+}
+
 export default function ResetPassword() {
   const router = useRouter();
   const [password, setPassword]   = useState("");
@@ -22,29 +46,83 @@ export default function ResetPassword() {
   const [error, setError]         = useState(null);
   const [success, setSuccess]     = useState(false);
   const [loading, setLoading]     = useState(false);
-  const [validSession, setValidSession] = useState(false);
+  const [phase, setPhase]         = useState("checking");
 
   useEffect(() => {
-    // Supabase puts the recovery token in the URL hash
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) setValidSession(true);
+    if (!router.isReady) return;
+    let active = true;
+
+    const showForm = () => {
+      if (active) setPhase("form");
+    };
+    recoveryWaiters.add(showForm);
+
+    const link = recoveryLinkFromLocation({
+      hash: window.location.hash,
+      search: window.location.search,
+      query: router.query,
     });
-  }, []);
+    const hinted = Boolean(capturedRecovery?.isRecovery || recoveryFromEvent);
+    const code = typeof router.query.code === "string" ? router.query.code : "";
+
+    if (recoveryFromEvent || shouldShowPasswordReset({ link, hinted })) {
+      showForm();
+    }
+
+    (async () => {
+      if (link.tokenHash && link.type === "recovery" && !link.accessToken) {
+        const { error: verifyError } = await supabase.auth.verifyOtp({
+          token_hash: link.tokenHash,
+          type: "recovery",
+        });
+        if (!active) return;
+        setPhase(verifyError ? "invalid" : "form");
+        return;
+      }
+
+      if (shouldShowPasswordReset({ link, hinted: hinted || recoveryFromEvent })) {
+        showForm();
+        return;
+      }
+
+      // PKCE links arrive as ?code= and then emit PASSWORD_RECOVERY.
+      // An existing session without that event is not a reset link.
+      if (code) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        if (!active || recoveryFromEvent) return;
+        setPhase("invalid");
+        return;
+      }
+
+      if (active) setPhase("invalid");
+    })();
+
+    return () => {
+      active = false;
+      recoveryWaiters.delete(showForm);
+      setTimeout(() => {
+        if (recoveryWaiters.size === 0) recoveryFromEvent = false;
+      }, 0);
+    };
+  }, [router.isReady, router.query]);
 
   const handleReset = async () => {
     setError(null);
     if (!password || password.length < 6) { setError("Password must be at least 6 characters."); return; }
     if (password !== confirm) { setError("Passwords don't match."); return; }
     setLoading(true);
-    const { error } = await supabase.auth.updateUser({ password });
+    const { error: updateError } = await supabase.auth.updateUser({ password });
     setLoading(false);
-    if (error) { setError(error.message); return; }
+    if (updateError) { setError(updateError.message); return; }
+    clearRecoveryArrival();
     setSuccess(true);
     setTimeout(() => router.push("/"), 3000);
   };
 
+  const showForm = success || phase === "form";
+
   return (
-    <div style={{ background: C.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+    <div data-reset-password style={{ background: C.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
       <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorder}`, borderRadius: 2, padding: "32px 28px", maxWidth: 340, width: "100%", textAlign: "center" }}>
@@ -63,7 +141,11 @@ export default function ResetPassword() {
               Your password has been updated. Redirecting you home…
             </div>
           </div>
-        ) : !validSession ? (
+        ) : phase === "checking" ? (
+          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
+            Checking your reset link…
+          </div>
+        ) : !showForm ? (
           <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
             This reset link is invalid or has expired.{" "}
             <button onClick={() => router.push("/")} style={{ color: C.gold, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Go home</button>
@@ -72,18 +154,20 @@ export default function ResetPassword() {
           <>
             <input
               type="password"
+              autoComplete="new-password"
               placeholder="New password (6+ characters)"
               value={password}
               onChange={e => { setPassword(e.target.value); setError(null); }}
-              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 14, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
+              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
             />
             <input
               type="password"
+              autoComplete="new-password"
               placeholder="Confirm new password"
               value={confirm}
               onChange={e => { setConfirm(e.target.value); setError(null); }}
               onKeyDown={e => e.key === "Enter" && handleReset()}
-              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${error ? C.red : C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 14, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
+              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${error ? C.red : C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
             />
             {error && <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
             <button onClick={handleReset} disabled={loading}
