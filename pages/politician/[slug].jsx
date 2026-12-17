@@ -4,6 +4,7 @@ import Head from "next/head";
 import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import Nav from "../../components/Nav";
+import { billHref } from "../../lib/billLinks";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
 import beliefScoring from "../../lib/beliefScoring";
 import dasLib from "../../lib/das";
@@ -322,6 +323,7 @@ function TabThroughline({ politicianId }) {
         bill_section,
         bill_id,
         bill_link,
+        source_url,
         vote_date,
         days_between,
         how_voted,
@@ -378,6 +380,7 @@ function TabThroughline({ politicianId }) {
   const howVoted   = tl.how_voted || "—";
   const voteColor  = ["yea","yes"].includes((howVoted).toLowerCase()) ? C.green : C.red;
   const days       = tl.days_between != null ? Math.abs(tl.days_between) : null;
+  const billUrl   = billHref(tl.bill_link, tl.source_url);
 
   return (
     <div style={{ paddingBottom: 40, animation: "fadeSlideIn 0.4s ease forwards" }}>
@@ -461,8 +464,8 @@ function TabThroughline({ politicianId }) {
         </div>
         <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim, marginBottom: 12 }}>
           {[tl.bill_section, tl.bill_id, formatDate(tl.vote_date)].filter(Boolean).join(" · ")}
-          {tl.bill_link && (
-            <> · <a href={tl.bill_link} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>View bill ↗</a></>
+          {billUrl && (
+            <> · <a href={billUrl} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>View bill ↗</a></>
           )}
         </div>
         <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 28, color: voteColor, marginBottom: 12 }}>
@@ -663,7 +666,7 @@ function TabVoting({ politicianId }) {
 
     supabase
       .from("throughline_events")
-      .select("bill_name, bill_id, bill_link, vote_date, how_voted, dimension, vote_impact")
+      .select("bill_name, bill_id, bill_link, source_url, vote_date, how_voted, dimension, vote_impact")
       .eq("politician_id", politicianId)
       .not("bill_name", "is", null)
       .not("how_voted", "is", null)
@@ -731,6 +734,7 @@ function TabVoting({ politicianId }) {
         const isYea = ["yea", "yes"].includes((v.how_voted || "").toLowerCase());
         const voteColor = isYea ? C.green : C.red;
         const dimColor = v.dimension ? DIMENSION_COLORS[v.dimension] : C.goldDim;
+        const voteUrl = billHref(v.bill_link, v.source_url);
 
         return (
           <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "12px 0", borderBottom: `1px solid ${C.goldBorderDim}` }}>
@@ -739,8 +743,8 @@ function TabVoting({ politicianId }) {
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 3 }}>
-                {v.bill_link
-                  ? <a href={v.bill_link} target="_blank" rel="noopener noreferrer" style={{ color: C.parchment, textDecoration: "none" }}>{v.bill_name}</a>
+                {voteUrl
+                  ? <a href={voteUrl} target="_blank" rel="noopener noreferrer" style={{ color: C.parchment, textDecoration: "none" }}>{v.bill_name}</a>
                   : v.bill_name
                 }
               </div>

@@ -5,6 +5,7 @@ import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { topicsFromProfile } from "../../lib/feedUtils";
 import Nav from "../../components/Nav";
+import { billHref } from "../../lib/billLinks";
 
 const C = {
   bg:            "#0a0b0d",
@@ -113,6 +114,7 @@ export default function ReceiptPage({ event, politician }) {
   const dimColor  = DIMENSION_COLORS[event.dimension] || C.gold;
   const dimLabel  = DIMENSION_LABELS[event.dimension] || event.dimension || "Policy";
   const quizLevel = profile?.quiz_level || 0;
+  const billUrl = billHref(event.bill_link, event.source_url);
 
   const bioguideId = politician?.bioguide_id;
   const photoUrl   = bioguideId
@@ -276,8 +278,8 @@ export default function ReceiptPage({ event, politician }) {
             </div>
             <div style={{ fontFamily: "Arial", fontSize: 11, color: C.text2, marginBottom: 14 }}>
               {[event.bill_id, formatDate(event.vote_date)].filter(Boolean).join(" · ")}
-              {event.bill_link && (
-                <> · <a href={event.bill_link} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>View bill ↗</a></>
+              {billUrl && (
+                <> · <a href={billUrl} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>View bill ↗</a></>
               )}
             </div>
             <div style={{ fontFamily: "Arial Black", fontSize: 36, color: voteColor, marginBottom: event.vote_impact ? 14 : 0 }}>

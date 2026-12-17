@@ -202,6 +202,19 @@ function calendarChecks() {
   });
   assert.strictEqual(dotted.bill_id, "HR 7567");
   assert.strictEqual(dotted.bill_link, "https://www.congress.gov/bill/119th-congress/house-bill/7567");
+  const spaced = billFields({
+    congress: 119,
+    legislation: "H R 7567",
+    sourceUrl: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00180.xml",
+  });
+  assert.strictEqual(spaced.bill_id, "HR 7567");
+  assert.strictEqual(spaced.bill_link, "https://www.congress.gov/bill/119th-congress/house-bill/7567");
+  const wrongChamber = billFields({
+    congress: 119,
+    legislation: "S 4465",
+    sourceUrl: "https://www.congress.gov/bill/119th-congress/house-bill/S 4465",
+  });
+  assert.strictEqual(wrongChamber.bill_link, "https://www.congress.gov/bill/119th-congress/senate-bill/4465");
 }
 
 floorChecks();

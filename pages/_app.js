@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { AuthProvider, useAuth } from "../lib/auth";
 import AuthModal from "../components/AuthModal";
+import SeoHead, { ROUTE_SEO } from "../components/SeoHead";
 import { shouldOpenAuthFromQuery, stripAuthQuery } from "../lib/authFlow";
 
 function GlobalModals() {
@@ -60,6 +61,17 @@ function GlobalModals() {
   );
 }
 
+function AppSeo() {
+  const router = useRouter();
+  const known = Boolean(ROUTE_SEO[router.pathname]);
+  return (
+    <SeoHead
+      titleTag={known}
+      descriptionTag={known}
+    />
+  );
+}
+
 export default function App({ Component, pageProps }) {
   return (
     <AuthProvider>
@@ -69,6 +81,7 @@ export default function App({ Component, pageProps }) {
         ::-webkit-scrollbar { display: none; }
         * { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
+      <AppSeo />
       <GlobalModals />
       <Component {...pageProps} />
     </AuthProvider>
