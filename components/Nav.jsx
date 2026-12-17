@@ -27,7 +27,7 @@ function isActivePath(pathname, href) {
 
 export default function Nav() {
   const router  = useRouter();
-  const { user, profile, setShowAuthModal } = useAuth();
+  const { user, profile, openAuthModal } = useAuth();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -63,7 +63,7 @@ export default function Nav() {
 
   const openAuth = () => {
     setDrawerOpen(false);
-    setShowAuthModal(true);
+    openAuthModal("signin");
   };
 
   const username = profile?.username || user?.user_metadata?.username || null;
@@ -162,7 +162,7 @@ export default function Nav() {
         style={{
           position: "fixed", inset: 0,
           background: "rgba(0,0,0,0.6)",
-          zIndex: 199,
+          zIndex: 450,
           opacity: drawerOpen ? 1 : 0,
           pointerEvents: drawerOpen ? "auto" : "none",
           transition: "opacity 300ms ease",
@@ -174,7 +174,8 @@ export default function Nav() {
         height: "100vh", width: 280,
         background: "#111318",
         borderLeft: "0.5px solid rgba(255,255,255,0.08)",
-        zIndex: 200,
+        // Above the sticky bar (z-index 400) so the close control receives taps.
+        zIndex: 460,
         transform: drawerOpen ? "translateX(0)" : "translateX(100%)",
         transition: "transform 300ms ease",
         display: "flex", flexDirection: "column",

@@ -3,7 +3,6 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
-import AuthModal from "../../components/AuthModal";
 import Nav from "../../components/Nav";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
 import beliefScoring from "../../lib/beliefScoring";
@@ -775,7 +774,7 @@ function TabPlaceholder({ label, description }) {
 
 export default function PoliticianPage({ politician }) {
   const router = useRouter();
-  const { user, profile, showAuthModal, setShowAuthModal, authMessage, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
+  const { user, profile, openAuthModal, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState("receipt");
   const [isSticky, setIsSticky]   = useState(false);
   const heroRef = useRef(null);
@@ -968,14 +967,13 @@ export default function PoliticianPage({ politician }) {
         <div style={{ padding: "24px 20px", maxWidth: 640, margin: "0 auto" }}>
           {activeTab === "receipt"     && <TabReceipt     politicianId={politician.id} />}
           {activeTab === "throughline" && <TabThroughline politicianId={politician.id} />}
-          {activeTab === "compare"     && <TabCompare     onRequireAuth={() => setShowAuthModal(true)} politician={politician} />}
+          {activeTab === "compare"     && <TabCompare     onRequireAuth={() => openAuthModal("signin")} politician={politician} />}
           {activeTab === "voting"      && <TabVoting      politicianId={politician.id} />}
           {activeTab === "district"    && <TabPlaceholder label="District" description="Constituent demographics and needs compared against voting record. Coming when Census data integration is live." />}
           {activeTab === "network"     && <TabPlaceholder label="Network" description="Politicians funded by the same PACs, and who votes in near-identical patterns. Coming in Phase 4." />}
           {activeTab === "timeline"    && <TabPlaceholder label="Timeline" description="Full career arc — donation events and corresponding votes plotted chronologically. Coming in Phase 4." />}
         </div>
 
-        {showAuthModal && <AuthModal message={authMessage} onDismiss={() => setShowAuthModal(false)} />}
       </div>
     </>
   );

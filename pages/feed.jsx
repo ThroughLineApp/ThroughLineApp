@@ -30,7 +30,7 @@ const T = {
 // ── Main Feed Page ─────────────────────────────────────────────────────────────
 export default function FeedPage() {
   const router = useRouter();
-  const { user, profile, loading: authLoading, followIssue, unfollowIssue, requireAuth } = useAuth();
+  const { user, profile, loading: authLoading, followIssue, unfollowIssue, requireAuth, openAuthModal } = useAuth();
   const followedTopics = topicsFromProfile(profile);
   const topicsKey = followedTopics.join("|");
   const [topicMode, setTopicMode] = useState("all");
@@ -385,7 +385,16 @@ export default function FeedPage() {
           trigger={signupPrompt.trigger}
           message={signupPrompt.message}
           onClose={() => setSignupPrompt(null)}
-          onSignIn={() => { setSignupPrompt(null); router.push("/?signin=1"); }}
+          onSignUp={() => {
+            const prompt = signupPrompt?.message || null;
+            setSignupPrompt(null);
+            openAuthModal("signup", prompt);
+          }}
+          onSignIn={() => {
+            const prompt = signupPrompt?.message || null;
+            setSignupPrompt(null);
+            openAuthModal("signin", prompt);
+          }}
         />
       )}
     </div>
@@ -1523,7 +1532,7 @@ function RepStrip({ zip }) {
 }
 
 // ── Sign-up bottom sheet ──────────────────────────────────────────────────────
-function SignupSheet({ trigger, message, onClose, onSignIn }) {
+function SignupSheet({ trigger, message, onClose, onSignIn, onSignUp }) {
   return (
     <div style={{
       position: "fixed", inset: 0, zIndex: 200,
@@ -1572,7 +1581,7 @@ function SignupSheet({ trigger, message, onClose, onSignIn }) {
         </div>
 
         <button
-          onClick={onSignIn}
+          onClick={onSignUp || onSignIn}
           style={{
             width: "100%",
             background: T.gold,
