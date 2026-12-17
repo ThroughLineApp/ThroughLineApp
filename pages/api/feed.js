@@ -21,8 +21,16 @@ const POLITICIAN_SCORE_COLUMNS = [
 ];
 const POLITICIAN_COLUMNS = `politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score, ${POLITICIAN_SCORE_COLUMNS.join(", ")})`;
 
-function feedSelect(includeTags, includeSourceUrl) {
-  const columns = [...EVENT_COLUMNS];
+const NARRATIVE_COLUMNS = [
+  "bill_id",
+  "donor_goal",
+  "vote_type",
+  "throughline_summary",
+  "relevant_excerpt",
+];
+
+function feedSelect(includeTags, includeSourceUrl, narrativeColumns = []) {
+  const columns = [...EVENT_COLUMNS, ...narrativeColumns];
   if (includeTags) columns.push("issue_tags");
   if (includeSourceUrl) columns.push("source_url");
   return [...columns, POLITICIAN_COLUMNS].join(", ");
@@ -47,36 +55,65 @@ function applyTopicQuery(query, topics, includeTags) {
   return query.or(`issue_tags.ov.{${joined}},dimension.in.(${joined})`);
 }
 
-async function fetchSource(source, includeTags, includeSourceUrl) {
-  const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
-  let rows = [];
-  let offset = 0;
-  while (offset < pool) {
-    let query = supabase
-      .from("feed_events_deduped")
-      .select(feedSelect(includeTags, includeSourceUrl))
-      .not("donation_date", "is", null)
-      .not("vote_date", "is", null);
+function isTimeout(error) {
+  const message = `${error?.message || ""} ${error?.code || ""}`;
+  return /timeout|57014/i.test(message);
+}
 
-    if (source.topics.length > 0) {
-      // Topic matches from any politician. Do not also filter politician_id.
-      query = applyTopicQuery(query, source.topics, includeTags);
-    } else if (source.politicians.length > 0) {
-      query = query.in("politician_id", source.politicians);
-    }
+function sourceQuery(table, source, includeTags, includeSourceUrl, narrativeColumns) {
+  let query = supabase
+    .from(table)
+    .select(feedSelect(includeTags, includeSourceUrl, narrativeColumns))
+    .not("donation_date", "is", null)
+    .not("vote_date", "is", null);
 
-    const end = Math.min(offset + BATCH, pool) - 1;
-    const { data, error } = await query
-      .order("vote_date", { ascending: false })
-      .range(offset, end);
-    if (error) throw error;
-
-    const chunk = data || [];
-    rows = rows.concat(chunk);
-    if (chunk.length < (end - offset + 1)) break;
-    offset += BATCH;
+  if (source.topics.length > 0) {
+    // Topic matches from any politician. Do not also filter politician_id.
+    query = applyTopicQuery(query, source.topics, includeTags);
+  } else if (source.politicians.length > 0) {
+    query = query.in("politician_id", source.politicians);
   }
-  return rows;
+
+  return query.order("vote_date", { ascending: false });
+}
+
+async function fetchSource(source, includeTags, includeSourceUrl, narrativeColumns) {
+  const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
+  try {
+    let rows = [];
+    let offset = 0;
+    while (offset < pool) {
+      const end = Math.min(offset + BATCH, pool) - 1;
+      const { data, error } = await sourceQuery(
+        "feed_events_deduped",
+        source,
+        includeTags,
+        includeSourceUrl,
+        narrativeColumns
+      ).range(offset, end);
+      if (error) throw error;
+
+      const chunk = data || [];
+      rows = rows.concat(chunk);
+      if (chunk.length < (end - offset + 1)) break;
+      offset += BATCH;
+    }
+    return rows;
+  } catch (err) {
+    // The deduped view can exceed the database statement timeout.
+    // A recent slice of the same events still goes through prepareFeed,
+    // so ranking and the follow union stay the same.
+    if (!isTimeout(err)) throw err;
+    const { data, error } = await sourceQuery(
+      "throughline_events",
+      source,
+      includeTags,
+      includeSourceUrl,
+      narrativeColumns
+    ).limit(80);
+    if (error) throw error;
+    return data || [];
+  }
 }
 
 function isRawPacId(str) {
@@ -185,7 +222,13 @@ function shapeRow(row) {
     donation_amount:         row.donation_amount,
     donation_date:           row.donation_date,
     bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
+    bill_name_enriched:      row.bill_name_enriched || null,
+    bill_id:                 row.bill_id || null,
     bill_link:               billHref(row.bill_link, row.source_url),
+    donor_goal:              row.donor_goal || null,
+    vote_type:               row.vote_type || null,
+    throughline_summary:     row.throughline_summary || null,
+    relevant_excerpt:        row.relevant_excerpt || null,
     vote_date:               row.vote_date,
     how_voted:               row.how_voted,
     days_between:            row.days_between,
@@ -227,21 +270,31 @@ export default async function handler(req, res) {
       mode: topicMode,
     });
 
-    async function loadRows(includeTags) {
+    async function loadRows(includeTags, narrativeColumns) {
       try {
-        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true)));
+        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true, narrativeColumns)));
       } catch (err) {
         if (!missingColumn(err, "source_url")) throw err;
-        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false)));
+        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false, narrativeColumns)));
       }
     }
 
+    let narrative = [...NARRATIVE_COLUMNS];
+    let includeTags = true;
     let fetched;
-    try {
-      fetched = await loadRows(true);
-    } catch (err) {
-      if (!missingColumn(err, "issue_tags")) throw err;
-      fetched = await loadRows(false);
+    for (;;) {
+      try {
+        fetched = await loadRows(includeTags, narrative);
+        break;
+      } catch (err) {
+        if (includeTags && missingColumn(err, "issue_tags")) {
+          includeTags = false;
+          continue;
+        }
+        const dropped = narrative.find((column) => missingColumn(err, column));
+        if (!dropped) throw err;
+        narrative = narrative.filter((column) => column !== dropped);
+      }
     }
     const rows = dedupeById(fetched.flat());
     const filtered = selectFeedByFollows(rows, {

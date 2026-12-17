@@ -1,10 +1,24 @@
 import "@/styles/globals.css";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { AuthProvider, useAuth } from "../lib/auth";
 import AuthModal from "../components/AuthModal";
 import SeoHead, { ROUTE_SEO } from "../components/SeoHead";
 import { shouldOpenAuthFromQuery, stripAuthQuery } from "../lib/authFlow";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-mono",
+});
 
 function GlobalModals() {
   const router = useRouter();
@@ -75,7 +89,12 @@ function AppSeo() {
 export default function App({ Component, pageProps }) {
   return (
     <AuthProvider>
+      <div className={`${inter.variable} ${plexMono.variable} ${inter.className}`}>
       <style>{`
+        :root {
+          --tl-sans: ${inter.style.fontFamily}, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          --tl-mono: ${plexMono.style.fontFamily}, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
         * { box-sizing: border-box; }
         body { margin: 0; }
         ::-webkit-scrollbar { display: none; }
@@ -84,6 +103,7 @@ export default function App({ Component, pageProps }) {
       <AppSeo />
       <GlobalModals />
       <Component {...pageProps} />
+      </div>
     </AuthProvider>
   );
 }

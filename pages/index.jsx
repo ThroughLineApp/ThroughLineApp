@@ -10,12 +10,12 @@ import dasLib from "../lib/das";
 const { userDimensionScores } = beliefScoring;
 const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
+import PlainEnglishTldr from "../components/PlainEnglishTldr";
 
 // ── Global styles ────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,400&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0a0b0d; font-family: 'Figtree', sans-serif; }
+  body { background: #0a0b0d; font-family: var(--tl-sans); }
   @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 `;
@@ -67,13 +67,6 @@ const DIMENSION_LABELS = {
 };
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
-function formatCurrency(n) {
-  if (!n) return "";
-  if (n >= 1000000) return "$" + (n / 1000000).toFixed(1) + "M";
-  if (n >= 1000) return "$" + (n / 1000).toFixed(0) + "K";
-  return "$" + n.toLocaleString();
-}
-
 function partyColor(party) {
   if (party === "D") return "#4c78c9";
   if (party === "R") return "#c94c4c";
@@ -91,10 +84,20 @@ function fromApiEvent(event) {
     id: event.id,
     politician_id: event.politician_id,
     donor_name: event.donor_name,
+    donor_industry: event.donor_industry,
+    donor_goal: event.donor_goal,
     donation_amount: event.donation_amount,
+    donation_date: event.donation_date,
     days_between: event.days_between,
     how_voted: event.how_voted,
+    vote_date: event.vote_date,
+    vote_type: event.vote_type,
+    vote_impact: event.vote_impact,
     bill_name: event.bill_name,
+    bill_name_enriched: event.bill_name_enriched,
+    bill_id: event.bill_id,
+    throughline_summary: event.throughline_summary,
+    relevant_excerpt: event.relevant_excerpt,
     dimension: event.dimension,
     issue_tags: event.issue_tags,
     politician_scores: event.politician_scores,
@@ -132,40 +135,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
   const dasView = dasDisplay(pol);
   const das = dasView.ready ? dasView.score : null;
 
-  // Resolved donor display name — look up PAC name from map, fall back to donor_name
-  const donorDisplay = pacNameMap?.[event.donor_name] ||
-    (event.donor_name && !event.donor_name.startsWith("C00") ? event.donor_name : null);
-
-  // Filter out procedural / uninformative bill names
-  const SKIP_BILL_PREFIXES = [
-    "On the Cloture",
-    "On the Nomination",
-    "On the Motion",
-    "On the Amendment",
-    "On the Joint Resolution",
-    "On the Resolution",
-    "On the Conference",
-    "On the Bill",
-    "No short title",
-  ];
-
-  const billDisplay = (event.bill_name &&
-    !SKIP_BILL_PREFIXES.some(prefix => event.bill_name.startsWith(prefix)))
-    ? event.bill_name
-    : null;
-
-  // Build headline from available fields
-  const parts = [];
-  if (pol.name) parts.push(pol.name);
-  if (event.how_voted) parts.push(`voted ${event.how_voted}`);
-  if (billDisplay) parts.push(`on ${billDisplay}`);
-  if (event.days_between && donorDisplay) {
-    parts.push(`— ${event.days_between} days after a ${formatCurrency(event.donation_amount)} donation from ${donorDisplay}`);
-  } else if (event.days_between && event.donation_amount) {
-    parts.push(`— ${event.days_between} days after a ${formatCurrency(event.donation_amount)} donation`);
-  }
-  const headline = parts.length > 0 ? parts.join(" ") + "." : "";
-
+  const donorDisplay = pacNameMap?.[event.donor_name] || event.donor_name;
   const dimColor = DIMENSION_COLORS[event.dimension] || C.gold;
   const dimLabel = DIMENSION_LABELS[event.dimension] || event.dimension;
   const userCaresDimension =
@@ -215,7 +185,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
               width: 44, height: 44, borderRadius: "50%",
               background: pColor,
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 18, fontWeight: 700, color: "#e8dfc8",
             }}>
               {pol.name ? pol.name.charAt(0) : "?"}
@@ -224,27 +194,27 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontWeight: 700, fontSize: 16,
             color: C.parchment,
             whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
           }}>{pol.name || "Unknown"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 2, flexWrap: "wrap" }}>
             <span style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: 10, fontWeight: 700,
+              fontFamily: "var(--tl-mono)",
+              fontSize: 10, fontWeight: 600,
               color: pColor,
               background: pColor + "22",
               padding: "1px 6px", borderRadius: 10,
-              letterSpacing: "0.05em",
+              letterSpacing: "0.04em",
             }}>{partyLabel(pol.party)}</span>
             {pol.state && (
-              <span style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim }}>
+              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
                 {pol.state}
               </span>
             )}
             {pol.chamber && (
-              <span style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.parchmentDim }}>
+              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
                 · {pol.chamber === "senate" ? "Senate" : "House"}
               </span>
             )}
@@ -253,12 +223,12 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
         {das != null && (
           <div style={{ flexShrink: 0, textAlign: "center" }}>
             <div style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: 20, fontWeight: 700,
+              fontFamily: "var(--tl-mono)",
+              fontSize: 20, fontWeight: 600,
               color: dasColor(das),
             }}>{das}</div>
             <div style={{
-              fontFamily: "'Figtree', sans-serif",
+              fontFamily: "var(--tl-mono)",
               fontSize: 9, color: C.parchmentDim,
               letterSpacing: "0.08em",
             }}>DAS</div>
@@ -266,15 +236,13 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
         )}
       </div>
 
-      {/* Headline */}
-      {headline && (
-        <p style={{
-          fontFamily: "'Playfair Display', serif",
-          fontStyle: "italic",
-          fontSize: 15, color: C.parchment,
-          lineHeight: 1.45, marginTop: 12,
-        }}>{headline}</p>
-      )}
+      <PlainEnglishTldr
+        record={{
+          ...event,
+          politician_name: pol.name,
+          donor_name: donorDisplay,
+        }}
+      />
 
       {/* Dimension pill */}
       {(event.dimension || alignment.tone !== "neutral") && (
@@ -285,7 +253,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
               background: dimColor + "22",
               border: `1px solid ${dimColor}44`,
               color: dimColor,
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-mono)",
               fontSize: 10, fontWeight: 700,
               letterSpacing: "0.1em",
               padding: "2px 8px", borderRadius: 10,
@@ -301,7 +269,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
                 background: alignment.tone === "aligned" ? "rgba(76,168,124,0.12)" : "rgba(201,76,76,0.12)",
                 border: `1px solid ${alignment.tone === "aligned" ? "rgba(76,168,124,0.35)" : "rgba(201,76,76,0.35)"}`,
                 color: accent,
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: "var(--tl-mono)",
                 fontSize: 10, fontWeight: 700,
                 letterSpacing: "0.1em",
                 padding: "2px 8px", borderRadius: 10,
@@ -314,7 +282,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
 
       {/* DAS impact line */}
       <div style={{
-        fontFamily: "'Figtree', sans-serif",
+        fontFamily: "var(--tl-sans)",
         fontSize: 11, color: C.parchmentDim,
         marginTop: 6, lineHeight: 1.4,
       }}>{dasView.text}. {dasView.ready ? DAS_NOTE : ""}</div>
@@ -322,10 +290,10 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
       {/* Ideology match line */}
       {userCaresDimension && (
         <div style={{
-          fontFamily: "'Playfair Display', serif",
-          fontStyle: "italic",
-          fontSize: 12, color: C.gold,
-          marginTop: 4,
+          fontFamily: "var(--tl-sans)",
+          fontSize: 15, color: C.gold,
+          lineHeight: 1.55,
+          marginTop: 8,
         }}>This affects an issue you care about: {dimLabel}</div>
       )}
 
@@ -336,7 +304,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
         paddingTop: 10,
       }}>
         <span style={{
-          fontFamily: "'Barlow Condensed', sans-serif",
+          fontFamily: "var(--tl-sans)",
           fontSize: 11, letterSpacing: "0.15em",
           color: C.gold,
         }}>VIEW THROUGHLINE →</span>
@@ -380,13 +348,13 @@ function QuizPromptCard({ router }) {
         />
       </svg>
       <div style={{
-        fontFamily: "'Barlow Condensed', sans-serif",
+        fontFamily: "var(--tl-sans)",
         fontSize: 22, fontWeight: 700,
         color: C.parchment, marginBottom: 8,
       }}>Want a faster start?</div>
       <div style={{
-        fontFamily: "'Figtree', sans-serif",
-        fontSize: 13, color: C.parchmentDim,
+        fontFamily: "var(--tl-sans)",
+        fontSize: 15, color: C.parchmentDim,
         lineHeight: 1.5,
       }}>Daily questions in the feed build your profile. The 12-question quiz is optional.</div>
       <button
@@ -394,7 +362,7 @@ function QuizPromptCard({ router }) {
         style={{
           width: "100%",
           marginTop: 20,
-          fontFamily: "'Barlow Condensed', sans-serif",
+          fontFamily: "var(--tl-sans)",
           fontSize: 16, fontWeight: 700,
           letterSpacing: "0.2em",
           color: "#0a0b0d",
@@ -412,7 +380,7 @@ function QuizPromptCard({ router }) {
           background: "transparent",
           border: "none",
           color: C.parchmentDim,
-          fontFamily: "'Figtree', sans-serif",
+          fontFamily: "var(--tl-sans)",
           fontSize: 13,
           cursor: "pointer",
           textDecoration: "underline",
@@ -530,13 +498,13 @@ export default function FeedPage() {
       }}>
         <div style={{ marginBottom: 16 }}>
           <div style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontWeight: 800, fontSize: 28, letterSpacing: "0.04em",
             color: C.parchment,
           }}>The receipt feed</div>
           <div style={{
-            fontFamily: "'Figtree', sans-serif",
-            fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginTop: 4,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 15, color: C.parchmentDim, lineHeight: 1.5, marginTop: 4,
           }}>
             Money in, votes out — the newest congressional receipts, with your delegation first.
           </div>
@@ -551,8 +519,8 @@ export default function FeedPage() {
           <div style={{
             textAlign: "center",
             padding: "60px 24px",
-            fontFamily: "'Figtree', sans-serif",
-            fontSize: 14,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 15,
             color: "#a89d88",
             lineHeight: 1.6,
           }}>
@@ -562,7 +530,7 @@ export default function FeedPage() {
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <div style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 16, fontWeight: 700,
               color: "#e8dfc8", marginBottom: 8,
             }}>Something went wrong</div>
@@ -573,8 +541,8 @@ export default function FeedPage() {
           <div style={{
             textAlign: "center",
             padding: "60px 24px",
-            fontFamily: "'Figtree', sans-serif",
-            fontSize: 14,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 15,
             color: "#a89d88",
             lineHeight: 1.6,
           }}>
@@ -585,7 +553,7 @@ export default function FeedPage() {
               <circle cx="12" cy="20" r="1"/>
             </svg>
             <div style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 16, fontWeight: 700,
               color: "#e8dfc8", marginBottom: 8,
             }}>No receipts yet</div>

@@ -12,9 +12,8 @@ import { PRIMARY, SECONDARY } from "../lib/buttons";
 const C={bg:"#0a0b0d",bgCard:"#11131a",bgDeep:"#0d0f14",gold:"#c9a84c",goldBorder:"rgba(201,168,76,0.35)",goldBorderDim:"rgba(201,168,76,0.12)",parchment:"#e8dfc8",parchmentDim:"#a89d88",green:"#4ca87c",red:"#c94c4c",blue:"#4c78c9",purple:"#8e4cc9"};
 
 const GLOBAL_STYLES=`
-  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;700;800&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#0a0b0d;font-family:'Figtree',sans-serif}
+  body{background:#0a0b0d;font-family:var(--tl-sans)}
   @keyframes fadeSlideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes fadeSlideOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
   @keyframes fadeSlideBack{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
@@ -99,7 +98,7 @@ function ThumbprintSVG({scores,size=160,animate=true}){
       <polygon points={pts.map(p=>p.join(",")).join(" ")} fill="rgba(201,168,76,0.07)" stroke="#c9a84c" strokeWidth="2.5" strokeLinejoin="round"
         style={animate?{strokeDasharray:1400,strokeDashoffset:1400,animation:"thumbDraw 2s ease forwards 0.4s"}:{}}/>
       {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill={Object.values(DIMENSION_COLORS)[i]} opacity={0.9}/>)}
-      {DIMS.map((dim,i)=>{const[x,y]=pt(i,r+22);return<text key={dim} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="8" fontFamily="'Barlow Condensed',sans-serif" fontWeight="700" fill={DIMENSION_COLORS[dim]} opacity={0.7}>{DIMENSION_ICONS[dim]}</text>;})}
+      {DIMS.map((dim,i)=>{const[x,y]=pt(i,r+22);return<text key={dim} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="8" fontFamily="var(--tl-sans)" fontWeight="700" fill={DIMENSION_COLORS[dim]} opacity={0.7}>{DIMENSION_ICONS[dim]}</text>;})}
     </svg>
   );
 }
@@ -112,7 +111,7 @@ function ProgressBar({current,total,skipped,level}){
       <div style={{width:"100%",height:3,background:"rgba(201,168,76,0.08)",borderRadius:2,overflow:"hidden",marginBottom:4}}>
         <div style={{height:"100%",width:`${(current/total)*100}%`,background:C.gold,borderRadius:2,transition:"width 0.4s ease"}}/>
       </div>
-      {skipped>0&&<div style={{fontFamily:"'Figtree',sans-serif",fontSize:11,color:C.parchmentDim,opacity:0.6,textAlign:"right"}}>{skipped} skipped</div>}
+      {skipped>0&&<div style={{fontFamily:"var(--tl-sans)",fontSize:11,color:C.parchmentDim,opacity:0.6,textAlign:"right"}}>{skipped} skipped</div>}
     </div>
   );
 }
@@ -143,14 +142,14 @@ function QuestionScreen({q,qIndex,total,level,onAnswer,onBack,onSkip,skippedCoun
       {/* ZONE 1 — Header */}
       <div style={{flexShrink:0,padding:"6px 16px 2px"}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
-          <button onClick={handleBack} style={{fontFamily:"Arial",fontSize:12,color:"#9A9488",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",visibility:qIndex>0?"visible":"hidden"}}>← Back</button>
+          <button onClick={handleBack} style={{fontFamily:"var(--tl-sans)",fontSize:12,color:"#9A9488",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",visibility:qIndex>0?"visible":"hidden"}}>← Back</button>
           <div style={{display:"flex",justifyContent:"center",alignItems:"center",flex:1}}>
             <div style={{display:"inline-flex",alignItems:"center",gap:8,padding:"3px 10px",borderRadius:20,background:dc+"14",border:`1px solid ${dc}30`}}>
               <span style={{fontSize:13,color:dc}}>{DIMENSION_ICONS[q.dimension]}</span>
-              <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:9,letterSpacing:"0.2em",color:dc,textTransform:"uppercase"}}>{q.label}</span>
+              <span style={{fontFamily:"var(--tl-mono)",fontWeight:700,fontSize:9,letterSpacing:"0.2em",color:dc,textTransform:"uppercase"}}>{q.label}</span>
             </div>
           </div>
-          <span style={{fontFamily:"'Figtree',sans-serif",fontSize:12,color:C.parchmentDim,textAlign:"right"}}>{qIndex+1} of {total}</span>
+          <span style={{fontFamily:"var(--tl-sans)",fontSize:12,color:C.parchmentDim,textAlign:"right"}}>{qIndex+1} of {total}</span>
         </div>
         <ProgressBar current={qIndex+1} total={total} skipped={skippedCount} level={level}/>
       </div>
@@ -159,8 +158,8 @@ function QuestionScreen({q,qIndex,total,level,onAnswer,onBack,onSkip,skippedCoun
       <div style={{flex:1,overflow:"hidden",padding:"0 16px 8px"}} onTouchMove={(e)=>e.stopPropagation()}>
         <div style={animStyle}>
           <div style={{background:C.bgCard,borderLeft:`3px solid ${dc}`,borderRadius:"0 4px 4px 0",padding:"6px 10px",marginBottom:6}}>
-            <p style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.35,marginBottom:4}}>{q.scenario}</p>
-            <p style={{fontFamily:"'Figtree',sans-serif",fontWeight:700,fontSize:17,color:C.parchment,lineHeight:1.3}}>{q.question}</p>
+            <p style={{fontFamily:"var(--tl-sans)",fontSize:13,color:C.parchmentDim,lineHeight:1.35,marginBottom:4}}>{q.scenario}</p>
+            <p style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:17,color:C.parchment,lineHeight:1.3}}>{q.question}</p>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:8,marginTop:6}}>
             {q.answers.map((ans,i)=>(
@@ -168,14 +167,14 @@ function QuestionScreen({q,qIndex,total,level,onAnswer,onBack,onSkip,skippedCoun
                 onPointerDown={(e)=>{setPointerMoved(false);setPointerStartY(e.clientY);e.currentTarget.releasePointerCapture(e.pointerId);}}
                 onPointerMove={(e)=>{if(Math.abs(e.clientY-pointerStartY)>8){setPointerMoved(true);}}}
                 onPointerUp={(e)=>{if(!pointerMoved){e.preventDefault();setSel(i);setWriteOwn(false);setOwnText("");}}}
-                style={{width:"100%",textAlign:"left",fontFamily:"'Figtree',sans-serif",fontWeight:sel===i?600:400,fontSize:15,color:sel===i?C.parchment:C.parchmentDim,background:sel===i?"rgba(201,168,76,0.1)":C.bgCard,border:`1.5px solid ${sel===i?C.gold:"rgba(201,168,76,0.1)"}`,borderRadius:4,padding:"9px 12px",cursor:"pointer",lineHeight:1.35,touchAction:"none",userSelect:"none",WebkitUserSelect:"none",MozUserSelect:"none",WebkitTapHighlightColor:"transparent",WebkitTouchCallout:"none",outline:"none"}}>
-                <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:11,color:sel===i?C.gold:"rgba(201,168,76,0.35)",marginRight:10,letterSpacing:"0.06em"}}>{String.fromCharCode(65+i)}</span>
+                style={{width:"100%",textAlign:"left",fontFamily:"var(--tl-sans)",fontWeight:sel===i?600:400,fontSize:15,color:sel===i?C.parchment:C.parchmentDim,background:sel===i?"rgba(201,168,76,0.1)":C.bgCard,border:`1.5px solid ${sel===i?C.gold:"rgba(201,168,76,0.1)"}`,borderRadius:4,padding:"9px 12px",cursor:"pointer",lineHeight:1.35,touchAction:"none",userSelect:"none",WebkitUserSelect:"none",MozUserSelect:"none",WebkitTapHighlightColor:"transparent",WebkitTouchCallout:"none",outline:"none"}}>
+                <span style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:11,color:sel===i?C.gold:"rgba(201,168,76,0.35)",marginRight:10,letterSpacing:"0.06em"}}>{String.fromCharCode(65+i)}</span>
                 {ans.text}
               </button>
             ))}
           </div>
           {skipWarn&&(
-            <div style={{marginBottom:12,padding:"10px 14px",background:"rgba(201,168,76,0.07)",border:`1px solid ${C.goldBorder}`,borderRadius:4,fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.6}}>
+            <div style={{marginBottom:12,padding:"10px 14px",background:"rgba(201,168,76,0.07)",border:`1px solid ${C.goldBorder}`,borderRadius:4,fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.6}}>
               You've used all {MAX_SKIPS} skips. Pick the closest answer even if it's not perfect.
             </div>
           )}
@@ -186,7 +185,7 @@ function QuestionScreen({q,qIndex,total,level,onAnswer,onBack,onSkip,skippedCoun
       <div style={{flexShrink:0,padding:"6px 16px 12px",background:C.bg,borderTop:"0.5px solid rgba(255,255,255,0.08)"}}>
         <button
           onClick={()=>setNuanceOpen(true)}
-          style={{width:"100%",fontSize:12,color:"#9A9488",background:"none",border:"none",cursor:"pointer",padding:"6px 0 2px",fontFamily:"'Figtree',sans-serif",textAlign:"center",touchAction:"manipulation"}}>
+          style={{width:"100%",fontSize:12,color:"#9A9488",background:"none",border:"none",cursor:"pointer",padding:"6px 0 2px",fontFamily:"var(--tl-sans)",textAlign:"center",touchAction:"manipulation"}}>
           <span style={{display:"inline-flex",alignItems:"center",gap:5}}>
             <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             {sel===null?"Write my own response":"Add nuance to my answer"}
@@ -218,16 +217,16 @@ function QuestionScreen({q,qIndex,total,level,onAnswer,onBack,onSkip,skippedCoun
                 CANCEL
               </button>
             </div>
-            <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:16,letterSpacing:"0.1em",color:C.gold,marginBottom:16,textTransform:"uppercase"}}>Add your own response</div>
+            <div style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:16,letterSpacing:"0.1em",color:C.gold,marginBottom:16,textTransform:"uppercase"}}>Add your own response</div>
             <textarea
               placeholder="Type your response or add nuance..."
               value={nuanceText}
               onChange={e=>{setNuanceText(e.target.value);if(nuanceError)setNuanceError(false);}}
               rows={4}
               autoFocus
-              style={{width:"100%",minHeight:100,background:"#181C22",border:`1px solid ${nuanceError?"#c94c4c":"rgba(201,168,76,0.3)"}`,borderRadius:8,color:"#F0ECE4",fontSize:14,padding:12,fontFamily:"Arial",lineHeight:1.5,resize:"vertical",boxSizing:"border-box"}}
+              style={{width:"100%",minHeight:100,background:"#181C22",border:`1px solid ${nuanceError?"#c94c4c":"rgba(201,168,76,0.3)"}`,borderRadius:8,color:"#F0ECE4",fontSize: 15,padding:12,fontFamily:"var(--tl-sans)",lineHeight:1.5,resize:"vertical",boxSizing:"border-box"}}
             />
-            {nuanceError&&<div style={{fontFamily:"Arial",fontSize:12,color:"#c94c4c",marginTop:6}}>Please write something before submitting.</div>}
+            {nuanceError&&<div style={{fontFamily:"var(--tl-sans)",fontSize:12,color:"#c94c4c",marginTop:6}}>Please write something before submitting.</div>}
           </div>
         </div>
       )}
@@ -240,14 +239,14 @@ function BadgeScreen({earnedBadges,onContinue,continueLabel}){
   return(
     <div style={{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"40px 24px",textAlign:"center"}}>
       <div style={{maxWidth:480}}>
-        <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:14}}>ACHIEVEMENT UNLOCKED</div>
-        <h1 style={{fontFamily:"'Figtree',sans-serif",fontWeight:800,fontSize:"clamp(24px,5vw,36px)",color:C.parchment,lineHeight:1.2,marginBottom:24}}>You earned {earnedBadges.length===1?"a badge":"badges"}.</h1>
+        <div style={{fontFamily:"var(--tl-sans)",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:14}}>ACHIEVEMENT UNLOCKED</div>
+        <h1 style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:"clamp(24px,5vw,36px)",color:C.parchment,lineHeight:1.2,marginBottom:24}}>You earned {earnedBadges.length===1?"a badge":"badges"}.</h1>
         <div style={{display:"flex",flexWrap:"wrap",gap:16,justifyContent:"center",marginBottom:40}}>
           {earnedBadges.map((b,i)=>(
             <div key={b.id} style={{background:C.bgCard,border:`1px solid ${C.goldBorder}`,borderRadius:8,padding:"20px 24px",minWidth:140,animation:`badgeReveal 0.5s ease forwards ${i*0.15}s`,opacity:0}}>
               <div style={{fontSize:36,marginBottom:8}}>{b.icon}</div>
-              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:18,color:C.gold,marginBottom:4}}>{b.label}</div>
-              <div style={{fontFamily:"'Figtree',sans-serif",fontSize:12,color:C.parchmentDim,lineHeight:1.5}}>{b.desc}</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:18,color:C.gold,marginBottom:4}}>{b.label}</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.5}}>{b.desc}</div>
             </div>
           ))}
         </div>
@@ -320,10 +319,10 @@ function MatchesSection({ scores }) {
   if (loading) return (
     <div style={{ width: "100%", maxWidth: 480, marginBottom: 32 }}>
       <div style={{ background: "#11131a", border: "1px solid rgba(201,168,76,0.35)", borderRadius: 8, padding: "28px 24px" }}>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
           POLITICIAN MATCHES
         </div>
-        <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: "#a89d88" }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#a89d88" }}>
           Calculating your matches...
         </div>
       </div>
@@ -333,10 +332,10 @@ function MatchesSection({ scores }) {
   if (!matches.length) return (
     <div style={{ width: "100%", maxWidth: 480, marginBottom: 32 }}>
       <div style={{ background: "#11131a", border: "1px solid rgba(201,168,76,0.35)", borderRadius: 8, padding: "28px 24px" }}>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
           POLITICIAN MATCHES
         </div>
-        <div style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: 16, color: "#e8dfc8", lineHeight: 1.6 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 16, color: "#e8dfc8", lineHeight: 1.6 }}>
           Complete the quiz to see your matches.
         </div>
       </div>
@@ -346,7 +345,7 @@ function MatchesSection({ scores }) {
   return (
     <div style={{ width: "100%", maxWidth: 480, marginBottom: 32 }}>
       <div style={{ background: "#11131a", border: "1px solid rgba(201,168,76,0.35)", borderRadius: 8, padding: "28px 24px" }}>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#c9a84c", textTransform: "uppercase", marginBottom: 16 }}>
           POLITICIAN MATCHES
         </div>
         {matches.map((pol, i) => (
@@ -378,23 +377,23 @@ function MatchesSection({ scores }) {
                 background: "#1a2340",
                 display: (pol.wikipedia_photo_url || pol.bioguide_id) ? "none" : "flex",
                 alignItems: "center", justifyContent: "center",
-                fontFamily: "'Barlow Condensed',sans-serif",
+                fontFamily: "var(--tl-sans)",
                 fontWeight: 700, fontSize: 14, color: "#c9a84c",
                 flexShrink: 0,
               }}>
                 {pol.party}
               </div>
               <div>
-                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 15, color: "#e8dfc8" }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 15, color: "#e8dfc8" }}>
                   {pol.name}
                 </div>
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 10, color: "#a89d88", marginTop: 2 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: "#a89d88", marginTop: 2 }}>
                   {pol.chamber}
                 </div>
               </div>
             </div>
             <div style={{
-              fontFamily: "'Barlow Condensed',sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontWeight: 700, fontSize: 22,
               color: "#c9a84c",
             }}>
@@ -402,7 +401,7 @@ function MatchesSection({ scores }) {
             </div>
           </div>
         ))}
-        <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 10, color: "#a89d88", marginTop: 16, fontStyle: "italic" }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: "#a89d88", marginTop: 16, fontStyle: "italic" }}>
           Based on climate, economic, education, and gun policy scores. More dimensions coming.
         </div>
       </div>
@@ -423,15 +422,15 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
           <div style={{marginBottom:24,padding:"12px 18px",background:"rgba(201,168,76,0.08)",border:"1px solid rgba(201,168,76,0.25)",borderRadius:4,display:"flex",alignItems:"center",gap:12,animation:"fadeSlideIn 0.5s ease forwards"}}>
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             <div>
-              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,letterSpacing:"0.12em",color:C.gold,marginBottom:2}}>WELCOME BACK</div>
-              <div style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim}}>Here are your saved results. Retake the quiz anytime to update your thumbprint.</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontSize:12,fontWeight:700,letterSpacing:"0.12em",color:C.gold,marginBottom:2}}>WELCOME BACK</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontSize:13,color:C.parchmentDim}}>Here are your saved results. Retake the quiz anytime to update your thumbprint.</div>
             </div>
           </div>
         )}
         <div style={{textAlign:"center",marginBottom:36,animation:"fadeSlideIn 0.6s ease forwards"}}>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:8}}>{level===1?"LEVEL 1 COMPLETE":"LEVEL 2 COMPLETE"}</div>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:"clamp(22px,5vw,32px)",letterSpacing:"0.08em",color:C.gold,marginBottom:6}}>YOUR POLITICAL THUMBPRINT</div>
-          <p style={{fontFamily:"'Figtree',sans-serif",fontSize:14,color:C.parchmentDim,lineHeight:1.75,maxWidth:420,margin:"0 auto"}}>Each axis is one policy dimension. The further the point extends, the stronger your position on that issue.</p>
+          <div style={{fontFamily:"var(--tl-sans)",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:8}}>{level===1?"LEVEL 1 COMPLETE":"LEVEL 2 COMPLETE"}</div>
+          <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:"clamp(22px,5vw,32px)",letterSpacing:"0.08em",color:C.gold,marginBottom:6}}>YOUR POLITICAL THUMBPRINT</div>
+          <p style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.75,maxWidth:420,margin:"0 auto"}}>Each axis is one policy dimension. The further the point extends, the stronger your position on that issue.</p>
         </div>
         <div style={{display:"flex",justifyContent:"center",marginBottom:12,animation:"fadeSlideIn 0.6s ease forwards 0.2s",opacity:0}}>
           <ThumbprintSVG scores={safe} size={290} animate={true}/>
@@ -445,8 +444,8 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
                 <span style={{color,fontSize:14,flexShrink:0}}>{DIMENSION_ICONS[dim]}</span>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
-                    <span style={{fontFamily:"'Figtree',sans-serif",fontWeight:600,fontSize:11,color:C.parchmentDim}}>{ql?.label||dim}</span>
-                    <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:13,color,marginLeft:6}}>{Math.round(s)}</span>
+                    <span style={{fontFamily:"var(--tl-sans)",fontWeight:600,fontSize:11,color:C.parchmentDim}}>{ql?.label||dim}</span>
+                    <span style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,color,marginLeft:6}}>{Math.round(s)}</span>
                   </div>
                   <div style={{height:3,background:"rgba(255,255,255,0.05)",borderRadius:2,overflow:"hidden"}}>
                     <div style={{height:"100%",width:`${s}%`,background:color,borderRadius:2,transition:"width 1s ease 0.6s"}}/>
@@ -472,16 +471,16 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
           <MatchesSection scores={scores} />
           {isL1&&onContinueToL2&&(
             <button onClick={onContinueToL2}
-              style={{width:"100%",maxWidth:480,fontFamily:"'Barlow Condensed',sans-serif",fontSize:18,fontWeight:700,letterSpacing:"0.2em",color:"#0a0b0d",background:"#c9a84c",border:"none",borderRadius:2,padding:"16px",cursor:"pointer",marginBottom:16,display:"block"}}>
+              style={{width:"100%",maxWidth:480,fontFamily:"var(--tl-sans)",fontSize:18,fontWeight:700,letterSpacing:"0.2em",color:"#0a0b0d",background:"#c9a84c",border:"none",borderRadius:2,padding:"16px",cursor:"pointer",marginBottom:16,display:"block"}}>
               CONTINUE TO LEVEL 2 →
             </button>
           )}
         </div>
         {showSavePrompt&&!user&&(
           <div style={{marginBottom:32,padding:26,background:C.bgCard,border:`1px solid ${C.goldBorder}`,borderRadius:4,textAlign:"center",animation:"popIn 0.4s ease forwards"}}>
-            <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,letterSpacing:"0.3em",color:C.gold,marginBottom:10}}>SAVE YOUR THUMBPRINT</div>
-            <div style={{fontFamily:"'Figtree',sans-serif",fontWeight:700,fontSize:18,color:C.parchment,marginBottom:8}}>Don't lose your results.</div>
-            <div style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.7,marginBottom:20}}>Create a free account to save your thumbprint, follow politicians, and get alerts.</div>
+            <div style={{fontFamily:"var(--tl-sans)",fontSize:10,letterSpacing:"0.3em",color:C.gold,marginBottom:10}}>SAVE YOUR THUMBPRINT</div>
+            <div style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:18,color:C.parchment,marginBottom:8}}>Don't lose your results.</div>
+            <div style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.7,marginBottom:20}}>Create a free account to save your thumbprint, follow politicians, and get alerts.</div>
             <button onClick={onSignUp} style={{...SECONDARY,fontSize:14,padding:"14px 36px"}}>CREATE FREE ACCOUNT →</button>
           </div>
         )}
@@ -489,18 +488,18 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
           <button onClick={onExplore} style={{...SECONDARY,fontSize:14,padding:15,width:"100%"}}>EXPLORE POLITICIANS →</button>
           {level===1&&(
             <div style={{padding:22,background:C.bgDeep,border:`1px solid ${C.goldBorderDim}`,borderRadius:4,textAlign:"center"}}>
-              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:13,letterSpacing:"0.12em",color:C.gold,marginBottom:8}}>WANT A MORE ACCURATE PICTURE?</div>
-              <div style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.7,marginBottom:16}}>Answer 12 more targeted questions to refine your thumbprint. Level 2 selects questions specifically tailored to your results.</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,letterSpacing:"0.12em",color:C.gold,marginBottom:8}}>WANT A MORE ACCURATE PICTURE?</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.7,marginBottom:16}}>Answer 12 more targeted questions to refine your thumbprint. Level 2 selects questions specifically tailored to your results.</div>
               <button onClick={onStartL2} style={{...PRIMARY,fontSize:14,padding:"12px 28px"}}>START LEVEL 2 →</button>
             </div>
           )}
           {level===2&&(
             <div style={{padding:22,background:C.bgDeep,border:`1px solid ${C.goldBorderDim}`,borderRadius:4,textAlign:"center"}}>
-              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:13,letterSpacing:"0.12em",color:C.gold,marginBottom:8}}>LEVEL 3 — COMING SOON</div>
-              <div style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.7}}>Level 3 goes deeper on the dimensions where your views are most nuanced. Questions are in development.</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,letterSpacing:"0.12em",color:C.gold,marginBottom:8}}>LEVEL 3 — COMING SOON</div>
+              <div style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.7}}>Level 3 goes deeper on the dimensions where your views are most nuanced. Questions are in development.</div>
             </div>
           )}
-          <button onClick={onRetake} style={{fontFamily:"'Figtree',sans-serif",fontWeight:400,fontSize:13,color:"#a89d88",background:"transparent",border:"none",textDecoration:"underline",cursor:"pointer",padding:"6px 0"}}>Retake the Quiz</button>
+          <button onClick={onRetake} style={{fontFamily:"var(--tl-sans)",fontWeight:400,fontSize:13,color:"#a89d88",background:"transparent",border:"none",textDecoration:"underline",cursor:"pointer",padding:"6px 0"}}>Retake the Quiz</button>
         </div>
       </div>
     </div>
@@ -851,7 +850,7 @@ export default function QuizPage(){
       <style>{GLOBAL_STYLES}</style>
       <div style={{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20}}>
         <Spinner/>
-        <div style={{fontFamily:"'Figtree',sans-serif",fontSize:14,color:C.parchmentDim}}>Loading…</div>
+        <div style={{fontFamily:"var(--tl-sans)",fontSize:14,color:C.parchmentDim}}>Loading…</div>
       </div>
     </>
   );
@@ -862,17 +861,17 @@ export default function QuizPage(){
       <style>{GLOBAL_STYLES}</style>
       <Nav />
       <div style={{position:"relative",minHeight:"calc(100dvh - 64px)",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px 96px",textAlign:"center"}}>
-        <button onClick={()=>router.back()} style={{position:"absolute",top:16,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation"}}>← Back</button>
+        <button onClick={()=>router.back()} style={{position:"absolute",top:16,left:24,fontFamily:"var(--tl-sans)",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation"}}>← Back</button>
         <div style={{position:"fixed",top:"28%",left:"50%",transform:"translateX(-50%)",width:600,height:400,background:"radial-gradient(ellipse,rgba(201,168,76,0.04) 0%,transparent 70%)",pointerEvents:"none"}}/>
         <div style={{maxWidth:520,animation:"fadeSlideIn 0.6s ease forwards"}}>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:18}}>YOUR POLITICAL THUMBPRINT</div>
-          <h1 style={{fontFamily:"'Figtree',sans-serif",fontWeight:800,fontSize:"clamp(26px,5.5vw,40px)",color:C.parchment,lineHeight:1.2,marginBottom:18}}>
+          <div style={{fontFamily:"var(--tl-sans)",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:18}}>YOUR POLITICAL THUMBPRINT</div>
+          <h1 style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:"clamp(26px,5.5vw,40px)",color:C.parchment,lineHeight:1.2,marginBottom:18}}>
             What do you actually believe —<br/><span style={{color:C.gold}}>and who votes like you?</span>
           </h1>
-          <p style={{fontFamily:"'Figtree',sans-serif",fontSize:15,color:C.parchmentDim,lineHeight:1.8,marginBottom:12}}>12 real-world scenarios. No political jargon. No right or wrong answers.<br/>We'll map your beliefs across 12 policy dimensions and show you which members of Congress actually represent your values.</p>
-          <p style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.6,marginBottom:40,opacity:0.65}}>No ideology labels. Just your thumbprint.</p>
+          <p style={{fontFamily:"var(--tl-sans)",fontSize:15,color:C.parchmentDim,lineHeight:1.8,marginBottom:12}}>12 real-world scenarios. No political jargon. No right or wrong answers.<br/>We'll map your beliefs across 12 policy dimensions and show you which members of Congress actually represent your values.</p>
+          <p style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.6,marginBottom:40,opacity:0.65}}>No ideology labels. Just your thumbprint.</p>
           <button onClick={()=>setPhase("l1_question")} style={{...PRIMARY,fontSize:16,padding:"16px 52px",marginBottom:14,animation:"pulseGold 2.8s ease-in-out infinite"}}>START THE QUIZ →</button>
-          <div style={{fontFamily:"'Figtree',sans-serif",fontSize:12,color:C.parchmentDim,opacity:0.65}}>~5 minutes · No account required · Skip any question</div>
+          <div style={{fontFamily:"var(--tl-sans)",fontSize:12,color:C.parchmentDim,opacity:0.65}}>~5 minutes · No account required · Skip any question</div>
         </div>
       </div>
     </>
@@ -882,8 +881,8 @@ export default function QuizPage(){
     <>
       <style>{GLOBAL_STYLES}</style>
       <div style={{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:28,padding:24,textAlign:"center"}}>
-        <Spinner/><div style={{fontFamily:"'Figtree',sans-serif",fontWeight:600,fontSize:20,color:C.parchment}}>{procMsg}</div>
-        <div style={{fontFamily:"'Figtree',sans-serif",fontSize:13,color:C.parchmentDim,lineHeight:1.6,maxWidth:340}}>Building your political thumbprint from your responses…</div>
+        <Spinner/><div style={{fontFamily:"var(--tl-sans)",fontWeight:600,fontSize:20,color:C.parchment}}>{procMsg}</div>
+        <div style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.6,maxWidth:340}}>Building your political thumbprint from your responses…</div>
       </div>
     </>
   );
@@ -894,8 +893,8 @@ export default function QuizPage(){
   if(phase==="l1_results")return(<><Head><title>Your Political Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><Nav /><ResultsScreen scores={l1Scores} onStartL2={startL2} onRetake={handleRetake} onContinueToL2={startL2} onExplore={()=>router.push("/explore")} user={user} showSavePrompt={showSave} onSignUp={()=>openAuthModal("signup","Create a free account to save your thumbprint.")} level={1} isL1={true} isReturningUser={isReturningUser}/></>);
   if(phase==="l2_results")return(<><Head><title>Your Refined Thumbprint · Throughline</title></Head><style>{GLOBAL_STYLES}</style><Nav /><ResultsScreen scores={l2Scores} onStartL2={null} onRetake={handleRetake} onContinueToL2={null} onExplore={()=>router.push("/explore")} user={user} showSavePrompt={showSave} onSignUp={()=>openAuthModal("signup","Create a free account to save your thumbprint.")} level={2} isL1={false} isReturningUser={isReturningUser}/></>);
 
-  if(phase==="l1_question"){const q=shuffledL1[l1QIdx];return(<><Head><title>Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={l1QIdx} q={q} qIndex={l1QIdx} total={shuffledL1.length} level={1} onAnswer={handleL1Answer} onBack={handleL1Back} onSkip={handleL1Skip} skippedCount={l1Skipped} previousAnswer={l1AnswerIndices[shuffledL1[l1QIdx]?.dimension]??null}/></div></>);}
-  if(phase==="l2_question"){const q=l2Questions[l2QIdx];return(<><Head><title>Level 2 Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"'Figtree',sans-serif",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={`l2-${l2QIdx}`} q={q} qIndex={l2QIdx} total={l2Questions.length} level={2} onAnswer={handleL2Answer} onBack={handleL2Back} onSkip={handleL2Skip} skippedCount={l2Skipped} previousAnswer={l2AnswerIndices[l2Questions[l2QIdx]?.dimension]??null}/></div></>);}
+  if(phase==="l1_question"){const q=shuffledL1[l1QIdx];return(<><Head><title>Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"var(--tl-sans)",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={l1QIdx} q={q} qIndex={l1QIdx} total={shuffledL1.length} level={1} onAnswer={handleL1Answer} onBack={handleL1Back} onSkip={handleL1Skip} skippedCount={l1Skipped} previousAnswer={l1AnswerIndices[shuffledL1[l1QIdx]?.dimension]??null}/></div></>);}
+  if(phase==="l2_question"){const q=l2Questions[l2QIdx];return(<><Head><title>Level 2 Quiz · Throughline</title></Head><style>{GLOBAL_STYLES}</style><div style={{height:"100dvh",overflow:"hidden",position:"fixed",width:"100%",top:0,left:0,background:C.bg,color:C.parchment,display:"flex",flexDirection:"column"}}><button onClick={()=>router.back()} style={{position:"absolute",top:20,left:24,fontFamily:"var(--tl-sans)",fontSize:13,color:"#a89d88",background:"none",border:"none",cursor:"pointer",padding:"4px 0",touchAction:"manipulation",zIndex:10}}>← Back</button><QuestionScreen key={`l2-${l2QIdx}`} q={q} qIndex={l2QIdx} total={l2Questions.length} level={2} onAnswer={handleL2Answer} onBack={handleL2Back} onSkip={handleL2Skip} skippedCount={l2Skipped} previousAnswer={l2AnswerIndices[l2Questions[l2QIdx]?.dimension]??null}/></div></>);}
 
   return null;
 }

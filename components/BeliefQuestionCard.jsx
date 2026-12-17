@@ -125,12 +125,12 @@ export default function BeliefQuestionCard({ user, profile }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 6, height: 6, borderRadius: "50%", background: T.gold, flexShrink: 0 }} />
-          <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 11, letterSpacing: "0.2em", color: T.text2, textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "var(--tl-mono)", fontSize: 11, letterSpacing: "0.2em", color: T.text2, textTransform: "uppercase" }}>
             Your Daily Question
           </span>
         </div>
         {question && (
-          <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, color: T.text2 }}>
+          <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: T.text2 }}>
             {[question.category, question.sub_issue].filter(Boolean).join(" · ")}
           </span>
         )}
@@ -138,7 +138,7 @@ export default function BeliefQuestionCard({ user, profile }) {
 
       {/* Question text */}
       {question && (
-        <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 18, color: T.text, marginTop: 16, lineHeight: 1.4 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 18, color: T.text, marginTop: 16, lineHeight: 1.4 }}>
           {question.question_text}
         </div>
       )}
@@ -147,11 +147,11 @@ export default function BeliefQuestionCard({ user, profile }) {
       {answered ? (
         <div style={{ marginTop: 20 }}>
           {showThumbprint && (
-            <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 14, color: T.gold, marginBottom: 12 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 14, color: T.gold, marginBottom: 12 }}>
               Your thumbprint is evolving.
             </div>
           )}
-          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: T.text2, marginBottom: 16 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginBottom: 16 }}>
             Answer saved.
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -159,7 +159,7 @@ export default function BeliefQuestionCard({ user, profile }) {
               onClick={handleAnswerAnother}
               style={{
                 background: T.gold, border: "none", color: T.dark,
-                fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700,
+                fontFamily: "var(--tl-sans)", fontWeight: 700,
                 fontSize: 12, letterSpacing: "0.08em", padding: "8px 16px",
                 borderRadius: 4, cursor: "pointer",
               }}
@@ -170,7 +170,7 @@ export default function BeliefQuestionCard({ user, profile }) {
               onClick={() => setAnswered(true)}
               style={{
                 background: "transparent", border: `1px solid ${T.border}`, color: T.text2,
-                fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12,
+                fontFamily: "var(--tl-sans)", fontSize: 12,
                 letterSpacing: "0.08em", padding: "8px 16px",
                 borderRadius: 4, cursor: "pointer",
               }}
@@ -181,7 +181,7 @@ export default function BeliefQuestionCard({ user, profile }) {
             onClick={() => router.push("/quiz")}
             style={{
               background: "transparent", border: "none", color: T.text2,
-              fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12,
+              fontFamily: "var(--tl-sans)", fontSize: 12,
               letterSpacing: "0.08em", padding: "8px 4px",
               cursor: "pointer", textDecoration: "underline",
             }}
@@ -192,14 +192,14 @@ export default function BeliefQuestionCard({ user, profile }) {
         </div>
       ) : showAuthNudge ? (
         <div style={{ marginTop: 20 }}>
-          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: T.text2, marginBottom: 14 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginBottom: 14 }}>
             Sign in to save your answers and track your political profile.
           </div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button onClick={() => openAuthModal("signin", "Sign in to save your answers and track your political profile.")} style={{ background: T.gold, border: "none", color: T.dark, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
+            <button onClick={() => openAuthModal("signin", "Sign in to save your answers and track your political profile.")} style={{ background: T.gold, border: "none", color: T.dark, fontFamily: "var(--tl-sans)", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
               SIGN IN
             </button>
-            <button onClick={() => openAuthModal("signup", "Create an account to save your answers and track your political profile.")} style={{ background: "transparent", border: `1px solid ${T.borderHover}`, color: T.text2, fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
+            <button onClick={() => openAuthModal("signup", "Create an account to save your answers and track your political profile.")} style={{ background: "transparent", border: `1px solid ${T.borderHover}`, color: T.text2, fontFamily: "var(--tl-sans)", fontSize: 12, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}>
               CREATE ACCOUNT
             </button>
           </div>
@@ -207,7 +207,7 @@ export default function BeliefQuestionCard({ user, profile }) {
       ) : (
         <>
         {saveError && (
-          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
             {saveError}
           </div>
         )}
@@ -222,7 +222,7 @@ export default function BeliefQuestionCard({ user, profile }) {
                   background: isSelected ? T.gold : T.dark,
                   border: `1px solid ${isSelected ? T.gold : T.border}`,
                   color: isSelected ? T.dark : T.text2,
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: "var(--tl-sans)",
                   fontSize: 12, padding: "8px 12px", borderRadius: 4,
                   cursor: selectedResponse ? "default" : "pointer",
                   letterSpacing: "0.04em", transition: "all 0.15s ease",

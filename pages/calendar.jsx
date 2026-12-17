@@ -145,7 +145,7 @@ export default function CalendarPage() {
     <>
       <Head><title>Calendar — Throughline</title></Head>
       <style>{GLOBAL_STYLES}</style>
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "Arial" }}>
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "var(--tl-sans)" }}>
         <Nav />
         <div style={{
           maxWidth: 600, margin: "0 auto",
@@ -156,7 +156,7 @@ export default function CalendarPage() {
           {/* ── PAGE HEADER ── */}
           <div style={{ marginBottom: 28 }}>
             <div style={{
-              fontFamily: "Arial Black",
+              fontFamily: "var(--tl-sans)",
               fontSize: "clamp(28px, 6vw, 36px)",
               color: C.text,
               letterSpacing: "0.02em",
@@ -180,13 +180,13 @@ export default function CalendarPage() {
                 background: C.surface, border: `0.5px solid ${C.border}`,
                 borderRadius: 8, color: C.text2,
                 padding: "8px 14px", cursor: "pointer",
-                fontFamily: "Arial Black", fontSize: 14,
+                fontFamily: "var(--tl-sans)", fontSize: 14,
               }}
             >
               ‹
             </button>
             <div style={{
-              fontFamily: "Arial Black",
+              fontFamily: "var(--tl-sans)",
               fontSize: 16,
               color: C.text,
               letterSpacing: "0.04em",
@@ -199,7 +199,7 @@ export default function CalendarPage() {
                 background: C.surface, border: `0.5px solid ${C.border}`,
                 borderRadius: 8, color: C.text2,
                 padding: "8px 14px", cursor: "pointer",
-                fontFamily: "Arial Black", fontSize: 14,
+                fontFamily: "var(--tl-sans)", fontSize: 14,
               }}
             >
               ›
@@ -214,7 +214,7 @@ export default function CalendarPage() {
             {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => (
               <div key={d} style={{
                 textAlign: "center",
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 9,
                 letterSpacing: "0.1em",
                 color: C.text2,
@@ -228,7 +228,7 @@ export default function CalendarPage() {
           {/* ── CALENDAR GRID ── */}
           {loading ? (
             <div style={{
-              fontFamily: "Arial", fontSize: 13,
+              fontFamily: "var(--tl-sans)", fontSize: 13,
               color: C.text2, textAlign: "center",
               padding: "40px 0",
             }}>
@@ -275,7 +275,7 @@ export default function CalendarPage() {
                     }}
                   >
                     <div style={{
-                      fontFamily: isToday ? "Arial Black" : "Arial",
+                      fontFamily: isToday ? "var(--tl-sans)" : "var(--tl-sans)",
                       fontSize: 12,
                       color: isToday ? C.gold : hasElection ? C.gold : C.text,
                       textAlign: "center",
@@ -312,11 +312,11 @@ export default function CalendarPage() {
           <div style={{ display: "flex", gap: 16, marginBottom: 28 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: C.gold }} />
-              <span style={{ fontFamily: "Arial", fontSize: 11, color: C.text2 }}>Election</span>
+              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.text2 }}>Election</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: C.blue }} />
-              <span style={{ fontFamily: "Arial", fontSize: 11, color: C.text2 }}>Event</span>
+              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.text2 }}>Event</span>
             </div>
           </div>
 
@@ -324,7 +324,7 @@ export default function CalendarPage() {
           {selectedDay && (selectedDay.events.length > 0 || selectedDay.elections.length > 0) && (
             <div style={{ animation: "fadeIn 0.25s ease forwards" }}>
               <div style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-mono)",
                 fontSize: 11,
                 letterSpacing: "0.15em",
                 color: C.text2,
@@ -343,7 +343,7 @@ export default function CalendarPage() {
                   marginBottom: 10,
                 }}>
                   <div style={{
-                    fontFamily: "Arial Black",
+                    fontFamily: "var(--tl-mono)",
                     fontSize: 9,
                     letterSpacing: "0.14em",
                     color: C.gold,
@@ -353,7 +353,7 @@ export default function CalendarPage() {
                     Election Day
                   </div>
                   <div style={{
-                    fontFamily: "Arial Black",
+                    fontFamily: "var(--tl-sans)",
                     fontSize: 14,
                     color: C.text,
                     lineHeight: 1.3,
@@ -362,7 +362,7 @@ export default function CalendarPage() {
                     {el.name}
                   </div>
                   {el.state && (
-                    <div style={{ fontFamily: "Arial", fontSize: 12, color: C.gold }}>
+                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.gold }}>
                       {el.state}
                     </div>
                   )}
@@ -382,7 +382,7 @@ export default function CalendarPage() {
                   }}>
                     <div style={{ marginBottom: 8 }}>
                       <span style={{
-                        fontFamily: "Arial Black",
+                        fontFamily: "var(--tl-sans)",
                         fontSize: 9,
                         letterSpacing: "0.12em",
                         padding: "3px 9px",
@@ -400,7 +400,7 @@ export default function CalendarPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
-                          fontFamily: "Arial Black",
+                          fontFamily: "var(--tl-sans)",
                           fontSize: 14,
                           color: C.text,
                           lineHeight: 1.3,
@@ -413,7 +413,7 @@ export default function CalendarPage() {
                       </a>
                     ) : (
                       <div style={{
-                        fontFamily: "Arial Black",
+                        fontFamily: "var(--tl-sans)",
                         fontSize: 14,
                         color: C.text,
                         lineHeight: 1.3,
@@ -423,7 +423,7 @@ export default function CalendarPage() {
                       </div>
                     )}
                     <div style={{
-                      fontFamily: "Arial", fontSize: 12,
+                      fontFamily: "var(--tl-sans)", fontSize: 12,
                       color: C.text2, marginTop: 6,
                     }}>
                       {formatTime(ev.event_date)}

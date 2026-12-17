@@ -140,7 +140,7 @@ export default function EventCard({ event }) {
       {/* ── TOP ROW: type badge + optional source badge ── */}
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
         <span style={{
-          fontFamily: "Arial Black",
+          fontFamily: "var(--tl-sans)",
           fontSize: 9,
           letterSpacing: "0.12em",
           padding: "3px 9px",
@@ -153,7 +153,7 @@ export default function EventCard({ event }) {
         </span>
         {isExternal && (
           <span style={{
-            fontFamily: "Arial",
+            fontFamily: "var(--tl-mono)",
             fontSize: 9,
             letterSpacing: "0.08em",
             padding: "3px 9px",
@@ -176,7 +176,7 @@ export default function EventCard({ event }) {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              fontFamily: "Arial Black",
+              fontFamily: "var(--tl-sans)",
               fontSize: 15,
               color: C.text,
               lineHeight: 1.25,
@@ -188,7 +188,7 @@ export default function EventCard({ event }) {
           </a>
         ) : (
           <div style={{
-            fontFamily: "Arial Black",
+            fontFamily: "var(--tl-sans)",
             fontSize: 15,
             color: C.text,
             lineHeight: 1.25,
@@ -200,12 +200,12 @@ export default function EventCard({ event }) {
 
       {/* ── DATE + DAYS AWAY ── */}
       <div style={{ marginBottom: 8 }}>
-        <div style={{ fontFamily: "Arial", fontSize: 12, color: C.text2, marginBottom: 2 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.text2, marginBottom: 2 }}>
           {formatEventDate(event.event_date)}
         </div>
         {days >= 0 && (
           <div style={{
-            fontFamily: "Arial Black",
+            fontFamily: "var(--tl-sans)",
             fontSize: 11,
             color: C.gold,
             letterSpacing: "0.04em",
@@ -218,7 +218,7 @@ export default function EventCard({ event }) {
       {/* ── LOCATION ── */}
       {(event.location_name || event.zip_code) && (
         <div style={{
-          fontFamily: "Arial",
+          fontFamily: "var(--tl-sans)",
           fontSize: 12,
           color: C.text2,
           marginBottom: 10,
@@ -232,7 +232,7 @@ export default function EventCard({ event }) {
         <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 14 }}>
           {dims.map(dim => (
             <span key={dim} style={{
-              fontFamily: "Arial",
+              fontFamily: "var(--tl-sans)",
               fontSize: 10,
               padding: "2px 8px",
               borderRadius: 20,
@@ -259,7 +259,7 @@ export default function EventCard({ event }) {
           <button
             onClick={handleSave}
             style={{
-              fontFamily: "Arial Black",
+              fontFamily: "var(--tl-sans)",
               fontSize: 11,
               letterSpacing: "0.06em",
               padding: "7px 16px",
@@ -274,7 +274,7 @@ export default function EventCard({ event }) {
             {saved ? "SAVED ✓" : saving ? "SAVING…" : "SAVE / RSVP"}
           </button>
           {saveMsg && (
-            <span style={{ fontFamily: "Arial", fontSize: 10, color: C.text2 }}>
+            <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.text2 }}>
               {saveMsg}
             </span>
           )}
@@ -288,7 +288,7 @@ export default function EventCard({ event }) {
               right: 28,
               top: "50%",
               transform: "translateY(-50%)",
-              fontFamily: "Arial",
+              fontFamily: "var(--tl-sans)",
               fontSize: 10,
               color: C.text2,
               whiteSpace: "nowrap",

@@ -81,25 +81,25 @@ export default function LivingBeliefCard({ user }) {
 
   return (
     <div style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 8, padding: 20, marginBottom: 16 }}>
-      <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 11, letterSpacing: "0.2em", color: T.text2, textTransform: "uppercase" }}>
+      <div style={{ fontFamily: "var(--tl-mono)", fontSize: 11, letterSpacing: "0.2em", color: T.text2, textTransform: "uppercase" }}>
         In the news
       </div>
       {(prompt.topic || prompt.dimension) && (
-        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, color: T.gold, marginTop: 6 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: T.gold, marginTop: 6 }}>
           {[prompt.topic, prompt.dimension].filter(Boolean).join(" · ")}
         </div>
       )}
-      <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 18, color: T.text, marginTop: 12, lineHeight: 1.4 }}>
+      <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 18, color: T.text, marginTop: 12, lineHeight: 1.4 }}>
         {prompt.prompt_text}
       </div>
       {answered ? (
-        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: T.text2, marginTop: 16 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginTop: 16 }}>
           Answer saved.
         </div>
       ) : (
         <>
           {saveError && (
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#c94c4c", marginTop: 16 }}>
               {saveError}
             </div>
           )}
@@ -112,7 +112,7 @@ export default function LivingBeliefCard({ user }) {
                   background: selected === value ? T.gold : T.dark,
                   border: `1px solid ${T.border}`,
                   color: selected === value ? T.dark : T.text2,
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: "var(--tl-sans)",
                   fontSize: 12,
                   padding: "8px 12px",
                   borderRadius: 4,

@@ -12,9 +12,8 @@ import Nav from "../components/Nav";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,400&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0a0b0d; font-family: 'Figtree', sans-serif; }
+  body { background: #0a0b0d; font-family: var(--tl-sans); }
   @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
@@ -199,7 +198,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
             <img src={photoUrl} alt={politician.name} onError={() => setImgError(true)}
               style={{ width:56, height:56, borderRadius:"50%", objectFit:"cover", border:`2px solid ${pColor}` }} />
           ) : (
-            <div style={{ width:56, height:56, borderRadius:"50%", background:pColor, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Barlow Condensed',sans-serif", fontSize:20, fontWeight:700, color:"#e8dfc8" }}>
+            <div style={{ width:56, height:56, borderRadius:"50%", background:pColor, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--tl-sans)", fontSize:20, fontWeight:700, color:"#e8dfc8" }}>
               {initials}
             </div>
           )}
@@ -207,7 +206,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 
         {/* Name + meta */}
         <div style={{ flex:1, minWidth:0 }}>
-          <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:22, fontWeight:700, color:C.parchment, lineHeight:1, marginBottom:2, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+          <div style={{ fontFamily:"var(--tl-sans)", fontSize:22, fontWeight:700, color:C.parchment, lineHeight:1, marginBottom:2, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
             {politician.name}
           </div>
           <div style={{ fontSize:12, color:C.parchmentDim, marginBottom:6 }}>
@@ -215,16 +214,16 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
           </div>
           {/* Badges */}
           <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
-            <span style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:partyBg(politician.party), color:pColor }}>
+            <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:partyBg(politician.party), color:pColor }}>
               {partyLabel(politician.party)}
             </span>
             {isMyRep && (
-              <span style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:"rgba(201,168,76,0.2)", color:C.gold }}>
+              <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:"rgba(201,168,76,0.2)", color:C.gold }}>
                 YOUR REP
               </span>
             )}
             {isFollowing && (
-              <span style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:"rgba(76,168,124,0.2)", color:C.green }}>
+              <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:"rgba(76,168,124,0.2)", color:C.green }}>
                 FOLLOWING
               </span>
             )}
@@ -233,7 +232,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 
         {/* Follow button */}
         <button type="button" onClick={() => onFollowToggle(politician)}
-          style={{ flexShrink:0, fontFamily:"'Barlow Condensed',sans-serif", fontSize:12, letterSpacing:"0.08em", padding:"6px 14px", borderRadius:6, cursor:"pointer", transition:"all 0.15s",
+          style={{ flexShrink:0, fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"6px 14px", borderRadius:6, cursor:"pointer", transition:"all 0.15s",
             background: isFollowing ? "rgba(76,168,124,0.1)" : "transparent",
             border: isFollowing ? `1px solid ${C.green}` : `1px solid ${C.gold}`,
             color: isFollowing ? C.green : C.gold,
@@ -250,15 +249,15 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
             <div style={{ height:34 }} />
           ) : quizScores && matchPct != null ? (
             <>
-              <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:24, fontWeight:700, color:matchColor(matchPct), lineHeight:1 }}>
+              <div style={{ fontFamily:"var(--tl-sans)", fontSize:24, fontWeight:700, color:matchColor(matchPct), lineHeight:1 }}>
                 {matchPct}<span style={{ fontSize:14 }}>%</span>
               </div>
-              <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>match</div>
+              <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>match</div>
             </>
           ) : (
             <>
               <div style={{ fontSize:18, lineHeight:1 }}>🔒</div>
-              <div style={{ fontSize:11, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>Take quiz</div>
+              <div style={{ fontSize:11, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>Take quiz</div>
             </>
           )}
         </div>
@@ -266,25 +265,25 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         {/* DAS */}
         <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
           {das != null ? (
-            <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:24, fontWeight:700, color:dasColor(das), lineHeight:1 }}>
+            <div style={{ fontFamily:"var(--tl-sans)", fontSize:24, fontWeight:700, color:dasColor(das), lineHeight:1 }}>
               {das}
             </div>
           ) : (
-            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif", paddingTop:4 }}>Not enough data yet</div>
+            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"var(--tl-sans)", paddingTop:4 }}>Not enough data yet</div>
           )}
-          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>{dasView.ready ? dasView.text : "DAS"}</div>
+          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>{dasView.ready ? dasView.text : "DAS"}</div>
         </div>
 
         {/* Donation source */}
         <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
           {donLoading ? (
-            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif", paddingTop:6 }}>Loading...</div>
+            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"var(--tl-sans)", paddingTop:6 }}>Loading...</div>
           ) : (
             <>
-              <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:11, fontWeight:700, lineHeight:1.3, color: smallTotal > pacTotal ? C.green : C.red }}>
+              <div style={{ fontFamily:"var(--tl-sans)", fontSize:11, fontWeight:700, lineHeight:1.3, color: smallTotal > pacTotal ? C.green : C.red }}>
                 {smallTotal > pacTotal ? "Mostly small $" : "Mostly PAC $"}
               </div>
-              <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"'Figtree',sans-serif" }}>funding source</div>
+              <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>funding source</div>
             </>
           )}
         </div>
@@ -292,7 +291,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 
       {/* ── ROW 3: DONATION BAR ── */}
       <div style={{ marginTop:14 }}>
-        <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, color:C.parchmentDim, letterSpacing:"0.15em", marginBottom:6, textTransform:"uppercase" }}>
+        <div style={{ fontFamily:"var(--tl-mono)", fontSize:10, color:C.parchmentDim, letterSpacing:"0.15em", marginBottom:6, textTransform:"uppercase" }}>
           Donation Sources
         </div>
         <div style={{ width:"100%", height:12, borderRadius:6, overflow:"hidden", background:C.bg, display:"flex", position:"relative", alignItems:"center", justifyContent:"center" }}>
@@ -301,7 +300,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
           ) : (smallPct === 0 && pacPct === 0) ? (
             <>
               <div style={{ position:"absolute", inset:0, background:"#1a1d26" }} />
-              <span style={{ position:"relative", zIndex:1, fontSize:10, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif" }}>Donation data loading</span>
+              <span style={{ position:"relative", zIndex:1, fontSize:10, color:C.parchmentDim, fontFamily:"var(--tl-sans)" }}>Donation data loading</span>
             </>
           ) : (
             <>
@@ -311,16 +310,16 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
           )}
         </div>
         <div style={{ display:"flex", justifyContent:"space-between", marginTop:4, gap:4 }}>
-          <span style={{ fontSize:10, color:C.green, fontFamily:"'Figtree',sans-serif" }}>Small dollar {smallPct}%</span>
-          <span style={{ fontSize:10, color:C.gold,  fontFamily:"'Figtree',sans-serif" }}>PAC money {pacPct}%</span>
-          <span style={{ fontSize:10, color:C.parchmentDim, opacity:0.5, fontFamily:"'Figtree',sans-serif" }}>Dark money — data pending</span>
+          <span style={{ fontSize:10, color:C.green, fontFamily:"var(--tl-sans)" }}>Small dollar {smallPct}%</span>
+          <span style={{ fontSize:10, color:C.gold,  fontFamily:"var(--tl-sans)" }}>PAC money {pacPct}%</span>
+          <span style={{ fontSize:10, color:C.parchmentDim, opacity:0.5, fontFamily:"var(--tl-sans)" }}>Dark money — data pending</span>
         </div>
       </div>
 
       {/* ── ROW 4: ISSUE ALIGNMENT ── */}
       {quizScores && topDims.length > 0 ? (
         <div style={{ marginTop:14 }}>
-          <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, color:C.parchmentDim, letterSpacing:"0.15em", marginBottom:8, textTransform:"uppercase" }}>
+          <div style={{ fontFamily:"var(--tl-mono)", fontSize:10, color:C.parchmentDim, letterSpacing:"0.15em", marginBottom:8, textTransform:"uppercase" }}>
             Your Top Issues
           </div>
           {topDims.map(dim => {
@@ -329,13 +328,13 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
             const { label, color, barW } = getAlignment(userScore, polScore);
             return (
               <div key={dim} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
-                <span style={{ fontFamily:"'Figtree',sans-serif", fontSize:11, color:C.parchmentDim, width:120, flexShrink:0 }}>
+                <span style={{ fontFamily:"var(--tl-sans)", fontSize:11, color:C.parchmentDim, width:120, flexShrink:0 }}>
                   {DIMENSION_LABELS[dim]}
                 </span>
                 <div style={{ flex:1, height:4, borderRadius:2, background:C.bg, overflow:"hidden" }}>
                   <div style={{ width:barW, height:"100%", background:color, transition:"width 0.4s ease" }} />
                 </div>
-                <span style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, letterSpacing:"0.1em", color, width:52, textAlign:"right" }}>
+                <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", color, width:52, textAlign:"right" }}>
                   {label}
                 </span>
               </div>
@@ -344,7 +343,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         </div>
       ) : (politician.top_donor_industry && politician.top_donor_industry.toLowerCase() !== "unknown") ? (
         <div style={{ marginTop:14 }}>
-          <span style={{ fontSize:11, color:C.parchmentDim, fontFamily:"'Figtree',sans-serif" }}>
+          <span style={{ fontSize:11, color:C.parchmentDim, fontFamily:"var(--tl-sans)" }}>
             Top donor: {politician.top_donor_industry}
           </span>
         </div>
@@ -354,22 +353,22 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
       <div style={{ marginTop:16, display:"flex", flexWrap:"wrap", gap:8 }}>
         <button type="button"
           onClick={() => router.push(`/politician/${politician.slug}?tab=receipt`)}
-          style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:C.gold, color:"#0a0b0d", border:"none", whiteSpace:"nowrap" }}>
+          style={{ fontFamily:"var(--tl-sans)", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:C.gold, color:"#0a0b0d", border:"none", whiteSpace:"nowrap" }}>
           SEE THE RECEIPTS →
         </button>
         <button type="button"
           onClick={() => router.push(`/politician/${politician.slug}?tab=voting`)}
-          style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, whiteSpace:"nowrap" }}>
+          style={{ fontFamily:"var(--tl-sans)", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, whiteSpace:"nowrap" }}>
           VOTING HISTORY
         </button>
         <button type="button"
           onClick={() => router.push(`/politician/${politician.slug}?tab=biography`)}
-          style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, whiteSpace:"nowrap" }}>
+          style={{ fontFamily:"var(--tl-sans)", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, whiteSpace:"nowrap" }}>
           BIOGRAPHY
         </button>
         <button type="button"
           onClick={() => router.push("/call")}
-          style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.parchmentDim}`, color:C.parchmentDim, whiteSpace:"nowrap" }}>
+          style={{ fontFamily:"var(--tl-sans)", fontSize:13, letterSpacing:"0.1em", padding:"8px 16px", borderRadius:6, cursor:"pointer", background:"transparent", border:`1px solid ${C.parchmentDim}`, color:C.parchmentDim, whiteSpace:"nowrap" }}>
           CALL THIS REP
         </button>
       </div>
@@ -381,7 +380,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 function Pill({ label, active, onClick, disabled }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled}
-      style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:12, letterSpacing:"0.08em", padding:"5px 14px", borderRadius:20, cursor:disabled?"default":"pointer", whiteSpace:"nowrap", transition:"all 0.15s",
+      style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 14px", borderRadius:20, cursor:disabled?"default":"pointer", whiteSpace:"nowrap", transition:"all 0.15s",
         background: active ? C.gold : "transparent",
         border: `1px solid ${active ? C.gold : (disabled ? C.parchmentDim : C.gold)}`,
         color: active ? "#0a0b0d" : (disabled ? C.parchmentDim : C.gold),
@@ -557,7 +556,7 @@ export default function ExplorePage() {
           placeholder="Search politicians..."
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
-          style={{ width:"100%", background:"#11131a", border:`1px solid ${C.border}`, borderRadius:8, padding:"10px 14px", color:C.parchment, fontFamily:"'Figtree',sans-serif", fontSize:14, outline:"none" }}
+          style={{ width:"100%", background:"#11131a", border:`1px solid ${C.border}`, borderRadius:8, padding:"10px 14px", color:C.parchment, fontFamily:"var(--tl-sans)", fontSize:14, outline:"none" }}
         />
 
         {/* Filter pills + sort — scrollable with right-fade hint */}
@@ -579,7 +578,7 @@ export default function ExplorePage() {
 
           {/* State dropdown */}
           <select value={stateFilter} onChange={e => setStateFilter(e.target.value)}
-            style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:12, letterSpacing:"0.08em", padding:"5px 10px", borderRadius:20, background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, cursor:"pointer", width:90, flexShrink:0, outline:"none" }}>
+            style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 10px", borderRadius:20, background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, cursor:"pointer", width:90, flexShrink:0, outline:"none" }}>
             <option value="All States" style={{ background:C.card }}>All States</option>
             {US_STATES.map(s => <option key={s} value={s} style={{ background:C.card }}>{s}</option>)}
           </select>
@@ -587,7 +586,7 @@ export default function ExplorePage() {
           <div style={{ flex:1, minWidth:8 }} />
 
           {/* Sort */}
-          <span style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:10, color:C.parchmentDim, letterSpacing:"0.1em", flexShrink:0 }}>SORT:</span>
+          <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, color:C.parchmentDim, letterSpacing:"0.1em", flexShrink:0 }}>SORT:</span>
           <Pill label="Prominence" active={sortBy === "prominence"} onClick={() => setSortBy("prominence")} />
           <Pill label="Match %" active={sortBy === "match"} onClick={() => hasQuiz && setSortBy("match")} disabled={!hasQuiz} />
           <Pill label="DAS" active={sortBy === "das"} onClick={() => setSortBy("das")} />
@@ -614,11 +613,11 @@ export default function ExplorePage() {
         {/* Error */}
         {!loading && error && (
           <div style={{ textAlign:"center", padding:"60px 24px" }}>
-            <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:18, color:C.parchment, marginBottom:12 }}>
+            <div style={{ fontFamily:"var(--tl-sans)", fontSize:18, color:C.parchment, marginBottom:12 }}>
               {error}
             </div>
             <button type="button" onClick={loadData}
-              style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:14, letterSpacing:"0.1em", padding:"10px 24px", background:C.gold, color:"#0a0b0d", border:"none", borderRadius:6, cursor:"pointer" }}>
+              style={{ fontFamily:"var(--tl-sans)", fontSize:14, letterSpacing:"0.1em", padding:"10px 24px", background:C.gold, color:"#0a0b0d", border:"none", borderRadius:6, cursor:"pointer" }}>
               TRY AGAIN
             </button>
           </div>
@@ -627,11 +626,11 @@ export default function ExplorePage() {
         {/* Empty after filter */}
         {!loading && !error && processed.length === 0 && (
           <div style={{ textAlign:"center", padding:"60px 24px" }}>
-            <div style={{ fontFamily:"'Figtree',sans-serif", fontSize:14, color:C.parchmentDim, marginBottom:16 }}>
+            <div style={{ fontFamily:"var(--tl-sans)", fontSize:14, color:C.parchmentDim, marginBottom:16 }}>
               No politicians match your filters.
             </div>
             <button type="button" onClick={clearFilters}
-              style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:14, letterSpacing:"0.1em", padding:"10px 24px", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, borderRadius:6, cursor:"pointer" }}>
+              style={{ fontFamily:"var(--tl-sans)", fontSize:14, letterSpacing:"0.1em", padding:"10px 24px", background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, borderRadius:6, cursor:"pointer" }}>
               CLEAR FILTERS
             </button>
           </div>
@@ -639,7 +638,7 @@ export default function ExplorePage() {
 
         {/* Results count */}
         {!loading && !error && processed.length > 0 && (
-          <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:11, color:C.parchmentDim, letterSpacing:"0.1em", marginBottom:12 }}>
+          <div style={{ fontFamily:"var(--tl-sans)", fontSize:11, color:C.parchmentDim, letterSpacing:"0.1em", marginBottom:12 }}>
             {processed.length} POLITICIAN{processed.length !== 1 ? "S" : ""}
           </div>
         )}

@@ -122,7 +122,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
 
       {/* Headline */}
       <div style={{
-        fontFamily:    "Arial Black",
+        fontFamily:    "var(--tl-sans)",
         fontSize:      18,
         color:         C.gold,
         lineHeight:    1.2,
@@ -133,8 +133,8 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
 
       {/* Subtext */}
       <div style={{
-        fontFamily:   "Arial",
-        fontSize:     13,
+        fontFamily:   "var(--tl-sans)",
+        fontSize: 15,
         color:        C.text2,
         lineHeight:   1.6,
         marginBottom: 16,
@@ -167,7 +167,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
           border:       `1px solid ${error ? C.red : C.border}`,
           borderRadius: 12,
           padding:      "12px 16px",
-          fontFamily:   "Arial",
+          fontFamily:   "var(--tl-sans)",
           fontSize:     14,
           color:        C.text,
           boxSizing:    "border-box",
@@ -179,7 +179,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
       {/* Error */}
       {error && (
         <div style={{
-          fontFamily:   "Arial",
+          fontFamily:   "var(--tl-sans)",
           fontSize:     12,
           color:        C.red,
           marginBottom: 10,
@@ -196,7 +196,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
           style={{
             background:     "none",
             border:         "none",
-            fontFamily:     "Arial",
+            fontFamily:     "var(--tl-sans)",
             fontSize:       12,
             color:          geoLoading ? C.text2 : C.gold,
             cursor:         geoLoading ? "default" : "pointer",
@@ -218,7 +218,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
           {reps.length > 0 ? (
             <>
               <div style={{
-                fontFamily:   "Arial Black",
+                fontFamily:   "var(--tl-sans)",
                 fontSize:     11,
                 color:        C.green,
                 letterSpacing:"0.1em",
@@ -228,7 +228,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
               </div>
               {reps.map(rep => (
                 <div key={rep.bioguide_id} style={{
-                  fontFamily:   "Arial",
+                  fontFamily:   "var(--tl-sans)",
                   fontSize:     13,
                   color:        C.green,
                   marginBottom: 4,
@@ -238,7 +238,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
               ))}
             </>
           ) : (
-            <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2 }}>
               No representatives found for that ZIP.
             </div>
           )}
@@ -255,7 +255,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
             border:        "none",
             borderRadius:  12,
             padding:       "13px 0",
-            fontFamily:    "Arial Black",
+            fontFamily:    "var(--tl-sans)",
             fontSize:      14,
             letterSpacing: "0.1em",
             cursor:        loading ? "default" : "pointer",
@@ -274,7 +274,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
           style={{
             background:     "none",
             border:         "none",
-            fontFamily:     "Arial",
+            fontFamily:     "var(--tl-sans)",
             fontSize:       12,
             color:          C.text2,
             cursor:         "pointer",

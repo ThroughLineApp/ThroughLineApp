@@ -83,7 +83,7 @@ export default function QuizNudgeCard({ onDismiss }) {
             border: `0.5px solid ${T.purple}44`,
             borderRadius: 20,
             padding: "3px 10px",
-            fontFamily: "Arial",
+            fontFamily: "var(--tl-sans)",
             fontSize: 11,
             color: T.purple,
             fontWeight: 600,
@@ -107,7 +107,7 @@ export default function QuizNudgeCard({ onDismiss }) {
           <ThumbprintPreview />
           <div>
             <div style={{
-              fontFamily: "Arial Black, Arial",
+              fontFamily: "var(--tl-sans)",
               fontWeight: 900,
               fontSize: 18,
               color: T.text,
@@ -115,8 +115,8 @@ export default function QuizNudgeCard({ onDismiss }) {
               marginBottom: 6,
             }}>How well does your rep actually represent you?</div>
             <div style={{
-              fontFamily: "Arial",
-              fontSize: 13,
+              fontFamily: "var(--tl-sans)",
+              fontSize: 15,
               color: T.text2,
               lineHeight: 1.5,
             }}>Optional. Twelve questions is a fast start. You can skip this and answer one question at a time in the feed.</div>
@@ -136,7 +136,7 @@ export default function QuizNudgeCard({ onDismiss }) {
               border: `0.5px solid ${T.border}`,
               borderRadius: 20,
               padding: "3px 10px",
-              fontFamily: "Arial",
+              fontFamily: "var(--tl-sans)",
               fontSize: 11,
               color: T.text2,
             }}>{badge}</div>
@@ -153,7 +153,7 @@ export default function QuizNudgeCard({ onDismiss }) {
               border: "none",
               borderRadius: 8,
               padding: "12px 0",
-              fontFamily: "Arial Black, Arial",
+              fontFamily: "var(--tl-sans)",
               fontWeight: 900,
               fontSize: 14,
               color: "#0A0B0D",
@@ -168,7 +168,7 @@ export default function QuizNudgeCard({ onDismiss }) {
               border: `0.5px solid ${T.border}`,
               borderRadius: 8,
               padding: "12px 16px",
-              fontFamily: "Arial",
+              fontFamily: "var(--tl-sans)",
               fontSize: 13,
               color: T.text2,
               cursor: "pointer",

@@ -44,7 +44,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
     width: "100%", background: C.bgDeep,
     border: `1.5px solid ${C.goldBorder}`, borderRadius: 4,
     padding: "12px 14px", fontSize: 16, color: C.parchment,
-    outline: "none", fontFamily: "Arial", marginBottom: 10,
+    outline: "none", fontFamily: "var(--tl-sans)", marginBottom: 10,
     boxSizing: "border-box", display: "block",
   };
 
@@ -223,16 +223,16 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
         width: "90%", textAlign: "center",
       }}>
         <div style={{
-          fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 11,
+          fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11,
           letterSpacing: "0.25em", color: C.gold, marginBottom: 10,
         }}>THROUGHLINE</div>
 
         {mode === "signin" && (
           <form onSubmit={handleSignIn} noValidate>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 6 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 6 }}>
               {message || "Sign in to Throughline"}
             </div>
-            <p style={{ fontFamily: "Arial", fontSize: 12, color: C.parchmentDim, marginBottom: 20, lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, marginBottom: 20, lineHeight: 1.5 }}>
               Don't have an account?{" "}
               <span onClick={() => switchMode("signup")}
                 style={{ color: C.gold, cursor: "pointer", textDecoration: "underline" }}>
@@ -263,11 +263,11 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               />
               <button onClick={() => setShowSignInPw(v => !v)} type="button" style={{
                 position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
-                fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+                fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
                 background: "transparent", border: "none", cursor: "pointer", padding: 0,
               }}>{showSignInPw ? "Hide" : "Show"}</button>
             </div>
-            {error && <div style={{ fontFamily: "Arial", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
+            {error && <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
             <button type="submit" disabled={loading} style={{
               ...PRIMARY, fontSize: 14,
               background: loading ? C.goldDim : C.gold,
@@ -276,12 +276,12 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               marginBottom: 12, touchAction: "manipulation",
             }}>{loading ? "SIGNING IN…" : "SIGN IN →"}</button>
             <button type="button" onClick={() => switchMode("forgot")} style={{
-              fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+              fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
               background: "none", border: "none", textDecoration: "underline",
               cursor: "pointer", display: "block", width: "100%", marginBottom: 8,
             }}>Forgot your password?</button>
             <button type="button" onClick={onDismiss} style={{
-              fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+              fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
               background: "none", border: "none", textDecoration: "underline", cursor: "pointer",
             }}>Maybe later</button>
           </form>
@@ -289,10 +289,10 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
 
         {mode === "signup" && (
           <form onSubmit={handleSignUp} noValidate>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 6 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 6 }}>
               Create your free account
             </div>
-            <p style={{ fontFamily: "Arial", fontSize: 12, color: C.parchmentDim, marginBottom: 20, lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, marginBottom: 20, lineHeight: 1.5 }}>
               {message || "Your username is how others see you in the feed and discussions."}
             </p>
             <input
@@ -331,11 +331,11 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               />
               <button onClick={() => setShowSignUpPw(v => !v)} type="button" style={{
                 position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
-                fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+                fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
                 background: "transparent", border: "none", cursor: "pointer", padding: 0,
               }}>{showSignUpPw ? "Hide" : "Show"}</button>
             </div>
-            {error && <div style={{ fontFamily: "Arial", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
+            {error && <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
             <button type="submit" disabled={loading} style={{
               ...PRIMARY, fontSize: 14,
               background: loading ? C.goldDim : C.gold,
@@ -344,7 +344,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               marginBottom: 12, touchAction: "manipulation",
             }}>{loading ? "CREATING ACCOUNT…" : "CREATE ACCOUNT →"}</button>
             <button type="button" onClick={() => switchMode("signin")} style={{
-              fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+              fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
               background: "none", border: "none", textDecoration: "underline", cursor: "pointer",
             }}>← Already have an account? Sign in</button>
           </form>
@@ -352,15 +352,15 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
 
         {mode === "signup_success" && (<>
           <div style={{ fontSize: 32, color: C.green, marginBottom: 12 }}>✓</div>
-          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 18, letterSpacing: "0.05em", color: C.parchment, marginBottom: 8 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 18, letterSpacing: "0.05em", color: C.parchment, marginBottom: 8 }}>
             Account created.
           </div>
-          <div style={{ fontFamily: "Arial", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 12 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 12 }}>
             We sent a confirmation email to{" "}
             <strong style={{ color: C.parchment }}>{signUpEmail}</strong>.
             Click the link to activate your account, then come back and sign in.
           </div>
-          <div style={{ fontFamily: "Arial", fontSize: 12, color: "#9A9488", lineHeight: 1.6, marginBottom: 24 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: "#9A9488", lineHeight: 1.6, marginBottom: 24 }}>
             Once you confirm your email and sign in, we'll ask for your ZIP to find your representatives.
           </div>
           <button onClick={onDismiss} style={{
@@ -379,7 +379,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
 
         {mode === "forgot" && (
           <form onSubmit={handleForgot} noValidate>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 20 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 20, letterSpacing: "0.05em", color: C.parchment, marginBottom: 20 }}>
               Reset your password
             </div>
             <input
@@ -394,7 +394,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               onChange={e => { setForgotEmail(e.target.value); setError(null); }}
               style={inputStyle}
             />
-            {error && <div style={{ fontFamily: "Arial", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
+            {error && <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
             <button type="submit" disabled={loading} style={{
               ...PRIMARY, fontSize: 14,
               background: loading ? C.goldDim : C.gold,
@@ -403,7 +403,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
               marginBottom: 12, touchAction: "manipulation",
             }}>{loading ? "SENDING…" : "SEND RESET LINK →"}</button>
             <button type="button" onClick={() => switchMode("signin")} style={{
-              fontFamily: "Arial", fontSize: 11, color: C.parchmentDim,
+              fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim,
               background: "none", border: "none", textDecoration: "underline", cursor: "pointer",
             }}>← Back to sign in</button>
           </form>
@@ -414,7 +414,7 @@ export default function AuthModal({ message, onDismiss, initialMode = "signin" }
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
             <polyline points="22,6 12,13 2,6"/>
           </svg>
-          <div style={{ fontFamily: "Arial", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 24 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 24 }}>
             We sent a reset link to{" "}
             <strong style={{ color: C.parchment }}>{forgotEmail}</strong>.
             Click it to set a new password.

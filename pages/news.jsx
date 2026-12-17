@@ -24,7 +24,7 @@ export default function NewsPage() {
         }}>
           {/* Wordmark */}
           <div style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontWeight: 700,
             fontSize: 13,
             letterSpacing: "0.25em",
@@ -48,7 +48,7 @@ export default function NewsPage() {
 
           {/* Heading */}
           <div style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "var(--tl-sans)",
             fontStyle: "italic",
             fontSize: 26,
             color: "#e8dfc8",
@@ -58,8 +58,8 @@ export default function NewsPage() {
 
           {/* Subtext */}
           <div style={{
-            fontFamily: "Figtree, sans-serif",
-            fontSize: 13,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 15,
             color: "#a89d88",
             lineHeight: 1.6,
             maxWidth: 320,

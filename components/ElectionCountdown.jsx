@@ -52,7 +52,7 @@ export default function ElectionCountdown() {
 
       {/* Section label */}
       <div style={{
-        fontFamily: "Arial Black",
+        fontFamily: "var(--tl-mono)",
         fontSize: 10,
         letterSpacing: "0.22em",
         color: C.text2,
@@ -91,7 +91,7 @@ export default function ElectionCountdown() {
             >
               {/* Days remaining — big gold number */}
               <div style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 40,
                 color: C.gold,
                 lineHeight: 1,
@@ -100,7 +100,7 @@ export default function ElectionCountdown() {
                 {days}
               </div>
               <div style={{
-                fontFamily: "Arial",
+                fontFamily: "var(--tl-mono)",
                 fontSize: 9,
                 color: C.text2,
                 textTransform: "uppercase",
@@ -112,7 +112,7 @@ export default function ElectionCountdown() {
 
               {/* Election name */}
               <div style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 12,
                 color: C.text,
                 lineHeight: 1.3,
@@ -123,7 +123,7 @@ export default function ElectionCountdown() {
 
               {/* State + date */}
               <div style={{
-                fontFamily: "Arial",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 11,
                 color: C.gold,
                 marginBottom: 2,
@@ -131,8 +131,8 @@ export default function ElectionCountdown() {
                 {el.state || "National"}
               </div>
               <div style={{
-                fontFamily: "Arial",
-                fontSize: 10,
+                fontFamily: "var(--tl-mono)",
+                fontSize: 11,
                 color: C.text2,
               }}>
                 {formatDate(el.election_date)}
@@ -141,7 +141,7 @@ export default function ElectionCountdown() {
               {/* Notes — only if present */}
               {el.notes && (
                 <div style={{
-                  fontFamily: "Arial",
+                  fontFamily: "var(--tl-sans)",
                   fontSize: 10,
                   color: C.text2,
                   lineHeight: 1.5,

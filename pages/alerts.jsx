@@ -98,7 +98,7 @@ function PacLogo({ pacName, size = 36 }) {
         background: "#1e2130",
         border: "1.5px solid rgba(201,168,76,0.2)",
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: "'Barlow Condensed', sans-serif",
+        fontFamily: "var(--tl-sans)",
         fontSize: 11, color: "#c9a84c",
         flexShrink: 0, letterSpacing: "0.03em",
       }}>
@@ -131,7 +131,7 @@ function PolPhoto({ bioguideId, name, party, size = 44 }) {
         width: size, height: size, borderRadius: "50%",
         background: partyColor(party),
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: "'Barlow Condensed', sans-serif",
+        fontFamily: "var(--tl-sans)",
         fontSize: 14, color: "#fff",
         flexShrink: 0,
       }}>
@@ -191,13 +191,13 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           )}
           <span style={{
             background: dimColor, color: "#fff",
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontSize: 10, padding: "3px 8px", borderRadius: 2,
             letterSpacing: "0.05em",
           }}>{dimLabel}</span>
           {hasReceipt && (
             <span style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 9, color: "#c9a84c",
               background: "rgba(201,168,76,0.12)",
               padding: "2px 6px", borderRadius: 2,
@@ -206,7 +206,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           )}
           {hasBeliefConflict && (
             <span style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 9, color: dimColor,
               background: `${dimColor}22`,
               padding: "2px 6px", borderRadius: 2,
@@ -215,7 +215,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           )}
         </div>
         <span style={{
-          fontFamily: "Figtree, sans-serif",
+          fontFamily: "var(--tl-mono)",
           fontSize: 11, color: "#a89d88",
           flexShrink: 0, marginLeft: 8,
         }}>{formatDate(event.vote_date)}</span>
@@ -235,11 +235,11 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           />
           <div>
             <div style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 18, color: "#e8dfc8", lineHeight: 1.1,
             }}>{event.name}</div>
             <div style={{
-              fontFamily: "Figtree, sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 11, color: "#a89d88", marginTop: 2,
             }}>
               {[event.party, event.chamber, event.state].filter(Boolean).join(" · ")}
@@ -251,7 +251,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
 
       {/* ROW 3 — Headline */}
       <div style={{
-        fontFamily: "'Playfair Display', serif",
+        fontFamily: "var(--tl-sans)",
         fontStyle: "italic",
         fontSize: 15, color: "#e8dfc8",
         lineHeight: 1.4, marginBottom: 8,
@@ -268,7 +268,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
       {/* ROW 4 — Belief conflict line */}
       {hasBeliefConflict && (
         <div style={{
-          fontFamily: "Figtree, sans-serif",
+          fontFamily: "var(--tl-sans)",
           fontSize: 12, color: dimColor, marginBottom: 8,
         }}>
           ⚡ This conflicts with your position on {DIM_LABELS[dim] || dim}
@@ -277,7 +277,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
 
       {/* ROW 5 — PAC name with FEC link */}
       <div style={{
-        fontFamily: "Figtree, sans-serif",
+        fontFamily: "var(--tl-sans)",
         fontSize: 11, color: "#a89d88", marginBottom: 10,
       }}>
         Funded by:{" "}
@@ -309,7 +309,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           style={{
             background: "none", border: "none", cursor: "pointer",
             color: "#c9a84c",
-            fontFamily: "Figtree, sans-serif", fontSize: 11, padding: 0,
+            fontFamily: "var(--tl-sans)", fontSize: 11, padding: 0,
           }}
         >View receipt →</button>
 
@@ -317,7 +317,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           href={`https://www.c-span.org/search/?searchtype=Videos&query=${encodeURIComponent(event.bill_name || "")}`}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "Figtree, sans-serif", fontSize: 11 }}
+          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "var(--tl-sans)", fontSize: 11 }}
           onMouseEnter={e => (e.currentTarget.style.color = "#e8dfc8")}
           onMouseLeave={e => (e.currentTarget.style.color = "#a89d88")}
         >C-SPAN footage</a>
@@ -328,7 +328,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
             : "https://www.senate.gov/legislative/votes_new.htm"}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "Figtree, sans-serif", fontSize: 11 }}
+          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "var(--tl-sans)", fontSize: 11 }}
           onMouseEnter={e => (e.currentTarget.style.color = "#e8dfc8")}
           onMouseLeave={e => (e.currentTarget.style.color = "#a89d88")}
         >Yea/Nay breakdown →</a>
@@ -477,12 +477,12 @@ export default function AlertsPage() {
           boxSizing: "border-box",
         }}>
           <span style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontSize: 20, color: "#c9a84c", letterSpacing: "0.2em",
           }}>ALERTS</span>
           {unreadCount > 0 && (
             <span style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 13, color: "#0a0b0d",
               background: "#c9a84c",
               borderRadius: 12, padding: "2px 10px",
@@ -516,7 +516,7 @@ export default function AlertsPage() {
                   onClick={() => setActiveFilter(pill)}
                   style={{
                     flexShrink: 0,
-                    fontFamily: "Figtree, sans-serif", fontSize: 12,
+                    fontFamily: "var(--tl-sans)", fontSize: 12,
                     padding: "5px 14px", borderRadius: 20,
                     border: `1px solid ${isActive ? "#c9a84c" : "rgba(201,168,76,0.4)"}`,
                     background: isActive ? "#c9a84c" : "transparent",
@@ -534,7 +534,7 @@ export default function AlertsPage() {
               background: "#13151f",
               border: "1px solid rgba(201,168,76,0.2)",
               borderRadius: 4, padding: "14px 16px", marginBottom: 16,
-              fontFamily: "Figtree, sans-serif", fontSize: 13, color: "#e8dfc8",
+              fontFamily: "var(--tl-sans)", fontSize: 15, color: "#e8dfc8",
               lineHeight: 1.5,
             }}>
               You&apos;re seeing recent activity across all politicians.
@@ -543,7 +543,7 @@ export default function AlertsPage() {
                 onClick={() => requireAuth("Sign in to personalize your alerts.")}
                 style={{
                   color: "#c9a84c", background: "none", border: "none",
-                  cursor: "pointer", fontSize: 13, fontFamily: "Figtree, sans-serif", padding: 0,
+                  cursor: "pointer", fontSize: 13, fontFamily: "var(--tl-sans)", padding: 0,
                 }}
               >Sign in →</button>
             </div>
@@ -554,7 +554,7 @@ export default function AlertsPage() {
           {(loading || authLoading) && (
             <div style={{
               textAlign: "center", padding: "60px 0",
-              fontFamily: "Figtree, sans-serif", fontSize: 13, color: "#a89d88",
+              fontFamily: "var(--tl-sans)", fontSize: 13, color: "#a89d88",
             }}>Loading…</div>
           )}
 
@@ -564,7 +564,7 @@ export default function AlertsPage() {
               <div style={{ textAlign: "center", padding: "80px 16px" }}>
                 <div style={{ fontSize: 40, marginBottom: 16 }}>🔔</div>
                 <div style={{
-                  fontFamily: "'Playfair Display', serif", fontStyle: "italic",
+                  fontFamily: "var(--tl-sans)", fontStyle: "italic",
                   fontSize: 18, color: "#e8dfc8", marginBottom: 10,
                 }}>
                   Sign in to follow politicians and get personalized alerts.
@@ -573,7 +573,7 @@ export default function AlertsPage() {
                   <button
                     onClick={() => requireAuth()}
                     style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontFamily: "var(--tl-sans)",
                       fontSize: 14, letterSpacing: "0.1em",
                       background: "#c9a84c", color: "#0a0b0d",
                       border: "none", borderRadius: 4,
@@ -583,7 +583,7 @@ export default function AlertsPage() {
                   <button
                     onClick={() => navigate("/quiz")}
                     style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontFamily: "var(--tl-sans)",
                       fontSize: 14, letterSpacing: "0.1em",
                       background: "transparent", color: "#c9a84c",
                       border: "1px solid #c9a84c", borderRadius: 4,
@@ -595,12 +595,12 @@ export default function AlertsPage() {
             ) : !hasFollowedPols ? (
               <div style={{
                 textAlign: "center", padding: "60px 0",
-                fontFamily: "Figtree, sans-serif", fontSize: 13, color: "#a89d88",
+                fontFamily: "var(--tl-sans)", fontSize: 13, color: "#a89d88",
               }}>No recent activity found.</div>
             ) : (
               <div style={{
                 textAlign: "center", padding: "60px 0",
-                fontFamily: "Figtree, sans-serif", fontSize: 13, color: "#a89d88",
+                fontFamily: "var(--tl-sans)", fontSize: 13, color: "#a89d88",
               }}>No alerts match this filter yet.</div>
             )
           )}
