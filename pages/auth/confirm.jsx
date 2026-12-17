@@ -93,7 +93,7 @@ export default function AuthConfirm() {
             borderRadius: "50%",
             animation: "spin 0.8s linear infinite",
           }} />
-          <p style={{ fontFamily: "Arial", fontSize: 15, color: C.dim, textAlign: "center" }}>
+          <p style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.dim, textAlign: "center" }}>
             Confirming your account…
           </p>
         </>
@@ -108,10 +108,10 @@ export default function AuthConfirm() {
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 26, color: C.green,
           }}>✓</div>
-          <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, textAlign: "center" }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, textAlign: "center" }}>
             You're in. Welcome to Throughline.
           </div>
-          <p style={{ fontFamily: "Arial", fontSize: 14, color: C.dim, textAlign: "center" }}>
+          <p style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.dim, textAlign: "center" }}>
             Taking you to your profile…
           </p>
         </>
@@ -126,16 +126,16 @@ export default function AuthConfirm() {
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 26, color: C.red,
           }}>✕</div>
-          <div style={{ fontFamily: "Arial Black", fontSize: 18, color: C.text, textAlign: "center" }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 18, color: C.text, textAlign: "center" }}>
             Something went wrong
           </div>
-          <p style={{ fontFamily: "Arial", fontSize: 14, color: C.dim, textAlign: "center", maxWidth: 340 }}>
+          <p style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.dim, textAlign: "center", maxWidth: 340 }}>
             {errorMsg}
           </p>
           <button
             onClick={() => router.push("/?signin=true")}
             style={{
-              fontFamily: "Arial Black", fontSize: 13,
+              fontFamily: "var(--tl-sans)", fontSize: 13,
               color: C.bg, background: C.gold,
               border: "none", borderRadius: 4,
               padding: "12px 28px", cursor: "pointer",

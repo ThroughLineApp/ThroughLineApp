@@ -50,7 +50,7 @@ const inputBase = {
   border: "0.5px solid rgba(255,255,255,0.08)",
   borderRadius: 8,
   padding: "10px 12px",
-  fontFamily: "Arial",
+  fontFamily: "var(--tl-sans)",
   fontSize: 14,
   boxSizing: "border-box",
 };
@@ -164,7 +164,7 @@ export default function EventSubmitModal({ onDismiss, onSuccess }) {
           marginBottom: 24,
         }}>
           <div style={{
-            fontFamily: "Arial Black",
+            fontFamily: "var(--tl-sans)",
             fontSize: 18, color: C.text,
             letterSpacing: "0.02em",
           }}>
@@ -185,10 +185,10 @@ export default function EventSubmitModal({ onDismiss, onSuccess }) {
           <div style={{ textAlign: "center", padding: "32px 0" }}>
             <div style={{ fontSize: 36, marginBottom: 12 }}>✓</div>
             <div style={{
-              fontFamily: "Arial Black", fontSize: 18,
+              fontFamily: "var(--tl-sans)", fontSize: 18,
               color: C.green, marginBottom: 8,
             }}>Event Submitted!</div>
-            <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2 }}>
               Your event is live and will appear in the events feed.
             </div>
           </div>
@@ -323,7 +323,7 @@ export default function EventSubmitModal({ onDismiss, onSuccess }) {
                       type="button"
                       onClick={() => toggleDim(d.key)}
                       style={{
-                        fontFamily: "Arial",
+                        fontFamily: "var(--tl-sans)",
                         fontSize: 11,
                         padding: "5px 11px",
                         borderRadius: 20,
@@ -342,7 +342,7 @@ export default function EventSubmitModal({ onDismiss, onSuccess }) {
 
             {error && (
               <div style={{
-                fontFamily: "Arial", fontSize: 13,
+                fontFamily: "var(--tl-sans)", fontSize: 13,
                 color: C.red, marginBottom: 16,
                 padding: "8px 12px",
                 background: C.red + "12",
@@ -358,7 +358,7 @@ export default function EventSubmitModal({ onDismiss, onSuccess }) {
               disabled={submitting}
               style={{
                 width: "100%",
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 13,
                 letterSpacing: "0.06em",
                 padding: "13px 0",
@@ -382,7 +382,7 @@ function Field({ label, children, noMargin }) {
   return (
     <div style={{ marginBottom: noMargin ? 0 : 16 }}>
       <div style={{
-        fontFamily: "Arial Black",
+        fontFamily: "var(--tl-mono)",
         fontSize: 10,
         letterSpacing: "0.15em",
         color: "#9a9488",

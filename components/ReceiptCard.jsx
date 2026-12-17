@@ -12,6 +12,7 @@ import { useAuth } from "../lib/auth";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 import { alignmentNote, feedCardAlignment, stanceAlignment } from "../lib/feedAlignment";
+import PlainEnglishTldr from "./PlainEnglishTldr";
 
 const { dasDisplay, DAS_NOTE, fecCommitteeUrl } = dasLib;
 
@@ -313,16 +314,16 @@ export default function ReceiptCard({ event, isMyRep = false }) {
       }}>
         <div
           onClick={() => setActiveIssue(null)}
-          style={{ padding: "14px 16px 0", fontFamily: "Arial", fontSize: 12, color: T.text2, cursor: "pointer" }}
+          style={{ padding: "14px 16px 0", fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, cursor: "pointer" }}
         >
           ← Back to {firstName}
         </div>
 
-        <div style={{ padding: "10px 16px 4px", fontFamily: "Arial Black, Arial", fontSize: 20, color: T.text }}>
+        <div style={{ padding: "10px 16px 4px", fontFamily: "var(--tl-sans)", fontSize: 20, color: T.text }}>
           {dimLabel}
         </div>
 
-        <div style={{ padding: "0 16px 12px", fontFamily: "Arial", fontSize: 12, color: alignColor }}>
+        <div style={{ padding: "0 16px 12px", fontFamily: "var(--tl-sans)", fontSize: 12, color: alignColor }}>
           {firstName}&apos;s votes {alignVerb} your positions on this issue
         </div>
 
@@ -332,8 +333,8 @@ export default function ReceiptCard({ event, isMyRep = false }) {
           borderLeft: `3px solid ${alignColor}`,
           borderRadius: "0 6px 6px 0",
           padding: 12,
-          fontFamily: "Arial",
-          fontSize: 12,
+          fontFamily: "var(--tl-sans)",
+          fontSize: 15,
           color: T.text2,
           lineHeight: 1.5,
         }}>
@@ -344,7 +345,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 
         <div style={{
           padding: "0 16px 8px",
-          fontFamily: "Arial",
+          fontFamily: "var(--tl-mono)",
           fontSize: 9,
           color: T.text2,
           letterSpacing: "0.12em",
@@ -380,10 +381,10 @@ export default function ReceiptCard({ event, isMyRep = false }) {
                 {a.emoji}
               </div>
               <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden" }}>
-                <div style={{ fontFamily: "Arial", fontSize: 10, color: T.text2, textTransform: "uppercase", marginBottom: 4 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: T.text2, textTransform: "uppercase", marginBottom: 4 }}>
                   {a.source}
                 </div>
-                <div style={{ fontFamily: "Arial", fontSize: 13, color: T.text, lineHeight: 1.35 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: T.text, lineHeight: 1.35 }}>
                   {a.headline}
                 </div>
               </div>
@@ -392,7 +393,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
         </div>
 
         <div style={{ padding: "0 16px 16px" }}>
-          <div style={{ fontFamily: "Arial", fontSize: 11, color: T.text2, marginBottom: 8 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: T.text2, marginBottom: 8 }}>
             Follow this issue to track votes as they happen
           </div>
           <button
@@ -403,7 +404,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
               border: "0.5px solid rgba(201,168,76,0.3)",
               borderRadius: 8,
               padding: 10,
-              fontFamily: "Arial Black, Arial",
+              fontFamily: "var(--tl-sans)",
               fontSize: 13,
               color: followingIssue ? T.green : T.gold,
               cursor: "pointer",
@@ -451,15 +452,16 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 
           {/* Donation amount */}
           <div style={{
-            fontFamily: "Arial Black, Arial",
+            fontFamily: "var(--tl-mono)",
             fontSize: 38,
+            fontWeight: 600,
             color: T.gold,
             lineHeight: 1,
             marginBottom: 2,
           }}>
             {formatAmountFull(donation_amount)}
           </div>
-          <div style={{ fontFamily: "Arial", fontSize: 12, color: T.text2, marginBottom: 12 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginBottom: 12 }}>
             from {donor_industry || "PAC"} industry PACs
           </div>
 
@@ -478,7 +480,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
               }} />
             </div>
             {donDays !== null && (
-              <div style={{ fontFamily: "Arial", fontSize: 11, color: T.text2, whiteSpace: "nowrap" }}>
+              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 11, color: T.text2, whiteSpace: "nowrap" }}>
                 {donDays}d gap
               </div>
             )}
@@ -490,8 +492,10 @@ export default function ReceiptCard({ event, isMyRep = false }) {
             <div style={{
               background: voteColor,
               color: T.bg,
-              fontFamily: "Arial Black, Arial",
+              fontFamily: "var(--tl-mono)",
               fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: "0.04em",
               padding: "4px 10px",
               borderRadius: 4,
               whiteSpace: "nowrap",
@@ -519,7 +523,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
                   background: cardAlignment.tone === "aligned" ? "rgba(76,175,125,0.10)" : "rgba(224,92,75,0.10)",
                   border: `0.5px solid ${cardAlignment.tone === "aligned" ? "rgba(76,175,125,0.32)" : "rgba(224,92,75,0.32)"}`,
                   color: alignmentAccent,
-                  fontFamily: "Arial",
+                  fontFamily: "var(--tl-mono)",
                   fontSize: 9,
                   fontWeight: "bold",
                   letterSpacing: "0.08em",
@@ -542,7 +546,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
                 window.open(url, "_blank");
               }}
               style={{
-                fontFamily: "Arial",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 12,
                 color: T.text2,
                 flex: 1,
@@ -554,13 +558,15 @@ export default function ReceiptCard({ event, isMyRep = false }) {
             </div>
           </div>
 
+          <PlainEnglishTldr record={event} />
+
           {/* Impact block */}
           {vote_impact && (
             <div
               onClick={(e) => e.stopPropagation()}
               style={{
-                fontFamily: "Arial",
-                fontSize: 13,
+                fontFamily: "var(--tl-sans)",
+                fontSize: 15,
                 color: T.text2,
                 lineHeight: 1.55,
                 padding: "10px 12px",
@@ -574,7 +580,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
               {source_url && (
                 <sup
                   onClick={(e) => { e.stopPropagation(); window.open(normalizeCongressBillUrl(source_url) || source_url, "_blank"); }}
-                  style={{ fontFamily: "Arial", fontSize: 9, color: T.gold, cursor: "pointer", marginLeft: 3 }}
+                  style={{ fontFamily: "var(--tl-sans)", fontSize: 9, color: T.gold, cursor: "pointer", marginLeft: 3 }}
                 >
                   [FEC]
                 </sup>
@@ -600,7 +606,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
                 border: "0.5px solid rgba(201,168,76,0.3)",
                 borderRadius: 6,
                 padding: "5px 12px",
-                fontFamily: "Arial Black, Arial",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 11,
                 letterSpacing: "0.06em",
                 color: "#C9A84C",
@@ -675,7 +681,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "Arial Black, Arial",
+          fontFamily: "var(--tl-sans)",
           fontSize: 72,
           color: "rgba(201,168,76,0.3)",
         }}>
@@ -692,10 +698,10 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
 
       {/* Name + party · state */}
       <div style={{ position: "absolute", bottom: 12, left: 14 }}>
-        <div style={{ fontFamily: "Arial Black, Arial", fontSize: 22, color: T.text, lineHeight: 1.1 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 22, color: T.text, lineHeight: 1.1 }}>
           {politician_name}
         </div>
-        <div style={{ fontFamily: "Arial", fontSize: 12, color: T.text2, marginTop: 2 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginTop: 2 }}>
           <span style={{ color: pColor }}>{party}</span>
           {state ? ` · ${state}` : ""}
         </div>
@@ -707,7 +713,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
             border:        "1px solid rgba(201,168,76,0.5)",
             borderRadius:  20,
             padding:       "2px 9px",
-            fontFamily:    "Arial Black",
+            fontFamily:    "var(--tl-sans)",
             fontSize:      9,
             letterSpacing: "0.12em",
             color:         T.gold,
@@ -734,10 +740,10 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
             alignItems: "center",
           }}
         >
-          <div style={{ fontFamily: "Arial Black, Arial", fontSize: 20, color: scoreColor, lineHeight: 1 }}>
+          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 20, fontWeight: 600, color: scoreColor, lineHeight: 1 }}>
             {displayScore}
           </div>
-          <div style={{ fontFamily: "Arial", fontSize: 9, color: T.text2, letterSpacing: "0.08em", marginTop: 2 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, color: T.text2, letterSpacing: "0.08em", marginTop: 2 }}>
             {das.ready ? "DAS" : "NO DAS"}
           </div>
         </div>
@@ -749,7 +755,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
 function DatePill({ label }) {
   return (
     <div style={{
-      fontFamily: "Arial",
+      fontFamily: "var(--tl-mono)",
       fontSize: 11,
       color: T.text2,
       background: T.surface2,
@@ -816,14 +822,14 @@ function DasModal({
               onError={() => setImgError(true)}
             />
           ) : (
-            <div style={{ fontFamily: "Arial Black, Arial", fontSize: 20, color: "rgba(201,168,76,0.5)" }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: "rgba(201,168,76,0.5)" }}>
               {ini}
             </div>
           )}
         </div>
         <div style={{ flex: 1 }}>
           <div style={{
-            fontFamily: "Arial",
+            fontFamily: "var(--tl-mono)",
             fontSize: 9,
             color: T.text2,
             letterSpacing: "0.12em",
@@ -832,7 +838,7 @@ function DasModal({
           }}>
             Donor Alignment Score
           </div>
-          <div style={{ fontFamily: "Arial Black, Arial", fontSize: 16, color: T.text, lineHeight: 1.2 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 16, color: T.text, lineHeight: 1.2 }}>
             Here is how {firstName} earned their score
           </div>
         </div>
@@ -858,21 +864,21 @@ function DasModal({
       {/* Score block */}
       <div style={{ marginBottom: 16 }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 8 }}>
-          <div style={{ fontFamily: "Arial Black, Arial", fontSize: 52, color: scoreColor, lineHeight: 1 }}>
+          <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 600, fontSize: 52, color: scoreColor, lineHeight: 1 }}>
             {displayScore}
           </div>
-          <div style={{ fontFamily: "Arial", fontSize: 12, color: T.text2 }}>out of 100</div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2 }}>out of 100</div>
         </div>
         <div style={{ height: 8, background: "rgba(255,255,255,0.06)", borderRadius: 4, marginBottom: 6 }}>
           <div style={{ height: 8, width: `${barPct}%`, background: scoreColor, borderRadius: 4, transition: "width 0.5s ease" }} />
         </div>
-        <div style={{ fontFamily: "Arial", fontSize: 11, color: T.text2, lineHeight: 1.45 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: T.text2, lineHeight: 1.45 }}>
           {das.text}. {DAS_NOTE}
         </div>
       </div>
 
       {/* Story text */}
-      <div style={{ fontFamily: "Arial", fontSize: 14, color: T.text2, lineHeight: 1.65, marginBottom: 16 }}>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: T.text2, lineHeight: 1.65, marginBottom: 16 }}>
         {topIndustries.length > 0 ? (
           <>
             Classified donors for {firstName} include{" "}
@@ -892,7 +898,7 @@ function DasModal({
       {donors.length > 0 && (
         <>
           <div style={{
-            fontFamily: "Arial",
+            fontFamily: "var(--tl-mono)",
             fontSize: 9,
             color: T.text2,
             letterSpacing: "0.12em",
@@ -918,7 +924,7 @@ function DasModal({
           border: `0.5px solid ${T.border}`,
           borderRadius: 8,
           padding: 11,
-          fontFamily: "Arial",
+          fontFamily: "var(--tl-sans)",
           fontSize: 13,
           color: compareComing ? T.gold : T.text2,
           cursor: "pointer",
@@ -934,10 +940,10 @@ function DasModal({
 function StatBox({ value, label, color }) {
   return (
     <div style={{ background: T.surface2, borderRadius: 8, padding: "10px 8px", textAlign: "center" }}>
-      <div style={{ fontFamily: "Arial Black, Arial", fontSize: 18, color, lineHeight: 1, marginBottom: 4 }}>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 18, color, lineHeight: 1, marginBottom: 4 }}>
         {value}
       </div>
-      <div style={{ fontFamily: "Arial", fontSize: 9, color: T.text2, lineHeight: 1.3 }}>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, color: T.text2, lineHeight: 1.3 }}>
         {label}
       </div>
     </div>
@@ -997,7 +1003,7 @@ function DonorCard({ donor, bioguide_id }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontFamily: "Arial Black, Arial",
+            fontFamily: "var(--tl-sans)",
             fontSize: 11,
             color: "white",
           }}>
@@ -1007,7 +1013,7 @@ function DonorCard({ donor, bioguide_id }) {
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
-          fontFamily: "Arial",
+          fontFamily: "var(--tl-sans)",
           fontSize: 11,
           color: T.text,
           fontWeight: "bold",
@@ -1017,7 +1023,7 @@ function DonorCard({ donor, bioguide_id }) {
         }}>
           {name}
         </div>
-        <div style={{ fontFamily: "Arial Black, Arial", fontSize: 11, color: T.gold }}>
+        <div style={{ fontFamily: "var(--tl-mono)", fontSize: 11, color: T.gold }}>
           {amount}
         </div>
       </div>

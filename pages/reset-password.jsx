@@ -11,7 +11,6 @@ const C = {
 };
 
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800&family=Playfair+Display:ital,wght@1,400&family=Figtree:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0a0b0d; }
 `;
@@ -126,8 +125,8 @@ export default function ResetPassword() {
       <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorder}`, borderRadius: 2, padding: "32px 28px", maxWidth: 340, width: "100%", textAlign: "center" }}>
-        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>THROUGHLINE</div>
-        <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 20, color: C.parchment, lineHeight: 1.25, marginBottom: 24 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>THROUGHLINE</div>
+        <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 20, color: C.parchment, lineHeight: 1.25, marginBottom: 24 }}>
           {success ? "Password updated" : "Set a new password"}
         </div>
 
@@ -137,16 +136,16 @@ export default function ResetPassword() {
               <circle cx="12" cy="12" r="10"/>
               <polyline points="9,12 11,14 15,10"/>
             </svg>
-            <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
               Your password has been updated. Redirecting you home…
             </div>
           </div>
         ) : phase === "checking" ? (
-          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
             Checking your reset link…
           </div>
         ) : !showForm ? (
-          <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
             This reset link is invalid or has expired.{" "}
             <button onClick={() => router.push("/")} style={{ color: C.gold, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Go home</button>
           </div>
@@ -158,7 +157,7 @@ export default function ResetPassword() {
               placeholder="New password (6+ characters)"
               value={password}
               onChange={e => { setPassword(e.target.value); setError(null); }}
-              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
+              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "var(--tl-sans)", marginBottom: 10 }}
             />
             <input
               type="password"
@@ -167,11 +166,11 @@ export default function ResetPassword() {
               value={confirm}
               onChange={e => { setConfirm(e.target.value); setError(null); }}
               onKeyDown={e => e.key === "Enter" && handleReset()}
-              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${error ? C.red : C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "'Figtree', sans-serif", marginBottom: 10 }}
+              style={{ width: "100%", background: C.bgDeep, border: `1.5px solid ${error ? C.red : C.goldBorder}`, borderRadius: 2, padding: "12px 14px", fontSize: 16, color: C.parchment, outline: "none", fontFamily: "var(--tl-sans)", marginBottom: 10 }}
             />
-            {error && <div style={{ fontFamily: "'Figtree', sans-serif", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
+            {error && <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.red, marginBottom: 10 }}>{error}</div>}
             <button onClick={handleReset} disabled={loading}
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 15, letterSpacing: "0.12em", color: C.bg, backgroundColor: loading ? C.goldDim : C.gold, border: "none", borderRadius: 2, padding: 13, cursor: loading ? "default" : "pointer", width: "100%" }}>
+              style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 15, letterSpacing: "0.12em", color: C.bg, backgroundColor: loading ? C.goldDim : C.gold, border: "none", borderRadius: 2, padding: 13, cursor: loading ? "default" : "pointer", width: "100%" }}>
               {loading ? "UPDATING…" : "UPDATE PASSWORD →"}
             </button>
           </>

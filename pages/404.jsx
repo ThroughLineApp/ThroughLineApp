@@ -67,7 +67,7 @@ export default function Custom404() {
         alignItems: "center",
         justifyContent: "center",
         padding: "40px 24px",
-        fontFamily: "sans-serif",
+        fontFamily: "var(--tl-sans)",
       }}>
         {/* Ambient glow */}
         <div style={{
@@ -87,7 +87,7 @@ export default function Custom404() {
           <div
             onClick={() => router.push("/")}
             style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontWeight: 700, fontSize: 13, letterSpacing: "0.3em",
               color: C.gold, marginBottom: 48, cursor: "pointer",
               alignSelf: "flex-start",
@@ -96,7 +96,7 @@ export default function Custom404() {
 
           {/* Receipt icon */}
           <div style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "var(--tl-sans)",
             fontWeight: 700, fontSize: 80,
             color: C.gold, opacity: 0.15,
             lineHeight: 1, marginBottom: 8,
@@ -104,7 +104,7 @@ export default function Custom404() {
 
           {/* Headline */}
           <h1 style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "var(--tl-sans)",
             fontSize: "clamp(24px, 6vw, 36px)",
             fontStyle: "italic",
             color: C.parchment,
@@ -116,8 +116,8 @@ export default function Custom404() {
           </h1>
 
           <p style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 14, color: C.parchmentDim,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 15, color: C.parchmentDim,
             textAlign: "center", lineHeight: 1.6,
             margin: "0 0 40px", maxWidth: 380,
           }}>
@@ -137,7 +137,7 @@ export default function Custom404() {
               placeholder="Search a politician's name…"
               style={{
                 flex: 1,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 14,
                 color: C.parchment,
                 background: C.bgCard,
@@ -152,7 +152,7 @@ export default function Custom404() {
             <button
               type="submit"
               style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: "var(--tl-sans)",
                 fontWeight: 700, fontSize: 14, letterSpacing: "0.15em",
                 color: C.bg, background: C.gold,
                 border: "none", borderRadius: 2,
@@ -169,7 +169,7 @@ export default function Custom404() {
             <div style={{ width: "100%", marginBottom: 32 }}>
               {results.length === 0 ? (
                 <p style={{
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: "var(--tl-sans)",
                   fontSize: 13, color: C.parchmentDim,
                   textAlign: "center", padding: "16px 0",
                 }}>No results found for "{query}"</p>
@@ -202,11 +202,11 @@ export default function Custom404() {
                         }} />
                         <div>
                           <div style={{
-                            fontFamily: "'Barlow Condensed', sans-serif",
+                            fontFamily: "var(--tl-sans)",
                             fontWeight: 700, fontSize: 15, color: C.parchment,
                           }}>{p.name}</div>
                           <div style={{
-                            fontFamily: "'Inter', sans-serif",
+                            fontFamily: "var(--tl-sans)",
                             fontSize: 11, color: C.parchmentDim,
                           }}>
                             {p.party} · {p.state} · {p.chamber === "senate" ? "Senate" : "House"}
@@ -216,7 +216,7 @@ export default function Custom404() {
 
                       {/* DAS badge */}
                       <div style={{
-                        fontFamily: "'Figtree', sans-serif",
+                        fontFamily: "var(--tl-sans)",
                         fontSize: 11, color: C.parchmentDim, maxWidth: 140, textAlign: "right",
                       }}>{dasDisplay(p).text}</div>
                     </div>
@@ -240,13 +240,13 @@ export default function Custom404() {
             marginBottom: 32,
           }}>
             <div style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontWeight: 700, fontSize: 13, letterSpacing: "0.2em",
               color: C.gold, marginBottom: 8, textTransform: "uppercase",
             }}>Looking for a member of Congress?</div>
             <p style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 13, color: C.parchmentDim,
+              fontFamily: "var(--tl-sans)",
+              fontSize: 15, color: C.parchmentDim,
               lineHeight: 1.6, margin: "0 0 16px",
             }}>
               Throughline covers the House and Senate: donations, votes, and the
@@ -255,7 +255,7 @@ export default function Custom404() {
             <button
               onClick={() => router.push("/explore")}
               style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: "var(--tl-sans)",
                 fontWeight: 700, fontSize: 14, letterSpacing: "0.15em",
                 color: C.bg, background: C.gold,
                 border: "none", borderRadius: 2,
@@ -268,7 +268,7 @@ export default function Custom404() {
           <button
             onClick={() => router.push("/")}
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 13, color: C.parchmentDim,
               background: "none", border: "none",
               cursor: "pointer", textDecoration: "underline",
@@ -278,7 +278,6 @@ export default function Custom404() {
 
         {/* Fonts */}
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:wght@400;500&display=swap');
           * { box-sizing: border-box; }
           body { margin: 0; }
         `}</style>

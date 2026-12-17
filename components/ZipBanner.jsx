@@ -66,7 +66,7 @@ export default function ZipBanner() {
         gap:          12,
       }}>
         <span style={{
-          fontFamily: "Arial",
+          fontFamily: "var(--tl-sans)",
           fontSize:   13,
           color:      C.text2,
           flex:       1,
@@ -85,7 +85,7 @@ export default function ZipBanner() {
             border:        "none",
             borderRadius:  8,
             padding:       "5px 14px",
-            fontFamily:    "Arial Black",
+            fontFamily:    "var(--tl-sans)",
             fontSize:      11,
             letterSpacing: "0.08em",
             cursor:        "pointer",

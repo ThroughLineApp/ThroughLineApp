@@ -69,7 +69,7 @@ export default function Nav() {
   const username = profile?.username || user?.user_metadata?.username || null;
 
   const linkStyle = (href) => ({
-    fontFamily: "'Figtree', sans-serif",
+    fontFamily: "var(--tl-sans)",
     fontSize: 14,
     color: isActivePath(router.pathname, href) ? "#C9A84C" : "#F0ECE4",
     background: "none",
@@ -87,7 +87,7 @@ export default function Nav() {
       position: "sticky", top: 0, zIndex: 400, background: "#0a0b0d",
     }}>
       <button onClick={() => router.push("/")} style={{
-        fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13, letterSpacing: "0.25em",
+        fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.25em",
         color: "#C9A84C", background: "none", border: "none", cursor: "pointer",
       }}>THROUGHLINE</button>
 
@@ -106,7 +106,7 @@ export default function Nav() {
               Profile
             </button>
             <button onClick={handleSignOut} style={{
-              fontFamily: "'Figtree', sans-serif", fontSize: 12, color: "#9A9488",
+              fontFamily: "var(--tl-sans)", fontSize: 12, color: "#9A9488",
               background: "none", border: "none", cursor: "pointer",
             }}>Sign Out</button>
           </>
@@ -128,7 +128,7 @@ export default function Nav() {
       position: "sticky", top: 0, zIndex: 400, background: "#0a0b0d",
     }}>
       <button onClick={() => router.push("/")} style={{
-        fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13, letterSpacing: "0.25em",
+        fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.25em",
         color: "#C9A84C", background: "none", border: "none", cursor: "pointer",
       }}>THROUGHLINE</button>
 
@@ -196,7 +196,7 @@ export default function Nav() {
         </div>
 
         <div style={{
-          fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 13,
+          fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13,
           letterSpacing: "0.2em", color: "#C9A84C",
           marginTop: 8, padding: "0 24px",
         }}>THROUGHLINE</div>
@@ -206,7 +206,7 @@ export default function Nav() {
         {user ? (
           <>
             <div style={{
-              fontFamily: "Figtree, sans-serif", fontSize: 12,
+              fontFamily: "var(--tl-sans)", fontSize: 12,
               fontStyle: "italic", color: "#9A9488",
               padding: "0 24px 4px",
             }}>
@@ -217,7 +217,7 @@ export default function Nav() {
               style={{
                 display: "block", width: "100%",
                 padding: "10px 24px",
-                fontFamily: "Arial", fontSize: 15,
+                fontFamily: "var(--tl-sans)", fontSize: 15,
                 color: "#9A9488",
                 background: "none", border: "none",
                 borderLeft: "3px solid transparent",
@@ -252,7 +252,7 @@ export default function Nav() {
             style={{
               display: "block", width: "100%",
               padding: "14px 24px",
-              fontFamily: "Arial", fontSize: 15,
+              fontFamily: "var(--tl-sans)", fontSize: 15,
               color: isActivePath(router.pathname, href) ? "#C9A84C" : "#F0ECE4",
               background: isActivePath(router.pathname, href) ? "rgba(201,168,76,0.06)" : "none",
               border: "none",
@@ -309,7 +309,7 @@ export default function Nav() {
               </svg>
             )}
             <span style={{
-              fontFamily: "Figtree, sans-serif",
+              fontFamily: "var(--tl-sans)",
               fontSize: 10,
               color: active ? "#C9A84C" : "#a89d88",
               letterSpacing: "0.02em",

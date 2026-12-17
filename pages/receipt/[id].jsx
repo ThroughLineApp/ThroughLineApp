@@ -6,6 +6,7 @@ import { useAuth } from "../../lib/auth";
 import { topicsFromProfile } from "../../lib/feedUtils";
 import Nav from "../../components/Nav";
 import { billHref } from "../../lib/billLinks";
+import PlainEnglishTldr from "../../components/PlainEnglishTldr";
 
 const C = {
   bg:            "#0a0b0d",
@@ -35,7 +36,6 @@ const DIMENSION_LABELS = {
 };
 
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0a0b0d; }
   @keyframes tlTravel {
@@ -97,7 +97,7 @@ export default function ReceiptPage({ event, politician }) {
   if (!event) {
     return (
       <div style={{ background: C.bg, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ fontFamily: "Arial Black", fontSize: 18, color: C.text2 }}>Receipt not found.</div>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 18, color: C.text2 }}>Receipt not found.</div>
       </div>
     );
   }
@@ -163,8 +163,8 @@ export default function ReceiptPage({ event, politician }) {
   };
 
   const card       = { background: C.surface, borderRadius: 12, border: "0.5px solid rgba(255,255,255,0.08)", padding: 20, marginBottom: 16 };
-  const btnGold    = { fontFamily: "Arial Black", fontSize: 12, letterSpacing: "0.06em", padding: "10px 20px", borderRadius: 8, background: C.gold, color: "#0a0b0d", border: "none", cursor: "pointer" };
-  const btnOutline = { fontFamily: "Arial Black", fontSize: 12, letterSpacing: "0.06em", padding: "10px 20px", borderRadius: 8, background: "transparent", color: C.gold, border: `1.5px solid ${C.gold}`, cursor: "pointer" };
+  const btnGold    = { fontFamily: "var(--tl-sans)", fontSize: 12, letterSpacing: "0.06em", padding: "10px 20px", borderRadius: 8, background: C.gold, color: "#0a0b0d", border: "none", cursor: "pointer" };
+  const btnOutline = { fontFamily: "var(--tl-sans)", fontSize: 12, letterSpacing: "0.06em", padding: "10px 20px", borderRadius: 8, background: "transparent", color: C.gold, border: `1.5px solid ${C.gold}`, cursor: "pointer" };
 
   return (
     <>
@@ -175,7 +175,7 @@ export default function ReceiptPage({ event, politician }) {
       <style>{GLOBAL_STYLES}</style>
 
       <Nav />
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "Arial" }}>
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "var(--tl-sans)" }}>
 
         {/* ── HEADER ───────────────────────────────────────────── */}
         <div style={{
@@ -185,11 +185,11 @@ export default function ReceiptPage({ event, politician }) {
           position: "sticky", top: 0, zIndex: 100, background: C.bg,
         }}>
           <button onClick={() => router.push("/")}
-            style={{ fontFamily: "Arial Black", fontSize: 13, letterSpacing: "0.25em", color: C.gold, background: "none", border: "none", cursor: "pointer" }}>
+            style={{ fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.25em", color: C.gold, background: "none", border: "none", cursor: "pointer" }}>
             THROUGHLINE
           </button>
           <button onClick={() => router.back()}
-            style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, background: "none", border: "none", cursor: "pointer", letterSpacing: "0.03em" }}>
+            style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2, background: "none", border: "none", cursor: "pointer", letterSpacing: "0.03em" }}>
             ← BACK
           </button>
         </div>
@@ -203,7 +203,7 @@ export default function ReceiptPage({ event, politician }) {
             paddingLeft: 22,
             animation: "fadeIn 0.4s ease forwards",
           }}>
-            <div style={{ fontFamily: "Arial Black", fontSize: 9, letterSpacing: "0.3em", color: C.gold, marginBottom: 16 }}>RECEIPT</div>
+            <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, fontWeight: 600, letterSpacing: "0.16em", color: C.gold, marginBottom: 16 }}>RECEIPT</div>
 
             {/* Politician row */}
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
@@ -211,21 +211,21 @@ export default function ReceiptPage({ event, politician }) {
                 width: 52, height: 52, borderRadius: "50%", overflow: "hidden", flexShrink: 0,
                 background: partyColor + "22", border: `1.5px solid ${partyColor}44`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontFamily: "Arial Black", fontSize: 18, color: partyColor,
+                fontFamily: "var(--tl-sans)", fontSize: 18, color: partyColor,
               }}>
                 {photoUrl
                   ? <img src={photoUrl} alt={politician?.name || ""} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} onError={e => { e.target.style.display = "none"; }} />
                   : initials}
               </div>
               <div>
-                <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, lineHeight: 1.1, marginBottom: 6 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, lineHeight: 1.1, marginBottom: 6 }}>
                   {politician?.name || "Unknown Politician"}
                 </div>
                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                  <span style={{ fontFamily: "Arial Black", fontSize: 9, letterSpacing: "0.1em", padding: "2px 8px", borderRadius: 4, background: partyColor + "22", color: partyColor, border: `1px solid ${partyColor}44` }}>
+                  <span style={{ fontFamily: "var(--tl-mono)", fontSize: 10, fontWeight: 600, letterSpacing: "0.08em", padding: "2px 8px", borderRadius: 4, background: partyColor + "22", color: partyColor, border: `1px solid ${partyColor}44` }}>
                     {partyLabel}
                   </span>
-                  <span style={{ fontFamily: "Arial", fontSize: 12, color: C.text2 }}>
+                  <span style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.text2 }}>
                     {[politician?.state, politician?.chamber].filter(Boolean).join(" · ")}
                   </span>
                 </div>
@@ -234,15 +234,15 @@ export default function ReceiptPage({ event, politician }) {
 
             {/* PAC + Amount */}
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontFamily: "Arial", fontSize: 10, letterSpacing: "0.15em", color: C.text2, marginBottom: 4, textTransform: "uppercase" }}>Received from</div>
-              <div style={{ fontFamily: "Arial Black", fontSize: 15, color: C.text, marginBottom: 12 }}>{pacName}</div>
-              <div style={{ fontFamily: "Arial Black", fontSize: 44, color: C.gold, lineHeight: 1 }}>
+              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.15em", color: C.text2, marginBottom: 4, textTransform: "uppercase" }}>Received from</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text, marginBottom: 12 }}>{pacName}</div>
+              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 44, fontWeight: 600, color: C.gold, lineHeight: 1 }}>
                 {formatAmount(event.donation_amount)}
               </div>
             </div>
 
             {/* Industry badge */}
-            <div style={{ display: "inline-block", fontFamily: "Arial Black", fontSize: 9, letterSpacing: "0.15em", padding: "3px 10px", borderRadius: 6, background: dimColor + "22", color: dimColor, border: `1px solid ${dimColor}44` }}>
+            <div style={{ display: "inline-block", fontFamily: "var(--tl-mono)", fontSize: 10, fontWeight: 600, letterSpacing: "0.12em", padding: "3px 10px", borderRadius: 6, background: dimColor + "22", color: dimColor, border: `1px solid ${dimColor}44` }}>
               {industry.toUpperCase()}
             </div>
           </div>
@@ -252,41 +252,48 @@ export default function ReceiptPage({ event, politician }) {
             <div style={{ display: "flex", alignItems: "center", gap: 0, position: "relative" }}>
               <div style={{ textAlign: "center", flexShrink: 0 }}>
                 <div style={{ width: 12, height: 12, borderRadius: "50%", background: C.gold, margin: "0 auto 6px" }} />
-                <div style={{ fontFamily: "Arial", fontSize: 9, letterSpacing: "0.12em", color: C.text2, textTransform: "uppercase", marginBottom: 2 }}>Donation</div>
-                <div style={{ fontFamily: "Arial Black", fontSize: 11, color: C.text }}>{formatDate(event.donation_date)}</div>
+                <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.12em", color: C.text2, textTransform: "uppercase", marginBottom: 2 }}>Donation</div>
+                <div style={{ fontFamily: "var(--tl-mono)", fontSize: 12, color: C.text }}>{formatDate(event.donation_date)}</div>
               </div>
               <div style={{ flex: 1, position: "relative", height: 2, background: "rgba(201,168,76,0.2)", margin: "0 14px" }}>
                 <div style={{ position: "absolute", top: -4, width: 10, height: 10, borderRadius: "50%", background: C.gold, animation: "tlTravel 3s ease-in-out infinite" }} />
                 {days !== null && (
-                  <div style={{ position: "absolute", top: -22, left: "50%", transform: "translateX(-50%)", fontFamily: "Arial Black", fontSize: 11, color: C.gold, whiteSpace: "nowrap" }}>
+                  <div style={{ position: "absolute", top: -22, left: "50%", transform: "translateX(-50%)", fontFamily: "var(--tl-mono)", fontSize: 11, fontWeight: 600, color: C.gold, whiteSpace: "nowrap" }}>
                     {days} DAYS LATER
                   </div>
                 )}
               </div>
               <div style={{ textAlign: "center", flexShrink: 0 }}>
                 <div style={{ width: 12, height: 12, borderRadius: "50%", background: voteColor, margin: "0 auto 6px", animation: "dotPulse 1.5s ease-in-out 3.2s 3" }} />
-                <div style={{ fontFamily: "Arial", fontSize: 9, letterSpacing: "0.12em", color: C.text2, textTransform: "uppercase", marginBottom: 2 }}>Vote cast</div>
-                <div style={{ fontFamily: "Arial Black", fontSize: 11, color: C.text }}>{formatDate(event.vote_date)}</div>
+                <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.12em", color: C.text2, textTransform: "uppercase", marginBottom: 2 }}>Vote cast</div>
+                <div style={{ fontFamily: "var(--tl-mono)", fontSize: 12, color: C.text }}>{formatDate(event.vote_date)}</div>
               </div>
             </div>
           </div>
 
+          <PlainEnglishTldr
+            variant="detail"
+            record={{ ...event, politician_name: politician?.name }}
+          />
+
           {/* ── VOTE CARD ─────────────────────────────────────── */}
           <div style={{ ...card, animation: "fadeIn 0.4s ease 0.15s both" }}>
-            <div style={{ fontFamily: "Arial Black", fontSize: 16, color: C.text, marginBottom: 6, lineHeight: 1.2 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 16, color: C.text, marginBottom: 6, lineHeight: 1.2 }}>
               {event.bill_name || "Unknown Bill"}
             </div>
-            <div style={{ fontFamily: "Arial", fontSize: 11, color: C.text2, marginBottom: 14 }}>
-              {[event.bill_id, formatDate(event.vote_date)].filter(Boolean).join(" · ")}
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, marginBottom: 14, lineHeight: 1.5 }}>
+              <span style={{ fontFamily: "var(--tl-mono)", fontSize: 12 }}>
+                {[event.bill_id, formatDate(event.vote_date)].filter(Boolean).join(" · ")}
+              </span>
               {billUrl && (
                 <> · <a href={billUrl} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>View bill ↗</a></>
               )}
             </div>
-            <div style={{ fontFamily: "Arial Black", fontSize: 36, color: voteColor, marginBottom: event.vote_impact ? 14 : 0 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 36, color: voteColor, marginBottom: event.vote_impact ? 14 : 0 }}>
               VOTED {howVoted.toUpperCase()}
             </div>
             {event.vote_impact && (
-              <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text, lineHeight: 1.65 }}>{event.vote_impact}</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text, lineHeight: 1.65 }}>{event.vote_impact}</div>
             )}
           </div>
 
@@ -298,11 +305,11 @@ export default function ReceiptPage({ event, politician }) {
               padding: "18px 20px", marginBottom: 16,
               animation: "fadeIn 0.4s ease 0.2s both",
             }}>
-              <div style={{ fontFamily: "Arial Black", fontSize: 9, letterSpacing: "0.2em", color: C.gold, marginBottom: 10, textTransform: "uppercase" }}>The Throughline</div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: 15, color: C.text, lineHeight: 1.8 }}>
+              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.2em", color: C.gold, marginBottom: 10, textTransform: "uppercase" }}>The Throughline</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 15, color: C.text, lineHeight: 1.8 }}>
                 {event.throughline_summary}
               </div>
-              <div style={{ fontFamily: "Arial", fontSize: 12, color: C.text2, lineHeight: 1.5, marginTop: 12 }}>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.5, marginTop: 12 }}>
                 This shows a match between votes and donors&apos; interests, not proof donations caused the votes.
               </div>
             </div>
@@ -317,10 +324,10 @@ export default function ReceiptPage({ event, politician }) {
           }}>
             {!user ? (
               <>
-                <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
                   See how YOUR beliefs compare
                 </div>
-                <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
                   Take the quiz to see how your values line up with this vote — and every other vote this politician has made.
                 </div>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -330,54 +337,54 @@ export default function ReceiptPage({ event, politician }) {
               </>
             ) : quizLevel === 0 ? (
               <>
-                <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
                   Take the quiz to see your alignment with this vote
                 </div>
-                <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
                   Find out how your beliefs match up with this politician's actual voting record.
                 </div>
                 <button onClick={() => router.push("/quiz")} style={btnGold}>START QUIZ</button>
               </>
             ) : quizLevel === 1 ? (
               <>
-                <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, marginBottom: 8, lineHeight: 1.2 }}>
                   Go deeper — see how this vote affects your L2 profile
                 </div>
-                <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
                   Level 2 refines your thumbprint across all 12 dimensions — including {dimLabel.toLowerCase()}, which this vote directly affects.
                 </div>
                 <button onClick={() => router.push("/quiz?level=2")} style={btnGold}>CONTINUE TO L2</button>
               </>
             ) : (
               <>
-                <div style={{ fontFamily: "Arial Black", fontSize: 20, color: C.text, marginBottom: 4, lineHeight: 1.2 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 20, color: C.text, marginBottom: 4, lineHeight: 1.2 }}>
                   Your thumbprint vs this vote
                 </div>
-                <div style={{ fontFamily: "Arial Black", fontSize: 9, letterSpacing: "0.2em", color: dimColor, marginBottom: 20, textTransform: "uppercase" }}>
+                <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.2em", color: dimColor, marginBottom: 20, textTransform: "uppercase" }}>
                   {dimLabel}
                 </div>
                 {userDimScore != null ? (
                   <>
                     <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 10 }}>
-                      <div style={{ fontFamily: "Arial", fontSize: 10, letterSpacing: "0.1em", color: C.text2, width: 86, flexShrink: 0, textTransform: "uppercase" }}>Your score</div>
+                      <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.1em", color: C.text2, width: 86, flexShrink: 0, textTransform: "uppercase" }}>Your score</div>
                       <div style={{ flex: 1, height: 8, background: "rgba(255,255,255,0.05)", borderRadius: 4, overflow: "hidden" }}>
                         <div style={{ height: "100%", width: `${userDimScore}%`, background: dimColor, borderRadius: 4 }} />
                       </div>
-                      <div style={{ fontFamily: "Arial Black", fontSize: 14, color: dimColor, width: 28, textAlign: "right" }}>{Math.round(userDimScore)}</div>
+                      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: dimColor, width: 28, textAlign: "right" }}>{Math.round(userDimScore)}</div>
                     </div>
                     <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-                      <div style={{ fontFamily: "Arial", fontSize: 10, letterSpacing: "0.1em", color: C.text2, width: 86, flexShrink: 0, textTransform: "uppercase" }}>Vote</div>
+                      <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.1em", color: C.text2, width: 86, flexShrink: 0, textTransform: "uppercase" }}>Vote</div>
                       <div style={{ flex: 1, height: 8, background: "rgba(255,255,255,0.05)", borderRadius: 4, overflow: "hidden" }}>
                         <div style={{ height: "100%", width: ["yea","yes"].includes(howVoted.toLowerCase()) ? "100%" : "6%", background: voteColor, borderRadius: 4 }} />
                       </div>
-                      <div style={{ fontFamily: "Arial Black", fontSize: 12, color: voteColor, width: 28, textAlign: "right" }}>{howVoted.toUpperCase().slice(0, 3)}</div>
+                      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: voteColor, width: 28, textAlign: "right" }}>{howVoted.toUpperCase().slice(0, 3)}</div>
                     </div>
-                    <div style={{ fontFamily: "Arial", fontSize: 12, color: C.text2, lineHeight: 1.65 }}>
+                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65 }}>
                       Your {dimLabel.toLowerCase()} score is {Math.round(userDimScore)}. This politician voted {howVoted.toUpperCase()} after receiving {formatAmount(event.donation_amount)} from {pacName}.
                     </div>
                   </>
                 ) : (
-                  <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2 }}>Score data pending for this dimension.</div>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2 }}>Score data pending for this dimension.</div>
                 )}
               </>
             )}
@@ -391,15 +398,15 @@ export default function ReceiptPage({ event, politician }) {
               animation: "fadeIn 0.4s ease 0.3s both",
             }}>
               <div>
-                <div style={{ fontFamily: "Arial", fontSize: 11, color: C.text2, marginBottom: 4 }}>This vote affects:</div>
-                <div style={{ fontFamily: "Arial Black", fontSize: 14, color: dimColor, letterSpacing: "0.05em" }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.text2, marginBottom: 4 }}>This vote affects:</div>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: dimColor, letterSpacing: "0.05em" }}>
                   {dimLabel.toUpperCase()}
                 </div>
               </div>
               <button
                 onClick={handleFollowDim}
                 style={{
-                  fontFamily: "Arial Black", fontSize: 11, letterSpacing: "0.08em",
+                  fontFamily: "var(--tl-sans)", fontSize: 11, letterSpacing: "0.08em",
                   padding: "8px 16px", borderRadius: 8, cursor: "pointer", whiteSpace: "nowrap",
                   background: followedDim ? dimColor + "22" : "transparent",
                   color: followedDim ? dimColor : C.gold,
@@ -416,10 +423,10 @@ export default function ReceiptPage({ event, politician }) {
             padding: 24, marginBottom: 16,
             animation: "fadeIn 0.4s ease 0.35s both",
           }}>
-            <div style={{ fontFamily: "Arial Black", fontSize: 18, color: C.text, marginBottom: 8, letterSpacing: "0.02em" }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 18, color: C.text, marginBottom: 8, letterSpacing: "0.02em" }}>
               DO SOMETHING ABOUT IT
             </div>
-            <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
               Your representative may be voting on this right now.
             </div>
             <button
@@ -432,10 +439,10 @@ export default function ReceiptPage({ event, politician }) {
 
           {/* ── LOCAL EVENTS ──────────────────────────────────── */}
           <div style={{ ...card, animation: "fadeIn 0.4s ease 0.4s both" }}>
-            <div style={{ fontFamily: "Arial Black", fontSize: 18, color: C.text, marginBottom: 8, letterSpacing: "0.02em" }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 18, color: C.text, marginBottom: 8, letterSpacing: "0.02em" }}>
               EVENTS NEAR YOU
             </div>
-            <div style={{ fontFamily: "Arial", fontSize: 13, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.text2, lineHeight: 1.65, marginBottom: 20 }}>
               Find rallies, town halls, and voting resources relevant to this issue in your area.
             </div>
             <button

@@ -105,7 +105,7 @@ export default function EventsPage() {
     <>
       <Head><title>Events — Throughline</title></Head>
       <style>{GLOBAL_STYLES}</style>
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "Arial" }}>
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "var(--tl-sans)" }}>
         <Nav />
         <div style={{
           maxWidth: 600, margin: "0 auto",
@@ -121,7 +121,7 @@ export default function EventsPage() {
           }}>
             <div>
               <div style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: "clamp(28px, 6vw, 36px)",
                 color: C.text,
                 letterSpacing: "0.02em",
@@ -135,7 +135,7 @@ export default function EventsPage() {
             <button
               onClick={() => setShowSubmit(true)}
               style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 11,
                 letterSpacing: "0.07em",
                 padding: "10px 18px",
@@ -159,7 +159,7 @@ export default function EventsPage() {
           {/* ── FILTER BAR ── */}
           <div style={{ marginBottom: 24 }}>
             <div style={{
-              fontFamily: "Arial Black",
+              fontFamily: "var(--tl-mono)",
               fontSize: 9,
               letterSpacing: "0.2em",
               color: C.text2,
@@ -177,7 +177,7 @@ export default function EventsPage() {
                     type="button"
                     onClick={() => toggleType(t.value)}
                     style={{
-                      fontFamily: "Arial",
+                      fontFamily: "var(--tl-sans)",
                       fontSize: 12,
                       padding: "6px 14px",
                       borderRadius: 20,
@@ -196,7 +196,7 @@ export default function EventsPage() {
                   type="button"
                   onClick={() => setSelectedTypes([])}
                   style={{
-                    fontFamily: "Arial",
+                    fontFamily: "var(--tl-sans)",
                     fontSize: 12,
                     padding: "6px 14px",
                     borderRadius: 20,
@@ -215,7 +215,7 @@ export default function EventsPage() {
           {/* ── EVENT GRID ── */}
           {loading ? (
             <div style={{
-              fontFamily: "Arial", fontSize: 13,
+              fontFamily: "var(--tl-sans)", fontSize: 13,
               color: C.text2, textAlign: "center",
               padding: "40px 0",
             }}>
@@ -231,7 +231,7 @@ export default function EventsPage() {
             }}>
               <div style={{ fontSize: 32, marginBottom: 12 }}>📅</div>
               <div style={{
-                fontFamily: "Arial Black",
+                fontFamily: "var(--tl-sans)",
                 fontSize: 15,
                 color: C.text,
                 marginBottom: 8,
@@ -239,8 +239,8 @@ export default function EventsPage() {
                 No events found
               </div>
               <div style={{
-                fontFamily: "Arial",
-                fontSize: 13,
+                fontFamily: "var(--tl-sans)",
+                fontSize: 15,
                 color: C.text2,
                 lineHeight: 1.6,
                 marginBottom: 20,
@@ -252,7 +252,7 @@ export default function EventsPage() {
               <button
                 onClick={() => setShowSubmit(true)}
                 style={{
-                  fontFamily: "Arial Black",
+                  fontFamily: "var(--tl-sans)",
                   fontSize: 12,
                   letterSpacing: "0.06em",
                   padding: "10px 22px",

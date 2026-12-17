@@ -29,7 +29,6 @@ const C = {
 };
 
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;700;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0a0b0d; }
   @keyframes fadeSlideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
@@ -118,7 +117,7 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
         const [x, y] = pt(i, r + 22);
         return (
           <text key={dim} x={x} y={y} textAnchor="middle" dominantBaseline="middle"
-            fontSize="8" fontFamily="'Barlow Condensed',sans-serif" fontWeight="700"
+            fontSize="8" fontFamily="var(--tl-sans)" fontWeight="700"
             fill={DIMENSION_COLORS[dim]} opacity={0.7}>
             {DIMENSION_ICONS[dim]}
           </text>
@@ -155,7 +154,7 @@ function deriveProfile(scores) {
 function SectionLabel({ text }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-      <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 10, letterSpacing: "0.28em", color: C.parchmentDim, textTransform: "uppercase" }}>{text}</span>
+      <span style={{ fontFamily: "var(--tl-mono)", fontWeight: 700, fontSize: 10, letterSpacing: "0.28em", color: C.parchmentDim, textTransform: "uppercase" }}>{text}</span>
       <div style={{ flex: 1, height: 1, background: "rgba(201,168,76,0.1)" }}/>
     </div>
   );
@@ -320,13 +319,13 @@ export default function ProfilePage() {
       <Nav />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim }}>Loading…</div>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim }}>Loading…</div>
       </div>
     </>
   );
 
   if (!user) return (
-    <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "'Figtree',sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "var(--tl-sans)" }}>
       <Nav />
       <style>{GLOBAL_STYLES}</style>
       <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 120px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
@@ -337,12 +336,12 @@ export default function ProfilePage() {
         </div>
 
         {/* Heading */}
-        <div style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: "clamp(20px,5vw,28px)", color: C.parchment, lineHeight: 1.3, marginBottom: 14 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: "clamp(20px,5vw,28px)", color: C.parchment, lineHeight: 1.3, marginBottom: 14 }}>
           Your political identity lives here.
         </div>
 
         {/* Subtext */}
-        <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 36, maxWidth: 320 }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 36, maxWidth: 320 }}>
           Take the quiz to build your thumbprint.<br/>No account required.
         </div>
 
@@ -381,28 +380,28 @@ export default function ProfilePage() {
           onClick={() => router.push(`/politician/${pol.slug}`)}
           style={{ display: "flex", alignItems: "center", gap: 14, flex: 1, cursor: "pointer", minWidth: 0 }}
         >
-          <div style={{ width: 44, height: 44, borderRadius: "50%", background: pc + "20", color: pc, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: 14, flexShrink: 0, overflow: "hidden", border: `1.5px solid ${pc}40` }}>
+          <div style={{ width: 44, height: 44, borderRadius: "50%", background: pc + "20", color: pc, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 14, flexShrink: 0, overflow: "hidden", border: `1.5px solid ${pc}40` }}>
             {photoUrl
               ? <img src={photoUrl} alt={pol.name} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} onError={e => e.target.style.display = "none"}/>
               : initials}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pol.name}</div>
-            <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.parchmentDim }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pol.name}</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>
               <span style={{ color: pc }}>{pol.party === "D" ? "Democrat" : pol.party === "R" ? "Republican" : "Independent"}</span>
               {" · "}{pol.state}{" · "}{chamberLabel}
             </div>
           </div>
           <div style={{ textAlign: "center", flexShrink: 0, maxWidth: 120 }}>
-            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
-            <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 11, color: dasView.ready ? C.gold : C.parchmentDim, lineHeight: 1.3 }}>{dasView.text}</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: dasView.ready ? C.gold : C.parchmentDim, lineHeight: 1.3 }}>{dasView.text}</div>
           </div>
         </div>
         {showUnfollow && (
           <button
             className="unfollow-btn"
             onClick={() => handleUnfollowPol(pol.slug)}
-            style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 600, fontSize: 11, color: C.parchmentDim, background: "transparent", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, padding: "7px 12px", cursor: "pointer", flexShrink: 0, transition: "all 0.15s ease", whiteSpace: "nowrap" }}
+            style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 11, color: C.parchmentDim, background: "transparent", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, padding: "7px 12px", cursor: "pointer", flexShrink: 0, transition: "all 0.15s ease", whiteSpace: "nowrap" }}
           >Unfollow</button>
         )}
       </div>
@@ -420,16 +419,16 @@ export default function ProfilePage() {
       <SeoHead social={false} />
       <style>{GLOBAL_STYLES}</style>
 
-      <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "'Figtree',sans-serif" }}>
+      <div style={{ minHeight: "100vh", background: C.bg, color: C.parchment, fontFamily: "var(--tl-sans)" }}>
         <div style={{ maxWidth: 640, margin: "0 auto", padding: "32px 20px 120px" }}>
 
           {/* ── SECTION 1: Header ── */}
           <div style={{ marginBottom: 36, animation: "fadeSlideIn 0.5s ease forwards" }}>
-            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>YOUR PROFILE</div>
-            <h1 style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: "clamp(22px,5vw,32px)", color: C.parchment, lineHeight: 1.2, marginBottom: 8 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>YOUR PROFILE</div>
+            <h1 style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: "clamp(22px,5vw,32px)", color: C.parchment, lineHeight: 1.2, marginBottom: 8 }}>
               Your political identity,<br/><span style={{ color: C.gold }}>in your own words.</span>
             </h1>
-            <p style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
               Track the politicians you follow, the issues you care about, and how your beliefs map across every dimension of American politics.
             </p>
           </div>
@@ -440,10 +439,10 @@ export default function ProfilePage() {
             {hasQuiz ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px" }}>
                 <div style={{ textAlign: "center", marginBottom: 12 }}>
-                  <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: 16, letterSpacing: "0.1em", color: C.gold, marginBottom: 4 }}>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 16, letterSpacing: "0.1em", color: C.gold, marginBottom: 4 }}>
                     {profileType.name}
                   </div>
-                  <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.parchmentDim, lineHeight: 1.6 }}>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>
                     {profileType.tagline}
                   </div>
                 </div>
@@ -452,7 +451,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* ── SECTION 3: Dimension Score Bars ── */}
-                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>DIMENSION SCORES</div>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>DIMENSION SCORES</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {DIMS.map(dim => {
                     const score = scores[dim];
@@ -460,11 +459,11 @@ export default function ProfilePage() {
                     return (
                       <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <span style={{ fontSize: 11, color, flexShrink: 0, width: 14, textAlign: "center" }}>{DIMENSION_ICONS[dim]}</span>
-                        <span style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 500, fontSize: 11, color: C.parchmentDim, width: 116, flexShrink: 0 }}>{DIMENSION_LABELS[dim]}</span>
+                        <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 500, fontSize: 11, color: C.parchmentDim, width: 116, flexShrink: 0 }}>{DIMENSION_LABELS[dim]}</span>
                         <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
                           <div style={{ "--bar-w": `${score == null ? 0 : score}%`, height: "100%", width: `${score == null ? 0 : score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
                         </div>
-                        <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{score == null ? "—" : Math.round(score)}</span>
+                        <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{score == null ? "—" : Math.round(score)}</span>
                       </div>
                     );
                   })}
@@ -472,7 +471,7 @@ export default function ProfilePage() {
                 <div style={{ marginTop: 18, display: "flex", gap: 10 }}>
                   <button
                     onClick={() => router.push("/quiz")}
-                    style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 400, fontSize: 12, color: "#a89d88", background: "transparent", border: "none", textDecoration: "underline", cursor: "pointer", padding: "4px 0" }}
+                    style={{ fontFamily: "var(--tl-sans)", fontWeight: 400, fontSize: 12, color: "#a89d88", background: "transparent", border: "none", textDecoration: "underline", cursor: "pointer", padding: "4px 0" }}
                   >Retake the Quiz</button>
                   {profile?.quiz_level === 1 && (
                     <button
@@ -484,10 +483,10 @@ export default function ProfilePage() {
               </div>
             ) : (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "32px 24px", textAlign: "center" }}>
-                <div style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", fontSize: 20, color: C.parchment, marginBottom: 10, lineHeight: 1.4 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 20, color: C.parchment, marginBottom: 10, lineHeight: 1.4 }}>
                   Your profile starts in the feed.
                 </div>
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 22, maxWidth: 380, margin: "0 auto 22px" }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 22, maxWidth: 380, margin: "0 auto 22px" }}>
                   Answer the daily questions and your issue scores show up here. The 12-question quiz is an optional faster start.
                 </div>
                 <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -508,10 +507,10 @@ export default function ProfilePage() {
           <div style={{ marginBottom: 44, animation: "fadeSlideIn 0.5s ease forwards 0.15s", opacity: 0 }}>
             <SectionLabel text={`Your Representatives · ${myReps.length || 0}`} />
             {loadingReps ? (
-              <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, padding: "20px 0" }}>Loading…</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, padding: "20px 0" }}>Loading…</div>
             ) : myReps.length === 0 ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
                   We don't know your ZIP code yet.<br/>Add it below to see your elected representatives.
                 </div>
               </div>
@@ -526,10 +525,10 @@ export default function ProfilePage() {
           <div style={{ marginBottom: 44, animation: "fadeSlideIn 0.5s ease forwards 0.2s", opacity: 0 }}>
             <SectionLabel text={`Following · ${profile?.followed_politicians?.length || 0} Politicians`} />
             {loadingPols ? (
-              <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, padding: "20px 0" }}>Loading…</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, padding: "20px 0" }}>Loading…</div>
             ) : followedPols.length === 0 ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
                   You're not following any politicians yet.<br/>Explore politicians to start following them.
                 </div>
                 <button
@@ -549,7 +548,7 @@ export default function ProfilePage() {
             <SectionLabel text={`Following · ${followedTopics.length} Issues`} />
             {!followedTopics.length ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
                   You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
                 </div>
                 <button
@@ -563,10 +562,10 @@ export default function ProfilePage() {
                   const s = ISSUE_COLORS[issue] || { color: C.gold, border: C.goldBorder, bg: "rgba(201,168,76,0.08)" };
                   return (
                     <div key={issue} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 12px 8px 16px", borderRadius: 4, border: `1.5px solid ${s.border}`, background: s.bg }}>
-                      <span style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 600, fontSize: 13, color: s.color }}>{ISSUE_LABELS[issue] || issue}</span>
+                      <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 13, color: s.color }}>{ISSUE_LABELS[issue] || issue}</span>
                       <button
                         onClick={() => handleUnfollowIssue(issue)}
-                        style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 600, fontSize: 11, color: C.parchmentDim, background: "rgba(0,0,0,0.2)", border: "none", borderRadius: 3, padding: "3px 8px", cursor: "pointer", transition: "all 0.15s" }}
+                        style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 11, color: C.parchmentDim, background: "rgba(0,0,0,0.2)", border: "none", borderRadius: 3, padding: "3px 8px", cursor: "pointer", transition: "all 0.15s" }}
                         onMouseEnter={e => { e.currentTarget.style.color = C.red; }}
                         onMouseLeave={e => { e.currentTarget.style.color = C.parchmentDim; }}
                       >✕</button>
@@ -593,7 +592,7 @@ export default function ProfilePage() {
                   style={{
                     flex: 1, background: C.bgDeep, border: `1px solid ${C.goldBorder}`,
                     borderRadius: 4, padding: "10px 12px", fontSize: 13,
-                    color: C.parchment, outline: "none", fontFamily: "'Figtree',sans-serif",
+                    color: C.parchment, outline: "none", fontFamily: "var(--tl-sans)",
                   }}
                 />
                 <button
@@ -610,18 +609,18 @@ export default function ProfilePage() {
                 >{friendAdding ? "…" : "ADD"}</button>
               </div>
               {friendAddError && (
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.red, marginTop: 6 }}>{friendAddError}</div>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.red, marginTop: 6 }}>{friendAddError}</div>
               )}
               {friendAddMsg && (
-                <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.green, marginTop: 6 }}>{friendAddMsg}</div>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.green, marginTop: 6 }}>{friendAddMsg}</div>
               )}
             </div>
 
             {/* Friends list */}
             {friendsLoading ? (
-              <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, padding: "12px 0" }}>Loading…</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, padding: "12px 0" }}>Loading…</div>
             ) : friends.length === 0 ? (
-              <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 13, color: C.parchmentDim, lineHeight: 1.7 }}>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
                 No friends yet. Add someone by username above.
               </div>
             ) : (
@@ -641,12 +640,12 @@ export default function ProfilePage() {
                       borderRadius: 4, padding: "14px 16px",
                     }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: alignedDims.length ? 10 : 0 }}>
-                        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 16, color: C.gold }}>
+                        <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 16, color: C.gold }}>
                           @{uname}
                         </div>
                         {isPending ? (
                           f.iSent ? (
-                            <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 10, letterSpacing: "0.15em", color: C.parchmentDim, border: `1px solid rgba(255,255,255,0.1)`, borderRadius: 3, padding: "3px 8px" }}>PENDING</span>
+                            <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 10, letterSpacing: "0.15em", color: C.parchmentDim, border: `1px solid rgba(255,255,255,0.1)`, borderRadius: 3, padding: "3px 8px" }}>PENDING</span>
                           ) : (
                             <button
                               onClick={() => handleAcceptFriend(f.id)}
@@ -661,7 +660,7 @@ export default function ProfilePage() {
                             const col = DIMENSION_COLORS[d];
                             return (
                               <span key={d} style={{
-                                fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700,
+                                fontFamily: "var(--tl-sans)", fontWeight: 700,
                                 fontSize: 10, letterSpacing: "0.1em",
                                 color: col, border: `1px solid ${col}50`,
                                 background: `${col}12`, borderRadius: 3,
@@ -686,8 +685,8 @@ export default function ProfilePage() {
               {/* Email */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
-                  <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 3 }}>EMAIL</div>
-                  <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: C.parchment }}>{user.email}</div>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 3 }}>EMAIL</div>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchment }}>{user.email}</div>
                 </div>
               </div>
 
@@ -696,7 +695,7 @@ export default function ProfilePage() {
               {/* ZIP code */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 3 }}>ZIP CODE</div>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 3 }}>ZIP CODE</div>
                   {zipEdit ? (
                     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                       <input
@@ -704,7 +703,7 @@ export default function ProfilePage() {
                         value={zipValue}
                         onChange={e => setZipValue(e.target.value.replace(/\D/g, "").slice(0, 5))}
                         placeholder="12345"
-                        style={{ width: 90, background: "#0d0f14", border: `1px solid ${C.goldBorder}`, borderRadius: 4, color: C.parchment, fontSize: 14, padding: "6px 10px", fontFamily: "'Figtree',sans-serif", outline: "none" }}
+                        style={{ width: 90, background: "#0d0f14", border: `1px solid ${C.goldBorder}`, borderRadius: 4, color: C.parchment, fontSize: 14, padding: "6px 10px", fontFamily: "var(--tl-sans)", outline: "none" }}
                       />
                       <button
                         onClick={handleSaveZip}
@@ -713,11 +712,11 @@ export default function ProfilePage() {
                       >{zipSaving ? "SAVING…" : "SAVE"}</button>
                       <button
                         onClick={() => { setZipEdit(false); setZipValue(profile?.zip_code || ""); }}
-                        style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.parchmentDim, background: "transparent", border: "none", cursor: "pointer", padding: "6px 4px" }}
+                        style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim, background: "transparent", border: "none", cursor: "pointer", padding: "6px 4px" }}
                       >Cancel</button>
                     </div>
                   ) : (
-                    <div style={{ fontFamily: "'Figtree',sans-serif", fontSize: 14, color: profile?.zip_code ? C.parchment : C.parchmentDim }}>
+                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: profile?.zip_code ? C.parchment : C.parchmentDim }}>
                       {profile?.zip_code || "Not set"}
                     </div>
                   )}
@@ -725,7 +724,7 @@ export default function ProfilePage() {
                 {!zipEdit && (
                   <button
                     onClick={() => setZipEdit(true)}
-                    style={{ fontFamily: "'Figtree',sans-serif", fontSize: 12, color: C.gold, background: "transparent", border: `1px solid rgba(201,168,76,0.2)`, borderRadius: 4, padding: "6px 14px", cursor: "pointer", flexShrink: 0 }}
+                    style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.gold, background: "transparent", border: `1px solid rgba(201,168,76,0.2)`, borderRadius: 4, padding: "6px 14px", cursor: "pointer", flexShrink: 0 }}
                   >{profile?.zip_code ? "Edit" : "Add ZIP"}</button>
                 )}
               </div>
@@ -736,7 +735,7 @@ export default function ProfilePage() {
               <button
                 onClick={handleSignOut}
                 disabled={signingOut}
-                style={{ fontFamily: "'Figtree',sans-serif", fontWeight: 600, fontSize: 14, color: C.red, background: "transparent", border: `1px solid rgba(201,76,76,0.25)`, borderRadius: 4, padding: "12px", cursor: "pointer", transition: "all 0.15s", width: "100%" }}
+                style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 14, color: C.red, background: "transparent", border: `1px solid rgba(201,76,76,0.25)`, borderRadius: 4, padding: "12px", cursor: "pointer", transition: "all 0.15s", width: "100%" }}
                 onMouseEnter={e => { e.currentTarget.style.background = "rgba(201,76,76,0.08)"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
               >{signingOut ? "Signing out…" : "Sign Out"}</button>
