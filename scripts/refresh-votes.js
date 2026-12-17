@@ -1,15 +1,35 @@
-// One-time or manual catch-up for congressional roll-call votes.
-// Run: node scripts/refresh-votes.js
-//      node scripts/refresh-votes.js --since 2026-04-30 --max-house 80 --max-senate 40
+// One-time backfill of congressional roll calls into throughline_events.
+//
+// Run supabase/throughline_events_vote_refresh.sql in the Supabase SQL editor
+// first, then:
+//
+//   node scripts/refresh-votes.js
+//
+// That walks 2026-05-01 through today, oldest roll call first, and is safe to
+// run again. Each member is paired with their 5 largest pac_donors rows
+// (real committee name in donor_pac_name, committee id in donor_name).
+// Yea and Nay are both stored.
+//
+//   node scripts/refresh-votes.js --donors 0
+//
+// pairs every pac_donors row. That is much larger than the default and can
+// take a long time.
 //
 // Uses SUPABASE_SERVICE_ROLE_KEY and CONGRESS_API_KEY from .env.local.
-// Writes bill_votes. Safe to run twice.
+// No LLM calls.
 
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
 
 const { createClient } = require("@supabase/supabase-js");
-const { refreshVotes } = require("../lib/refreshVotes");
+const {
+  refreshVotes,
+  loadPacDonors,
+  topDonorsByPolitician,
+  floorRefreshSince,
+  VOTE_FLOOR,
+  DEFAULT_DONORS_PER_POLITICIAN,
+} = require("../lib/refreshVotes");
 
 function arg(name) {
   const index = process.argv.indexOf(name);
@@ -29,10 +49,19 @@ async function main() {
     process.exit(1);
   }
 
-  const sinceArg = arg("--since");
-  const since = sinceArg ? new Date(`${sinceArg}T00:00:00Z`) : null;
-  if (since && Number.isNaN(since.getTime())) {
+  const sinceArg = arg("--since") || VOTE_FLOOR;
+  const requested = new Date(`${sinceArg}T00:00:00Z`);
+  if (Number.isNaN(requested.getTime())) {
     console.error("--since must be YYYY-MM-DD");
+    process.exit(1);
+  }
+  const since = floorRefreshSince(requested, null);
+  const donorArg = arg("--donors");
+  const donorLimit = donorArg == null
+    ? DEFAULT_DONORS_PER_POLITICIAN
+    : Number(donorArg);
+  if (!Number.isFinite(donorLimit) || donorLimit < 0) {
+    console.error("--donors must be a number (0 pairs every committee)");
     process.exit(1);
   }
 
@@ -40,19 +69,49 @@ async function main() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const summary = await refreshVotes({
-    supabase,
-    congressApiKey: process.env.CONGRESS_API_KEY,
-    legiscanApiKey: process.env.LEGISCAN_API_KEY,
-    since,
-    backfillDays: Number(arg("--backfill-days")) || 120,
-    maxHouse: Number(arg("--max-house")) || 80,
-    maxSenate: Number(arg("--max-senate")) || 40,
-    log: (line) => console.log(line),
-  });
+  console.log(`Loading pac_donors for the backfill from ${since.toISOString().slice(0, 10)}...`);
+  const donorRows = await loadPacDonors(supabase);
+  const donorsByPolitician = topDonorsByPolitician(donorRows, donorLimit);
+  console.log(`Indexed donors for ${donorsByPolitician.size} politicians.`);
 
-  console.log(JSON.stringify(summary, null, 2));
-  if (summary.errors.length) process.exit(1);
+  const seenIds = new Set();
+  let rounds = 0;
+  while (rounds < 500) {
+    rounds += 1;
+    const summary = await refreshVotes({
+      supabase,
+      congressApiKey: process.env.CONGRESS_API_KEY,
+      legiscanApiKey: process.env.LEGISCAN_API_KEY,
+      since,
+      seenIds,
+      donorsByPolitician,
+      maxDonorsPerPolitician: donorLimit,
+      maxHouse: Number(arg("--max-house")) || 20,
+      maxSenate: Number(arg("--max-senate")) || 12,
+      allowSkip: true,
+      log: (line) => console.log(line),
+    });
+    const report = {
+      round: rounds,
+      since: summary.since,
+      houseRollCalls: summary.house.rollCalls,
+      senateRollCalls: summary.senate.rollCalls,
+      eventsUpserted: summary.eventsUpserted,
+      billVotesUpserted: summary.upserted,
+      moreRemaining: summary.moreRemaining,
+      skipped: summary.skipped,
+      errors: summary.errors.concat(summary.house.errors, summary.senate.errors),
+    };
+    console.log(JSON.stringify(report, null, 2));
+    const got = summary.house.rollCalls + summary.senate.rollCalls;
+    if (summary.errors.length) process.exit(1);
+    if (!got && !summary.skipped.length) {
+      if (report.errors.length) process.exit(1);
+      break;
+    }
+    if (!got && !summary.moreRemaining) break;
+    if (!summary.moreRemaining && !summary.skipped.length) break;
+  }
 }
 
 main().catch((err) => {

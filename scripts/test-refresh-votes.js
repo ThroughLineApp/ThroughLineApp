@@ -1,0 +1,206 @@
+// node scripts/test-refresh-votes.js
+// Pairing, Yea/Nay, dedupe, and the May 1 2026 floor. No database and no network.
+
+const assert = require("assert");
+const {
+  VOTE_FLOOR,
+  floorRefreshSince,
+  normalizeHowVoted,
+  realPacName,
+  collapseDonorRows,
+  topDonorsByPolitician,
+  pairVotesWithDonors,
+  dedupeEventRows,
+  selectRollCalls,
+  billFields,
+  yearForSession,
+  sessionsToScan,
+} = require("../lib/refreshVotes");
+
+function donors() {
+  return topDonorsByPolitician([
+    {
+      politician_id: "p1",
+      pac_id: "c00000001",
+      pac_name: "  Service Employees PAC  ",
+      total_amount: 20000,
+      latest_date: "2024-10-22",
+      dimension: "education",
+    },
+    {
+      politician_id: "p1",
+      pac_id: "C00000001",
+      pac_name: "C00000001",
+      total_amount: 5000,
+      latest_date: "2024-01-01",
+      dimension: "education",
+    },
+    {
+      politician_id: "p1",
+      pac_id: "C00000002",
+      pac_name: "C00000002",
+      total_amount: 9000,
+      latest_date: "2024-08-01",
+    },
+    {
+      politician_id: "p1",
+      pac_id: "C00000003",
+      pac_name: "Housing Action PAC",
+      total_amount: 15000,
+      latest_date: "2024-09-30",
+      dimension: "housing",
+    },
+  ], 10);
+}
+
+function vote(overrides) {
+  return {
+    politician_id: "p1",
+    vote_position: "Yea",
+    voted_at: "2026-05-12T18:00:00Z",
+    bill_title: "On Passage",
+    source_url: "https://www.congress.gov/votes/house/119/2/180",
+    congress: 119,
+    legislation: "HR 7567",
+    source_votes: "congress.gov",
+    ...overrides,
+  };
+}
+
+function floorChecks() {
+  assert.strictEqual(VOTE_FLOOR, "2026-05-01");
+  const may = floorRefreshSince(null, null);
+  assert.strictEqual(may.toISOString(), "2026-05-01T00:00:00.000Z");
+  assert.strictEqual(
+    floorRefreshSince(null, new Date("2021-06-30T00:00:00Z")).toISOString(),
+    "2026-05-01T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(null, "2026-04-30").toISOString(),
+    "2026-05-01T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(null, new Date("2026-06-02T00:00:00Z")).toISOString(),
+    "2026-06-02T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(new Date("2026-01-15T00:00:00Z"), new Date("2026-08-01T00:00:00Z")).toISOString(),
+    "2026-05-01T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(new Date("2026-07-04T00:00:00Z"), null).toISOString(),
+    "2026-07-04T00:00:00.000Z",
+  );
+}
+
+function pairingChecks() {
+  assert.strictEqual(normalizeHowVoted("Aye"), "Yea");
+  assert.strictEqual(normalizeHowVoted("No"), "Nay");
+  assert.strictEqual(normalizeHowVoted("Present"), null);
+  assert.strictEqual(normalizeHowVoted("Not Voting"), null);
+  assert.strictEqual(realPacName("C00000002"), null);
+  assert.strictEqual(realPacName("Service Employees PAC"), "Service Employees PAC");
+
+  const collapsed = collapseDonorRows([
+    { politician_id: "p1", pac_id: "c00000001", pac_name: "C00000001", total_amount: 1000, latest_date: "2024-01-01" },
+    { politician_id: "p1", pac_id: "C00000001", pac_name: "Real Committee", total_amount: 4000, latest_date: "2024-10-22" },
+  ]);
+  assert.strictEqual(collapsed.length, 1);
+  assert.strictEqual(collapsed[0].pac_name, "Real Committee");
+  assert.strictEqual(collapsed[0].total_amount, 4000);
+  assert.strictEqual(collapsed[0].latest_date, "2024-10-22");
+
+  const indexed = donors();
+  const events = pairVotesWithDonors([
+    vote({ vote_position: "Yea" }),
+    vote({ vote_position: "Nay", source_url: "https://www.congress.gov/votes/house/119/2/181", legislation: "S 4465" }),
+    vote({ vote_position: "Present", source_url: "https://www.congress.gov/votes/house/119/2/182" }),
+    vote({ vote_position: "Not Voting", source_url: "https://www.congress.gov/votes/house/119/2/183" }),
+    vote({ politician_id: "nobody", vote_position: "Yea", source_url: "https://www.congress.gov/votes/house/119/2/184" }),
+  ], indexed);
+
+  const yea = events.filter((row) => row.how_voted === "Yea" && row.source_url.endsWith("/180"));
+  const nay = events.filter((row) => row.how_voted === "Nay");
+  assert.strictEqual(yea.length, 3);
+  assert.strictEqual(nay.length, 3);
+  assert.ok(events.every((row) => row.how_voted === "Yea" || row.how_voted === "Nay"));
+
+  const named = yea.find((row) => row.donor_name === "C00000001");
+  assert.ok(named);
+  assert.strictEqual(named.donor_pac_name, "Service Employees PAC");
+  assert.strictEqual(named.donor_name, "C00000001");
+  assert.strictEqual(named.donation_amount, 20000);
+  assert.strictEqual(named.donation_date, "2024-10-22");
+  assert.strictEqual(named.vote_date, "2026-05-12");
+  assert.strictEqual(named.dimension, "education");
+  assert.strictEqual(named.bill_id, "HR 7567");
+  assert.strictEqual(named.bill_link, "https://www.congress.gov/bill/119th-congress/house-bill/7567");
+  assert.ok(named.days_between > 0);
+
+  const raw = yea.find((row) => row.donor_name === "C00000002");
+  assert.strictEqual(raw.donor_pac_name, null);
+  assert.notStrictEqual(raw.donor_pac_name, raw.donor_name);
+
+  const again = dedupeEventRows(events.concat(events));
+  assert.strictEqual(again.length, events.length);
+  const keys = new Set(again.map((row) => `${row.politician_id}|${row.donor_name}|${row.source_url}`));
+  assert.strictEqual(keys.size, again.length);
+
+  const top = topDonorsByPolitician([
+    { politician_id: "p1", pac_id: "C00000011", pac_name: "Small PAC", total_amount: 10, latest_date: "2024-01-01" },
+    { politician_id: "p1", pac_id: "C00000012", pac_name: "Big PAC", total_amount: 99, latest_date: "2024-02-01" },
+  ], 1);
+  assert.strictEqual(top.get("p1").length, 1);
+  assert.strictEqual(top.get("p1")[0].pac_name, "Big PAC");
+}
+
+function queueChecks() {
+  const may1 = new Date("2026-05-01T00:00:00Z");
+  const may2 = new Date("2026-05-02T00:00:00Z");
+  const may3 = new Date("2026-05-03T00:00:00Z");
+  const { selected, moreRemaining } = selectRollCalls([
+    { id: "h-later", chamber: "house", date: may3, number: 3 },
+    { id: "s-old", chamber: "senate", date: may1, number: 1 },
+    { id: "h-mid", chamber: "house", date: may2, number: 2 },
+  ], { maxHouse: 1, maxSenate: 4 });
+  assert.deepStrictEqual(selected.map((vote) => vote.id), ["s-old", "h-mid"]);
+  assert.strictEqual(moreRemaining, true);
+
+  const seen = new Set(["s-old"]);
+  const second = selectRollCalls([
+    { id: "s-old", chamber: "senate", date: may1, number: 1 },
+    { id: "h-mid", chamber: "house", date: may2, number: 2 },
+  ], { maxHouse: 8, maxSenate: 4, seenIds: seen });
+  assert.deepStrictEqual(second.selected.map((vote) => vote.id), ["h-mid"]);
+  assert.strictEqual(second.moreRemaining, false);
+}
+
+function calendarChecks() {
+  assert.strictEqual(yearForSession(119, 1), 2025);
+  assert.strictEqual(yearForSession(119, 2), 2026);
+  const sessions = sessionsToScan(
+    new Date("2026-05-01T00:00:00Z"),
+    new Date("2026-12-17T00:00:00Z"),
+  );
+  assert.deepStrictEqual(sessions, [{ congress: 119, session: 2 }]);
+  const link = billFields({
+    congress: 119,
+    legislation: "S 12",
+    sourceUrl: "https://www.senate.gov/example.xml",
+  });
+  assert.strictEqual(link.bill_id, "S 12");
+  assert.strictEqual(link.bill_link, "https://www.congress.gov/bill/119th-congress/senate-bill/12");
+  const dotted = billFields({
+    congress: 119,
+    legislation: "H.R. 7567",
+    sourceUrl: "https://www.congress.gov/votes/house/119/2/1",
+  });
+  assert.strictEqual(dotted.bill_id, "HR 7567");
+  assert.strictEqual(dotted.bill_link, "https://www.congress.gov/bill/119th-congress/house-bill/7567");
+}
+
+floorChecks();
+pairingChecks();
+queueChecks();
+calendarChecks();
+console.log("refresh vote tests passed");
