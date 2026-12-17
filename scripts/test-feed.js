@@ -38,6 +38,8 @@ async function main() {
     mergeFeedPages,
     politicianId,
     billKey,
+    selectFeedByFollows,
+    feedFollowQueries,
   } = await import("../lib/feedUtils.js");
 
   // Same politician, same bill written two ways, two donors → one card.
@@ -60,22 +62,38 @@ async function main() {
   assert.strictEqual(byLink.length, 1);
   assert.strictEqual(byLink[0].id, "2");
 
-  // Equal dates: the higher prominence score leads. Equal prominence: the newer vote leads.
+  // Recency beats prominence. A high score cannot lead an older vote.
   const ranked = rankFeedCards([
-    card({ id: "old-famous", politician_id: "schumer", prominence_score: 5, vote_date: "2025-01-01", bill_name: "Older bill" }),
-    card({ id: "new-obscure", politician_id: "mccormick", prominence_score: 1, vote_date: "2026-06-01", bill_name: "New bill" }),
-    card({ id: "new-famous", politician_id: "pelosi", prominence_score: 5, vote_date: "2026-06-01", bill_name: "New famous" }),
-    card({ id: "mid", politician_id: "jeffries", prominence_score: 4, vote_date: "2026-05-01", bill_name: "Mid" }),
+    card({ id: "old-famous", politician_id: "schumer", prominence_score: 100, vote_date: "2025-01-01", bill_name: "Older bill" }),
+    card({ id: "new-obscure", politician_id: "mccormick", prominence_score: 0, vote_date: "2026-06-01", bill_name: "New bill" }),
+    card({ id: "newer-famous", politician_id: "pelosi", prominence_score: 100, vote_date: "2026-05-20", bill_name: "Newer famous" }),
+    card({ id: "mid", politician_id: "jeffries", prominence_score: 80, vote_date: "2026-05-01", bill_name: "Mid" }),
   ], { now: NOW });
-  assert.deepStrictEqual(ranked.map((row) => row.id), ["new-famous", "mid", "new-obscure", "old-famous"]);
+  assert.deepStrictEqual(ranked.map((row) => row.id), ["new-obscure", "newer-famous", "mid", "old-famous"]);
 
-  // A user's state is boosted, and a nationally prominent member can still lead.
+  // Swapping prominence scores does not change recency order.
+  const prominenceIgnored = rankFeedCards([
+    card({ id: "older", politician_id: "schumer", prominence_score: 0, vote_date: "2026-05-01", bill_name: "Older" }),
+    card({ id: "newer", politician_id: "mccormick", prominence_score: 100, vote_date: "2026-06-01", bill_name: "Newer" }),
+  ], { now: NOW });
+  assert.deepStrictEqual(prominenceIgnored.map((row) => row.id), ["newer", "older"]);
+
+  // Same day and no state: prominence does not reorder. Id is only a stable tie-break.
+  const sameDay = rankFeedCards([
+    card({ id: "schumer", politician_id: "schumer", prominence_score: 99, vote_date: "2026-06-01", bill_name: "S" }),
+    card({ id: "rose", politician_id: "rose", prominence_score: 1, vote_date: "2026-06-01", bill_name: "R" }),
+  ], { now: NOW });
+  assert.deepStrictEqual(sameDay.map((row) => row.id), ["rose", "schumer"]);
+
+  // State boost lifts the user's delegation ahead of a same-day higher-prominence member.
+  // A much older home-state card still loses to a new vote.
   const withState = rankFeedCards([
-    card({ id: "home", politician_id: "ossoff", state: "GA", prominence_score: 2, vote_date: "2026-06-01", bill_name: "Home" }),
-    card({ id: "neighbor", politician_id: "rose", state: "TN", prominence_score: 2, vote_date: "2026-06-01", bill_name: "Neighbor" }),
-    card({ id: "leader", politician_id: "schumer", state: "NY", prominence_score: 5, vote_date: "2026-06-01", bill_name: "Leader" }),
+    card({ id: "home", politician_id: "ossoff", state: "GA", prominence_score: 0, vote_date: "2026-06-01", bill_name: "Home" }),
+    card({ id: "recent-home", politician_id: "warnock", state: "GA", prominence_score: 1, vote_date: "2026-05-01", bill_name: "Recent home" }),
+    card({ id: "famous", politician_id: "schumer", state: "NY", prominence_score: 100, vote_date: "2026-06-01", bill_name: "Famous" }),
+    card({ id: "ancient-home", politician_id: "pelosi", state: "GA", prominence_score: 100, vote_date: "2025-01-01", bill_name: "Ancient home" }),
   ], { state: "ga", now: NOW });
-  assert.deepStrictEqual(withState.map((row) => row.id), ["leader", "home", "neighbor"]);
+  assert.deepStrictEqual(withState.map((row) => row.id), ["home", "recent-home", "famous", "ancient-home"]);
 
   // One politician per page, and the same bill is not repeated back-to-back
   // while a different bill is available.
@@ -121,6 +139,86 @@ async function main() {
 
   const merged = mergeFeedPages(page0.rows, [...page0.rows, ...page1.rows]);
   assert.strictEqual(merged.length, page0.rows.length + page1.rows.length);
+
+  // prepareFeed ranks by recency. A new low-prominence card leads an old high-prominence one,
+  // even when the old card is in the boosted state.
+  const recencyPage = prepareFeed([
+    card({ id: "old-star", politician_id: "star", bill_name: "H.R. 9", vote_date: "2025-01-01", prominence_score: 99, state: "NY" }),
+    card({ id: "new-local", politician_id: "local", bill_name: "H.R. 8", vote_date: "2026-06-01", prominence_score: 0, state: "GA" }),
+  ], { page: 0, pageSize: 10, state: "NY", now: NOW });
+  assert.strictEqual(recencyPage.rows[0].id, "new-local");
+
+  const followRows = [
+    { id: "followed-pol-other-topic", politician_id: "pol-a", dimension: "guns" },
+    { id: "other-pol-followed-topic", politician_id: "pol-b", dimension: "climate" },
+    { id: "both", politician_id: "pol-a", dimension: "climate" },
+    { id: "neither", politician_id: "pol-c", dimension: "guns" },
+  ];
+  const ids = (rows) => rows.map((row) => row.id);
+
+  // Politicians only.
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: ["pol-a"], topics: [], mode: "all" })),
+    ["followed-pol-other-topic", "both"]
+  );
+
+  // Topics only, Following mode. Includes a politician the user does not follow.
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: [], topics: ["climate"], mode: "following" })),
+    ["other-pol-followed-topic", "both"]
+  );
+
+  // Both, Following mode: union, not intersection.
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: ["pol-a"], topics: ["climate"], mode: "following" })),
+    ["followed-pol-other-topic", "other-pol-followed-topic", "both"]
+  );
+
+  // All mode keeps politician follows and ignores topics, including a topic the card does not match.
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: ["pol-a"], topics: ["climate"], mode: "all" })),
+    ["followed-pol-other-topic", "both"]
+  );
+
+  // Logged out, or following nobody: the full list.
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: [], topics: [], mode: "all" })),
+    followRows.map((row) => row.id)
+  );
+  assert.deepStrictEqual(
+    ids(selectFeedByFollows(followRows, { politicians: [], topics: ["climate"], mode: "all" })),
+    followRows.map((row) => row.id)
+  );
+
+  // The topic query is never also restricted to followed politicians.
+  const unionQueries = feedFollowQueries({
+    politicians: ["pol-a"],
+    topics: ["climate"],
+    mode: "following",
+  });
+  assert.deepStrictEqual(unionQueries, [
+    { politicians: ["pol-a"], topics: [] },
+    { politicians: [], topics: ["climate"] },
+  ]);
+  for (const source of unionQueries) {
+    assert.ok(!(source.politicians.length > 0 && source.topics.length > 0));
+  }
+  assert.deepStrictEqual(
+    feedFollowQueries({ politicians: ["pol-a"], topics: [], mode: "all" }),
+    [{ politicians: ["pol-a"], topics: [] }]
+  );
+  assert.deepStrictEqual(
+    feedFollowQueries({ politicians: [], topics: ["climate"], mode: "following" }),
+    [{ politicians: [], topics: ["climate"] }]
+  );
+  assert.deepStrictEqual(
+    feedFollowQueries({ politicians: ["pol-a"], topics: ["climate"], mode: "all" }),
+    [{ politicians: ["pol-a"], topics: [] }]
+  );
+  assert.deepStrictEqual(
+    feedFollowQueries({ politicians: [], topics: [], mode: "all" }),
+    [{ politicians: [], topics: [] }]
+  );
 
   console.log("feed tests passed");
 }

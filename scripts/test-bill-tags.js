@@ -356,7 +356,7 @@ async function cacheChecks() {
 }
 
 async function feedChecks() {
-  const { selectFeedForFollows, selectFeedByTopics } = await import("../lib/feedUtils.js");
+  const { selectFeedByFollows, selectFeedByTopics } = await import("../lib/feedUtils.js");
   const events = [
     { id: "followed-guns", politician_id: "A", dimension: "guns", issue_tags: ["guns"], prominence_score: 1, vote_date: "2026-06-03" },
     { id: "other-health", politician_id: "B", dimension: "economic", issue_tags: ["healthcare"], prominence_score: 9, vote_date: "2026-06-02" },
@@ -365,21 +365,21 @@ async function feedChecks() {
     { id: "tags-win", politician_id: "F", dimension: "healthcare", issue_tags: ["guns"], prominence_score: 6, vote_date: "2026-05-30" },
     { id: "other-guns", politician_id: "D", dimension: "guns", issue_tags: ["guns"], prominence_score: 5, vote_date: "2026-05-01" },
   ];
-  const matched = selectFeedForFollows(events, {
-    follows: ["A"],
+  const matched = selectFeedByFollows(events, {
+    politicians: ["A"],
     topics: ["healthcare"],
     mode: "following",
   });
   assert.deepStrictEqual(matched.map((row) => row.id), ["followed-guns", "other-health", "legacy-health", "missing-tags"]);
 
-  const ordered = selectFeedForFollows([
+  const ordered = selectFeedByFollows([
     { id: "new-obscure", politician_id: "x", prominence_score: 0, issue_tags: ["healthcare"], vote_date: "2026-06-02" },
     { id: "old-famous", politician_id: "y", prominence_score: 99, issue_tags: ["healthcare"], vote_date: "2020-01-01" },
   ], { topics: ["healthcare"], mode: "following" });
   assert.deepStrictEqual(ordered.map((row) => row.id), ["new-obscure", "old-famous"]);
 
-  const followsOnly = selectFeedForFollows(events, {
-    follows: ["A"],
+  const followsOnly = selectFeedByFollows(events, {
+    politicians: ["A"],
     topics: ["healthcare"],
     mode: "all",
   });

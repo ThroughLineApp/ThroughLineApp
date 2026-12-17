@@ -1,5 +1,5 @@
 import supabase from "../../lib/supabase";
-import { prepareFeed, selectFeedForFollows } from "../../lib/feedUtils";
+import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
@@ -25,37 +25,43 @@ function missingIssueTags(error) {
   return /issue_tags/i.test(message) && /column|schema cache|does not exist|could not find/i.test(message);
 }
 
-function mergeRows(primary, extra) {
-  const seen = new Set();
-  const out = [];
-  for (const row of [...(primary || []), ...(extra || [])]) {
-    if (!row) continue;
-    const key = row.id != null && row.id !== ""
-      ? `id:${row.id}`
-      : `row:${row.politician_id}|${row.bill_link}|${row.donor_name}|${row.vote_date}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(row);
-  }
-  return out;
+function applyTopicQuery(query, topics, includeTags) {
+  const list = topics.map((topic) => String(topic).trim()).filter(Boolean);
+  if (!list.length) return query;
+  const safe = list.every((topic) => /^[A-Za-z0-9_-]+$/.test(topic));
+  if (!safe) return query;
+  if (!includeTags) return query.in("dimension", list);
+  // Overlap is the tag match. Dimension stays in the query so legacy rows
+  // with an empty issue_tags array are still fetched. selectFeedByFollows
+  // drops a row whose tags are non-empty and do not overlap.
+  const joined = list.join(",");
+  return query.or(`issue_tags.ov.{${joined}},dimension.in.(${joined})`);
 }
 
-async function loadPool({ follows = [], pool = POOL, includeTags = true } = {}) {
-  const select = feedSelect(includeTags);
+async function fetchSource(source, includeTags) {
+  const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
   let rows = [];
   let offset = 0;
   while (offset < pool) {
     let query = supabase
       .from("feed_events_deduped")
-      .select(select)
+      .select(feedSelect(includeTags))
       .not("donation_date", "is", null)
       .not("vote_date", "is", null);
-    if (follows.length > 0) query = query.in("politician_id", follows);
+
+    if (source.topics.length > 0) {
+      // Topic matches from any politician. Do not also filter politician_id.
+      query = applyTopicQuery(query, source.topics, includeTags);
+    } else if (source.politicians.length > 0) {
+      query = query.in("politician_id", source.politicians);
+    }
+
     const end = Math.min(offset + BATCH, pool) - 1;
     const { data, error } = await query
       .order("vote_date", { ascending: false })
       .range(offset, end);
     if (error) throw error;
+
     const chunk = data || [];
     rows = rows.concat(chunk);
     if (chunk.length < (end - offset + 1)) break;
@@ -117,6 +123,21 @@ function pageSizeFrom(value) {
   return Math.min(n, PAGE_SIZE_MAX);
 }
 
+function dedupeById(rows) {
+  const seen = new Set();
+  const out = [];
+  for (const row of rows) {
+    if (!row) continue;
+    const key = row.id != null && row.id !== "" ? String(row.id) : "";
+    if (key) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
 function shapeRow(row) {
   return {
     id:                      row.id,
@@ -175,33 +196,26 @@ export default async function handler(req, res) {
     const topics = typeof req.query.topics === "string"
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
-    const filteringTopics = topicMode === "following" && topics.length > 0;
-    const pool = filteringTopics ? TOPIC_POOL : POOL;
 
-    // Recent rows stay ordered by vote_date. Ranking after that is unchanged.
-    // When topics are on, politician follows are not applied in SQL: a card
-    // from someone the user does not follow still qualifies if its issue tags
-    // match. The two lists are a union.
-    async function load(includeTags) {
-      if (!filteringTopics) {
-        return loadPool({ follows: followsArray, pool, includeTags });
-      }
-      const recent = await loadPool({ follows: [], pool, includeTags });
-      if (!followsArray.length) return recent;
-      const followed = await loadPool({ follows: followsArray, pool: POOL, includeTags });
-      return mergeRows(recent, followed);
-    }
+    // Each follow source is its own recent pool, ordered by vote_date, then
+    // unioned. A topic query must not also filter politician_id. issue_tags
+    // qualify a card; dimension is only the fallback for an empty tag list.
+    const sources = feedFollowQueries({
+      politicians: followsArray,
+      topics,
+      mode: topicMode,
+    });
 
-    let rows;
+    let fetched;
     try {
-      rows = await load(true);
+      fetched = await Promise.all(sources.map((source) => fetchSource(source, true)));
     } catch (err) {
       if (!missingIssueTags(err)) throw err;
-      rows = await load(false);
+      fetched = await Promise.all(sources.map((source) => fetchSource(source, false)));
     }
-
-    const filtered = selectFeedForFollows(rows, {
-      follows: followsArray,
+    const rows = dedupeById(fetched.flat());
+    const filtered = selectFeedByFollows(rows, {
+      politicians: followsArray,
       topics,
       mode: topicMode,
     });
