@@ -1,22 +1,34 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { resolveHeroSearch } from "../lib/heroSearch";
 
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
 const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
-const HERO_WEBP = "/videos/hero-nascar-front.webp";
-const HERO_DURATION_MS = 3100;
-const HERO_FALLBACK_MS = 8000;
+const HERO_VIDEO = "/videos/hero-nascar-front-30fps.mp4";
+const HERO_WEBP = "/videos/hero-nascar-front-30fps.webp";
+const VIDEO_SAFETY_MS = 3400;
+const WEBP_LAND_MS = 3250;
+
+function armMutedInlineVideo(video) {
+  if (!video) return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+}
 
 export default function HeroLanding({ onZipSubmit }) {
   const router = useRouter();
+  const videoRef = useRef(null);
   const imgRef = useRef(null);
   const landTimerRef = useRef(null);
   const [query, setQuery] = useState("");
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [landed, setLanded] = useState(false);
+  const [useWebpFallback, setUseWebpFallback] = useState(false);
 
   const showLanded = landed || reduceMotion;
 
@@ -27,13 +39,34 @@ export default function HeroLanding({ onZipSubmit }) {
     }
   };
 
-  const scheduleLand = () => {
+  const landNow = () => {
+    clearLandTimer();
+    setLanded(true);
+  };
+
+  const scheduleLand = (delayMs) => {
     if (landTimerRef.current) return;
     landTimerRef.current = setTimeout(() => {
       setLanded(true);
       landTimerRef.current = null;
-    }, HERO_DURATION_MS);
+    }, delayMs);
   };
+
+  const startMutedPlayback = useCallback((video) => {
+    if (!video || video.ended) return;
+    armMutedInlineVideo(video);
+    const playback = video.play();
+    if (playback && typeof playback.catch === "function") {
+      playback.catch(() => {
+        setUseWebpFallback(true);
+      });
+    }
+  }, []);
+
+  const setVideoNode = useCallback((node) => {
+    videoRef.current = node;
+    if (node) startMutedPlayback(node);
+  }, [startMutedPlayback]);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,21 +87,30 @@ export default function HeroLanding({ onZipSubmit }) {
     if (reduceMotion) {
       clearLandTimer();
       setLanded(true);
+      const video = videoRef.current;
+      if (video) video.pause();
       return undefined;
     }
 
     setLanded(false);
-    const img = imgRef.current;
-    if (img?.complete && img.naturalWidth > 0) {
-      scheduleLand();
+
+    if (useWebpFallback) {
+      const img = imgRef.current;
+      if (img?.complete && img.naturalWidth > 0) {
+        scheduleLand(WEBP_LAND_MS);
+      }
+      return () => {
+        clearLandTimer();
+      };
     }
 
-    const fallback = setTimeout(() => setLanded(true), HERO_FALLBACK_MS);
+    startMutedPlayback(videoRef.current);
+    scheduleLand(VIDEO_SAFETY_MS);
+
     return () => {
-      clearTimeout(fallback);
       clearLandTimer();
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, useWebpFallback, startMutedPlayback]);
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -140,7 +182,8 @@ export default function HeroLanding({ onZipSubmit }) {
           transform: translateY(0);
         }
         .tl-hero-media-frame,
-        .tl-hero-media-frame img {
+        .tl-hero-media-frame img,
+        .tl-hero-media-frame video {
           object-fit: cover;
           object-position: center center;
         }
@@ -308,7 +351,7 @@ export default function HeroLanding({ onZipSubmit }) {
             alt="A speaker at a podium in a jacket covered with donor patches, with press microphones aimed at the chest"
             style={mediaFit}
           />
-        ) : (
+        ) : useWebpFallback ? (
           <img
             ref={imgRef}
             className="object-cover object-center"
@@ -317,9 +360,25 @@ export default function HeroLanding({ onZipSubmit }) {
             fetchPriority="high"
             decoding="sync"
             loading="eager"
-            onLoad={scheduleLand}
+            onLoad={() => scheduleLand(WEBP_LAND_MS)}
             style={mediaFit}
           />
+        ) : (
+          <video
+            ref={setVideoNode}
+            className="object-cover object-center"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            controls={false}
+            onEnded={landNow}
+            style={mediaFit}
+          >
+            <source src={HERO_VIDEO} type="video/mp4" />
+          </video>
         )}
         <div
           className="tl-hero-scrim"
