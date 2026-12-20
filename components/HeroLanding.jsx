@@ -4,23 +4,36 @@ import { resolveHeroSearch } from "../lib/heroSearch";
 
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
-const FIRST_FRAME = "/images/hero-nascar-first-frame.jpg";
 const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
-const HERO_VIDEO = "/videos/hero-nascar.mp4";
+const HERO_WEBP = "/videos/hero-nascar.webp";
+const HERO_DURATION_MS = 3100;
+const HERO_FALLBACK_MS = 8000;
 
 export default function HeroLanding({ onZipSubmit }) {
   const router = useRouter();
-  const videoRef = useRef(null);
-  const searchRef = useRef(null);
+  const imgRef = useRef(null);
+  const landTimerRef = useRef(null);
   const [query, setQuery] = useState("");
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [ended, setEnded] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [landed, setLanded] = useState(false);
 
-  const landed = ended || reduceMotion || autoplayBlocked;
-  const showStillPoster = reduceMotion || autoplayBlocked;
+  const showLanded = landed || reduceMotion;
+
+  const clearLandTimer = () => {
+    if (landTimerRef.current) {
+      clearTimeout(landTimerRef.current);
+      landTimerRef.current = null;
+    }
+  };
+
+  const scheduleLand = () => {
+    if (landTimerRef.current) return;
+    landTimerRef.current = setTimeout(() => {
+      setLanded(true);
+      landTimerRef.current = null;
+    }, HERO_DURATION_MS);
+  };
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,78 +52,23 @@ export default function HeroLanding({ onZipSubmit }) {
 
   useEffect(() => {
     if (reduceMotion) {
-      const video = videoRef.current;
-      if (video) video.pause();
-      setPlaying(false);
-      setEnded(true);
-      setAutoplayBlocked(false);
-      return;
+      clearLandTimer();
+      setLanded(true);
+      return undefined;
     }
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    const play = video.play();
-    if (play && typeof play.catch === "function") {
-      play
-        .then(() => {
-          setPlaying(true);
-          setAutoplayBlocked(false);
-        })
-        .catch(() => {
-          setPlaying(false);
-          setEnded(true);
-          setAutoplayBlocked(true);
-        });
-    }
-  }, [reduceMotion]);
 
-  const seekToLandedFrame = (video) => {
-    if (!video) return;
-    const jump = () => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        video.currentTime = video.duration;
-      }
+    setLanded(false);
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) {
+      scheduleLand();
+    }
+
+    const fallback = setTimeout(() => setLanded(true), HERO_FALLBACK_MS);
+    return () => {
+      clearTimeout(fallback);
+      clearLandTimer();
     };
-    if (video.readyState >= 1) jump();
-    else video.addEventListener("loadedmetadata", jump, { once: true });
-  };
-
-  const focusSearch = () => {
-    const input = searchRef.current;
-    if (!input) return;
-    input.focus({ preventScroll: true });
-    input.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-
-  const replay = () => {
-    const video = videoRef.current;
-    if (!video || reduceMotion) return;
-    video.currentTime = 0;
-    setEnded(false);
-    setAutoplayBlocked(false);
-    const play = video.play();
-    if (play && typeof play.catch === "function") {
-      play.then(() => setPlaying(true)).catch(() => {
-        setPlaying(false);
-        setEnded(true);
-        setAutoplayBlocked(true);
-      });
-    } else {
-      setPlaying(true);
-    }
-  };
-
-  const skip = () => {
-    const video = videoRef.current;
-    if (video) {
-      video.pause();
-      seekToLandedFrame(video);
-    }
-    setPlaying(false);
-    setEnded(true);
-    setAutoplayBlocked(false);
-    requestAnimationFrame(focusSearch);
-  };
+  }, [reduceMotion]);
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -139,7 +97,7 @@ export default function HeroLanding({ onZipSubmit }) {
   return (
     <section
       aria-label="Throughline hero"
-      className={`tl-hero${landed ? " tl-hero-landed" : " tl-hero-playing"}`}
+      className={`tl-hero${showLanded ? " tl-hero-landed" : " tl-hero-playing"}`}
       style={{
         position: "relative",
         minHeight: isMobile ? "auto" : "min(92vh, 820px)",
@@ -182,7 +140,6 @@ export default function HeroLanding({ onZipSubmit }) {
           transform: translateY(0);
         }
         .tl-hero-media-frame,
-        .tl-hero-media-frame video,
         .tl-hero-media-frame img {
           object-fit: cover;
           object-position: center center;
@@ -261,7 +218,6 @@ export default function HeroLanding({ onZipSubmit }) {
               Search your politician
             </label>
             <input
-              ref={searchRef}
               id="hero-search"
               className="tl-hero-search"
               type="search"
@@ -345,38 +301,24 @@ export default function HeroLanding({ onZipSubmit }) {
           order: isMobile ? 1 : 2,
         }}
       >
-        {showStillPoster ? (
+        {reduceMotion ? (
           <img
             className="object-cover object-center"
             src={LANDED_POSTER}
             alt="A speaker at a podium in a jacket covered with donor patches, with press microphones aimed at the chest"
             style={mediaFit}
           />
-        ) : null}
-        {!reduceMotion && (
-          <video
-            ref={videoRef}
+        ) : (
+          <img
+            ref={imgRef}
             className="object-cover object-center"
-            src={HERO_VIDEO}
-            poster={FIRST_FRAME}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={() => {
-              setEnded(true);
-              setPlaying(false);
-              setAutoplayBlocked(false);
-            }}
-            onPlay={() => {
-              setPlaying(true);
-              setAutoplayBlocked(false);
-            }}
-            style={{
-              ...mediaFit,
-              display: showStillPoster ? "none" : "block",
-              background: BG,
-            }}
+            src={HERO_WEBP}
+            alt="A speaker walks up to a podium and turns to face the press in a jacket covered with donor patches"
+            fetchPriority="high"
+            decoding="sync"
+            loading="eager"
+            onLoad={scheduleLand}
+            style={mediaFit}
           />
         )}
         <div
@@ -388,74 +330,7 @@ export default function HeroLanding({ onZipSubmit }) {
             pointerEvents: "none",
           }}
         />
-        {autoplayBlocked && !reduceMotion ? (
-          <button
-            type="button"
-            onClick={replay}
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "50%",
-              transform: "translate(-50%, -50%)",
-              zIndex: 3,
-              background: "rgba(10,10,10,0.78)",
-              border: `1px solid ${GOLD}`,
-              color: "#f4efe4",
-              borderRadius: 999,
-              padding: "12px 22px",
-              fontFamily: "var(--tl-sans)",
-              fontWeight: 700,
-              fontSize: 15,
-              letterSpacing: "0.04em",
-              cursor: "pointer",
-            }}
-          >
-            Play walk-up
-          </button>
-        ) : null}
       </div>
-
-      {!reduceMotion && (
-        <div
-          style={{
-            position: "absolute",
-            top: isMobile ? 12 : "auto",
-            bottom: isMobile ? "auto" : 20,
-            right: 16,
-            zIndex: 3,
-            display: "flex",
-            gap: 8,
-          }}
-        >
-          <button
-            type="button"
-            onClick={replay}
-            style={controlStyle}
-          >
-            {autoplayBlocked ? "Play" : "Replay"}
-          </button>
-          <button
-            type="button"
-            onClick={skip}
-            style={controlStyle}
-            disabled={ended && !playing}
-          >
-            Skip
-          </button>
-        </div>
-      )}
     </section>
   );
 }
-
-const controlStyle = {
-  background: "rgba(10,10,10,0.62)",
-  border: "1px solid rgba(212,175,55,0.4)",
-  color: "#f4efe4",
-  borderRadius: 999,
-  padding: "6px 12px",
-  fontFamily: "var(--tl-sans)",
-  fontSize: 12,
-  letterSpacing: "0.04em",
-  cursor: "pointer",
-};
