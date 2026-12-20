@@ -5,7 +5,7 @@ import { resolveHeroSearch } from "../lib/heroSearch";
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
 const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
-const HERO_WEBP = "/videos/hero-nascar.webp";
+const HERO_WEBP = "/videos/hero-nascar-front.webp";
 const HERO_DURATION_MS = 3100;
 const HERO_FALLBACK_MS = 8000;
 

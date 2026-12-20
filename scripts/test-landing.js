@@ -82,7 +82,8 @@ async function main() {
   const heroSrc = read("components/HeroLanding.jsx");
   const notFoundSrc = read("pages/404.jsx");
 
-  assert.ok(heroSrc.includes('"/videos/hero-nascar.webp"') || heroSrc.includes('src="/videos/hero-nascar.webp"') || heroSrc.includes("/videos/hero-nascar.webp"));
+  assert.ok(heroSrc.includes('"/videos/hero-nascar-front.webp"') || heroSrc.includes('src="/videos/hero-nascar-front.webp"') || heroSrc.includes("/videos/hero-nascar-front.webp"));
+  assert.ok(!heroSrc.includes("/videos/hero-nascar.webp"));
   assert.ok(heroSrc.includes("/images/hero-nascar-poster.jpg"));
   assert.ok(heroSrc.includes("reduceMotion"));
   assert.ok(heroSrc.includes("object-cover"));
@@ -130,8 +131,9 @@ async function main() {
   assert.ok(notFoundSrc.includes("chamberLabel(p.chamber)"));
   assert.ok(!notFoundSrc.includes('p.chamber === "senate"'));
 
-  const webpPath = path.join(root, "public/videos/hero-nascar.webp");
+  const webpPath = path.join(root, "public/videos/hero-nascar-front.webp");
   assert.ok(fs.existsSync(webpPath));
+  assert.ok(!fs.existsSync(path.join(root, "public/videos/hero-nascar.webp")));
   const webp = fs.readFileSync(webpPath);
   assert.ok(webp.length > 900000 && webp.length < 1400000, `unexpected webp size ${webp.length}`);
   assert.strictEqual(webp.slice(0, 4).toString("ascii"), "RIFF");
