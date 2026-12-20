@@ -4,16 +4,23 @@ import { resolveHeroSearch } from "../lib/heroSearch";
 
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
+const FIRST_FRAME = "/images/hero-nascar-first-frame.jpg";
+const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
+const HERO_VIDEO = "/videos/hero-nascar.mp4";
 
 export default function HeroLanding({ onZipSubmit }) {
   const router = useRouter();
   const videoRef = useRef(null);
+  const searchRef = useRef(null);
   const [query, setQuery] = useState("");
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [ended, setEnded] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [holdPoster, setHoldPoster] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+
+  const landed = ended || reduceMotion || autoplayBlocked;
+  const showStillPoster = reduceMotion || autoplayBlocked;
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,9 +39,11 @@ export default function HeroLanding({ onZipSubmit }) {
 
   useEffect(() => {
     if (reduceMotion) {
+      const video = videoRef.current;
+      if (video) video.pause();
       setPlaying(false);
       setEnded(true);
-      setHoldPoster(true);
+      setAutoplayBlocked(false);
       return;
     }
     const video = videoRef.current;
@@ -42,21 +51,50 @@ export default function HeroLanding({ onZipSubmit }) {
     video.muted = true;
     const play = video.play();
     if (play && typeof play.catch === "function") {
-      play.catch(() => setPlaying(false));
+      play
+        .then(() => {
+          setPlaying(true);
+          setAutoplayBlocked(false);
+        })
+        .catch(() => {
+          setPlaying(false);
+          setEnded(true);
+          setAutoplayBlocked(true);
+        });
     }
   }, [reduceMotion]);
 
-  const poster = isMobile ? "/images/hero-nascar-closeup.jpg" : "/images/hero-nascar-poster.jpg";
+  const seekToLandedFrame = (video) => {
+    if (!video) return;
+    const jump = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = video.duration;
+      }
+    };
+    if (video.readyState >= 1) jump();
+    else video.addEventListener("loadedmetadata", jump, { once: true });
+  };
+
+  const focusSearch = () => {
+    const input = searchRef.current;
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
   const replay = () => {
     const video = videoRef.current;
     if (!video || reduceMotion) return;
     video.currentTime = 0;
     setEnded(false);
-    setHoldPoster(false);
+    setAutoplayBlocked(false);
     const play = video.play();
     if (play && typeof play.catch === "function") {
-      play.then(() => setPlaying(true)).catch(() => setPlaying(false));
+      play.then(() => setPlaying(true)).catch(() => {
+        setPlaying(false);
+        setEnded(true);
+        setAutoplayBlocked(true);
+      });
     } else {
       setPlaying(true);
     }
@@ -66,13 +104,12 @@ export default function HeroLanding({ onZipSubmit }) {
     const video = videoRef.current;
     if (video) {
       video.pause();
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        video.currentTime = Math.max(0, video.duration - 0.05);
-      }
+      seekToLandedFrame(video);
     }
     setPlaying(false);
     setEnded(true);
-    setHoldPoster(true);
+    setAutoplayBlocked(false);
+    requestAnimationFrame(focusSearch);
   };
 
   const submitSearch = (event) => {
@@ -91,10 +128,18 @@ export default function HeroLanding({ onZipSubmit }) {
     document.getElementById("receipt-feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const mediaFit = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    objectPosition: "center center",
+    display: "block",
+  };
+
   return (
     <section
       aria-label="Throughline hero"
-      className="tl-hero"
+      className={`tl-hero${landed ? " tl-hero-landed" : " tl-hero-playing"}`}
       style={{
         position: "relative",
         minHeight: isMobile ? "auto" : "min(92vh, 820px)",
@@ -109,6 +154,51 @@ export default function HeroLanding({ onZipSubmit }) {
       <style>{`
         .tl-hero-search:focus { outline: 2px solid ${GOLD}; outline-offset: 2px; }
         .tl-hero-link:hover { color: ${GOLD} !important; }
+        .tl-hero-copy {
+          transition: opacity 0.55s ease, transform 0.55s ease, filter 0.55s ease;
+        }
+        .tl-hero-playing .tl-hero-copy {
+          opacity: 0.42;
+          transform: translateY(8px);
+          filter: saturate(0.85);
+        }
+        .tl-hero-landed .tl-hero-copy {
+          opacity: 1;
+          transform: translateY(0);
+          filter: none;
+        }
+        .tl-hero-search-card {
+          transition: border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease, transform 0.45s ease;
+        }
+        .tl-hero-playing .tl-hero-search-card {
+          border-color: rgba(212,175,55,0.18);
+          box-shadow: none;
+          background: rgba(10,10,10,0.28);
+        }
+        .tl-hero-landed .tl-hero-search-card {
+          border-color: rgba(212,175,55,0.72);
+          box-shadow: 0 0 0 1px rgba(212,175,55,0.18), 0 18px 40px rgba(0,0,0,0.35);
+          background: rgba(10,10,10,0.78);
+          transform: translateY(0);
+        }
+        .tl-hero-media-frame,
+        .tl-hero-media-frame video,
+        .tl-hero-media-frame img {
+          object-fit: cover;
+          object-position: center center;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tl-hero-copy,
+          .tl-hero-search-card {
+            transition: none;
+          }
+          .tl-hero-playing .tl-hero-copy,
+          .tl-hero-landed .tl-hero-copy {
+            opacity: 1;
+            transform: none;
+            filter: none;
+          }
+        }
         @media (max-width: 768px) {
           .tl-hero-media { height: 52vw !important; min-height: 220px !important; max-height: 320px !important; }
           .tl-hero-overlay { position: relative !important; padding: 28px 20px 32px !important; background: ${BG} !important; }
@@ -128,7 +218,7 @@ export default function HeroLanding({ onZipSubmit }) {
           order: isMobile ? 2 : 1,
         }}
       >
-        <div style={{ width: "100%", maxWidth: 560 }}>
+        <div className="tl-hero-copy" style={{ width: "100%", maxWidth: 560 }}>
           <div
             style={{
               fontFamily: "var(--tl-sans)",
@@ -155,11 +245,23 @@ export default function HeroLanding({ onZipSubmit }) {
             Every vote has a price. We show you the receipt.
           </h1>
 
-          <form onSubmit={submitSearch} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+          <form
+            className="tl-hero-search-card"
+            onSubmit={submitSearch}
+            style={{
+              display: "flex",
+              gap: 8,
+              marginBottom: 16,
+              padding: 10,
+              border: "1px solid rgba(212,175,55,0.45)",
+              borderRadius: 10,
+            }}
+          >
             <label htmlFor="hero-search" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
               Search your politician
             </label>
             <input
+              ref={searchRef}
               id="hero-search"
               className="tl-hero-search"
               type="search"
@@ -234,7 +336,7 @@ export default function HeroLanding({ onZipSubmit }) {
       </div>
 
       <div
-        className="tl-hero-media"
+        className="tl-hero-media tl-hero-media-frame"
         style={{
           position: "relative",
           width: "100%",
@@ -243,24 +345,20 @@ export default function HeroLanding({ onZipSubmit }) {
           order: isMobile ? 1 : 2,
         }}
       >
-        {reduceMotion || holdPoster ? (
+        {showStillPoster ? (
           <img
-            src={poster}
+            className="object-cover object-center"
+            src={LANDED_POSTER}
             alt="A speaker at a podium in a jacket covered with donor patches, with press microphones aimed at the chest"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: isMobile ? "cover" : "contain",
-              objectPosition: isMobile ? "center 30%" : "center center",
-              display: "block",
-            }}
+            style={mediaFit}
           />
         ) : null}
         {!reduceMotion && (
           <video
             ref={videoRef}
-            src="/videos/hero-nascar.mp4"
-            poster={poster}
+            className="object-cover object-center"
+            src={HERO_VIDEO}
+            poster={FIRST_FRAME}
             autoPlay
             muted
             playsInline
@@ -268,15 +366,15 @@ export default function HeroLanding({ onZipSubmit }) {
             onEnded={() => {
               setEnded(true);
               setPlaying(false);
-              setHoldPoster(true);
+              setAutoplayBlocked(false);
             }}
-            onPlay={() => setPlaying(true)}
+            onPlay={() => {
+              setPlaying(true);
+              setAutoplayBlocked(false);
+            }}
             style={{
-              width: "100%",
-              height: "100%",
-              objectFit: isMobile ? "cover" : "contain",
-              objectPosition: isMobile ? "center 28%" : "center center",
-              display: holdPoster ? "none" : "block",
+              ...mediaFit,
+              display: showStillPoster ? "none" : "block",
               background: BG,
             }}
           />
@@ -290,12 +388,37 @@ export default function HeroLanding({ onZipSubmit }) {
             pointerEvents: "none",
           }}
         />
+        {autoplayBlocked && !reduceMotion ? (
+          <button
+            type="button"
+            onClick={replay}
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: "50%",
+              transform: "translate(-50%, -50%)",
+              zIndex: 3,
+              background: "rgba(10,10,10,0.78)",
+              border: `1px solid ${GOLD}`,
+              color: "#f4efe4",
+              borderRadius: 999,
+              padding: "12px 22px",
+              fontFamily: "var(--tl-sans)",
+              fontWeight: 700,
+              fontSize: 15,
+              letterSpacing: "0.04em",
+              cursor: "pointer",
+            }}
+          >
+            Play walk-up
+          </button>
+        ) : null}
       </div>
 
       {!reduceMotion && (
         <div
           style={{
-            position: isMobile ? "absolute" : "absolute",
+            position: "absolute",
             top: isMobile ? 12 : "auto",
             bottom: isMobile ? "auto" : 20,
             right: 16,
@@ -309,7 +432,7 @@ export default function HeroLanding({ onZipSubmit }) {
             onClick={replay}
             style={controlStyle}
           >
-            Replay
+            {autoplayBlocked ? "Play" : "Replay"}
           </button>
           <button
             type="button"

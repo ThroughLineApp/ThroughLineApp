@@ -82,15 +82,28 @@ async function main() {
   const heroSrc = read("components/HeroLanding.jsx");
   const notFoundSrc = read("pages/404.jsx");
 
-  assert.ok(indexSrc.includes('src="/videos/hero-nascar.mp4"') || heroSrc.includes('src="/videos/hero-nascar.mp4"'));
-  assert.ok(heroSrc.includes('poster={poster}') || heroSrc.includes("/images/hero-nascar-poster.jpg"));
+  assert.ok(indexSrc.includes('src="/videos/hero-nascar.mp4"') || heroSrc.includes('src="/videos/hero-nascar.mp4"') || heroSrc.includes('"/videos/hero-nascar.mp4"'));
+  assert.ok(heroSrc.includes('poster={FIRST_FRAME}') || heroSrc.includes("/images/hero-nascar-first-frame.jpg"));
+  assert.ok(heroSrc.includes("/images/hero-nascar-poster.jpg"));
+  assert.ok(heroSrc.includes("object-cover"));
+  assert.ok(heroSrc.includes("object-center"));
+  assert.ok(heroSrc.includes("autoPlay"));
+  assert.ok(heroSrc.includes("muted"));
+  assert.ok(heroSrc.includes("playsInline"));
+  assert.ok(heroSrc.includes('preload="auto"'));
+  assert.ok(!heroSrc.includes("hero-nascar-closeup.jpg"));
+  assert.ok(!heroSrc.includes("holdPoster"));
+  assert.ok(heroSrc.includes("video.currentTime = 0") || heroSrc.includes("video.currentTime = video.duration") || heroSrc.includes("currentTime = video.duration"));
   assert.ok(heroSrc.includes("Every vote has a price. We show you the receipt."));
+  assert.ok(heroSrc.includes("Search your politician"));
   assert.ok(heroSrc.includes('placeholder="Name or ZIP code"'));
   assert.ok(heroSrc.includes("See the receipts"));
   assert.ok(heroSrc.includes("Browse politicians"));
   assert.ok(heroSrc.includes("prefers-reduced-motion"));
   assert.ok(heroSrc.includes("Replay"));
   assert.ok(heroSrc.includes("Skip"));
+  assert.ok(heroSrc.includes("Play walk-up") || heroSrc.includes("autoplayBlocked"));
+  assert.ok(heroSrc.includes("tl-hero-landed"));
   assert.ok(!/\bcorrupt/i.test(indexSrc.replace(/ReceiptFeedCard/g, "")));
   assert.ok(!/\bcorrupt/i.test(heroSrc));
   assert.ok(!indexSrc.includes("CorruptionCard"));
@@ -114,7 +127,7 @@ async function main() {
 
   assert.ok(fs.existsSync(path.join(root, "public/videos/hero-nascar.mp4")));
   assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-poster.jpg")));
-  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-closeup.jpg")));
+  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-first-frame.jpg")));
   assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-wide.jpg")));
 
   console.log("landing tests passed");
