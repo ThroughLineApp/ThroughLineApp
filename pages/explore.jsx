@@ -3,6 +3,8 @@ import { useRouter } from "next/router";
 import supabase from "../lib/supabase";
 import SeoHead from "../components/SeoHead";
 import { useAuth } from "../lib/auth";
+import { chamberLabel } from "../lib/chamber";
+import { exploreSearchFromQuery } from "../lib/heroSearch";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -210,7 +212,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
             {politician.name}
           </div>
           <div style={{ fontSize:12, color:C.parchmentDim, marginBottom:6 }}>
-            {politician.state}{politician.state && politician.chamber ? " · " : ""}{politician.chamber}
+            {politician.state}{politician.state && politician.chamber ? " · " : ""}{chamberLabel(politician.chamber)}
           </div>
           {/* Badges */}
           <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
@@ -409,9 +411,17 @@ export default function ExplorePage() {
   const [chamberFilter, setChamberFilter] = useState("All");
   const [stateFilter,   setStateFilter]   = useState("All States");
   const [sortBy,        setSortBy]        = useState("prominence");
+  const [queryReady,    setQueryReady]    = useState(false);
 
   const quizScores = userDimensionScores(profile);
   const hasQuiz = quizScores != null;
+
+  // Prefill search from /explore?q= on first load and when the query changes.
+  useEffect(() => {
+    if (!router.isReady) return;
+    setSearchTerm(exploreSearchFromQuery(router.query));
+    setQueryReady(true);
+  }, [router.isReady, router.query.q]);
 
   // Mobile detection
   useEffect(() => {
@@ -471,10 +481,11 @@ export default function ExplorePage() {
   }, []);
 
   useEffect(() => {
+    if (!queryReady) return;
     const delay = searchTerm.length > 0 ? 300 : 0;
     const timer = setTimeout(() => loadData(searchTerm), delay);
     return () => clearTimeout(timer);
-  }, [searchTerm, loadData]);
+  }, [searchTerm, loadData, queryReady]);
 
   // Follow toggle
   const handleFollowToggle = async (politician) => {

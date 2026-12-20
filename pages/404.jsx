@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { createClient } from "@supabase/supabase-js";
 import Nav from "../components/Nav";
 import dasLib from "../lib/das";
+import { chamberLabel } from "../lib/chamber";
 
 const { dasDisplay } = dasLib;
 
@@ -209,7 +210,7 @@ export default function Custom404() {
                             fontFamily: "var(--tl-sans)",
                             fontSize: 11, color: C.parchmentDim,
                           }}>
-                            {p.party} · {p.state} · {p.chamber === "senate" ? "Senate" : "House"}
+                            {p.party} · {p.state} · {chamberLabel(p.chamber)}
                           </div>
                         </div>
                       </div>

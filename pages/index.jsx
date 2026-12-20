@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { useAuth } from "../lib/auth";
 import SeoHead from "../components/SeoHead";
 import { topicsFromProfile, zipToState } from "../lib/feedUtils";
 import { alignmentNote, feedCardAlignment } from "../lib/feedAlignment";
+import { chamberLabel } from "../lib/chamber";
+import { assembleHomeFeedCards } from "../lib/homeFeed";
+import { readStoredZip, writeStoredZip } from "../lib/heroSearch";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -11,6 +14,7 @@ const { userDimensionScores } = beliefScoring;
 const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
 import PlainEnglishTldr from "../components/PlainEnglishTldr";
+import HeroLanding from "../components/HeroLanding";
 
 // ── Global styles ────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
@@ -125,8 +129,8 @@ function bioguidePhotoUrl(bioguide_id) {
   return `https://bioguide.congress.gov/bioguide/photo/${letter}/${bioguide_id}.jpg`;
 }
 
-// ── CorruptionCard ────────────────────────────────────────────────────────────
-function CorruptionCard({ event, userDimensions, followedTopics, followedPoliticians, router, noLeftBorder, pacNameMap }) {
+// ── ReceiptFeedCard ───────────────────────────────────────────────────────────
+function ReceiptFeedCard({ event, userDimensions, followedTopics, followedPoliticians, router, noLeftBorder, pacNameMap }) {
   const [imgError, setImgError] = useState(false);
   const [hovered, setHovered] = useState(false);
   const pol = event.politicians || {};
@@ -215,7 +219,7 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
             )}
             {pol.chamber && (
               <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-                · {pol.chamber === "senate" ? "Senate" : "House"}
+                · {chamberLabel(pol.chamber)}
               </span>
             )}
           </div>
@@ -313,80 +317,79 @@ function CorruptionCard({ event, userDimensions, followedTopics, followedPolitic
   );
 }
 
-// ── QuizPromptCard ────────────────────────────────────────────────────────────
-function QuizPromptCard({ router }) {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("throughline_quiz_prompt_dismissed") === "1") setHidden(true);
-    } catch (_) {}
-  }, []);
-  if (hidden) return null;
-  const skip = () => {
-    try { localStorage.setItem("throughline_quiz_prompt_dismissed", "1"); } catch (_) {}
-    setHidden(true);
-  };
+function OptionalQuizCard({ router }) {
   return (
     <div style={{
       background: C.card,
       borderRadius: 8,
-      padding: 24,
-      textAlign: "center",
-      border: "1px solid rgba(201,168,76,0.25)",
+      padding: "18px 20px",
+      border: "1px solid rgba(201,168,76,0.18)",
     }}>
-      <svg
-        width={60} height={60} viewBox="0 0 60 60"
-        style={{ opacity: 0.4, marginBottom: 12, display: "block", margin: "0 auto 12px" }}
-      >
-        <polygon
-          points="30,4 54,17 54,43 30,56 6,43 6,17"
-          fill="none" stroke="#c9a84c" strokeWidth="1.5"
-        />
-        <polygon
-          points="30,14 44,22 44,38 30,46 16,38 16,22"
-          fill="none" stroke="#c9a84c" strokeWidth="0.75" opacity="0.5"
-        />
-      </svg>
       <div style={{
         fontFamily: "var(--tl-sans)",
-        fontSize: 22, fontWeight: 700,
-        color: C.parchment, marginBottom: 8,
-      }}>Want a faster start?</div>
-      <div style={{
-        fontFamily: "var(--tl-sans)",
-        fontSize: 15, color: C.parchmentDim,
-        lineHeight: 1.5,
-      }}>Daily questions in the feed build your profile. The 12-question quiz is optional.</div>
+        fontSize: 15,
+        color: C.parchment,
+        lineHeight: 1.55,
+        marginBottom: 12,
+      }}>
+        See how your reps line up with your views — optional, ~4 minutes, no login.
+      </div>
       <button
+        type="button"
         onClick={() => router.push("/quiz")}
         style={{
-          width: "100%",
-          marginTop: 20,
-          fontFamily: "var(--tl-sans)",
-          fontSize: 16, fontWeight: 700,
-          letterSpacing: "0.2em",
-          color: "#0a0b0d",
-          background: "#c9a84c",
-          border: "none",
-          borderRadius: 4,
-          padding: 14,
-          cursor: "pointer",
-        }}
-      >TAKE THE OPTIONAL QUIZ</button>
-      <button
-        onClick={skip}
-        style={{
-          marginTop: 10,
           background: "transparent",
-          border: "none",
-          color: C.parchmentDim,
+          border: "1px solid rgba(201,168,76,0.4)",
+          color: C.gold,
+          borderRadius: 4,
+          padding: "8px 14px",
           fontFamily: "var(--tl-sans)",
           fontSize: 13,
           cursor: "pointer",
-          textDecoration: "underline",
         }}
-      >Skip for now</button>
+      >
+        Take the optional quiz
+      </button>
     </div>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    { n: "1", title: "Money in", body: "A donation lands from a PAC, company, or industry group." },
+    { n: "2", title: "Vote out", body: "The same member later votes on a related bill." },
+    { n: "3", title: "You decide what it means", body: "Throughline shows the receipt. The judgment is yours." },
+  ];
+  return (
+    <section aria-label="How it works" style={{ marginBottom: 28 }}>
+      <div style={{
+        fontFamily: "var(--tl-sans)",
+        fontSize: 12,
+        letterSpacing: "0.18em",
+        color: C.gold,
+        marginBottom: 12,
+      }}>HOW IT WORKS</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 10 }}>
+        {steps.map((step) => (
+          <div key={step.n} style={{
+            background: C.card,
+            border: `1px solid ${C.border}`,
+            borderRadius: 8,
+            padding: "14px 14px 16px",
+          }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.gold, letterSpacing: "0.12em", marginBottom: 6 }}>
+              {step.n}
+            </div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 6 }}>
+              {step.title}
+            </div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, lineHeight: 1.45 }}>
+              {step.body}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -424,6 +427,115 @@ function SkeletonCard() {
   );
 }
 
+function DelegationStrip({ zip, reps, onClear }) {
+  if (!zip) return null;
+  const state = zipToState(zip);
+  return (
+    <div id="delegation" style={{
+      background: C.card,
+      border: `1px solid ${C.border}`,
+      borderRadius: 8,
+      padding: "12px 14px",
+      marginBottom: 16,
+    }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, lineHeight: 1.45 }}>
+          {state ? `Your ${state} delegation lifts to the top of the receipt feed.` : "Your ZIP is saved. Delegation receipts lift to the top of the feed."}
+        </div>
+        <div style={{
+          fontFamily: "var(--tl-sans)",
+          fontSize: 11,
+          color: C.gold,
+          background: "rgba(201,168,76,0.12)",
+          borderRadius: 20,
+          padding: "3px 10px",
+          whiteSpace: "nowrap",
+        }}>ZIP {zip}</div>
+      </div>
+      {reps?.length > 0 && (
+        <div style={{ marginTop: 8, fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment }}>
+          {reps.map((rep) => `${rep.name} · ${chamberLabel(rep.chamber)}`).join("  ·  ")}
+        </div>
+      )}
+      {onClear && (
+        <button
+          type="button"
+          onClick={onClear}
+          style={{
+            marginTop: 8,
+            background: "none",
+            border: "none",
+            color: C.parchmentDim,
+            fontFamily: "var(--tl-sans)",
+            fontSize: 12,
+            cursor: "pointer",
+            textDecoration: "underline",
+            padding: 0,
+          }}
+        >
+          Change ZIP
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ZipDelegationForm({ zip, setZip, onSave, savedZip }) {
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave(zip);
+      }}
+      style={{
+        display: "flex",
+        gap: 8,
+        marginBottom: 20,
+        alignItems: "center",
+      }}
+    >
+      <label htmlFor="feed-zip" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+        ZIP code
+      </label>
+      <input
+        id="feed-zip"
+        type="text"
+        inputMode="numeric"
+        maxLength={5}
+        placeholder="Optional ZIP for your delegation"
+        value={zip}
+        onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
+        style={{
+          flex: 1,
+          background: C.card,
+          border: `1px solid ${C.border}`,
+          borderRadius: 6,
+          padding: "10px 12px",
+          color: C.parchment,
+          fontFamily: "var(--tl-sans)",
+          fontSize: 14,
+        }}
+      />
+      <button
+        type="submit"
+        style={{
+          background: C.gold,
+          color: "#0a0b0d",
+          border: "none",
+          borderRadius: 6,
+          padding: "10px 14px",
+          fontFamily: "var(--tl-sans)",
+          fontWeight: 700,
+          fontSize: 13,
+          cursor: "pointer",
+        }}
+      >
+        {savedZip ? "Update" : "Apply ZIP"}
+      </button>
+    </form>
+  );
+}
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function FeedPage() {
   const router = useRouter();
@@ -431,9 +543,44 @@ export default function FeedPage() {
   const [cards, setCards] = useState([]);
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError, setFeedError] = useState(null);
+  const [savedZip, setSavedZip] = useState("");
+  const [zipDraft, setZipDraft] = useState("");
+  const [delegation, setDelegation] = useState([]);
+  const feedAnchor = useRef(null);
 
   const quizScores = userDimensionScores(profile);
   const hasQuiz = quizScores != null;
+  const followedTopics = topicsFromProfile(profile);
+  const topicsKey = followedTopics.join("|");
+  const followsKey = (profile?.followed_politicians || []).join("|");
+
+  useEffect(() => {
+    const stored = readStoredZip();
+    const zip = profile?.zip_code || stored || "";
+    if (zip) {
+      setSavedZip(zip);
+      setZipDraft(zip);
+    }
+  }, [profile?.zip_code]);
+
+  useEffect(() => {
+    if (!savedZip) {
+      setDelegation([]);
+      return;
+    }
+    let cancelled = false;
+    fetch(`/api/call/lookup-zip?zip=${encodeURIComponent(savedZip)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        const reps = [...(data.senators || []), data.rep].filter(Boolean);
+        setDelegation(reps);
+      })
+      .catch(() => {
+        if (!cancelled) setDelegation([]);
+      });
+    return () => { cancelled = true; };
+  }, [savedZip]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -444,26 +591,24 @@ export default function FeedPage() {
       setFeedError(null);
       try {
         const params = new URLSearchParams({ page: "0", pageSize: "20" });
-        let zip = profile?.zip_code || "";
-        if (!zip) {
-          try { zip = localStorage.getItem("throughline_zip") || ""; } catch (_) {}
-        }
+        const zip = profile?.zip_code || savedZip || readStoredZip() || "";
         const state = zipToState(String(zip || ""));
         if (state && state !== "AA") params.set("state", state);
+        if (user && profile?.followed_politicians?.length > 0) {
+          params.set("follows", profile.followed_politicians.join(","));
+        }
+        if (user && followedTopics.length > 0) {
+          params.set("topicMode", "following");
+          params.set("topics", followedTopics.join(","));
+        }
 
         const res = await fetch(`/api/feed?${params.toString()}`);
         const data = await res.json();
         if (cancelled) return;
         if (data.fallback) throw new Error("Feed unavailable");
 
-        const feedCards = (data.events || []).map((event) => ({
-          type: "corruption",
-          event: fromApiEvent(event),
-        }));
-        if (!hasQuiz) {
-          feedCards.splice(Math.min(2, feedCards.length), 0, { type: "quiz_prompt" });
-        }
-        setCards(feedCards);
+        const events = (data.events || []).map(fromApiEvent);
+        setCards(assembleHomeFeedCards(events, { includeOptionalQuiz: !hasQuiz }));
       } catch (e) {
         console.error("Feed load error:", e.message);
         if (!cancelled) setFeedError("Something went wrong loading the feed.");
@@ -474,7 +619,26 @@ export default function FeedPage() {
 
     loadFeed();
     return () => { cancelled = true; };
-  }, [authLoading, user?.id, profile?.zip_code, hasQuiz]);
+  }, [authLoading, user?.id, profile?.zip_code, savedZip, hasQuiz, followsKey, topicsKey]);
+
+  const applyZip = (rawZip) => {
+    const zip = String(rawZip || "").replace(/\D/g, "").slice(0, 5);
+    if (zip.length !== 5) return;
+    writeStoredZip(zip);
+    setSavedZip(zip);
+    setZipDraft(zip);
+    requestAnimationFrame(() => {
+      (feedAnchor.current || document.getElementById("receipt-feed"))
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  const clearZip = () => {
+    try { localStorage.removeItem("throughline_zip"); } catch (_) {}
+    setSavedZip("");
+    setZipDraft("");
+    setDelegation([]);
+  };
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -488,14 +652,22 @@ export default function FeedPage() {
 
       <Nav />
 
-      <div style={{
-        maxWidth: 600,
-        margin: "0 auto",
-        paddingTop: 28,
-        paddingBottom: "120px",
-        paddingLeft: 16,
-        paddingRight: 16,
-      }}>
+      <HeroLanding onZipSubmit={applyZip} />
+
+      <div
+        id="receipt-feed"
+        ref={feedAnchor}
+        style={{
+          maxWidth: 600,
+          margin: "0 auto",
+          paddingTop: 28,
+          paddingBottom: "120px",
+          paddingLeft: 16,
+          paddingRight: 16,
+        }}
+      >
+        <HowItWorks />
+
         <div style={{ marginBottom: 16 }}>
           <div style={{
             fontFamily: "var(--tl-sans)",
@@ -509,6 +681,10 @@ export default function FeedPage() {
             Money in, votes out — the newest congressional receipts, with your delegation first.
           </div>
         </div>
+
+        <DelegationStrip zip={savedZip} reps={delegation} onClear={profile?.zip_code ? null : clearZip} />
+        <ZipDelegationForm zip={zipDraft} setZip={setZipDraft} onSave={applyZip} savedZip={savedZip} />
+
         {feedLoading ? (
           // Skeleton loading state
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -563,15 +739,15 @@ export default function FeedPage() {
           // Feed cards
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {cards.map((card, idx) => {
-              if (card.type === "quiz_prompt") {
-                return <QuizPromptCard key="quiz-prompt" router={router} />;
+              if (card.type === "optional_quiz") {
+                return <OptionalQuizCard key="optional-quiz" router={router} />;
               }
               return (
-                <CorruptionCard
+                <ReceiptFeedCard
                   key={card.event.id || idx}
                   event={card.event}
                   userDimensions={quizScores}
-                  followedTopics={topicsFromProfile(profile)}
+                  followedTopics={followedTopics}
                   followedPoliticians={profile?.followed_politicians}
                   router={router}
                 />

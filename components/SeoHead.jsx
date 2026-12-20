@@ -13,8 +13,8 @@ export const ROUTE_SEO = {
     description: DEFAULT_DESCRIPTION,
   },
   "/feed": {
-    title: "Feed — Throughline",
-    description: "Follow the money behind every congressional vote, from the donation to the roll call.",
+    title: "Throughline — Every vote has a price. We show you the receipt.",
+    description: "Follow the money behind every congressional vote. See which politicians vote for their donors.",
   },
   "/explore": {
     title: "Explore Politicians — Throughline",

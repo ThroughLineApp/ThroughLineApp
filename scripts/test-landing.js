@@ -1,0 +1,126 @@
+// node scripts/test-landing.js
+// Hero search routing, explore q prefill, quiz interrupt removal, chamber labels.
+
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+
+if (!process.execArgv.includes("--disable-warning=MODULE_TYPELESS_PACKAGE_JSON")) {
+  const { spawnSync } = require("child_process");
+  const result = spawnSync(
+    process.execPath,
+    ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", __filename],
+    { stdio: "inherit" }
+  );
+  process.exit(result.status ?? 1);
+}
+
+const root = path.join(__dirname, "..");
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), "utf8");
+}
+
+async function main() {
+  const { chamberLabel, chamberAbbrev, isSenateChamber } = await import("../lib/chamber.js");
+  const {
+    resolveHeroSearch,
+    exploreHrefForQuery,
+    exploreSearchFromQuery,
+    isFiveDigitZip,
+  } = await import("../lib/heroSearch.js");
+  const { assembleHomeFeedCards, hasEarlyQuizInterrupt, OPTIONAL_QUIZ_AFTER } = await import("../lib/homeFeed.js");
+
+  // Chamber labels accept Senate/senate/House/house.
+  assert.strictEqual(chamberLabel("Senate"), "Senate");
+  assert.strictEqual(chamberLabel("senate"), "Senate");
+  assert.strictEqual(chamberLabel("SENATE"), "Senate");
+  assert.strictEqual(chamberLabel("House"), "House");
+  assert.strictEqual(chamberLabel("house"), "House");
+  assert.strictEqual(chamberAbbrev("Senate"), "Sen.");
+  assert.strictEqual(chamberAbbrev("senate"), "Sen.");
+  assert.strictEqual(chamberAbbrev("House"), "Rep.");
+  assert.strictEqual(isSenateChamber("Senate"), true);
+  assert.strictEqual(isSenateChamber("House"), false);
+
+  // The old case-sensitive check treated "Senate" as House.
+  const buggy = (chamber) => (chamber === "senate" ? "Senate" : "House");
+  assert.strictEqual(buggy("Senate"), "House");
+  assert.strictEqual(chamberLabel("Senate"), "Senate");
+
+  // Hero search: 5-digit ZIP stays on the home feed. Names go to /explore?q=.
+  assert.deepStrictEqual(resolveHeroSearch(""), { type: "empty" });
+  assert.deepStrictEqual(resolveHeroSearch("   "), { type: "empty" });
+  assert.deepStrictEqual(resolveHeroSearch("40202"), { type: "zip", zip: "40202" });
+  assert.deepStrictEqual(resolveHeroSearch(" 40202 "), { type: "zip", zip: "40202" });
+  assert.strictEqual(isFiveDigitZip("4020"), false);
+  assert.strictEqual(isFiveDigitZip("402021"), false);
+  assert.deepStrictEqual(resolveHeroSearch("Rand Paul"), {
+    type: "explore",
+    query: "Rand Paul",
+    href: "/explore?q=Rand%20Paul",
+  });
+  assert.strictEqual(exploreHrefForQuery("KY-04"), "/explore?q=KY-04");
+  assert.strictEqual(exploreSearchFromQuery({ q: "Rand Paul" }), "Rand Paul");
+  assert.strictEqual(exploreSearchFromQuery({ q: ["Massie"] }), "Massie");
+  assert.strictEqual(exploreSearchFromQuery({}), "");
+
+  // Quiz is optional and never interrupts the first receipts.
+  const events = Array.from({ length: 10 }, (_, i) => ({ id: `e${i}` }));
+  const signedOut = assembleHomeFeedCards(events, { includeOptionalQuiz: true });
+  assert.strictEqual(hasEarlyQuizInterrupt(signedOut), false);
+  assert.ok(signedOut.slice(0, 2).every((card) => card.type === "receipt"));
+  const quizIndex = signedOut.findIndex((card) => card.type === "optional_quiz");
+  assert.ok(quizIndex >= OPTIONAL_QUIZ_AFTER, `quiz card landed too early at ${quizIndex}`);
+  const signedIn = assembleHomeFeedCards(events, { includeOptionalQuiz: false });
+  assert.strictEqual(signedIn.some((card) => card.type === "optional_quiz"), false);
+  assert.strictEqual(signedIn.length, 10);
+
+  const indexSrc = read("pages/index.jsx");
+  const exploreSrc = read("pages/explore.jsx");
+  const feedSrc = read("pages/feed.jsx");
+  const heroSrc = read("components/HeroLanding.jsx");
+  const notFoundSrc = read("pages/404.jsx");
+
+  assert.ok(indexSrc.includes('src="/videos/hero-nascar.mp4"') || heroSrc.includes('src="/videos/hero-nascar.mp4"'));
+  assert.ok(heroSrc.includes('poster={poster}') || heroSrc.includes("/images/hero-nascar-poster.jpg"));
+  assert.ok(heroSrc.includes("Every vote has a price. We show you the receipt."));
+  assert.ok(heroSrc.includes('placeholder="Name or ZIP code"'));
+  assert.ok(heroSrc.includes("See the receipts"));
+  assert.ok(heroSrc.includes("Browse politicians"));
+  assert.ok(heroSrc.includes("prefers-reduced-motion"));
+  assert.ok(heroSrc.includes("Replay"));
+  assert.ok(heroSrc.includes("Skip"));
+  assert.ok(!/\bcorrupt/i.test(indexSrc.replace(/ReceiptFeedCard/g, "")));
+  assert.ok(!/\bcorrupt/i.test(heroSrc));
+  assert.ok(!indexSrc.includes("CorruptionCard"));
+  assert.ok(!indexSrc.includes("quiz_prompt"));
+  assert.ok(!indexSrc.includes("splice(Math.min(2"));
+  assert.ok(indexSrc.includes("assembleHomeFeedCards"));
+  assert.ok(indexSrc.includes("See how your reps line up with your views — optional, ~4 minutes, no login."));
+  assert.ok(indexSrc.includes("Money in"));
+  assert.ok(indexSrc.includes("Vote out"));
+  assert.ok(indexSrc.includes("You decide what it means"));
+  assert.ok(indexSrc.includes("chamberLabel(pol.chamber)"));
+  assert.ok(!indexSrc.includes('pol.chamber === "senate"'));
+
+  assert.ok(exploreSrc.includes("exploreSearchFromQuery"));
+  assert.ok(exploreSrc.includes("router.query.q"));
+  assert.ok(feedSrc.includes('destination: "/"'));
+  assert.ok(!feedSrc.includes("LandingSequence"));
+  assert.ok(!feedSrc.includes("landing_card_1"));
+  assert.ok(notFoundSrc.includes("chamberLabel(p.chamber)"));
+  assert.ok(!notFoundSrc.includes('p.chamber === "senate"'));
+
+  assert.ok(fs.existsSync(path.join(root, "public/videos/hero-nascar.mp4")));
+  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-poster.jpg")));
+  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-closeup.jpg")));
+  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-wide.jpg")));
+
+  console.log("landing tests passed");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
