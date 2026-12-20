@@ -4,6 +4,7 @@ import supabase from "../lib/supabase";
 import SeoHead from "../components/SeoHead";
 import { useAuth } from "../lib/auth";
 import { topicsFromProfile } from "../lib/feedUtils";
+import { chamberAbbrev } from "../lib/chamber";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -371,7 +372,7 @@ export default function ProfilePage() {
     const initials = pol.name.split(" ").map(w => w[0]).slice(0, 2).join("");
     const dasView = dasDisplay(pol);
     const das = dasView.ready ? dasView.score : null;
-    const chamberLabel = pol.chamber === "Senate" ? "Sen." : "Rep.";
+    const chamberShort = chamberAbbrev(pol.chamber) || "Rep.";
     return (
       <div
         className="pol-card"
@@ -390,7 +391,7 @@ export default function ProfilePage() {
             <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pol.name}</div>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>
               <span style={{ color: pc }}>{pol.party === "D" ? "Democrat" : pol.party === "R" ? "Republican" : "Independent"}</span>
-              {" · "}{pol.state}{" · "}{chamberLabel}
+              {" · "}{pol.state}{" · "}{chamberShort}
             </div>
           </div>
           <div style={{ textAlign: "center", flexShrink: 0, maxWidth: 120 }}>
@@ -492,7 +493,7 @@ export default function ProfilePage() {
                 </div>
                 <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                   <button
-                    onClick={() => router.push("/feed")}
+                    onClick={() => router.push("/")}
                     style={{ ...PRIMARY, fontSize: 15, padding: "13px 28px" }}
                   >GO TO THE FEED</button>
                   <button
@@ -553,7 +554,7 @@ export default function ProfilePage() {
                   You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
                 </div>
                 <button
-                    onClick={() => router.push("/feed")}
+                    onClick={() => router.push("/")}
                   style={{ ...PRIMARY, fontSize: 13, padding: "10px 24px" }}
                 >GO TO FEED →</button>
               </div>

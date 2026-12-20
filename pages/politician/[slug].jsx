@@ -560,7 +560,7 @@ function TabCompare({ onRequireAuth, politician }) {
           <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician represent <em>you?</em></div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, marginBottom: 18, lineHeight: 1.6 }}>Answer questions in the feed and your match shows up here. The 12-question quiz is an optional faster start.</div>
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-            <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/feed")}>ANSWER IN THE FEED</button>
+            <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/")}>ANSWER IN THE FEED</button>
             <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>OPTIONAL QUIZ</button>
           </div>
         </div>

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node scripts/test-auth.js && node scripts/test-belief.js && node scripts/test-bill-links.js && node scripts/test-bill-tags.js && node scripts/test-das.js && node scripts/test-feed-alignment.js && node scripts/test-feed.js && node scripts/test-landing.js && node scripts/test-monetization-settings.js && node scripts/test-refresh-votes.js && node scripts/test-tldr.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",
