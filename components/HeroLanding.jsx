@@ -5,10 +5,10 @@ import { resolveHeroSearch } from "../lib/heroSearch";
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
 const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
-const HERO_VIDEO = "/videos/hero-nascar-front-30fps.mp4";
-const HERO_WEBP = "/videos/hero-nascar-front-30fps.webp";
-const VIDEO_SAFETY_MS = 3400;
-const WEBP_LAND_MS = 3250;
+const HERO_VIDEO = "/videos/hero-nascar-front-24fps.mp4";
+const HERO_WEBP = "/videos/hero-nascar-front-24fps.webp";
+const VIDEO_SAFETY_MS = 4300;
+const WEBP_LAND_MS = 4150;
 
 function armMutedInlineVideo(video) {
   if (!video) return;
