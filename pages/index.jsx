@@ -22,6 +22,125 @@ const GLOBAL_STYLES = `
   body { background: #0a0b0d; font-family: var(--tl-sans); }
   @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .tl-how { margin-bottom: 22px; }
+  .tl-how-kicker {
+    font-family: var(--tl-sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: #c9a84c;
+    margin-bottom: 8px;
+  }
+  .tl-how-lead {
+    font-family: var(--tl-sans);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #e8dfc8;
+    margin: 0 0 14px;
+  }
+  .tl-how-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .tl-how-step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: stretch;
+  }
+  .tl-how-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+  }
+  .tl-how-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.55);
+    background: #11131a;
+    color: #c9a84c;
+    font-family: var(--tl-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-how-line {
+    width: 1px;
+    flex: 1;
+    min-height: 12px;
+    margin-top: 4px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.55), rgba(201,168,76,0.14));
+  }
+  .tl-how-step:last-child .tl-how-line { display: none; }
+  .tl-how-card {
+    background: #11131a;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 12px 14px 13px;
+    margin-bottom: 10px;
+    min-width: 0;
+  }
+  .tl-how-step:last-child .tl-how-card { margin-bottom: 0; }
+  .tl-how-card-num { display: none; }
+  .tl-how-title {
+    font-family: var(--tl-sans);
+    font-weight: 700;
+    font-size: 15px;
+    color: #e8dfc8;
+    margin-bottom: 4px;
+  }
+  .tl-how-body {
+    font-family: var(--tl-sans);
+    font-size: 13px;
+    color: #a89d88;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 768px) {
+    .tl-how { margin-bottom: 26px; }
+    .tl-how-lead { font-size: 17px; margin-bottom: 16px; }
+    .tl-how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .tl-how-step {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .tl-how-rail { display: none; }
+    .tl-how-card {
+      flex: 1;
+      height: 100%;
+      margin-bottom: 0;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-how-card-num {
+      display: block;
+      font-family: var(--tl-sans);
+      font-size: 11px;
+      color: #c9a84c;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+  }
 `;
 
 // ── Design tokens ────────────────────────────────────────────────────────────
@@ -356,39 +475,43 @@ function OptionalQuizCard({ router }) {
 
 function HowItWorks() {
   const steps = [
-    { n: "1", title: "Money in", body: "A donation lands from a PAC, company, or industry group." },
-    { n: "2", title: "Vote out", body: "The same member later votes on a related bill." },
-    { n: "3", title: "You decide what it means", body: "Throughline shows the receipt. The judgment is yours." },
+    {
+      n: "1",
+      title: "Follow the money",
+      body: "See which PACs, companies, and industry groups funded a member of Congress before a bill came up.",
+    },
+    {
+      n: "2",
+      title: "Check the vote",
+      body: "Match that funding against how they actually voted — especially when it goes against their own constituents.",
+    },
+    {
+      n: "3",
+      title: "See the throughline",
+      body: "Donation and vote, side by side on one receipt. You draw your own conclusion.",
+    },
   ];
   return (
-    <section aria-label="How it works" style={{ marginBottom: 28 }}>
-      <div style={{
-        fontFamily: "var(--tl-sans)",
-        fontSize: 12,
-        letterSpacing: "0.18em",
-        color: C.gold,
-        marginBottom: 12,
-      }}>HOW IT WORKS</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 10 }}>
+    <section className="tl-how" aria-label="How it works">
+      <div className="tl-how-kicker">HOW IT WORKS</div>
+      <p className="tl-how-lead">
+        Why did they vote against what their own constituents want? Follow the money.
+      </p>
+      <ol className="tl-how-steps">
         {steps.map((step) => (
-          <div key={step.n} style={{
-            background: C.card,
-            border: `1px solid ${C.border}`,
-            borderRadius: 8,
-            padding: "14px 14px 16px",
-          }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.gold, letterSpacing: "0.12em", marginBottom: 6 }}>
-              {step.n}
+          <li key={step.n} className="tl-how-step">
+            <div className="tl-how-rail" aria-hidden="true">
+              <div className="tl-how-num">{step.n}</div>
+              <div className="tl-how-line" />
             </div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 6 }}>
-              {step.title}
+            <div className="tl-how-card">
+              <div className="tl-how-card-num">{step.n}</div>
+              <div className="tl-how-title">{step.title}</div>
+              <div className="tl-how-body">{step.body}</div>
             </div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, lineHeight: 1.45 }}>
-              {step.body}
-            </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -678,7 +801,7 @@ export default function FeedPage() {
             fontFamily: "var(--tl-sans)",
             fontSize: 15, color: C.parchmentDim, lineHeight: 1.5, marginTop: 4,
           }}>
-            Money in, votes out — the newest congressional receipts, with your delegation first.
+            Donation and vote, side by side — the newest congressional receipts, with your delegation first.
           </div>
         </div>
 

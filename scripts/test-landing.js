@@ -139,9 +139,22 @@ async function main() {
   assert.ok(!indexSrc.includes("splice(Math.min(2"));
   assert.ok(indexSrc.includes("assembleHomeFeedCards"));
   assert.ok(indexSrc.includes("See how your reps line up with your views — optional, ~4 minutes, no login."));
-  assert.ok(indexSrc.includes("Money in"));
-  assert.ok(indexSrc.includes("Vote out"));
-  assert.ok(indexSrc.includes("You decide what it means"));
+  assert.ok(indexSrc.includes("HOW IT WORKS"));
+  assert.ok(indexSrc.includes("Why did they vote against what their own constituents want? Follow the money."));
+  assert.ok(indexSrc.includes("Follow the money"));
+  assert.ok(indexSrc.includes("Check the vote"));
+  assert.ok(indexSrc.includes("See the throughline"));
+  assert.ok(indexSrc.includes("See which PACs, companies, and industry groups funded a member of Congress before a bill came up."));
+  assert.ok(indexSrc.includes("Match that funding against how they actually voted"));
+  assert.ok(indexSrc.includes("Donation and vote, side by side on one receipt. You draw your own conclusion."));
+  assert.ok(indexSrc.includes("Donation and vote, side by side — the newest congressional receipts, with your delegation first."));
+  assert.ok(!indexSrc.includes("Money in"));
+  assert.ok(!indexSrc.includes("Vote out"));
+  assert.ok(!indexSrc.includes("You decide what it means"));
+  assert.ok(!indexSrc.includes("Money in, votes out"));
+  assert.ok(!indexSrc.includes("minmax(160px, 1fr)"));
+  assert.ok(indexSrc.includes("grid-template-columns: repeat(3, minmax(0, 1fr))"));
+  assert.ok(indexSrc.includes("@media (min-width: 768px)"));
   assert.ok(indexSrc.includes("chamberLabel(pol.chamber)"));
   assert.ok(!indexSrc.includes('pol.chamber === "senate"'));
 
