@@ -13,6 +13,7 @@ export default function HeroLanding({ onZipSubmit }) {
   const [isMobile, setIsMobile] = useState(false);
   const [ended, setEnded] = useState(false);
   const [playing, setPlaying] = useState(true);
+  const [holdPoster, setHoldPoster] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,6 +34,7 @@ export default function HeroLanding({ onZipSubmit }) {
     if (reduceMotion) {
       setPlaying(false);
       setEnded(true);
+      setHoldPoster(true);
       return;
     }
     const video = videoRef.current;
@@ -51,6 +53,7 @@ export default function HeroLanding({ onZipSubmit }) {
     if (!video || reduceMotion) return;
     video.currentTime = 0;
     setEnded(false);
+    setHoldPoster(false);
     const play = video.play();
     if (play && typeof play.catch === "function") {
       play.then(() => setPlaying(true)).catch(() => setPlaying(false));
@@ -69,6 +72,7 @@ export default function HeroLanding({ onZipSubmit }) {
     }
     setPlaying(false);
     setEnded(true);
+    setHoldPoster(true);
   };
 
   const submitSearch = (event) => {
@@ -239,7 +243,7 @@ export default function HeroLanding({ onZipSubmit }) {
           order: isMobile ? 1 : 2,
         }}
       >
-        {reduceMotion ? (
+        {reduceMotion || holdPoster ? (
           <img
             src={poster}
             alt="A speaker at a podium in a jacket covered with donor patches, with press microphones aimed at the chest"
@@ -251,7 +255,8 @@ export default function HeroLanding({ onZipSubmit }) {
               display: "block",
             }}
           />
-        ) : (
+        ) : null}
+        {!reduceMotion && (
           <video
             ref={videoRef}
             src="/videos/hero-nascar.mp4"
@@ -263,6 +268,7 @@ export default function HeroLanding({ onZipSubmit }) {
             onEnded={() => {
               setEnded(true);
               setPlaying(false);
+              setHoldPoster(true);
             }}
             onPlay={() => setPlaying(true)}
             style={{
@@ -270,7 +276,7 @@ export default function HeroLanding({ onZipSubmit }) {
               height: "100%",
               objectFit: isMobile ? "cover" : "contain",
               objectPosition: isMobile ? "center 28%" : "center center",
-              display: "block",
+              display: holdPoster ? "none" : "block",
               background: BG,
             }}
           />
