@@ -1,9 +1,17 @@
 import { useMemo, useState } from "react";
 import { DIMENSION_ORDER, poleLabels } from "../lib/thumbprintFraming";
 import pillarScores from "../lib/pillarScores";
+import compareMeMath from "../lib/compareMeMath";
 import DisputeModal, { DisputeThisButton, VerifiedNote, notesForTarget } from "./DisputeThis";
 
-const { LIMITED_RECORD, resolvePillarRecord } = pillarScores;
+const { resolvePillarRecord } = pillarScores;
+const {
+  wordsVotesMatch,
+  wordsVotesTone,
+  missingRecordReason,
+  overallWordsVotesScore,
+  sortWordsVotesRows,
+} = compareMeMath;
 
 const C = {
   bgCard: "#11131a",
@@ -15,6 +23,14 @@ const C = {
   parchmentDim: "#a89d88",
   green: "#4ca87c",
   red: "#c94c4c",
+  gray: "#8a8478",
+};
+
+const TONE = {
+  green: { color: C.green, border: "rgba(76,168,124,0.45)", bg: "rgba(76,168,124,0.12)", span: "rgba(76,168,124,0.55)" },
+  amber: { color: C.gold, border: "rgba(201,168,76,0.45)", bg: "rgba(201,168,76,0.12)", span: "rgba(201,168,76,0.55)" },
+  red: { color: C.red, border: "rgba(201,76,76,0.45)", bg: "rgba(201,76,76,0.12)", span: "rgba(201,76,76,0.55)" },
+  gray: { color: C.gray, border: "rgba(138,132,120,0.4)", bg: "rgba(138,132,120,0.1)", span: "rgba(138,132,120,0.35)" },
 };
 
 const DIMENSION_LABELS = {
@@ -46,86 +62,10 @@ function formatDate(dateStr) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
-function DualTraceRadar({ rhetoricScores, voteScores, size = 260 }) {
-  const cx = size / 2;
-  const cy = size / 2;
-  const r = size * 0.36;
-  const dims = DIMENSION_ORDER;
-
-  const pointsFor = (scores) => {
-    const pts = [];
-    dims.forEach((dim, i) => {
-      const score = scores?.[dim];
-      if (score == null || Number.isNaN(Number(score))) return;
-      const angle = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
-      const rad = (Number(score) / 100) * r;
-      pts.push([cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)]);
-    });
-    return pts;
-  };
-
-  const rhetoricPts = pointsFor(rhetoricScores);
-  const votePts = pointsFor(voteScores);
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="What they ran on compared with how they voted">
-      {[0.25, 0.5, 0.75, 1.0].map((ring) => {
-        const rp = dims.map((_, i) => {
-          const a = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
-          return [cx + ring * r * Math.cos(a), cy + ring * r * Math.sin(a)];
-        });
-        return <polygon key={ring} points={rp.map((p) => p.join(",")).join(" ")} fill="none" stroke="rgba(201,168,76,0.07)" strokeWidth="1" />;
-      })}
-      {dims.map((_, i) => {
-        const a = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
-        return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} stroke="rgba(201,168,76,0.08)" strokeWidth="1" />;
-      })}
-      {votePts.length >= 3 && (
-        <polygon
-          points={votePts.map((p) => p.join(",")).join(" ")}
-          fill="rgba(201,168,76,0.16)"
-          stroke="#c9a84c"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      )}
-      {rhetoricPts.length >= 3 && (
-        <polygon
-          points={rhetoricPts.map((p) => p.join(",")).join(" ")}
-          fill="none"
-          stroke="#e8dfc8"
-          strokeWidth="1.75"
-          strokeDasharray="5 4"
-          strokeLinejoin="round"
-        />
-      )}
-      {dims.map((dim, i) => {
-        const a = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
-        const lr = r + 18;
-        return (
-          <text
-            key={dim}
-            x={cx + lr * Math.cos(a)}
-            y={cy + lr * Math.sin(a)}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fontSize="8"
-            fontFamily="var(--tl-sans)"
-            fontWeight="700"
-            fill={DIMENSION_COLORS[dim]}
-            opacity={0.8}
-          >
-            {dim.slice(0, 3).toUpperCase()}
-          </text>
-        );
-      })}
-    </svg>
-  );
-}
-
-function SpectrumBar({ rhetoric, vote, limitedVote, limitedRhetoric, onClick }) {
+function WordsVotesBar({ rhetoric, vote, tone, limitedVote, limitedRhetoric, onClick }) {
   const left = rhetoric != null && vote != null ? Math.min(rhetoric, vote) : null;
   const width = rhetoric != null && vote != null ? Math.abs(rhetoric - vote) : 0;
+  const span = (TONE[tone] || TONE.gray).span;
   return (
     <button
       type="button"
@@ -140,7 +80,7 @@ function SpectrumBar({ rhetoric, vote, limitedVote, limitedRhetoric, onClick }) 
         textAlign: "left",
       }}
     >
-      <div style={{ position: "relative", height: 18, background: "rgba(255,255,255,0.05)", borderRadius: 9 }}>
+      <div style={{ position: "relative", height: 18, background: "rgba(255,255,255,0.12)", borderRadius: 9 }}>
         {left != null && width > 0 && (
           <div
             style={{
@@ -149,17 +89,17 @@ function SpectrumBar({ rhetoric, vote, limitedVote, limitedRhetoric, onClick }) 
               width: `${width}%`,
               top: 6,
               height: 6,
-              background: "rgba(201,168,76,0.35)",
+              background: span,
               borderRadius: 3,
             }}
           />
         )}
         {!limitedRhetoric && rhetoric != null && (
           <div
-            title="What they ran on"
+            title="Public statements"
             style={{
               position: "absolute",
-              left: `calc(${rhetoric}% - 7px)`,
+              left: `${rhetoric}%`,
               top: 2,
               width: 14,
               height: 14,
@@ -167,25 +107,47 @@ function SpectrumBar({ rhetoric, vote, limitedVote, limitedRhetoric, onClick }) 
               border: "2px solid #e8dfc8",
               background: "transparent",
               boxSizing: "border-box",
+              transform: "translateX(-50%)",
             }}
           />
         )}
         {!limitedVote && vote != null && (
           <div
-            title="How they voted"
+            title="Votes"
             style={{
               position: "absolute",
-              left: `calc(${vote}% - 6px)`,
+              left: `${vote}%`,
               top: 3,
               width: 12,
               height: 12,
               borderRadius: "50%",
               background: C.gold,
+              transform: "translateX(-50%)",
             }}
           />
         )}
       </div>
     </button>
+  );
+}
+
+function TonePill({ tone, label }) {
+  const style = TONE[tone] || TONE.gray;
+  return (
+    <span style={{
+      fontFamily: "var(--tl-sans)",
+      fontWeight: 700,
+      fontSize: 10,
+      letterSpacing: "0.04em",
+      color: style.color,
+      border: `1px solid ${style.border}`,
+      background: style.bg,
+      borderRadius: 999,
+      padding: "3px 8px",
+      whiteSpace: "nowrap",
+    }}>
+      {label}
+    </span>
   );
 }
 
@@ -417,7 +379,7 @@ function DrillDown({ politician, pillar, record, statements, explanations, verif
 }
 
 export default function DualTracePanel({ politician, pillarRows, statements, explanations, previewNote, verifiedNotes }) {
-  const [sortMode, setSortMode] = useState("all");
+  const [sortMode, setSortMode] = useState("gap");
   const [openPillar, setOpenPillar] = useState(null);
   const [disputeTarget, setDisputeTarget] = useState(null);
   const resolved = useMemo(
@@ -425,18 +387,16 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
     [politician, pillarRows]
   );
 
-  const hasRhetoric = Object.keys(resolved.rhetoricScores).length > 0;
-  const hasVotes = Object.keys(resolved.voteScores).length > 0;
   const rows = DIMENSION_ORDER.map((pillar) => resolved.pillars[pillar]);
-  const sorted = sortMode === "gap"
-    ? [...rows].sort((a, b) => (b.gap_score ?? -1) - (a.gap_score ?? -1))
-    : rows;
+  const sorted = sortWordsVotesRows(rows, sortMode);
+  const overall = overallWordsVotesScore(resolved.pillars);
+  const overallTone = wordsVotesTone(overall);
 
   return (
     <div style={{ marginBottom: 32, padding: "20px 16px", background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 6, flexWrap: "wrap" }}>
         <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 18, color: C.parchment, flex: "1 1 220px" }}>
-          What they ran on vs. how they voted
+          Words vs. Votes
         </div>
         <DisputeThisButton
           onClick={() => setDisputeTarget({
@@ -450,7 +410,7 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
         <VerifiedNote key={note.id} note={note} />
       ))}
       <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.6, marginBottom: 16 }}>
-        The dashed outline is the public record of what they ran on. The solid trace is how they voted. Open any issue to read the quotes, the votes, and the explanation on record.
+        Each issue compares public statements with the voting record. Open any issue to read the quotes, the votes, and the explanation on record.
       </div>
       {previewNote && (
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.gold, marginBottom: 12, lineHeight: 1.5 }}>
@@ -458,41 +418,42 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
         </div>
       )}
 
-      <div style={{ display: "flex", justifyContent: "center", marginBottom: 8 }}>
-        <DualTraceRadar rhetoricScores={resolved.rhetoricScores} voteScores={resolved.voteScores} />
+      <div style={{
+        padding: "14px 12px",
+        background: C.bgCard,
+        border: `1px solid ${C.goldBorderDim}`,
+        marginBottom: 16,
+        textAlign: "center",
+      }}>
+        <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.16em", color: C.parchmentDim, marginBottom: 6 }}>
+          WORDS VS. VOTES
+        </div>
+        {overall == null ? (
+          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 20, color: C.parchmentDim }}>
+            Not enough data yet
+          </div>
+        ) : (
+          <>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 36, color: (TONE[overallTone.tone] || TONE.gray).color, lineHeight: 1 }}>
+              {overall}
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <TonePill tone={overallTone.tone} label={overallTone.label} />
+            </div>
+          </>
+        )}
       </div>
+
       <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-          <div style={{ width: 18, height: 0, borderTop: "2px dashed #e8dfc8" }} /> What they ran on
+          <div style={{ width: 12, height: 12, borderRadius: "50%", border: "2px solid #e8dfc8", boxSizing: "border-box" }} /> Public statements
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-          <div style={{ width: 18, height: 2, background: C.gold }} /> How they voted
+          <div style={{ width: 10, height: 10, borderRadius: "50%", background: C.gold }} /> Votes
         </div>
       </div>
-      {(!hasRhetoric || !hasVotes) && (
-        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchmentDim, textAlign: "center", marginBottom: 16, lineHeight: 1.5 }}>
-          {!hasRhetoric && !hasVotes
-            ? "Neither a statement record nor a vote record is complete enough to draw yet."
-            : !hasRhetoric
-              ? "Only the voting record is drawn. Statement scores appear when public quotes are on file."
-              : "Only the statement record is drawn. Vote scores appear when enough recorded votes can be classified."}
-        </div>
-      )}
 
       <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
-        <button
-          type="button"
-          onClick={() => setSortMode("all")}
-          style={{
-            fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, letterSpacing: "0.08em",
-            padding: "6px 12px", borderRadius: 2, cursor: "pointer",
-            border: `1px solid ${sortMode === "all" ? C.gold : C.goldBorderDim}`,
-            background: sortMode === "all" ? "rgba(201,168,76,0.12)" : "transparent",
-            color: sortMode === "all" ? C.gold : C.parchmentDim,
-          }}
-        >
-          ALL 12 ISSUES
-        </button>
         <button
           type="button"
           onClick={() => setSortMode("gap")}
@@ -506,24 +467,43 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
         >
           LARGEST GAP FIRST
         </button>
+        <button
+          type="button"
+          onClick={() => setSortMode("all")}
+          style={{
+            fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, letterSpacing: "0.08em",
+            padding: "6px 12px", borderRadius: 2, cursor: "pointer",
+            border: `1px solid ${sortMode === "all" ? C.gold : C.goldBorderDim}`,
+            background: sortMode === "all" ? "rgba(201,168,76,0.12)" : "transparent",
+            color: sortMode === "all" ? C.gold : C.parchmentDim,
+          }}
+        >
+          ALL 12 ISSUES
+        </button>
       </div>
 
       {sorted.map((row) => {
         const poles = poleLabels(row.pillar);
+        const match = wordsVotesMatch(row.gap_score);
+        const tone = wordsVotesTone(match);
+        const missing = match == null;
         return (
-          <div key={row.pillar} style={{ padding: "10px 0", borderBottom: `1px solid ${C.goldBorderDim}` }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
+          <div key={row.pillar} style={{ padding: "12px 0", borderBottom: `1px solid ${C.goldBorderDim}` }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 8, flexWrap: "wrap", alignItems: "center" }}>
               <button
                 type="button"
                 onClick={() => setOpenPillar(row.pillar)}
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchment }}
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchment, textAlign: "left" }}
               >
                 {DIMENSION_LABELS[row.pillar]}
+                {!missing && (
+                  <span style={{ marginLeft: 8, color: (TONE[tone.tone] || TONE.gray).color }}>
+                    {match}
+                  </span>
+                )}
               </button>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-                  {row.gap_score != null ? `Gap ${Math.round(row.gap_score)}` : (row.voteLimited || row.rhetoricLimited ? LIMITED_RECORD : "—")}
-                </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                <TonePill tone={tone.tone} label={missing ? "Not enough data" : tone.label} />
                 <DisputeThisButton
                   compact
                   onClick={() => setDisputeTarget({
@@ -542,16 +522,47 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
               ...notesForTarget(verifiedNotes, { targetType: "pillar_score", targetPillar: row.pillar }),
               ...notesForTarget(verifiedNotes, { targetType: "gap", targetPillar: row.pillar }),
             ].map((note) => <VerifiedNote key={note.id} note={note} />)}
-            <SpectrumBar
-              rhetoric={row.rhetoric_score}
-              vote={row.vote_score}
-              limitedVote={row.voteLimited}
-              limitedRhetoric={row.rhetoricLimited}
-              onClick={() => setOpenPillar(row.pillar)}
-            />
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
-              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim }}>{poles.low}</span>
-              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim }}>{poles.high}</span>
+            {missing ? (
+              <button
+                type="button"
+                onClick={() => setOpenPillar(row.pillar)}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  textAlign: "left",
+                  background: "transparent",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                  fontFamily: "var(--tl-sans)",
+                  fontSize: 12,
+                  color: C.parchmentDim,
+                  lineHeight: 1.5,
+                }}
+              >
+                {missingRecordReason(row)}
+              </button>
+            ) : (
+              <>
+                <WordsVotesBar
+                  rhetoric={row.rhetoric_score}
+                  vote={row.vote_score}
+                  tone={tone.tone}
+                  limitedVote={row.voteLimited}
+                  limitedRhetoric={row.rhetoricLimited}
+                  onClick={() => setOpenPillar(row.pillar)}
+                />
+                <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, gap: 8 }}>
+                  <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim }}>{poles.low}</span>
+                  <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim, textAlign: "right" }}>{poles.high}</span>
+                </div>
+              </>
+            )}
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim, marginTop: 6 }}>
+              {row.rhetoric_count || 0} statement{(row.rhetoric_count || 0) === 1 ? "" : "s"}
+              {" · "}
+              {row.vote_count || 0} vote{(row.vote_count || 0) === 1 ? "" : "s"}
+              {!missing && row.gap_score != null ? ` · ${Math.round(row.gap_score)}-pt gap` : ""}
             </div>
           </div>
         );
@@ -579,3 +590,4 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
     </div>
   );
 }
+

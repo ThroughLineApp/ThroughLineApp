@@ -6,14 +6,17 @@ import { useAuth } from "../../lib/auth";
 import Nav from "../../components/Nav";
 import { billHref } from "../../lib/billLinks";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
-import beliefScoring from "../../lib/beliefScoring";
 import dasLib from "../../lib/das";
-import DualTracePanel from "../../components/DualTracePanel";
+import CompareMePanel from "../../components/CompareMePanel";
 import politicianMatch from "../../lib/politicianMatch";
 import pillarScores from "../../lib/pillarScores";
 import dualTracePreview from "../../lib/dualTracePreview";
+import {
+  SCORES_EVENT,
+  mergeDisplayScores,
+  readLocalScores,
+} from "../../lib/userScoreStore";
 
-const { userDimensionScores, hasDimensionScores } = beliefScoring;
 const { dasDisplay, DAS_NOTE } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
 const { matchingVoteScores } = pillarScores;
@@ -84,6 +87,13 @@ const GLOBAL_STYLES = `
   @keyframes fadeSlideIn {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+  .tl-pol-tabs { display: flex; overflow-x: auto; padding: 0 12px; gap: 0; ms-overflow-style: none; scrollbar-width: none; }
+  .tl-pol-tabs button { font-family: var(--tl-sans); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; padding: 12px 16px; background: transparent; border: none; cursor: pointer; white-space: nowrap; }
+  @media (max-width: 768px) {
+    .tl-pol-tabs { padding: 0 8px; }
+    .tl-pol-tabs button { font-size: 11px; letter-spacing: 0.04em; padding: 12px 10px; }
+    .tl-compare-prints { grid-template-columns: 1fr !important; }
   }
 `;
 
@@ -523,134 +533,8 @@ function TabThroughline({ politicianId }) {
 }
 
 // ── Tab: Compare Me ───────────────────────────────────────────────────────────
-function TabCompare({ onRequireAuth, politician, dualTrace }) {
-  const { user, profile } = useAuth();
-  const router = useRouter();
-  const userScores = userDimensionScores(profile);
-
-  const polScores = matchingVoteScores(politician, dualTrace?.pillarRows || []);
-
-  const hasPolScores = polScores && Object.values(polScores).some(v => v != null);
-  const matchPct = userScores && polScores && hasPolScores ? computeMatch(userScores, polScores) : null;
-
-  return (
-    <div style={{ paddingBottom: 40 }}>
-      <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 700, fontSize: 11, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12, textTransform: "uppercase" }}>What they ran on vs. how they voted</div>
-      <DualTracePanel
-        politician={politician}
-        pillarRows={dualTrace?.pillarRows || []}
-        statements={dualTrace?.statements || []}
-        explanations={dualTrace?.explanations || []}
-        previewNote={dualTrace?.note || null}
-        verifiedNotes={dualTrace?.verifiedNotes || []}
-      />
-
-      {!user ? (
-        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center" }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician<br />actually represent <em>you?</em></div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim, marginBottom: 18 }}>Sign in and answer feed questions to see your personal match. The quiz is optional.</div>
-          <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
-            <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>TAKE THE QUIZ</button>
-            <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={onRequireAuth}>SIGN IN</button>
-          </div>
-        </div>
-      ) : !hasDimensionScores(profile) ? (
-        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center" }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 18, color: C.parchment, marginBottom: 8, lineHeight: 1.3 }}>How well does this politician represent <em>you?</em></div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, marginBottom: 18, lineHeight: 1.6 }}>Answer questions in the feed and your match shows up here. The 12-question quiz is an optional faster start.</div>
-          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-            <button style={btnGold} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/")}>ANSWER IN THE FEED</button>
-            <button style={{ ...btnWhite, fontSize: 12, padding: "7px 14px" }} onMouseEnter={sinkHover} onMouseLeave={sinkLeave} onClick={() => router.push("/quiz")}>OPTIONAL QUIZ</button>
-          </div>
-        </div>
-      ) : userScores && !hasPolScores ? (
-        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, animation: "fadeSlideIn 0.4s ease forwards" }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>YOUR THUMBPRINT VS. THIS POLITICIAN</div>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-            <ThumbprintOverlay userScores={userScores} polScores={polScores} size={200} />
-          </div>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", marginBottom: 16 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}><div style={{ width: 12, height: 2, background: C.green }} /> Your values</div>
-          </div>
-          <div style={{ textAlign: "center", padding: "12px 16px", background: C.bgCard, borderRadius: 2, border: `1px solid ${C.goldBorderDim}` }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color: C.gold, marginBottom: 4 }}>MATCH SCORE PENDING</div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>Your thumbprint is ready. Voting-record scores for this politician are not available yet, so a match percentage cannot be shown.</div>
-          </div>
-          <div style={{ marginTop: 20 }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12 }}>YOUR SCORES ACROSS 12 DIMENSIONS</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 16px" }}>
-              {DIMS.map(dim => {
-                const score = userScores[dim];
-                const color = DIMENSION_COLORS[dim];
-                return (
-                  <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0", borderBottom: "1px solid rgba(201,168,76,0.05)" }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}>
-                        <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim }}>{DIMENSION_LABELS[dim]}</span>
-                        <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color, marginLeft: 4 }}>{score == null ? "—" : Math.round(score)}</span>
-                      </div>
-                      <div style={{ height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
-                        {score != null && <div style={{ height: "100%", width: `${score}%`, background: color, borderRadius: 2 }} />}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      ) : userScores && hasPolScores ? (
-        <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, animation: "fadeSlideIn 0.4s ease forwards" }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 16 }}>YOUR THUMBPRINT VS. THIS POLITICIAN</div>
-          <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 56, color: matchPct >= 60 ? C.green : matchPct >= 40 ? C.gold : C.red, lineHeight: 1 }}>{matchPct}%</div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim, marginTop: 4 }}>
-              {matchPct >= 70 ? "Strong alignment — they vote like you think." : matchPct >= 50 ? "Moderate alignment — some overlap, some divergence." : "Low alignment — their votes don't reflect your values."}
-            </div>
-          </div>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-            <ThumbprintOverlay userScores={userScores} polScores={polScores} size={220} />
-          </div>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", marginBottom: 20 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}><div style={{ width: 12, height: 2, background: C.green }} /> Your values</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}><div style={{ width: 12, height: 2, background: C.red, opacity: 0.6 }} /> Their votes</div>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 16px" }}>
-            {DIMS.map(dim => {
-              const uScore = userScores[dim];
-              const pScore = polScores[dim];
-              if (uScore == null || pScore == null) {
-                return (
-                  <div key={dim} style={{ padding: "8px 10px", background: C.bgCard, borderRadius: 2, border: `1px solid ${C.goldBorderDim}` }}>
-                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim, marginBottom: 4 }}>{DIMENSION_LABELS[dim]}</div>
-                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>Not enough data yet</div>
-                  </div>
-                );
-              }
-              const diff = Math.abs(uScore - pScore);
-              const aligned = diff < 20;
-              return (
-                <div key={dim} style={{ padding: "8px 10px", background: C.bgCard, borderRadius: 2, border: `1px solid ${aligned ? "rgba(76,168,124,0.15)" : "rgba(201,76,76,0.1)"}` }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 5 }}>
-                    <span style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim }}>{DIMENSION_LABELS[dim]}</span>
-                    <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 10, color: aligned ? C.green : C.red }}>{aligned ? "ALIGNED" : "GAP"}</span>
-                  </div>
-                  <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-                    <div style={{ flex: 1, height: 3, background: "rgba(76,168,124,0.2)", borderRadius: 2, overflow: "hidden" }}>
-                      <div style={{ height: "100%", width: `${uScore}%`, background: C.green, borderRadius: 2 }} />
-                    </div>
-                    <div style={{ flex: 1, height: 3, background: "rgba(201,76,76,0.2)", borderRadius: 2, overflow: "hidden" }}>
-                      <div style={{ height: "100%", width: `${pScore}%`, background: C.red, borderRadius: 2 }} />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
+function TabCompare({ politician, dualTrace }) {
+  return <CompareMePanel politician={politician} dualTrace={dualTrace} />;
 }
 
 // ── Tab: Voting Record ────────────────────────────────────────────────────────
@@ -781,7 +665,9 @@ export default function PoliticianPage({ politician, dualTrace }) {
   const { user, profile, openAuthModal, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState("receipt");
   const [isSticky, setIsSticky]   = useState(false);
+  const [localScores, setLocalScores] = useState({});
   const heroRef = useRef(null);
+  const tabBarRef = useRef(null);
 
   // Real avg donation from throughline_events
   const [avgDonation, setAvgDonation] = useState(null);
@@ -803,12 +689,32 @@ export default function PoliticianPage({ politician, dualTrace }) {
       });
   }, [politician?.id]);
 
-  const userScores = userDimensionScores(profile);
+  useEffect(() => {
+    const sync = () => setLocalScores(readLocalScores());
+    sync();
+    window.addEventListener(SCORES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(SCORES_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const userScores = mergeDisplayScores(profile, localScores);
 
   const polScores = matchingVoteScores(politician, dualTrace?.pillarRows || []);
 
   const hasPolScores = polScores && Object.values(polScores).some(v => v != null);
   const matchPct = userScores && hasPolScores ? computeMatch(userScores, polScores) : null;
+
+  useEffect(() => {
+    const bar = tabBarRef.current;
+    if (!bar) return;
+    const active = bar.querySelector(`[data-tab="${activeTab}"]`);
+    if (active && typeof active.scrollIntoView === "function") {
+      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     const onScroll = () => { if (heroRef.current) setIsSticky(window.scrollY > heroRef.current.offsetHeight - 80); };
@@ -921,12 +827,12 @@ export default function PoliticianPage({ politician, dualTrace }) {
         {/* STAT CARDS */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, padding: "16px 20px" }}>
           <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 12, textAlign: "center", cursor: matchPct !== null ? "default" : "pointer" }}
-            onClick={() => { if (!hasDimensionScores(profile)) setActiveTab("compare"); }}
+            onClick={() => { if (!userScores) setActiveTab("compare"); }}
           >
             <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Your Match</div>
             {matchPct !== null ? (
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: matchPct >= 60 ? C.green : matchPct >= 40 ? C.gold : C.red }}>{matchPct}%</div>
-            ) : user && hasDimensionScores(profile) ? (
+            ) : userScores ? (
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, color: C.parchmentDim }}>DATA PENDING</div>
             ) : (
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 11, color: C.parchmentDim }}>ADD VIEWS</div>
@@ -951,20 +857,20 @@ export default function PoliticianPage({ politician, dualTrace }) {
 
         {/* TAB BAR */}
         <div style={{ position: "sticky", top: isSticky ? 57 : 0, zIndex: 100, background: C.bg, borderBottom: `1px solid ${C.goldBorderDim}` }}>
-          <div style={{ display: "flex", overflowX: "auto", padding: "0 20px", gap: 0, msOverflowStyle: "none", scrollbarWidth: "none" }}>
+          <div ref={tabBarRef} className="tl-pol-tabs">
             {TABS.map(tab => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.08em", padding: "12px 16px", background: "transparent", border: "none", cursor: "pointer", borderBottom: activeTab === tab.id ? `2px solid ${C.gold}` : "2px solid transparent", color: activeTab === tab.id ? C.gold : C.parchmentDim, whiteSpace: "nowrap", transition: "color 0.2s" }}
+              <button key={tab.id} data-tab={tab.id} onClick={() => setActiveTab(tab.id)}
+                style={{ borderBottom: activeTab === tab.id ? `2px solid ${C.gold}` : "2px solid transparent", color: activeTab === tab.id ? C.gold : C.parchmentDim, transition: "color 0.2s" }}
               >{tab.label.toUpperCase()}</button>
             ))}
           </div>
         </div>
 
         {/* TAB CONTENT */}
-        <div style={{ padding: "24px 20px", maxWidth: 640, margin: "0 auto" }}>
+        <div style={{ padding: "24px 20px", maxWidth: activeTab === "compare" ? 920 : 640, margin: "0 auto" }}>
           {activeTab === "receipt"     && <TabReceipt     politicianId={politician.id} />}
           {activeTab === "throughline" && <TabThroughline politicianId={politician.id} />}
-          {activeTab === "compare"     && <TabCompare     onRequireAuth={() => openAuthModal("signin")} politician={politician} dualTrace={dualTrace} />}
+          {activeTab === "compare"     && <TabCompare     politician={politician} dualTrace={dualTrace} />}
           {activeTab === "voting"      && <TabVoting      politicianId={politician.id} />}
           {activeTab === "district"    && <TabPlaceholder label="District" description="Constituent demographics and needs compared against voting record. Coming when Census data integration is live." />}
           {activeTab === "network"     && <TabPlaceholder label="Network" description="Politicians funded by the same PACs, and who votes in near-identical patterns. Coming in Phase 4." />}
