@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { DIMENSION_ORDER, poleLabels } from "../lib/thumbprintFraming";
 import pillarScores from "../lib/pillarScores";
+import DisputeModal, { DisputeThisButton, VerifiedNote, notesForTarget } from "./DisputeThis";
 
 const { LIMITED_RECORD, resolvePillarRecord } = pillarScores;
 
@@ -188,10 +189,21 @@ function SpectrumBar({ rhetoric, vote, limitedVote, limitedRhetoric, onClick }) 
   );
 }
 
-function DrillDown({ pillar, record, statements, explanations, onClose }) {
+function itemLabel(politician, pillar, suffix) {
+  const name = politician?.name || "This member";
+  const issue = DIMENSION_LABELS[pillar];
+  return [name, issue, suffix].filter(Boolean).join(" · ");
+}
+
+function DrillDown({ politician, pillar, record, statements, explanations, verifiedNotes, onDispute, onClose }) {
   const poles = poleLabels(pillar);
   const quotes = (statements || []).filter((row) => row.pillar === pillar);
   const votes = (explanations || []).filter((row) => row.pillar === pillar);
+  const pillarNotes = [
+    ...notesForTarget(verifiedNotes, { targetType: "pillar_score", targetPillar: pillar }),
+    ...notesForTarget(verifiedNotes, { targetType: "gap", targetPillar: pillar }),
+    ...notesForTarget(verifiedNotes, { targetType: "vote_record", targetPillar: pillar }),
+  ];
   return (
     <div
       role="dialog"
@@ -213,25 +225,35 @@ function DrillDown({ pillar, record, statements, explanations, onClose }) {
             {poles.low} ← → {poles.high}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          style={{
-            fontFamily: "var(--tl-sans)",
-            fontWeight: 700,
-            fontSize: 12,
-            color: C.gold,
-            background: "transparent",
-            border: `1px solid ${C.goldBorder}`,
-            borderRadius: 2,
-            padding: "6px 10px",
-            cursor: "pointer",
-            height: 32,
-          }}
-        >
-          CLOSE
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <DisputeThisButton
+            onClick={() => onDispute({
+              targetType: record.voteLimited || record.rhetoricLimited ? "gap" : "pillar_score",
+              targetPillar: pillar,
+              targetLabel: itemLabel(politician, pillar, record.voteLimited || record.rhetoricLimited ? "Limited record" : "Pillar score"),
+            })}
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              fontFamily: "var(--tl-sans)",
+              fontWeight: 700,
+              fontSize: 12,
+              color: C.gold,
+              background: "transparent",
+              border: `1px solid ${C.goldBorder}`,
+              borderRadius: 2,
+              padding: "6px 10px",
+              cursor: "pointer",
+              height: 32,
+            }}
+          >
+            CLOSE
+          </button>
+        </div>
       </div>
+      {pillarNotes.map((note) => <VerifiedNote key={note.id} note={note} />)}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8, marginBottom: 16 }}>
         <div style={{ padding: 10, background: C.bgCard, border: `1px solid ${C.goldBorderDim}` }}>
@@ -261,17 +283,31 @@ function DrillDown({ pillar, record, statements, explanations, onClose }) {
             <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 15, color: C.parchment, lineHeight: 1.6 }}>
               “{row.quote}”
             </div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim, marginTop: 8 }}>
-              {formatDate(row.published_at)}
-              {row.source_url ? (
-                <>
-                  {" · "}
-                  <a href={row.source_url} target="_blank" rel="noopener noreferrer" style={{ color: C.gold }}>
-                    Source
-                  </a>
-                </>
-              ) : null}
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginTop: 8 }}>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>
+                {formatDate(row.published_at)}
+                {row.source_url ? (
+                  <>
+                    {" · "}
+                    <a href={row.source_url} target="_blank" rel="noopener noreferrer" style={{ color: C.gold }}>
+                      Source
+                    </a>
+                  </>
+                ) : null}
+              </div>
+              <DisputeThisButton
+                compact
+                onClick={() => onDispute({
+                  targetType: "statement",
+                  targetPillar: pillar,
+                  targetRefId: row.id,
+                  targetLabel: itemLabel(politician, pillar, "Statement"),
+                })}
+              />
             </div>
+            {notesForTarget(verifiedNotes, { targetRefId: row.id }).map((note) => (
+              <VerifiedNote key={note.id} note={note} />
+            ))}
           </blockquote>
         ))}
       </section>
@@ -314,6 +350,20 @@ function DrillDown({ pillar, record, statements, explanations, onClose }) {
                       {row.bill_summary}
                     </div>
                   )}
+                  <div style={{ marginTop: 8 }}>
+                    <DisputeThisButton
+                      compact
+                      onClick={() => onDispute({
+                        targetType: "vote_record",
+                        targetPillar: pillar,
+                        targetRefId: row.id || row.bill_vote_id,
+                        targetLabel: itemLabel(politician, pillar, "Vote record"),
+                      })}
+                    />
+                  </div>
+                  {notesForTarget(verifiedNotes, { targetRefId: row.id || row.bill_vote_id }).map((note) => (
+                    <VerifiedNote key={note.id} note={note} />
+                  ))}
                 </div>
               </div>
             </div>
@@ -344,6 +394,20 @@ function DrillDown({ pillar, record, statements, explanations, onClose }) {
                   {row.source_title || "Read the source"}
                 </a>
               )}
+              <div style={{ marginTop: 6 }}>
+                <DisputeThisButton
+                  compact
+                  onClick={() => onDispute({
+                    targetType: "vote_explanation",
+                    targetPillar: pillar,
+                    targetRefId: row.id || row.bill_vote_id,
+                    targetLabel: itemLabel(politician, pillar, "Vote explanation"),
+                  })}
+                />
+              </div>
+              {notesForTarget(verifiedNotes, { targetRefId: row.id || row.bill_vote_id }).map((note) => (
+                <VerifiedNote key={`why-${note.id}`} note={note} />
+              ))}
             </div>
           );
         })}
@@ -352,9 +416,10 @@ function DrillDown({ pillar, record, statements, explanations, onClose }) {
   );
 }
 
-export default function DualTracePanel({ politician, pillarRows, statements, explanations, previewNote }) {
+export default function DualTracePanel({ politician, pillarRows, statements, explanations, previewNote, verifiedNotes }) {
   const [sortMode, setSortMode] = useState("all");
   const [openPillar, setOpenPillar] = useState(null);
+  const [disputeTarget, setDisputeTarget] = useState(null);
   const resolved = useMemo(
     () => resolvePillarRecord(politician, pillarRows),
     [politician, pillarRows]
@@ -369,9 +434,21 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
 
   return (
     <div style={{ marginBottom: 32, padding: "20px 16px", background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2 }}>
-      <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 18, color: C.parchment, marginBottom: 6 }}>
-        What they ran on vs. how they voted
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 6, flexWrap: "wrap" }}>
+        <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 18, color: C.parchment, flex: "1 1 220px" }}>
+          What they ran on vs. how they voted
+        </div>
+        <DisputeThisButton
+          onClick={() => setDisputeTarget({
+            targetType: "radar",
+            targetPillar: null,
+            targetLabel: `${politician?.name || "This member"} · Dual-trace radar`,
+          })}
+        />
       </div>
+      {notesForTarget(verifiedNotes, { targetType: "radar" }).map((note) => (
+        <VerifiedNote key={note.id} note={note} />
+      ))}
       <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.6, marginBottom: 16 }}>
         The dashed outline is the public record of what they ran on. The solid trace is how they voted. Open any issue to read the quotes, the votes, and the explanation on record.
       </div>
@@ -443,10 +520,28 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
               >
                 {DIMENSION_LABELS[row.pillar]}
               </button>
-              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-                {row.gap_score != null ? `Gap ${Math.round(row.gap_score)}` : (row.voteLimited || row.rhetoricLimited ? LIMITED_RECORD : "—")}
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
+                  {row.gap_score != null ? `Gap ${Math.round(row.gap_score)}` : (row.voteLimited || row.rhetoricLimited ? LIMITED_RECORD : "—")}
+                </div>
+                <DisputeThisButton
+                  compact
+                  onClick={() => setDisputeTarget({
+                    targetType: row.voteLimited || row.rhetoricLimited ? "gap" : "pillar_score",
+                    targetPillar: row.pillar,
+                    targetLabel: itemLabel(
+                      politician,
+                      row.pillar,
+                      row.voteLimited || row.rhetoricLimited ? "Limited record" : "Pillar score"
+                    ),
+                  })}
+                />
               </div>
             </div>
+            {[
+              ...notesForTarget(verifiedNotes, { targetType: "pillar_score", targetPillar: row.pillar }),
+              ...notesForTarget(verifiedNotes, { targetType: "gap", targetPillar: row.pillar }),
+            ].map((note) => <VerifiedNote key={note.id} note={note} />)}
             <SpectrumBar
               rhetoric={row.rhetoric_score}
               vote={row.vote_score}
@@ -464,13 +559,23 @@ export default function DualTracePanel({ politician, pillarRows, statements, exp
 
       {openPillar && (
         <DrillDown
+          politician={politician}
           pillar={openPillar}
           record={resolved.pillars[openPillar]}
           statements={statements}
           explanations={explanations}
+          verifiedNotes={verifiedNotes}
+          onDispute={setDisputeTarget}
           onClose={() => setOpenPillar(null)}
         />
       )}
+
+      <DisputeModal
+        open={Boolean(disputeTarget)}
+        target={disputeTarget}
+        politician={politician}
+        onClose={() => setDisputeTarget(null)}
+      />
     </div>
   );
 }
