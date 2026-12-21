@@ -7,9 +7,13 @@ import { chamberLabel } from "../lib/chamber";
 import { exploreSearchFromQuery } from "../lib/heroSearch";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
+import politicianMatch from "../lib/politicianMatch";
+import pillarScores from "../lib/pillarScores";
 
 const { userDimensionScores } = beliefScoring;
 const { dasDisplay } = dasLib;
+const { politicianMatchPercent } = politicianMatch;
+const { matchingVoteScores } = pillarScores;
 import Nav from "../components/Nav";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
@@ -100,17 +104,7 @@ function matchColor(pct) {
 
 function calcMatch(quizScores, politician) {
   if (!quizScores) return null;
-  const eligible = DIMS.filter(d => quizScores[d] != null && politician[DIMENSION_SCORE_COLS[d]] != null);
-  if (eligible.length === 0) return null;
-  const top3 = eligible
-    .sort((a, b) => Math.abs(quizScores[b] ?? 0) - Math.abs(quizScores[a] ?? 0))
-    .slice(0, 3);
-  const diffs = top3.map(d => {
-    const diff = Math.abs((quizScores[d] ?? 50) - (politician[DIMENSION_SCORE_COLS[d]] ?? 50));
-    return diff / 40;
-  });
-  const avgDiff = diffs.reduce((a, b) => a + b, 0) / diffs.length;
-  return Math.round(Math.max(0, Math.min(1, 1 - avgDiff)) * 100);
+  return politicianMatchPercent(quizScores, matchingVoteScores(politician, politician._pillarRows || []));
 }
 
 function getTopDims(quizScores, n = 3) {
@@ -457,12 +451,28 @@ export default function ExplorePage() {
       const { data: pols, error: polsError } = await query;
 
       if (polsError) throw polsError;
-      setPoliticians(pols || []);
+      const loaded = pols || [];
+      if (loaded.length) {
+        const ids = loaded.map((p) => p.id).filter(Boolean);
+        const { data: pillarRows, error: pillarError } = await supabase
+          .from("politician_pillar_scores")
+          .select("politician_id, pillar, vote_score, vote_count, rhetoric_score, rhetoric_count, gap_score")
+          .in("politician_id", ids);
+        if (!pillarError && pillarRows) {
+          const byId = {};
+          for (const row of pillarRows) {
+            if (!byId[row.politician_id]) byId[row.politician_id] = [];
+            byId[row.politician_id].push(row);
+          }
+          loaded.forEach((p) => { p._pillarRows = byId[p.id] || []; });
+        }
+      }
+      setPoliticians(loaded);
 
       // Batch-fetch donation breakdowns in parallel
-      if (pols && pols.length > 0) {
+      if (loaded && loaded.length > 0) {
         const results = await Promise.all(
-          pols.map(p =>
+          loaded.map(p =>
             supabase.rpc("get_donation_breakdown", { pol_id: p.id })
               .then(({ data }) => ({ id: p.id, data: data?.[0] ?? null }))
               .catch(() => ({ id: p.id, data: null }))

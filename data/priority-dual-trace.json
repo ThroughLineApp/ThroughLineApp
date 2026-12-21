@@ -1,0 +1,846 @@
+{
+  "note": "Verified public quotes only. Slugs with no verified quote are listed in priority_slugs and skipped at ingest.",
+  "priority_slugs": [
+    "donald-trump",
+    "elon-musk",
+    "jd-vance",
+    "karoline-leavitt",
+    "marco-rubio",
+    "pam-bondi",
+    "pete-hegseth",
+    "stephen-miller",
+    "gavin-newsom",
+    "ron-desantis",
+    "alexandria-ocasio-cortez",
+    "ayanna-pressley",
+    "hakeem-s-jeffries",
+    "ilhan-omar",
+    "jamie-raskin",
+    "jasmine-crockett",
+    "jim-jordan",
+    "katie-porter",
+    "lauren-boebert",
+    "maxwell-frost",
+    "mike-johnson",
+    "nancy-pelosi",
+    "pramila-jayapal",
+    "rashida-tlaib",
+    "ro-khanna",
+    "steve-scalise",
+    "thomas-massie",
+    "zohran-mamdani",
+    "adam-b-schiff",
+    "amy-klobuchar",
+    "bernie-sanders",
+    "charles-e-schumer",
+    "cory-a-booker",
+    "elizabeth-warren",
+    "john-fetterman",
+    "jon-ossoff",
+    "josh-hawley",
+    "lindsey-graham",
+    "lisa-murkowski",
+    "mitch-mcconnell",
+    "rand-paul",
+    "raphael-g-warnock",
+    "rick-scott",
+    "sheldon-whitehouse",
+    "susan-m-collins",
+    "ted-cruz",
+    "tim-scott",
+    "tommy-tuberville"
+  ],
+  "statements": [
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "climate",
+      "quote": "The Congresswoman’s first piece of legislation was the Green New Deal. Like President Roosevelt’s New Deal, the Green New Deal would create millions of jobs preparing our country for the impacts of climate change and transitioning our national energy grid to renewable sources.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://ocasio-cortez.house.gov/legislation/climate",
+      "published_at": null
+    },
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "healthcare",
+      "quote": "Healthcare should be a human right, not a privilege for the wealthy. For that reason, Congresswoman Ocasio-Cortez proudly supports H.R.1976: Medicare for All Act of 2021, which creates a single-payer system that guarantees healthcare for all, regardless of income or employment status, while eliminating copays and premiums.",
+      "stance_value": "92",
+      "source_type": "campaign_site",
+      "source_url": "https://ocasio-cortez.house.gov/legislation/healthcare",
+      "published_at": null
+    },
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "housing",
+      "quote": "She has also advocated for solutions to the affordable housing crisis like the repeal of the Faircloth amendment, which prohibits a net increase in the amount of public housing units.",
+      "stance_value": "86",
+      "source_type": "campaign_site",
+      "source_url": "https://ocasio-cortez.house.gov/legislation/housing",
+      "published_at": null
+    },
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "guns",
+      "quote": "Congresswoman Ocasio-Cortez is a strong supporter of gun reform legislation. She supported the Bipartisan Gun Safety Bill that was signed into law in the summer of 2022.",
+      "stance_value": "84",
+      "source_type": "campaign_site",
+      "source_url": "https://ocasio-cortez.house.gov/legislation/gun-reform",
+      "published_at": null
+    },
+    {
+      "slug": "bernie-sanders",
+      "pillar": "healthcare",
+      "quote": "The American people understand, as I do, that health care is a human right, not a privilege and that we must end the international embarrassment of the United States being the only major country on earth that does not guarantee health care to all of its citizens.",
+      "stance_value": "95",
+      "source_type": "press_release",
+      "source_url": "https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all/",
+      "published_at": "2025-04-29"
+    },
+    {
+      "slug": "bernie-sanders",
+      "pillar": "education",
+      "quote": "One of the great crises facing our country today is student indebtedness and the high cost of college. It is obscene that millions of working-class families are finding it extremely difficult to send their kids to college. Colleges must control costs and the federal government must provide the necessary assistance so every person in this country – regardless of income – can get a college education.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://www.sanders.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "bernie-sanders",
+      "pillar": "economic",
+      "quote": "In order to make that more equitable future a reality, Sen. Sanders is calling for a vote to increase the federal minimum wage to $15 an hour and give a raise to nearly 40 million Americans.",
+      "stance_value": "88",
+      "source_type": "campaign_site",
+      "source_url": "https://www.sanders.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "bernie-sanders",
+      "pillar": "climate",
+      "quote": "Senator Sanders believes that climate change is one of the greatest existential threats facing the planet.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://www.sanders.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "ted-cruz",
+      "pillar": "immigration",
+      "quote": "Sen. Cruz believes that our broken immigration system needs to be fixed by Congress and has long called to secure the Texas-Mexico border. He has introduced legislation to build the wall on the southern border, support CBP and ICE agents working to protect Texas’ communities, keep immigrant families together, and handle asylum cases promptly so that we can end the tragic crisis on the border.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://www.cruz.senate.gov/about/issues/immigration",
+      "published_at": null
+    },
+    {
+      "slug": "ted-cruz",
+      "pillar": "climate",
+      "quote": "Sen. Cruz has long fought to encourage and maintain an all-of-the-above approach that fueled the American energy renaissance we were experiencing before the pandemic, including the thousands of blue collar jobs that depend on a thriving energy industry.",
+      "stance_value": "22",
+      "source_type": "campaign_site",
+      "source_url": "https://www.cruz.senate.gov/about/issues/energy-environment",
+      "published_at": null
+    },
+    {
+      "slug": "ted-cruz",
+      "pillar": "education",
+      "quote": "School choice as the civil rights issue of the 21st century",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://www.cruz.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ted-cruz",
+      "pillar": "healthcare",
+      "quote": "Repeal Obamacare, and implement market-based reforms to make healthcare personal, portable, and affordable",
+      "stance_value": "15",
+      "source_type": "campaign_site",
+      "source_url": "https://www.cruz.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "immigration",
+      "quote": "In Congress, I am committed to doing all I can to help the over 11 million undocumented immigrations living in the United States come out of the shadows and get access to rights and privileges they deserve.",
+      "stance_value": "88",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "economic",
+      "quote": "That’s why I am a staunch supporter of raising the minimum wage, which will reverse the stagnant growth workers have been struggling with for decades as they try to keep up with the ever-increasing cost of living.",
+      "stance_value": "86",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "education",
+      "quote": "I am fighting for our students by pushing policies that will address the rising cost of college. That includes policies like establishing tuition-free college and eliminating the existing student loan debt that’s currently holding millions of Americans back.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "climate",
+      "quote": "In Congress, my top environmental priority is addressing climate change and helping our country reduce its carbon footprint by transitioning away from a reliance on fossil fuels and moving towards a 100% clean energy economy.",
+      "stance_value": "92",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "healthcare",
+      "quote": "As a Member of Congress, I’m proud to support Medicare for All, a legislative proposal that creates a single-payer system that will finally guarantee coverage for every American, while reining-in the exorbitant costs of our existing system.",
+      "stance_value": "94",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "ilhan-omar",
+      "pillar": "foreign",
+      "quote": "I believe in an inclusive foreign policy — one that centers on human rights, justice and peace as the pillars of America’s engagement in the world, one that brings our troops home and truly makes military action a last resort.",
+      "stance_value": "82",
+      "source_type": "campaign_site",
+      "source_url": "https://omar.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jim-jordan",
+      "pillar": "immigration",
+      "quote": "I am steadfastly against illegal immigration and amnesty for illegal immigrants. My strategy for dealing with the many problems posted by illegal immigration is threefold: secure the border, robustly enforce our immigration laws and fix the system so that it works for those who want to come to our country legally—by working hard, learning the language and becoming Americans.",
+      "stance_value": "16",
+      "source_type": "campaign_site",
+      "source_url": "https://jordan.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jim-jordan",
+      "pillar": "education",
+      "quote": "Successful education policy almost always starts at the local and state level rather than the federal level, and I support policies that give parents the freedom to guide their children’s education.",
+      "stance_value": "22",
+      "source_type": "campaign_site",
+      "source_url": "https://jordan.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jim-jordan",
+      "pillar": "climate",
+      "quote": "We need to increase domestic oil and gas supply by exploring and utilizing more of the energy resources we have at home.",
+      "stance_value": "20",
+      "source_type": "campaign_site",
+      "source_url": "https://jordan.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jim-jordan",
+      "pillar": "economic",
+      "quote": "I am committed to the idea that the hardworking families of Ohio know best how to spend their own money and that more of it should remain in their own pockets.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://jordan.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jim-jordan",
+      "pillar": "freedom",
+      "quote": "I am committed to the view that life is sacred, that it begins at conception and that the Founding Fathers were correct in placing life first among the list of rights the Constitution was written to defend.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://jordan.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "economic",
+      "quote": "I support reducing burdensome government regulations, cutting government spending causing inflation, and getting America back to work.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "climate",
+      "quote": "I support an all-of-the-above energy strategy that utilizes all domestic energy sources including hydropower, nuclear, coal, solar, oil, wind, natural gas, geothermal, and other renewables.",
+      "stance_value": "28",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "guns",
+      "quote": "When I was sworn into Congress, I pledged to support and defend the Constitution of the United States—including the Second Amendment.",
+      "stance_value": "12",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "education",
+      "quote": "I am a strong advocate of school choice because a student's academic success should not be a function of their zip code.",
+      "stance_value": "20",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "voting",
+      "quote": "I support voter ID laws, signature verification checks, free and fair access for election observers, the right to vote in person, and efforts to ensure the accuracy of voter registration rolls.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lauren-boebert",
+      "pillar": "healthcare",
+      "quote": "I support healthcare reforms that encourage marketplace competition, expand access to health savings accounts, increase patient choices, safeguard individuals with pre-existing conditions, expand telehealth, and increase care in rural America.",
+      "stance_value": "24",
+      "source_type": "campaign_site",
+      "source_url": "https://boebert.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "rand-paul",
+      "pillar": "freedom",
+      "quote": "I am 100% pro-life. I believe life begins at conception and that abortion takes the life of an innocent human being.",
+      "stance_value": "12",
+      "source_type": "campaign_site",
+      "source_url": "https://www.paul.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "rand-paul",
+      "pillar": "criminal",
+      "quote": "Our nation’s laws should focus on imprisoning the most dangerous and violent members of our society. Instead, our criminal justice system traps non-violent offenders – disproportionately African-American men – in a cycle of poverty, unemployment, and incarceration.",
+      "stance_value": "72",
+      "source_type": "campaign_site",
+      "source_url": "https://www.paul.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "rand-paul",
+      "pillar": "guns",
+      "quote": "Gun control laws only restrict access to responsible gun ownership.",
+      "stance_value": "14",
+      "source_type": "campaign_site",
+      "source_url": "https://www.paul.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "rand-paul",
+      "pillar": "education",
+      "quote": "As the Federal Government has increased the size of the Department of Education, test scores and scholastic performance have markedly dropped.",
+      "stance_value": "20",
+      "source_type": "campaign_site",
+      "source_url": "https://www.paul.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "rand-paul",
+      "pillar": "economic",
+      "quote": "There is absolutely no question that the United States Tax Code needs to be reformed. In fact, it is long overdue.",
+      "stance_value": "30",
+      "source_type": "campaign_site",
+      "source_url": "https://www.paul.senate.gov/issues/",
+      "published_at": null
+    },
+    {
+      "slug": "pramila-jayapal",
+      "pillar": "healthcare",
+      "quote": "It is a travesty when 85 million people are uninsured or underinsured and millions more are drowning in medical debt in the richest nation on Earth.",
+      "stance_value": "94",
+      "source_type": "press_release",
+      "source_url": "https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all/",
+      "published_at": "2025-04-29"
+    },
+    {
+      "slug": "pramila-jayapal",
+      "pillar": "healthcare",
+      "quote": "Today’s healthcare system fails to provide quality, therapeutic healthcare as a right to all people living in the United States.",
+      "stance_value": "92",
+      "source_type": "campaign_site",
+      "source_url": "https://jayapal.house.gov/medicare-for-all/",
+      "published_at": null
+    },
+    {
+      "slug": "elizabeth-warren",
+      "pillar": "healthcare",
+      "quote": "If we want to resolve drug shortages and make sure that generic drugs are accessible and affordable for patients, public manufacturing is a great place to start.",
+      "stance_value": "86",
+      "source_type": "press_release",
+      "source_url": "https://www.warren.senate.gov/newsroom/press-releases/warren-schakowsky-reintroduce-bicameral-affordable-drug-manufacturing-act/",
+      "published_at": "2026-12-16"
+    },
+    {
+      "slug": "cory-a-booker",
+      "pillar": "healthcare",
+      "quote": "Throughout his time in the Senate, he has been a leader in the fight to protect the Affordable Care Act, while also championing proposals to build upon the law, increase access to care, and lower costs.",
+      "stance_value": "88",
+      "source_type": "campaign_site",
+      "source_url": "https://www.booker.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "cory-a-booker",
+      "pillar": "criminal",
+      "quote": "Cory has seen firsthand the devastating effects of our broken criminal justice system and has worked tirelessly to find common sense solutions to end mass incarceration, reform draconian sentencing laws, and help people with criminal records successfully reintegrate into society.",
+      "stance_value": "84",
+      "source_type": "campaign_site",
+      "source_url": "https://www.booker.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "cory-a-booker",
+      "pillar": "climate",
+      "quote": "Cory believes all Americans should have access to clean water, clean air, and a healthy environment.",
+      "stance_value": "80",
+      "source_type": "campaign_site",
+      "source_url": "https://www.booker.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "cory-a-booker",
+      "pillar": "education",
+      "quote": "Cory believes that a student’s zip code should not determine the educational and economic trajectory of their lives.",
+      "stance_value": "82",
+      "source_type": "campaign_site",
+      "source_url": "https://www.booker.senate.gov/about/issues",
+      "published_at": null
+    },
+    {
+      "slug": "amy-klobuchar",
+      "pillar": "healthcare",
+      "quote": "Quality, universal, and accessible health care is a very personal matter to families all across our state.",
+      "stance_value": "78",
+      "source_type": "campaign_site",
+      "source_url": "https://www.klobuchar.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "amy-klobuchar",
+      "pillar": "climate",
+      "quote": "We must commit ourselves to protecting our environment and preserving our natural resources for generations to come.",
+      "stance_value": "76",
+      "source_type": "campaign_site",
+      "source_url": "https://www.klobuchar.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "amy-klobuchar",
+      "pillar": "education",
+      "quote": "We must work to ensure that all Minnesota families have access to the educational opportunities they need to succeed in the 21st Century economy—from early education to science, technology, engineering and math (STEM) classes, to apprenticeships, training and credential programs, to community and technical colleges, four-year universities, and beyond.",
+      "stance_value": "74",
+      "source_type": "campaign_site",
+      "source_url": "https://www.klobuchar.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "amy-klobuchar",
+      "pillar": "voting",
+      "quote": "Public trust can only be gained if we also stand up for the civil rights of all Americans, not only by ensuring that all people can participate freely in our democracy, but also by addressing injustice and making government work better for everyone, not just the well-connected.",
+      "stance_value": "78",
+      "source_type": "campaign_site",
+      "source_url": "https://www.klobuchar.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "josh-hawley",
+      "pillar": "economic",
+      "quote": "American workers and families deserve immediate relief and this legislation will do just that.",
+      "stance_value": "40",
+      "source_type": "press_release",
+      "source_url": "https://www.hawley.senate.gov/hawley-introduces-legislation-to-suspend-the-gas-tax/",
+      "published_at": "2026-05-11"
+    },
+    {
+      "slug": "mitch-mcconnell",
+      "pillar": "economic",
+      "quote": "More debt, more spending, higher taxes, and growing the size of government clearly has not worked. We must get government out of the way to unleash economic growth.",
+      "stance_value": "18",
+      "source_type": "campaign_site",
+      "source_url": "https://www.mcconnell.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "mitch-mcconnell",
+      "pillar": "education",
+      "quote": "To improve the quality of education, we must provide choices to students and parents, and make more decisions at the local level.",
+      "stance_value": "22",
+      "source_type": "campaign_site",
+      "source_url": "https://www.mcconnell.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "mitch-mcconnell",
+      "pillar": "climate",
+      "quote": "We need to both find more energy and use less. Every source of energy should be considered, especially coal, which remains a vital source of energy for Kentucky.",
+      "stance_value": "24",
+      "source_type": "campaign_site",
+      "source_url": "https://www.mcconnell.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "mitch-mcconnell",
+      "pillar": "healthcare",
+      "quote": "Obamacare has been a disaster for our country—it has raised premiums, reduced choice, and impaired quality of care. It must be repealed and replaced with sensible, step-by-step reforms.",
+      "stance_value": "16",
+      "source_type": "campaign_site",
+      "source_url": "https://www.mcconnell.senate.gov/public/index.cfm/issues",
+      "published_at": null
+    },
+    {
+      "slug": "lisa-murkowski",
+      "pillar": "climate",
+      "quote": "A firm believer that “energy is good,” Senator Murkowski is a strong proponent of ‘all of the above’ policies to make energy abundant, affordable, clean, diverse and secure.",
+      "stance_value": "42",
+      "source_type": "campaign_site",
+      "source_url": "https://www.murkowski.senate.gov/issues/energy",
+      "published_at": null
+    },
+    {
+      "slug": "susan-m-collins",
+      "pillar": "healthcare",
+      "quote": "There is no question that our nation’s health care system requires substantial reform. The status quo of soaring medical and prescription drug costs, struggling families, and health care provider shortages across Maine and the nation is unacceptable.",
+      "stance_value": "62",
+      "source_type": "campaign_site",
+      "source_url": "https://www.collins.senate.gov/issues/health-care",
+      "published_at": null
+    },
+    {
+      "slug": "tommy-tuberville",
+      "pillar": "immigration",
+      "quote": "We need to secure the border, plain and simple. America is a nation built on the rule of law, which means we must enforce existing immigration laws and refuse to reward those who break these laws.",
+      "stance_value": "14",
+      "source_type": "campaign_site",
+      "source_url": "https://www.tuberville.senate.gov/issues/border-security",
+      "published_at": null
+    },
+    {
+      "slug": "tommy-tuberville",
+      "pillar": "guns",
+      "quote": "The Second Amendment of the Constitution is very clear in its guarantee of our right to bear arms. As an avid sportsman and hunter, I don’t believe law-abiding citizens should have their rights infringed upon by bureaucratic activists, misguided lawmakers, or activist judges.",
+      "stance_value": "12",
+      "source_type": "campaign_site",
+      "source_url": "https://www.tuberville.senate.gov/issues/second-amendment",
+      "published_at": null
+    },
+    {
+      "slug": "sheldon-whitehouse",
+      "pillar": "climate",
+      "quote": "It’s time to wake up. I'm leading the work in Congress to advance smart solutions to address climate change, position Rhode Island as a leader in the clean energy economy, clean up our oceans, and hold the fossil fuel industry accountable.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://www.whitehouse.senate.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "nancy-pelosi",
+      "pillar": "education",
+      "quote": "Providing a high quality education to all of America’s students from all backgrounds and income levels is the backbone of our country.",
+      "stance_value": "80",
+      "source_type": "campaign_site",
+      "source_url": "https://pelosi.house.gov/issues",
+      "published_at": null
+    },
+    {
+      "slug": "jasmine-crockett",
+      "pillar": "voting",
+      "quote": "From expanded vote-by-mail to online voter registration, Congresswoman Crockett will push for fair voting legislation that would bring Texas, and other states with outdated and harmful voting laws, into the 21st century.",
+      "stance_value": "86",
+      "source_type": "campaign_site",
+      "source_url": "https://crockett.house.gov/issues/voting-rights",
+      "published_at": null
+    },
+    {
+      "slug": "jasmine-crockett",
+      "pillar": "guns",
+      "quote": "Crockett is a supporter of banning assault weapons, as no one should wield a weapon of war in our civil society. Crockett is a firm believer in universal background checks, so that individuals flagged as dangerous are not afforded the opportunity to inflict further harm.",
+      "stance_value": "90",
+      "source_type": "campaign_site",
+      "source_url": "https://crockett.house.gov/issues/gun-violence",
+      "published_at": null
+    },
+    {
+      "slug": "hakeem-s-jeffries",
+      "pillar": "healthcare",
+      "quote": "I spoke on the House Floor for an historic eight hours and 44 minutes in opposition to the One Big Ugly Bill, the largest cut to healthcare in the history of this country, an unprecedented assault on nutritional assistance and a betrayal of the American way of life.",
+      "stance_value": "84",
+      "source_type": "campaign_site",
+      "source_url": "https://jeffries.house.gov/",
+      "published_at": null
+    },
+    {
+      "slug": "rashida-tlaib",
+      "pillar": "housing",
+      "quote": "Everyone deserves to live with human dignity in a healthy and stable home, but far too often our most vulnerable residents, particularly our Black and brown neighbors, are forced to live in unsafe housing, without access to basic utilities like clean water and reliable heat.",
+      "stance_value": "88",
+      "source_type": "press_release",
+      "source_url": "https://pressley.house.gov/2024/06/28/pressley-waters-tlaib-introduce-sweeping-bill-to-strengthen-tenants-rights-and-protections/",
+      "published_at": "2024-06-28"
+    },
+    {
+      "slug": "rashida-tlaib",
+      "pillar": "voting",
+      "quote": "Our residents may have different needs and priorities, but at the most basic level, we must protect civil rights and voting rights and ensure a quality education for all.",
+      "stance_value": "82",
+      "source_type": "campaign_site",
+      "source_url": "https://tlaib.house.gov/",
+      "published_at": null
+    },
+    {
+      "slug": "maxwell-frost",
+      "pillar": "housing",
+      "quote": "Frost is laser-focused on working to deliver change and results on issues of housing affordability, healthcare, abortion rights, LGBTQ+ rights, voting rights, transportation, justice reform, climate change, gun violence prevention, and more.",
+      "stance_value": "80",
+      "source_type": "campaign_site",
+      "source_url": "https://frost.house.gov/",
+      "published_at": null
+    },
+    {
+      "slug": "ro-khanna",
+      "pillar": "healthcare",
+      "quote": "I support the creation of a single-payer health care system, or Medicare for All. We must increase coverage, support small businesses, expand primary care, and lower premiums. Medicare for All is the next step toward addressing the high costs and inequalities in the current health care system.",
+      "stance_value": "92",
+      "source_type": "campaign_site",
+      "source_url": "https://khanna.house.gov/issues/health",
+      "published_at": null
+    },
+    {
+      "slug": "ayanna-pressley",
+      "pillar": "housing",
+      "quote": "Housing is a social determinant of health and that has everything to do with the quality and safety of the home you live in – but far too many people in America are forced to live in unsafe conditions with no recourse.",
+      "stance_value": "88",
+      "source_type": "press_release",
+      "source_url": "https://pressley.house.gov/2024/06/28/pressley-waters-tlaib-introduce-sweeping-bill-to-strengthen-tenants-rights-and-protections/",
+      "published_at": "2024-06-28"
+    },
+    {
+      "slug": "adam-b-schiff",
+      "pillar": "healthcare",
+      "quote": "Inaction is not an option. The Senate must swiftly pass this three-year extension of ACA health care tax credits.",
+      "stance_value": "80",
+      "source_type": "press_release",
+      "source_url": "https://www.schiff.senate.gov/news/press-releases/statement-sen-schiff-calls-on-senate-to-pass-three-year-extension-of-affordable-care-act-tax-credits-following-u-s-house-of-representatives-passage/",
+      "published_at": "2026-01-08"
+    },
+    {
+      "slug": "john-fetterman",
+      "pillar": "economic",
+      "quote": "Pennsylvania deserves a Farm Bill that delivers for our communities and ensures our farmers have the tools they need to succeed.",
+      "stance_value": "55",
+      "source_type": "press_release",
+      "source_url": "https://www.fetterman.senate.gov/fetterman-celebrates-passage-of-farm-bill-highlights-included-priorities/",
+      "published_at": "2026-12-18"
+    },
+    {
+      "slug": "jon-ossoff",
+      "pillar": "immigration",
+      "quote": "The American people demand and deserve secure borders. The American people also believe every human being should be treated with dignity and respect, and these reports of unacceptable abuse and mistreatment shock the conscience and demand accountability.",
+      "stance_value": "62",
+      "source_type": "press_release",
+      "source_url": "https://www.ossoff.senate.gov/press-releases/new-sen-ossoff-investigation-uncovers-over-1000-credible-reports-of-human-rights-abuses-in-immigration-detention/",
+      "published_at": "2026-01-27"
+    },
+    {
+      "slug": "jon-ossoff",
+      "pillar": "voting",
+      "quote": "Members of Congress, the President and Vice President, and Supreme Court justices should not be playing the stock market.",
+      "stance_value": "70",
+      "source_type": "press_release",
+      "source_url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-kelly-introduce-bill-to-ban-stock-trading-by-members-of-congress-president-vice-president-supreme-court-justices/",
+      "published_at": "2026-12-17"
+    },
+    {
+      "slug": "raphael-g-warnock",
+      "pillar": "climate",
+      "quote": "It is imperative that FEMA helps communities quickly respond to wildfires and increase their resilience...",
+      "stance_value": "74",
+      "source_type": "press_release",
+      "source_url": "https://www.warnock.senate.gov/issues/environment/",
+      "published_at": "2026-07-21"
+    },
+    {
+      "slug": "gavin-newsom",
+      "pillar": "climate",
+      "quote": "To achieve our world-leading climate goals we have to accelerate projects that will power our homes with clean energy, safeguard our drinking water, build homes next to transit and jobs, rebuild our roads and transportation system, and protect communities from worsening extreme weather.",
+      "stance_value": "88",
+      "source_type": "press_release",
+      "source_url": "https://www.gov.ca.gov/2023/09/19/governor-newsom-doubles-down-on-building-californias-future-to-achieve-world-leading-climate-goals/",
+      "published_at": "2023-09-19"
+    },
+    {
+      "slug": "ron-desantis",
+      "pillar": "education",
+      "quote": "Since we delivered universal school choice in 2023, nearly half of all K-12 students in Florida have enrolled in private or charter schools. Families are no longer limited by income or ZIP code in pursuing the best educational options for their children.",
+      "stance_value": "18",
+      "source_type": "press_release",
+      "source_url": "https://www.flgov.com/eog/news/press/2026/governor-ron-desantis-announces-floridas-launch-new-federal-education-freedom-tax",
+      "published_at": "2026-11-20"
+    },
+    {
+      "slug": "zohran-mamdani",
+      "pillar": "housing",
+      "quote": "At a moment when working people are being pushed out of the city they built, New York cannot afford half-measures or delays.",
+      "stance_value": "86",
+      "source_type": "press_release",
+      "source_url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n",
+      "published_at": "2026-05-26"
+    },
+    {
+      "slug": "donald-trump",
+      "pillar": "immigration",
+      "quote": "First, I will declare a national emergency at our southern border. All illegal entry will immediately be halted, and we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.",
+      "stance_value": "12",
+      "source_type": "floor_speech",
+      "source_url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "published_at": "2025-01-20"
+    },
+    {
+      "slug": "donald-trump",
+      "pillar": "climate",
+      "quote": "We will drill, baby, drill. America will be a manufacturing nation once again, and we have something that no other manufacturing nation will ever have — the largest amount of oil and gas of any country on earth — and we are going to use it.",
+      "stance_value": "10",
+      "source_type": "floor_speech",
+      "source_url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "published_at": "2025-01-20"
+    },
+    {
+      "slug": "pete-hegseth",
+      "pillar": "foreign",
+      "quote": "The President gave us a clear mission: achieve Peace through Strength. We will do this in three ways — by restoring the warrior ethos, rebuilding our military, and reestablishing deterrence.",
+      "stance_value": "28",
+      "source_type": "press_release",
+      "source_url": "https://www.defense.gov/News/Releases/Release/article/4040940/secretary-hegseths-message-to-the-force/",
+      "published_at": "2025-01-25"
+    },
+    {
+      "slug": "karoline-leavitt",
+      "pillar": "voting",
+      "quote": "I commit to telling the truth from this podium every single day. I commit to speaking on behalf of the president of the United States. That is my job.",
+      "stance_value": "50",
+      "source_type": "interview",
+      "source_url": "https://www.whitehouse.gov/briefings-statements/2025/01/press-briefing-by-press-secretary-karoline-leavitt/",
+      "published_at": "2025-01-29"
+    },
+    {
+      "slug": "elon-musk",
+      "pillar": "economic",
+      "quote": "The sheer amount of waste and fraud in the government, it is astonishing — it’s mind blowing. We routinely encounter wastes of $1 billion or more — casually.",
+      "stance_value": "28",
+      "source_type": "interview",
+      "source_url": "https://www.whitehouse.gov/releases/2025/03/icymi-doges-mission-to-make-government-work-again/",
+      "published_at": "2025-03-28"
+    },
+    {
+      "slug": "stephen-miller",
+      "pillar": "immigration",
+      "quote": "The BBB will increase by orders of magnitude the scope, scale and speed of removing illegal and criminal aliens from the United States. For that reason alone, it’s the most essential piece of legislation currently under consideration in the entire Western World, in generations.",
+      "stance_value": "10",
+      "source_type": "press_release",
+      "source_url": "https://www.whitehouse.gov/releases/2025/06/icymi-most-essential-piece-of-legislation-in-the-western-world/",
+      "published_at": "2025-06-03"
+    },
+    {
+      "slug": "pam-bondi",
+      "pillar": "criminal",
+      "quote": "American communities deserve firefighters and police officers to be chosen for their skill and dedication to public safety – not to meet DEI quotas.",
+      "stance_value": "30",
+      "source_type": "press_release",
+      "source_url": "https://www.justice.gov/opa/pr/attorney-general-pam-bondi-dismisses-dei-lawsuits-involving-police-officers-and-firefighters",
+      "published_at": "2025-02-26"
+    },
+    {
+      "slug": "marco-rubio",
+      "pillar": "foreign",
+      "quote": "Our number one priority must always be the American people, be it economic or security.",
+      "stance_value": "32",
+      "source_type": "interview",
+      "source_url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/secretary-of-state-marco-rubio-remarks-to-the-press-26",
+      "published_at": "2026-12-09"
+    },
+    {
+      "slug": "charles-e-schumer",
+      "pillar": "healthcare",
+      "quote": "A major shot in the arm to lower sky-high drug costs for New York’s seniors has just arrived thanks to the Inflation Reduction Act. Now New York seniors will not have to pay more than $3,300 a year for prescription drugs, and will help end the decision making like choosing between buying life-saving medications and keeping food on the table.",
+      "stance_value": 82,
+      "source_type": "press_release",
+      "source_url": "https://www.schumer.senate.gov/newsroom/press-releases/schumer-reveals-thanks-to-the-inflation-reduction-act-new-york-seniors-now-for-first-time-ever-have-a-cap-on-their-medicare-prescription-drug-spending-helping-lower-costs-for-3-million-ny-ers-on-medicare-and-saving-seniors-thousands-of-dollars-on-healthcare",
+      "published_at": "2024-01-04"
+    },
+    {
+      "slug": "steve-scalise",
+      "pillar": "climate",
+      "quote": "A carbon tax would be destructive for American families and small businesses and reverse progress made towards achieving American energy and economic prosperity.",
+      "stance_value": 18,
+      "source_type": "press_release",
+      "source_url": "https://scalise.house.gov/media/press-releases/scalise-mckinley-introduce-resolution-condemning-carbon-tax-0",
+      "published_at": "2021-05-17"
+    },
+    {
+      "slug": "rick-scott",
+      "pillar": "immigration",
+      "quote": "Florida is an immigration state, and we overwhelmingly support immigration into the United States—but it must be done LEGALLY.",
+      "stance_value": 22,
+      "source_type": "press_release",
+      "source_url": "https://www.rickscott.senate.gov/2022/7/sen-rick-scott-america-is-experiencing-the-worst-border-crisis-of-our-lives",
+      "published_at": "2022-07-15"
+    }
+  ],
+  "explanations": [
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "climate",
+      "bill_vote_id": "HJRES 210",
+      "bill_title": "H.J.Res. 210 — Disapproval of an EPA authorization for California vessel emissions rules",
+      "vote_cast": "Nay",
+      "vote_date": "2026-09-16",
+      "bill_summary": "The joint resolution would revoke EPA authorization for California’s expanded at-berth emissions rules for ocean-going vessels.",
+      "stated_reason_summary": null,
+      "reason_category": "no_statement_found",
+      "source_url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210",
+      "source_title": "Congress.gov bill page",
+      "published_at": "2026-09-16"
+    },
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "climate",
+      "bill_vote_id": "HR 3276",
+      "bill_title": "H.R. 3276 — Local Communities & Bird Habitat Stewardship Act of 2026",
+      "vote_cast": "Yea",
+      "vote_date": "2026-09-14",
+      "bill_summary": "A House natural-resources measure on local communities and bird habitat stewardship, passed under suspension of the rules.",
+      "stated_reason_summary": null,
+      "reason_category": "no_statement_found",
+      "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/3276",
+      "source_title": "Congress.gov bill page",
+      "published_at": "2026-09-14"
+    },
+    {
+      "slug": "alexandria-ocasio-cortez",
+      "pillar": "housing",
+      "bill_vote_id": "HR 8278",
+      "bill_title": "H.R. 8278",
+      "vote_cast": "Yea",
+      "vote_date": "2026-09-16",
+      "bill_summary": "A House measure tagged for economic policy, housing, and technology.",
+      "stated_reason_summary": null,
+      "reason_category": "no_statement_found",
+      "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/8278",
+      "source_title": "Congress.gov bill page",
+      "published_at": "2026-09-16"
+    }
+  ]
+}

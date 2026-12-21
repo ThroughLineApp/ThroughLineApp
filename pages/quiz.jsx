@@ -15,6 +15,11 @@ import {
   poleLabels,
   clampThumbprintScore,
 } from "../lib/thumbprintFraming";
+import politicianMatch from "../lib/politicianMatch";
+import pillarScores from "../lib/pillarScores";
+
+const { politicianMatchPercent } = politicianMatch;
+const { matchingVoteScores } = pillarScores;
 
 
 const C={bg:"#0a0b0d",bgCard:"#11131a",bgDeep:"#0d0f14",gold:"#c9a84c",goldBorder:"rgba(201,168,76,0.35)",goldBorderDim:"rgba(201,168,76,0.12)",parchment:"#e8dfc8",parchmentDim:"#a89d88",green:"#4ca87c",red:"#c94c4c",blue:"#4c78c9",purple:"#8e4cc9"};
@@ -302,34 +307,29 @@ function MatchesSection({ scores }) {
       try {
         const { data, error } = await supabase
           .from("politicians")
-          .select("id, name, party, chamber, slug, is_priority, search_rank, bioguide_id, wikipedia_photo_url, score_climate, score_economic, score_education, score_guns")
-          .or("score_climate.not.is.null,score_economic.not.is.null,score_education.not.is.null,score_guns.not.is.null");
+          .select("id, name, party, chamber, slug, is_priority, search_rank, bioguide_id, wikipedia_photo_url, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting")
+          .or("score_economic.not.is.null,score_healthcare.not.is.null,score_climate.not.is.null,score_criminal.not.is.null,score_immigration.not.is.null,score_foreign.not.is.null,score_education.not.is.null,score_freedom.not.is.null,score_guns.not.is.null,score_housing.not.is.null,score_tech.not.is.null,score_voting.not.is.null");
 
         if (error || !data) return;
 
-        const DIMENSION_MAP = [
-          { userKey: "climate",   dbKey: "score_climate"   },
-          { userKey: "economic",  dbKey: "score_economic"  },
-          { userKey: "education", dbKey: "score_education" },
-          { userKey: "guns",      dbKey: "score_guns"      },
-        ];
+        const pillarByPol = {};
+        const ids = data.map((pol) => pol.id).filter(Boolean);
+        if (ids.length) {
+          const { data: pillarRows, error: pillarError } = await supabase
+            .from("politician_pillar_scores")
+            .select("politician_id, pillar, vote_score, vote_count, rhetoric_score, rhetoric_count, gap_score")
+            .in("politician_id", ids);
+          if (!pillarError && pillarRows) {
+            for (const row of pillarRows) {
+              if (!pillarByPol[row.politician_id]) pillarByPol[row.politician_id] = [];
+              pillarByPol[row.politician_id].push(row);
+            }
+          }
+        }
 
         const scored = data.map(pol => {
-          let sumSq = 0;
-          let counted = 0;
-          for (const { userKey, dbKey } of DIMENSION_MAP) {
-            const userScore = scores[userKey];
-            const polScore = pol[dbKey];
-            if (userScore == null || polScore == null) continue;
-            const userNorm = userScore;
-            const diff = userNorm - polScore;
-            sumSq += diff * diff;
-            counted++;
-          }
-          if (counted === 0) return null;
-          const distance = Math.sqrt(sumSq);
-          const maxDist = Math.sqrt(counted * 100 * 100);
-          const match = Math.round(100 - (distance / maxDist) * 100);
+          const match = politicianMatchPercent(scores, matchingVoteScores(pol, pillarByPol[pol.id] || []));
+          if (match == null) return null;
           return { ...pol, match };
         }).filter(Boolean);
 
@@ -439,7 +439,7 @@ function MatchesSection({ scores }) {
           </div>
         ))}
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: "#a89d88", marginTop: 16, fontStyle: "italic" }}>
-          Based on climate, economic, education, and gun policy scores. More dimensions coming.
+          Based on the issues both you and this politician have scored.
         </div>
       </div>
     </div>

@@ -8,9 +8,16 @@ import { billHref } from "../../lib/billLinks";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
 import beliefScoring from "../../lib/beliefScoring";
 import dasLib from "../../lib/das";
+import DualTracePanel from "../../components/DualTracePanel";
+import politicianMatch from "../../lib/politicianMatch";
+import pillarScores from "../../lib/pillarScores";
+import dualTracePreview from "../../lib/dualTracePreview";
 
 const { userDimensionScores, hasDimensionScores } = beliefScoring;
 const { dasDisplay, DAS_NOTE } = dasLib;
+const { politicianMatchPercent } = politicianMatch;
+const { matchingVoteScores } = pillarScores;
+const { previewDualTrace } = dualTracePreview;
 
 const C = {
   bg:            "#0a0b0d",
@@ -120,12 +127,7 @@ function sinkHover(e)  { e.currentTarget.style.transform = "scale(0.96)"; e.curr
 function sinkLeave(e)  { e.currentTarget.style.transform = "scale(1)";    e.currentTarget.style.boxShadow = "none"; }
 
 function computeMatch(userScores, polScores) {
-  const dims = DIMS;
-  const validDims = dims.filter(d => userScores[d] != null && polScores[d] != null);
-  if (!validDims.length) return null;
-  const dist = Math.sqrt(validDims.reduce((sum, d) => sum + Math.pow(userScores[d] - polScores[d], 2), 0));
-  const maxDist = Math.sqrt(validDims.length * 100 * 100);
-  return Math.round(100 - (dist / maxDist) * 100);
+  return politicianMatchPercent(userScores, polScores);
 }
 
 function ThumbprintOverlay({ userScores, polScores, size = 220 }) {
@@ -521,30 +523,26 @@ function TabThroughline({ politicianId }) {
 }
 
 // ── Tab: Compare Me ───────────────────────────────────────────────────────────
-function TabCompare({ onRequireAuth, politician }) {
+function TabCompare({ onRequireAuth, politician, dualTrace }) {
   const { user, profile } = useAuth();
   const router = useRouter();
   const userScores = userDimensionScores(profile);
 
-  const polScores = politician ? {
-    economic: politician.score_economic, healthcare: politician.score_healthcare,
-    climate: politician.score_climate, criminal: politician.score_criminal,
-    immigration: politician.score_immigration, foreign: politician.score_foreign,
-    education: politician.score_education, freedom: politician.score_freedom,
-    guns: politician.score_guns, housing: politician.score_housing,
-    tech: politician.score_tech, voting: politician.score_voting,
-  } : null;
+  const polScores = matchingVoteScores(politician, dualTrace?.pillarRows || []);
 
   const hasPolScores = polScores && Object.values(polScores).some(v => v != null);
   const matchPct = userScores && polScores && hasPolScores ? computeMatch(userScores, polScores) : null;
 
   return (
     <div style={{ paddingBottom: 40 }}>
-      <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 700, fontSize: 11, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12, textTransform: "uppercase" }}>Stated Position vs. Actual Votes</div>
-      <div style={{ marginBottom: 32, padding: "20px 16px", background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2 }}>
-        <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 16, color: C.parchment, marginBottom: 6 }}>Not enough data yet</div>
-        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>We do not have this politician's stated positions matched to their votes. Nothing is shown here until that record exists.</div>
-      </div>
+      <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 700, fontSize: 11, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12, textTransform: "uppercase" }}>What they ran on vs. how they voted</div>
+      <DualTracePanel
+        politician={politician}
+        pillarRows={dualTrace?.pillarRows || []}
+        statements={dualTrace?.statements || []}
+        explanations={dualTrace?.explanations || []}
+        previewNote={dualTrace?.note || null}
+      />
 
       {!user ? (
         <div style={{ padding: 24, background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, textAlign: "center" }}>
@@ -575,7 +573,7 @@ function TabCompare({ onRequireAuth, politician }) {
           </div>
           <div style={{ textAlign: "center", padding: "12px 16px", background: C.bgCard, borderRadius: 2, border: `1px solid ${C.goldBorderDim}` }}>
             <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color: C.gold, marginBottom: 4 }}>MATCH SCORE PENDING</div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>Your thumbprint is ready. We're still processing voting record data for this politician — your match % will appear once FEC data is loaded.</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>Your thumbprint is ready. Voting-record scores for this politician are not available yet, so a match percentage cannot be shown.</div>
           </div>
           <div style={{ marginTop: 20 }}>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.2em", color: C.parchmentDim, marginBottom: 12 }}>YOUR SCORES ACROSS 12 DIMENSIONS</div>
@@ -777,7 +775,7 @@ function TabPlaceholder({ label, description }) {
   );
 }
 
-export default function PoliticianPage({ politician }) {
+export default function PoliticianPage({ politician, dualTrace }) {
   const router = useRouter();
   const { user, profile, openAuthModal, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState("receipt");
@@ -806,14 +804,7 @@ export default function PoliticianPage({ politician }) {
 
   const userScores = userDimensionScores(profile);
 
-  const polScores = politician ? {
-    economic: politician.score_economic, healthcare: politician.score_healthcare,
-    climate: politician.score_climate, criminal: politician.score_criminal,
-    immigration: politician.score_immigration, foreign: politician.score_foreign,
-    education: politician.score_education, freedom: politician.score_freedom,
-    guns: politician.score_guns, housing: politician.score_housing,
-    tech: politician.score_tech, voting: politician.score_voting,
-  } : null;
+  const polScores = matchingVoteScores(politician, dualTrace?.pillarRows || []);
 
   const hasPolScores = polScores && Object.values(polScores).some(v => v != null);
   const matchPct = userScores && hasPolScores ? computeMatch(userScores, polScores) : null;
@@ -972,7 +963,7 @@ export default function PoliticianPage({ politician }) {
         <div style={{ padding: "24px 20px", maxWidth: 640, margin: "0 auto" }}>
           {activeTab === "receipt"     && <TabReceipt     politicianId={politician.id} />}
           {activeTab === "throughline" && <TabThroughline politicianId={politician.id} />}
-          {activeTab === "compare"     && <TabCompare     onRequireAuth={() => openAuthModal("signin")} politician={politician} />}
+          {activeTab === "compare"     && <TabCompare     onRequireAuth={() => openAuthModal("signin")} politician={politician} dualTrace={dualTrace} />}
           {activeTab === "voting"      && <TabVoting      politicianId={politician.id} />}
           {activeTab === "district"    && <TabPlaceholder label="District" description="Constituent demographics and needs compared against voting record. Coming when Census data integration is live." />}
           {activeTab === "network"     && <TabPlaceholder label="Network" description="Politicians funded by the same PACs, and who votes in near-identical patterns. Coming in Phase 4." />}
@@ -984,9 +975,30 @@ export default function PoliticianPage({ politician }) {
   );
 }
 
-export async function getServerSideProps({ params }) {
+async function loadDualTrace(politicianId) {
+  const empty = { pillarRows: [], statements: [], explanations: [], preview: false, note: null };
+  if (!politicianId) return empty;
+  const [scores, statements, explanations] = await Promise.all([
+    supabase.from("politician_pillar_scores").select("politician_id, pillar, rhetoric_score, rhetoric_count, vote_score, vote_count, gap_score, updated_at").eq("politician_id", politicianId),
+    supabase.from("politician_statements").select("id, politician_id, pillar, quote, stance_value, source_type, source_url, published_at").eq("politician_id", politicianId).order("published_at", { ascending: false }),
+    supabase.from("vote_explanations").select("id, politician_id, bill_vote_id, bill_title, vote_cast, vote_date, pillar, bill_summary, stated_reason_summary, reason_category, source_url, source_title, published_at").eq("politician_id", politicianId).order("vote_date", { ascending: false }),
+  ]);
+  return {
+    pillarRows: scores.error ? [] : (scores.data || []),
+    statements: statements.error ? [] : (statements.data || []),
+    explanations: explanations.error ? [] : (explanations.data || []),
+    preview: false,
+    note: null,
+  };
+}
+
+export async function getServerSideProps({ params, query }) {
   const { slug } = params;
   const { data, error } = await supabase.from("politicians").select("*").eq("slug", slug).single();
-  if (error || !data) return { props: { politician: null } };
-  return { props: { politician: data } };
+  if (error || !data) return { props: { politician: null, dualTrace: { pillarRows: [], statements: [], explanations: [], preview: false, note: null } } };
+  const live = await loadDualTrace(data.id);
+  const liveEmpty = !(live.pillarRows || []).length && !(live.statements || []).length;
+  const usePreview = query?.preview === "dual-trace" || (process.env.NODE_ENV !== "production" && liveEmpty);
+  const dualTrace = usePreview ? previewDualTrace(data) : live;
+  return { props: { politician: data, dualTrace } };
 }
