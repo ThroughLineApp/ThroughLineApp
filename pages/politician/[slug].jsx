@@ -542,6 +542,7 @@ function TabCompare({ onRequireAuth, politician, dualTrace }) {
         statements={dualTrace?.statements || []}
         explanations={dualTrace?.explanations || []}
         previewNote={dualTrace?.note || null}
+        verifiedNotes={dualTrace?.verifiedNotes || []}
       />
 
       {!user ? (
@@ -976,17 +977,19 @@ export default function PoliticianPage({ politician, dualTrace }) {
 }
 
 async function loadDualTrace(politicianId) {
-  const empty = { pillarRows: [], statements: [], explanations: [], preview: false, note: null };
+  const empty = { pillarRows: [], statements: [], explanations: [], verifiedNotes: [], preview: false, note: null };
   if (!politicianId) return empty;
-  const [scores, statements, explanations] = await Promise.all([
+  const [scores, statements, explanations, verifiedNotes] = await Promise.all([
     supabase.from("politician_pillar_scores").select("politician_id, pillar, rhetoric_score, rhetoric_count, vote_score, vote_count, gap_score, updated_at").eq("politician_id", politicianId),
     supabase.from("politician_statements").select("id, politician_id, pillar, quote, stance_value, source_type, source_url, published_at").eq("politician_id", politicianId).order("published_at", { ascending: false }),
     supabase.from("vote_explanations").select("id, politician_id, bill_vote_id, bill_title, vote_cast, vote_date, pillar, bill_summary, stated_reason_summary, reason_category, source_url, source_title, published_at").eq("politician_id", politicianId).order("vote_date", { ascending: false }),
+    supabase.from("public_verified_notes").select("id, politician_id, target_type, target_pillar, target_ref_id, admin_resolution_note, admin_source_urls, resolution_outcome, resolved_at").eq("politician_id", politicianId).order("resolved_at", { ascending: false }),
   ]);
   return {
     pillarRows: scores.error ? [] : (scores.data || []),
     statements: statements.error ? [] : (statements.data || []),
     explanations: explanations.error ? [] : (explanations.data || []),
+    verifiedNotes: verifiedNotes.error ? [] : (verifiedNotes.data || []),
     preview: false,
     note: null,
   };
@@ -995,10 +998,10 @@ async function loadDualTrace(politicianId) {
 export async function getServerSideProps({ params, query }) {
   const { slug } = params;
   const { data, error } = await supabase.from("politicians").select("*").eq("slug", slug).single();
-  if (error || !data) return { props: { politician: null, dualTrace: { pillarRows: [], statements: [], explanations: [], preview: false, note: null } } };
+  if (error || !data) return { props: { politician: null, dualTrace: { pillarRows: [], statements: [], explanations: [], verifiedNotes: [], preview: false, note: null } } };
   const live = await loadDualTrace(data.id);
   const liveEmpty = !(live.pillarRows || []).length && !(live.statements || []).length;
   const usePreview = query?.preview === "dual-trace" || (process.env.NODE_ENV !== "production" && liveEmpty);
-  const dualTrace = usePreview ? previewDualTrace(data) : live;
+  const dualTrace = usePreview ? { ...previewDualTrace(data), verifiedNotes: live.verifiedNotes || [] } : live;
   return { props: { politician: data, dualTrace } };
 }
