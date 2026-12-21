@@ -13,6 +13,7 @@ const { dasDisplay } = dasLib;
 import Nav from "../components/Nav";
 import CivicInsightsSettings from "../components/CivicInsightsSettings";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
+import { shortFraming, snapshotSummary, clampThumbprintScore } from "../lib/thumbprintFraming";
 
 /* ─── Design tokens ─────────────────────────────────────────── */
 const C = {
@@ -129,27 +130,9 @@ function ThumbprintSVG({ scores, size = 220, animate = true }) {
   );
 }
 
-/* ─── deriveProfile — gives an archetype label from top scores ─ */
+/* ─── deriveProfile — snapshot framing, not a fixed identity ─ */
 function deriveProfile(scores) {
-  if (!scores) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
-  const sorted = DIMS.filter((dim) => scores[dim] != null).sort((a, b) => scores[b] - scores[a]);
-  if (!sorted.length) return { name: "Your Political Thumbprint", tagline: "Answer questions in your feed to see your political profile." };
-  const top = sorted[0];
-  const map = {
-    economic:   { name: "Economic Thinker",     tagline: "You prioritize fiscal and economic policy above all else." },
-    healthcare: { name: "Healthcare Advocate",  tagline: "You believe access to healthcare is a foundational right." },
-    climate:    { name: "Climate Champion",      tagline: "Environmental protection is your top policy concern." },
-    criminal:   { name: "Justice Reformer",      tagline: "You want to reimagine how society handles crime and punishment." },
-    immigration:{ name: "Immigration Hawk",      tagline: "How the country manages its borders defines your politics." },
-    foreign:    { name: "Global Strategist",     tagline: "America's role on the world stage matters most to you." },
-    education:  { name: "Education First",       tagline: "Investing in schools and learning is your driving priority." },
-    freedom:    { name: "Civil Libertarian",     tagline: "Personal freedom and limiting government overreach define you." },
-    guns:       { name: "Second Amendment Voice",tagline: "Gun rights and public safety shape your political identity." },
-    housing:    { name: "Housing Advocate",      tagline: "Affordability and urban access are your core concerns." },
-    tech:       { name: "Tech Policy Watcher",   tagline: "You're focused on how technology is reshaping power and privacy." },
-    voting:     { name: "Democracy Defender",    tagline: "Electoral integrity and voting rights are your north star." },
-  };
-  return map[top] || { name: "Political Independent", tagline: "Your views span multiple dimensions." };
+  return snapshotSummary(scores);
 }
 
 /* ─── SectionLabel ─────────────────────────────────────────── */
@@ -339,7 +322,7 @@ export default function ProfilePage() {
 
         {/* Heading */}
         <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: "clamp(20px,5vw,28px)", color: C.parchment, lineHeight: 1.3, marginBottom: 14 }}>
-          Your political identity lives here.
+          Your thumbprint lives here.
         </div>
 
         {/* Subtext */}
@@ -428,10 +411,10 @@ export default function ProfilePage() {
           <div style={{ marginBottom: 36, animation: "fadeSlideIn 0.5s ease forwards" }}>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.3em", color: C.gold, marginBottom: 10 }}>YOUR PROFILE</div>
             <h1 style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: "clamp(22px,5vw,32px)", color: C.parchment, lineHeight: 1.2, marginBottom: 8 }}>
-              Your political identity,<br/><span style={{ color: C.gold }}>in your own words.</span>
+              Your civic snapshot,<br/><span style={{ color: C.gold }}>in your own words.</span>
             </h1>
             <p style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7 }}>
-              Track the politicians you follow, the issues you care about, and how your beliefs map across every dimension of American politics.
+              Track the politicians you follow, the issues you care about, and how your answers cluster across every dimension of American politics.
             </p>
           </div>
 
@@ -453,19 +436,31 @@ export default function ProfilePage() {
                 </div>
 
                 {/* ── SECTION 3: Dimension Score Bars ── */}
-                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>DIMENSION SCORES</div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, letterSpacing: "0.25em", color: C.gold, marginBottom: 12 }}>HOW YOUR ANSWERS CLUSTERED</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {DIMS.map(dim => {
                     const score = scores[dim];
                     const color = DIMENSION_COLORS[dim];
+                    const value = score == null ? null : clampThumbprintScore(score);
                     return (
-                      <div key={dim} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontSize: 11, color, flexShrink: 0, width: 14, textAlign: "center" }}>{DIMENSION_ICONS[dim]}</span>
-                        <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 500, fontSize: 11, color: C.parchmentDim, width: 116, flexShrink: 0 }}>{DIMENSION_LABELS[dim]}</span>
-                        <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
-                          <div style={{ "--bar-w": `${score == null ? 0 : score}%`, height: "100%", width: `${score == null ? 0 : score}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
+                      <div key={dim}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontSize: 11, color, flexShrink: 0, width: 14, textAlign: "center" }}>{DIMENSION_ICONS[dim]}</span>
+                          <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 500, fontSize: 11, color: C.parchmentDim, flex: 1, minWidth: 0 }}>{DIMENSION_LABELS[dim]}</span>
+                          <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{value == null ? "—" : Math.round(value)}</span>
                         </div>
-                        <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, color, width: 28, textAlign: "right", flexShrink: 0 }}>{score == null ? "—" : Math.round(score)}</span>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+                          <span style={{ width: 14, flexShrink: 0 }}/>
+                          <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 2, overflow: "hidden" }}>
+                            <div style={{ "--bar-w": `${value == null ? 0 : value}%`, height: "100%", width: `${value == null ? 0 : value}%`, background: color, borderRadius: 2, animation: "barGrow 1s ease forwards 0.5s" }}/>
+                          </div>
+                          <span style={{ width: 28, flexShrink: 0 }}/>
+                        </div>
+                        {value != null && (
+                          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim, lineHeight: 1.4, marginTop: 4, paddingLeft: 22 }}>
+                            {shortFraming(dim, value)}
+                          </div>
+                        )}
                       </div>
                     );
                   })}

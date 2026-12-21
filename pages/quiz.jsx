@@ -7,6 +7,14 @@ import { topicsFromProfile } from "../lib/feedUtils";
 import ZipPrompt from "../components/ZipPrompt";
 import Nav from "../components/Nav";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
+import {
+  MAINSTREAM_CENTER,
+  CENTER_BAND,
+  shortFraming,
+  relativeFraming,
+  poleLabels,
+  clampThumbprintScore,
+} from "../lib/thumbprintFraming";
 
 
 const C={bg:"#0a0b0d",bgCard:"#11131a",bgDeep:"#0d0f14",gold:"#c9a84c",goldBorder:"rgba(201,168,76,0.35)",goldBorderDim:"rgba(201,168,76,0.12)",parchment:"#e8dfc8",parchmentDim:"#a89d88",green:"#4ca87c",red:"#c94c4c",blue:"#4c78c9",purple:"#8e4cc9"};
@@ -28,6 +36,14 @@ const GLOBAL_STYLES=`
   textarea:focus{outline:none;border-color:rgba(201,168,76,0.45)!important}
   ::-webkit-scrollbar{width:4px}
   ::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.2);border-radius:2px}
+  .tl-view-toggle{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 22px;max-width:520px}
+  .tl-view-toggle button{flex:1 1 180px;min-width:0}
+  .tl-dim-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .tl-rel-list{display:flex;flex-direction:column;gap:14px}
+  @media (max-width:560px){
+    .tl-results-pad{padding:28px 16px 120px!important}
+    .tl-radar-wrap svg{width:min(290px,calc(100vw - 48px));height:auto}
+  }
 `;
 
 const DIMENSION_ICONS={economic:"◈",healthcare:"✦",climate:"❋",criminal:"⊕",immigration:"◎",foreign:"⊞",education:"◇",freedom:"◉",guns:"⊗",housing:"⬡",tech:"⊛",voting:"◐"};
@@ -87,19 +103,40 @@ function shuffle(a){return[...a].sort(()=>Math.random()-0.5);}
 function buildL2(l1Scores){return DIMS.map(dim=>{const band=getScoreBand(l1Scores[dim]??50);const q=L2_QUESTIONS[dim][band];return{id:`l2_${dim}`,dimension:dim,label:q.label,scenario:q.scenario,question:q.question,answers:shuffle(q.answers)};});}
 function profileLabel(scores){return"Your Political Thumbprint";}
 
-function ThumbprintSVG({scores,size=160,animate=true}){
+function ThumbprintSVG({scores,size=160,animate=true,showMainstream=false}){
   const cx=size/2,cy=size/2,r=size*0.40;
   const pt=(i,rr)=>{const a=(Math.PI*2*i)/DIMS.length-Math.PI/2;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];};
-  const pts=DIMS.map((dim,i)=>{const rr=((scores[dim]??50)/100)*r;return pt(i,rr);});
+  const pts=DIMS.map((dim,i)=>{const rr=(clampThumbprintScore(scores[dim]??MAINSTREAM_CENTER)/100)*r;return pt(i,rr);});
+  const bandOuter=DIMS.map((_,i)=>pt(i,(CENTER_BAND.high/100)*r));
+  const bandInner=DIMS.map((_,i)=>pt(i,(CENTER_BAND.low/100)*r)).reverse();
+  const midRing=DIMS.map((_,i)=>pt(i,(MAINSTREAM_CENTER/100)*r));
   return(
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
       {[.25,.5,.75,1].map(f=>{const rp=DIMS.map((_,i)=>pt(i,f*r));return<polygon key={f} points={rp.map(p=>p.join(",")).join(" ")} fill="none" stroke="rgba(201,168,76,0.07)" strokeWidth="1"/>;} )}
       {DIMS.map((_,i)=>{const[x,y]=pt(i,r);return<line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(201,168,76,0.09)" strokeWidth="1"/>;} )}
+      {showMainstream&&(
+        <>
+          <polygon points={[...bandOuter,...bandInner].map(p=>p.join(",")).join(" ")} fill="rgba(201,168,76,0.14)" fillRule="evenodd" stroke="none"/>
+          <polygon points={midRing.map(p=>p.join(",")).join(" ")} fill="none" stroke="rgba(232,223,200,0.55)" strokeWidth="1.4" strokeDasharray="4 3"/>
+        </>
+      )}
       <polygon points={pts.map(p=>p.join(",")).join(" ")} fill="rgba(201,168,76,0.07)" stroke="#c9a84c" strokeWidth="2.5" strokeLinejoin="round"
         style={animate?{strokeDasharray:1400,strokeDashoffset:1400,animation:"thumbDraw 2s ease forwards 0.4s"}:{}}/>
       {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill={Object.values(DIMENSION_COLORS)[i]} opacity={0.9}/>)}
       {DIMS.map((dim,i)=>{const[x,y]=pt(i,r+22);return<text key={dim} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="8" fontFamily="var(--tl-sans)" fontWeight="700" fill={DIMENSION_COLORS[dim]} opacity={0.7}>{DIMENSION_ICONS[dim]}</text>;})}
     </svg>
+  );
+}
+
+function CenteredSpectrum({score,color}){
+  const value=clampThumbprintScore(score);
+  return(
+    <div style={{position:"relative",height:10,margin:"8px 0 6px"}}>
+      <div style={{position:"absolute",left:0,right:0,top:4,height:3,background:"rgba(255,255,255,0.06)",borderRadius:2}}/>
+      <div style={{position:"absolute",left:`${CENTER_BAND.low}%`,width:`${CENTER_BAND.high-CENTER_BAND.low}%`,top:3,height:5,background:"rgba(201,168,76,0.18)",borderRadius:2}}/>
+      <div style={{position:"absolute",left:"50%",top:0,width:1,height:10,background:"rgba(232,223,200,0.55)",transform:"translateX(-50%)"}}/>
+      <div style={{position:"absolute",left:`${value}%`,top:1,width:8,height:8,borderRadius:"50%",background:color,border:"1.5px solid #0a0b0d",transform:"translateX(-50%)",boxShadow:`0 0 0 1px ${color}`}}/>
+    </div>
   );
 }
 
@@ -413,11 +450,13 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
   const router=useRouter();
   const { needsZip, refreshProfile } = useAuth();
   const [zipDismissed, setZipDismissed] = useState(false);
+  const [view, setView] = useState("default");
   const safe=scores||Object.fromEntries(DIMS.map(d=>[d,50]));
+  const relative=view==="relative";
   const pcolor=p=>p==="D"?C.blue:p==="R"?C.red:C.purple;
   return(
-    <div style={{minHeight:"100vh",background:C.bg,color:C.parchment}}>
-      <div style={{maxWidth:580,margin:"0 auto",padding:"44px 24px 120px"}}>
+    <div style={{minHeight:"100vh",background:C.bg,color:C.parchment,overflowX:"hidden"}}>
+      <div className="tl-results-pad" style={{maxWidth:580,margin:"0 auto",padding:"44px 24px 120px"}}>
         {isReturningUser&&(
           <div style={{marginBottom:24,padding:"12px 18px",background:"rgba(201,168,76,0.08)",border:"1px solid rgba(201,168,76,0.25)",borderRadius:4,display:"flex",alignItems:"center",gap:12,animation:"fadeSlideIn 0.5s ease forwards"}}>
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -427,34 +466,88 @@ function ResultsScreen({scores,onStartL2,onRetake,onContinueToL2,onExplore,user,
             </div>
           </div>
         )}
-        <div style={{textAlign:"center",marginBottom:36,animation:"fadeSlideIn 0.6s ease forwards"}}>
+        <div style={{textAlign:"center",marginBottom:22,animation:"fadeSlideIn 0.6s ease forwards"}}>
           <div style={{fontFamily:"var(--tl-sans)",fontSize:10,letterSpacing:"0.35em",color:C.gold,marginBottom:8}}>{level===1?"LEVEL 1 COMPLETE":"LEVEL 2 COMPLETE"}</div>
-          <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:"clamp(22px,5vw,32px)",letterSpacing:"0.08em",color:C.gold,marginBottom:6}}>YOUR POLITICAL THUMBPRINT</div>
-          <p style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.75,maxWidth:420,margin:"0 auto"}}>Each axis is one policy dimension. The further the point extends, the stronger your position on that issue.</p>
+          <div style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:"clamp(22px,5vw,32px)",letterSpacing:"0.08em",color:C.gold,marginBottom:10}}>YOUR POLITICAL THUMBPRINT</div>
+          <p style={{fontFamily:"var(--tl-sans)",fontSize: 15,color:C.parchmentDim,lineHeight:1.75,maxWidth:460,margin:"0 auto"}}>
+            {relative
+              ? "This view places the middle of each scale — 50, the center of the quiz spectrum — as the mainstream center. It is not a poll of other people. The shaded band marks that middle range, and each bar shows where your answers landed relative to it."
+              : "This shape is a snapshot of how your answers clustered across real-world scenarios — not a fixed identity. Each spoke is one issue, drawn from 0 at the center to 100 at the outer edge. The point marks where your answers landed on that spectrum. A lower score and a higher score can both be clear positions."}
+          </p>
         </div>
-        <div style={{display:"flex",justifyContent:"center",marginBottom:12,animation:"fadeSlideIn 0.6s ease forwards 0.2s",opacity:0}}>
-          <ThumbprintSVG scores={safe} size={290} animate={true}/>
+        <div className="tl-view-toggle" role="tablist" aria-label="Thumbprint view">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!relative}
+            onClick={()=>setView("default")}
+            style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",padding:"10px 12px",borderRadius:2,cursor:"pointer",border:`1px solid ${!relative?C.gold:C.goldBorder}`,background:!relative?C.gold:"transparent",color:!relative?"#0a0b0d":C.gold}}
+          >Thumbprint</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={relative}
+            onClick={()=>setView("relative")}
+            style={{fontFamily:"var(--tl-sans)",fontWeight:700,fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",padding:"10px 12px",borderRadius:2,cursor:"pointer",border:`1px solid ${relative?C.gold:C.goldBorder}`,background:relative?C.gold:"transparent",color:relative?"#0a0b0d":C.gold}}
+          >Relative to the mainstream</button>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"6px 20px",marginBottom:44,animation:"fadeSlideIn 0.6s ease forwards 0.4s",opacity:0}}>
+        <div className="tl-radar-wrap" style={{display:"flex",justifyContent:"center",marginBottom:relative?8:12,animation:"fadeSlideIn 0.6s ease forwards 0.2s",opacity:0}}>
+          <ThumbprintSVG scores={safe} size={290} animate={true} showMainstream={relative}/>
+        </div>
+        {relative&&(
+          <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap",marginBottom:18,fontFamily:"var(--tl-sans)",fontSize:11,color:C.parchmentDim}}>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6}}><span style={{width:18,height:8,background:"rgba(201,168,76,0.22)",border:"1px dashed rgba(232,223,200,0.55)",borderRadius:2}}/>Middle of the scale</span>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6}}><span style={{width:8,height:8,borderRadius:"50%",background:C.gold}}/>Your answers</span>
+          </div>
+        )}
+        {!relative?(
+        <div className="tl-dim-grid" style={{marginBottom:44,animation:"fadeSlideIn 0.6s ease forwards 0.4s",opacity:0}}>
           {DIMS.map(dim=>{
-            const s=safe[dim]??50;const color=DIMENSION_COLORS[dim];
+            const s=clampThumbprintScore(safe[dim]??50);const color=DIMENSION_COLORS[dim];
             const ql=L1_QUESTIONS.find(q=>q.dimension===dim);
             return(
-              <div key={dim} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 0",borderBottom:"1px solid rgba(201,168,76,0.05)"}}>
-                <span style={{color,fontSize:14,flexShrink:0}}>{DIMENSION_ICONS[dim]}</span>
+              <div key={dim} style={{display:"flex",alignItems:"flex-start",gap:8,padding:"8px 0",borderBottom:"1px solid rgba(201,168,76,0.05)"}}>
+                <span style={{color,fontSize:14,flexShrink:0,marginTop:1}}>{DIMENSION_ICONS[dim]}</span>
                 <div style={{flex:1,minWidth:0}}>
-                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4,gap:8}}>
                     <span style={{fontFamily:"var(--tl-sans)",fontWeight:600,fontSize:11,color:C.parchmentDim}}>{ql?.label||dim}</span>
-                    <span style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,color,marginLeft:6}}>{Math.round(s)}</span>
+                    <span style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,color,marginLeft:6,flexShrink:0}}>{Math.round(s)}</span>
                   </div>
-                  <div style={{height:3,background:"rgba(255,255,255,0.05)",borderRadius:2,overflow:"hidden"}}>
+                  <div style={{height:3,background:"rgba(255,255,255,0.05)",borderRadius:2,overflow:"hidden",marginBottom:5}}>
                     <div style={{height:"100%",width:`${s}%`,background:color,borderRadius:2,transition:"width 1s ease 0.6s"}}/>
                   </div>
+                  <div style={{fontFamily:"var(--tl-sans)",fontSize:11,color:C.parchmentDim,lineHeight:1.4}}>{shortFraming(dim,s)}</div>
                 </div>
               </div>
             );
           })}
         </div>
+        ):(
+        <div className="tl-rel-list" style={{marginBottom:44,animation:"fadeSlideIn 0.6s ease forwards 0.4s",opacity:0}}>
+          {DIMS.map(dim=>{
+            const s=clampThumbprintScore(safe[dim]??50);const color=DIMENSION_COLORS[dim];
+            const ql=L1_QUESTIONS.find(q=>q.dimension===dim);
+            const poles=poleLabels(dim);
+            return(
+              <div key={dim} style={{padding:"10px 0 12px",borderBottom:"1px solid rgba(201,168,76,0.07)"}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:2}}>
+                  <div style={{display:"flex",alignItems:"center",gap:8,minWidth:0}}>
+                    <span style={{color,fontSize:14,flexShrink:0}}>{DIMENSION_ICONS[dim]}</span>
+                    <span style={{fontFamily:"var(--tl-sans)",fontWeight:600,fontSize:12,color:C.parchment}}>{ql?.label||dim}</span>
+                  </div>
+                  <span style={{fontFamily:"var(--tl-sans)",fontWeight:800,fontSize:13,color,flexShrink:0}}>{Math.round(s)}</span>
+                </div>
+                <CenteredSpectrum score={s} color={color}/>
+                <div style={{display:"flex",justifyContent:"space-between",gap:10,marginBottom:6}}>
+                  <span style={{fontFamily:"var(--tl-sans)",fontSize:10,color:C.parchmentDim,lineHeight:1.35,maxWidth:"46%"}}>{poles.low}</span>
+                  <span style={{fontFamily:"var(--tl-sans)",fontSize:10,color:C.parchmentDim,lineHeight:1.35,maxWidth:"46%",textAlign:"right"}}>{poles.high}</span>
+                </div>
+                <div style={{fontFamily:"var(--tl-sans)",fontSize:12,color:C.parchmentDim,lineHeight:1.5}}>{relativeFraming(dim,s)}</div>
+              </div>
+            );
+          })}
+        </div>
+        )}
         {user && needsZip && !zipDismissed && (
           <div style={{ margin: "24px 0" }}>
             <ZipPrompt
