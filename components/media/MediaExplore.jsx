@@ -72,7 +72,8 @@ function ShowCard({ show, hosts, assessments, router }) {
             initials={show.monogram}
             category={show.media_category}
             height={180}
-            contain={show.image_kind === "logo"}
+            contain
+            credit={show.image_credit}
           />
           <div style={{ position: "absolute", top: 16, right: 12 }}>
             <MediaBadge category={show.media_category} solid />
@@ -163,7 +164,7 @@ function PersonCard({ person, assessment, router }) {
             <div style={{ flex: 1, background: assessment.influence_level === "low" ? "#16a34a" : assessment.influence_level === "mid" ? "#d97706" : "#dc2626" }} />
           </div>
         ) : null}
-        <MediaPortrait src={person.photo_url} alt={person.name} initials={person.initials} category={person.media_category} height={200} />
+        <MediaPortrait src={person.photo_url} alt={person.name} initials={person.initials} category={person.media_category} height={200} credit={person.image_credit} />
         <div style={{ position: "absolute", top: 16, right: 12 }}>
           <MediaBadge category={person.media_category} solid />
         </div>

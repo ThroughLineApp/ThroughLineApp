@@ -8,6 +8,7 @@ export default function MediaPortrait({
   category,
   height = 220,
   contain = false,
+  credit = null,
 }) {
   const [failed, setFailed] = useState(false);
   const style = mediaStyle(category);
@@ -40,13 +41,14 @@ export default function MediaPortrait({
     <img
       src={src}
       alt={alt}
+      title={credit || alt}
       onError={() => setFailed(true)}
       style={{
         width: "100%",
         height,
         objectFit: contain ? "contain" : "cover",
-        objectPosition: "center 18%",
-        padding: contain ? 28 : 0,
+        objectPosition: contain ? "center" : "center 20%",
+        padding: contain ? 18 : 0,
         display: "block",
         background: contain ? "#ffffff" : "#161922",
       }}

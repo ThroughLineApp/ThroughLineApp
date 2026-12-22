@@ -1,0 +1,2440 @@
+{
+  "generatedAt": "2026-12-22T08:04:46.183Z",
+  "people": {
+    "abby-phillip": {
+      "kind": "person",
+      "id": "abby-phillip",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Barbie_Movie_Reception_-_53054881689_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "UKinUSA / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABarbie_Movie_Reception_-_53054881689_(cropped).jpg",
+      "match": "Abby Phillip",
+      "publicUrl": "/media/people/abby-phillip.webp"
+    },
+    "allie-beth-stuckey": {
+      "kind": "person",
+      "id": "allie-beth-stuckey",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Allie_Stuckey_%2852034462591%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAllie_Stuckey_(52034462591)_(cropped).jpg",
+      "match": "Allie Beth Stuckey",
+      "publicUrl": "/media/people/allie-beth-stuckey.webp"
+    },
+    "ana-kasparian": {
+      "kind": "person",
+      "id": "ana-kasparian",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Ana_Kasparian_on_the_centre_Stage_at_Collision_2017_in_New_Orleans%2C_Louisiana_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Collision Conf / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAna_Kasparian_on_the_centre_Stage_at_Collision_2017_in_New_Orleans%2C_Louisiana_(3x4_cropped).jpg",
+      "match": "Ana Kasparian",
+      "publicUrl": "/media/people/ana-kasparian.webp"
+    },
+    "anderson-cooper": {
+      "kind": "person",
+      "id": "anderson-cooper",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Anderson_Cooper_%2844675408934%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAnderson_Cooper_(44675408934)_(cropped).jpg",
+      "match": "Anderson Cooper",
+      "publicUrl": "/media/people/anderson-cooper.webp"
+    },
+    "andrea-mitchell": {
+      "kind": "person",
+      "id": "andrea-mitchell",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Andrea_Mitchell_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "John Mathew Smith &amp; www.celebrity-photos.com / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrea_Mitchell_2026.jpg",
+      "match": "Andrea Mitchell",
+      "publicUrl": "/media/people/andrea-mitchell.webp"
+    },
+    "andrew-klavan": {
+      "kind": "person",
+      "id": "andrew-klavan",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Andrew_Klavan_Headshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Embutler / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrew_Klavan_Headshot.jpg",
+      "match": "Andrew Klavan",
+      "publicUrl": "/media/people/andrew-klavan.webp"
+    },
+    "andrew-schulz": {
+      "kind": "person",
+      "id": "andrew-schulz",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Andrew_Schulz_FixBy_James_Tamim.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Brilliant Idiots / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrew_Schulz_FixBy_James_Tamim.jpeg",
+      "match": "Andrew Schulz",
+      "publicUrl": "/media/people/andrew-schulz.webp"
+    },
+    "ari-melber": {
+      "kind": "person",
+      "id": "ari-melber",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Ari_Melber_2025.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Neal Brennan / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAri_Melber_2025.png",
+      "match": "Ari Melber",
+      "publicUrl": "/media/people/ari-melber.webp"
+    },
+    "ben-shapiro": {
+      "kind": "person",
+      "id": "ben-shapiro",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ben_Shapiro_December_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABen_Shapiro_December_2025_(cropped).jpg",
+      "match": "Ben Shapiro",
+      "publicUrl": "/media/people/ben-shapiro.webp"
+    },
+    "benny-johnson": {
+      "kind": "person",
+      "id": "benny-johnson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Benny_Johnson_2026_TPUSA_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABenny_Johnson_2026_TPUSA_(cropped).jpg",
+      "match": "Benny Johnson (columnist)",
+      "publicUrl": "/media/people/benny-johnson.webp"
+    },
+    "bill-maher": {
+      "kind": "person",
+      "id": "bill-maher",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/BillMaherSept10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Angela George at https://www.flickr.com/photos/sharongraphics/ / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABillMaherSept10.jpg",
+      "match": "Bill Maher",
+      "publicUrl": "/media/people/bill-maher.webp"
+    },
+    "bret-baier": {
+      "kind": "person",
+      "id": "bret-baier",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bret_Baier_headshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Andrew H. Walker/Getty Images for Yahoo News / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABret_Baier_headshot.jpg",
+      "match": "Bret Baier",
+      "publicUrl": "/media/people/bret-baier.webp"
+    },
+    "brian-tyler-cohen": {
+      "kind": "person",
+      "id": "brian-tyler-cohen",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Brian_Tyler_Cohen_at_the_2023_Streamy_Awards.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Kathy Hutchins / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABrian_Tyler_Cohen_at_the_2023_Streamy_Awards.jpg",
+      "match": "Brian Tyler Cohen",
+      "publicUrl": "/media/people/brian-tyler-cohen.webp"
+    },
+    "buck-sexton": {
+      "kind": "person",
+      "id": "buck-sexton",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/The_Buck_Sexton_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PRMedia8 / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Buck_Sexton_(cropped).jpg",
+      "match": "Buck Sexton",
+      "publicUrl": "/media/people/buck-sexton.webp"
+    },
+    "candace-owens": {
+      "kind": "person",
+      "id": "candace-owens",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Candace_Owens_%2853805331465%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACandace_Owens_(53805331465)_(cropped).jpg",
+      "match": "Candace Owens",
+      "publicUrl": "/media/people/candace-owens.webp"
+    },
+    "cenk-uygur": {
+      "kind": "person",
+      "id": "cenk-uygur",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Cenk_Uygur_%2854233799117%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACenk_Uygur_(54233799117)_(cropped).jpg",
+      "match": "Cenk Uygur",
+      "publicUrl": "/media/people/cenk-uygur.webp"
+    },
+    "chris-hayes": {
+      "kind": "person",
+      "id": "chris-hayes",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/MSNBC_host_Chris_Hayes_on_2012_Brooklyn_Book_Festival_panel_%288024131849%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Joann Jovinelly (editrrix) from NYC / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMSNBC_host_Chris_Hayes_on_2012_Brooklyn_Book_Festival_panel_(8024131849).jpg",
+      "match": "Chris Hayes",
+      "publicUrl": "/media/people/chris-hayes.webp"
+    },
+    "clay-travis": {
+      "kind": "person",
+      "id": "clay-travis",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Clay_Travis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "FOX Bet Live / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AClay_Travis.png",
+      "match": "Clay Travis",
+      "publicUrl": "/media/people/clay-travis.webp"
+    },
+    "coleman-hughes": {
+      "kind": "person",
+      "id": "coleman-hughes",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bokm%C3%A4ssan_2025_%E2%80%93_170.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Johan J\u00f6nsson (Julle) / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABokm%C3%A4ssan_2025_%E2%80%93_170.jpg",
+      "match": "Coleman Hughes",
+      "publicUrl": "/media/people/coleman-hughes.webp"
+    },
+    "craig-melvin": {
+      "kind": "person",
+      "id": "craig-melvin",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Craig_Melvin.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "U.S. Department of State from United States / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACraig_Melvin.png",
+      "match": "Craig Melvin",
+      "publicUrl": "/media/people/craig-melvin.webp"
+    },
+    "dan-bongino": {
+      "kind": "person",
+      "id": "dan-bongino",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dan_Bongino%2C_official_portrait_%282025%29_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Federal Bureau of Investigation / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADan_Bongino%2C_official_portrait_(2025)_(3x4_cropped).jpg",
+      "match": "Dan Bongino",
+      "publicUrl": "/media/people/dan-bongino.webp"
+    },
+    "dan-pfeiffer": {
+      "kind": "person",
+      "id": "dan-pfeiffer",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Daniel_Pfeiffer_March_For_Our_Lives_San_Francisco_20180324-1514_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Pax Ahimsa Gethen / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADaniel_Pfeiffer_March_For_Our_Lives_San_Francisco_20180324-1514_(cropped).jpg",
+      "match": "Dan Pfeiffer",
+      "publicUrl": "/media/people/dan-pfeiffer.webp"
+    },
+    "dana-bash": {
+      "kind": "person",
+      "id": "dana-bash",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/DanaBash-byPhilipRomano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADanaBash-byPhilipRomano.jpg",
+      "match": "Dana Bash",
+      "publicUrl": "/media/people/dana-bash.webp"
+    },
+    "dana-perino": {
+      "kind": "person",
+      "id": "dana-perino",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Dana_Perino_Official_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "White House Office of the Press Secretary / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADana_Perino_Official_Portrait.jpg",
+      "match": "Dana Perino",
+      "publicUrl": "/media/people/dana-perino.webp"
+    },
+    "dave-rubin": {
+      "kind": "person",
+      "id": "dave-rubin",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Dave_Rubin_by_Gage_Skidmore_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADave_Rubin_by_Gage_Skidmore_2_(cropped).jpg",
+      "match": "Dave Rubin",
+      "publicUrl": "/media/people/dave-rubin.webp"
+    },
+    "dave-smith": {
+      "kind": "person",
+      "id": "dave-smith",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Dave_Smith_by_Gage_Skidmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADave_Smith_by_Gage_Skidmore.jpg",
+      "match": "Dave Smith (comedian)",
+      "publicUrl": "/media/people/dave-smith.webp"
+    },
+    "david-friedberg": {
+      "kind": "person",
+      "id": "david-friedberg",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/David_Albert_Friedberg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The Production Board / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADavid_Albert_Friedberg.jpg",
+      "match": "David Friedberg",
+      "publicUrl": "/media/people/david-friedberg.webp"
+    },
+    "david-muir": {
+      "kind": "person",
+      "id": "david-muir",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/David_Muir_at_the_premiere_of_%E2%80%98Running_with_the_Wolves%E2%80%99.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "GtmnPhotos / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADavid_Muir_at_the_premiere_of_%E2%80%98Running_with_the_Wolves%E2%80%99.jpg",
+      "match": "David Muir",
+      "publicUrl": "/media/people/david-muir.webp"
+    },
+    "david-pakman": {
+      "kind": "person",
+      "id": "david-pakman",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/David_Pakman_2019_%283x4_cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Rebel Wisdom / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADavid_Pakman_2019_(3x4_cropped).png",
+      "match": "David Pakman",
+      "publicUrl": "/media/people/david-pakman.webp"
+    },
+    "david-sacks": {
+      "kind": "person",
+      "id": "david-sacks",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/David_Sacks_in_March_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADavid_Sacks_in_March_2025.jpg",
+      "match": "David Sacks",
+      "publicUrl": "/media/people/david-sacks.webp"
+    },
+    "david-sirota": {
+      "kind": "person",
+      "id": "david-sirota",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/SirotaHeadShot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Zach Lipp of Zach Lipp Photography / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASirotaHeadShot.jpg",
+      "match": "David Sirota",
+      "publicUrl": "/media/people/david-sirota.webp"
+    },
+    "derek-thompson": {
+      "kind": "person",
+      "id": "derek-thompson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Derek_Thompson_in_2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Mercatus Center / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADerek_Thompson_in_2017.png",
+      "match": "Derek Thompson (journalist)",
+      "publicUrl": "/media/people/derek-thompson.webp"
+    },
+    "emily-compagno": {
+      "kind": "person",
+      "id": "emily-compagno",
+      "imageKind": "photo",
+      "downloadUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2024/09/Compagno_Emily_OFFICIAL-scaled.jpg",
+      "credit": "Official photo from Fox News",
+      "sourceUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2024/09/Compagno_Emily_OFFICIAL-scaled.jpg",
+      "match": "existing official photo",
+      "publicUrl": "/media/people/emily-compagno.webp"
+    },
+    "emily-jashinsky": {
+      "kind": "person",
+      "id": "emily-jashinsky",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Emily_Jashinsky_%2833115470706%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEmily_Jashinsky_(33115470706).jpg",
+      "match": "Emily Jashinsky",
+      "publicUrl": "/media/people/emily-jashinsky.webp"
+    },
+    "erika-kirk": {
+      "kind": "person",
+      "id": "erika-kirk",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Erika_Kirk%2C_2025_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AErika_Kirk%2C_2025_(3x4_cropped).jpg",
+      "match": "Erika Kirk",
+      "publicUrl": "/media/people/erika-kirk.webp"
+    },
+    "erin-burnett": {
+      "kind": "person",
+      "id": "erin-burnett",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Erin_Burnett_interviewing_Leon_Panetta_in_Afghanistan_Dec_13%2C_2012_crop_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DoD photo by Erin A. Kirk-Cuomo (Released) / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AErin_Burnett_interviewing_Leon_Panetta_in_Afghanistan_Dec_13%2C_2012_crop_(cropped).jpg",
+      "match": "Erin Burnett",
+      "publicUrl": "/media/people/erin-burnett.webp"
+    },
+    "ezra-klein": {
+      "kind": "person",
+      "id": "ezra-klein",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ezra_Klein_2026-01-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "SWinxy / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEzra_Klein_2026-01-28.jpg",
+      "match": "Ezra Klein",
+      "publicUrl": "/media/people/ezra-klein.webp"
+    },
+    "francesca-fiorentini": {
+      "kind": "person",
+      "id": "francesca-fiorentini",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Francesca_Fiorentini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Random Fuel / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFrancesca_Fiorentini.jpg",
+      "match": "Francesca Fiorentini",
+      "publicUrl": "/media/people/francesca-fiorentini.webp"
+    },
+    "gayle-king": {
+      "kind": "person",
+      "id": "gayle-king",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/GayleKing-byPhilipRomano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGayleKing-byPhilipRomano.jpg",
+      "match": "Gayle King",
+      "publicUrl": "/media/people/gayle-king.webp"
+    },
+    "george-stephanopoulos": {
+      "kind": "person",
+      "id": "george-stephanopoulos",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/George_Stephanopoulos_in_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGeorge_Stephanopoulos_in_2024_(cropped).jpg",
+      "match": "George Stephanopoulos",
+      "publicUrl": "/media/people/george-stephanopoulos.webp"
+    },
+    "glenn-beck": {
+      "kind": "person",
+      "id": "glenn-beck",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Glenn_Beck_%2855022715819%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlenn_Beck_(55022715819)_(cropped).jpg",
+      "match": "Glenn Beck",
+      "publicUrl": "/media/people/glenn-beck.webp"
+    },
+    "glenn-greenwald": {
+      "kind": "person",
+      "id": "glenn-greenwald",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Glenn_Greenwald_2014-01-20_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "David dos Dantos / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlenn_Greenwald_2014-01-20_001.jpg",
+      "match": "Glenn Greenwald",
+      "publicUrl": "/media/people/glenn-greenwald.webp"
+    },
+    "greg-gutfeld": {
+      "kind": "person",
+      "id": "greg-gutfeld",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Greg_Gutfeld_%2855022288988%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGreg_Gutfeld_(55022288988)_(cropped).jpg",
+      "match": "Greg Gutfeld",
+      "publicUrl": "/media/people/greg-gutfeld.webp"
+    },
+    "hallie-jackson": {
+      "kind": "person",
+      "id": "hallie-jackson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Hallie_Jackson_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Delanothord / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHallie_Jackson_2016.jpg",
+      "match": "Hallie Jackson",
+      "publicUrl": "/media/people/hallie-jackson.webp"
+    },
+    "harold-ford-jr": {
+      "kind": "person",
+      "id": "harold-ford-jr",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Harold_Ford%2C_Congressional_photo_portrait_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "United States Congress / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHarold_Ford%2C_Congressional_photo_portrait_(1).jpg",
+      "match": "existing commons photo",
+      "publicUrl": "/media/people/harold-ford-jr.webp"
+    },
+    "hasan-piker": {
+      "kind": "person",
+      "id": "hasan-piker",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/HasanStLouis-20260501-234558761_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Poisonwithahawkseye / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHasanStLouis-20260501-234558761_(cropped).jpg",
+      "match": "Hasan Piker",
+      "publicUrl": "/media/people/hasan-piker.webp"
+    },
+    "jack-posobiec": {
+      "kind": "person",
+      "id": "jack-posobiec",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Jack_Posobiec_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJack_Posobiec_(cropped).jpg",
+      "match": "Jack Posobiec",
+      "publicUrl": "/media/people/jack-posobiec.webp"
+    },
+    "jake-tapper": {
+      "kind": "person",
+      "id": "jake-tapper",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/JakeTapper-byPhilipRomano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJakeTapper-byPhilipRomano.jpg",
+      "match": "Jake Tapper",
+      "publicUrl": "/media/people/jake-tapper.webp"
+    },
+    "jason-calacanis": {
+      "kind": "person",
+      "id": "jason-calacanis",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Jason_Calacanis_at_LAUNCH_Festival_2016_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Preshdineshkumar / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJason_Calacanis_at_LAUNCH_Festival_2016_(cropped).jpg",
+      "match": "Jason Calacanis",
+      "publicUrl": "/media/people/jason-calacanis.webp"
+    },
+    "jen-psaki": {
+      "kind": "person",
+      "id": "jen-psaki",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/The_Briefing_with_Jen_Psaki_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Original: NBCUniversal\u2002Vector:  Limmidy / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Briefing_with_Jen_Psaki_logo.svg",
+      "match": "The Briefing with Jen Psaki",
+      "publicUrl": "/media/people/jen-psaki.webp"
+    },
+    "jeremy-scahill": {
+      "kind": "person",
+      "id": "jeremy-scahill",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Jeremy_Scahill_at_Chatham_House_2013_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chatham House / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJeremy_Scahill_at_Chatham_House_2013_(cropped).jpg",
+      "match": "Jeremy Scahill",
+      "publicUrl": "/media/people/jeremy-scahill.webp"
+    },
+    "jesse-watters": {
+      "kind": "person",
+      "id": "jesse-watters",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Jesse_Watters_%2851774148529%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJesse_Watters_(51774148529)_(cropped).jpg",
+      "match": "Jesse Watters",
+      "publicUrl": "/media/people/jesse-watters.webp"
+    },
+    "jessica-tarlov": {
+      "kind": "person",
+      "id": "jessica-tarlov",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Money_Why_Can%27t_Digital_Media_Talk_About_It%3F_%2840199154855%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Fredrik Lundhag from Malm\u00f6, Sweden / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMoney_Why_Can't_Digital_Media_Talk_About_It%3F_(40199154855).jpg",
+      "match": "Jessica Tarlov",
+      "publicUrl": "/media/people/jessica-tarlov.webp"
+    },
+    "joe-rogan": {
+      "kind": "person",
+      "id": "joe-rogan",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/2026_Joe_Rogan_at_the_White_House_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2026_Joe_Rogan_at_the_White_House_(cropped).jpg",
+      "match": "Joe Rogan",
+      "publicUrl": "/media/people/joe-rogan.webp"
+    },
+    "joe-scarborough": {
+      "kind": "person",
+      "id": "joe-scarborough",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Joe_Scarborough_%28NBC_News%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NBC News / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJoe_Scarborough_(NBC_News).jpg",
+      "match": "Joe Scarborough",
+      "publicUrl": "/media/people/joe-scarborough.webp"
+    },
+    "john-iadarola": {
+      "kind": "person",
+      "id": "john-iadarola",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/John_Iadarola_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "User:Jiadarola / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Iadarola_2014.jpg",
+      "match": "John Iadarola",
+      "publicUrl": "/media/people/john-iadarola.webp"
+    },
+    "john-stossel": {
+      "kind": "person",
+      "id": "john-stossel",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/John_Stossel_%2854510311971%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Stossel_(54510311971)_(cropped).jpg",
+      "match": "John Stossel",
+      "publicUrl": "/media/people/john-stossel.webp"
+    },
+    "jon-favreau": {
+      "kind": "person",
+      "id": "jon-favreau",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Jon_Favreau_Canvassing_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJon_Favreau_Canvassing_(cropped).jpg",
+      "match": "Jon Favreau (speechwriter)",
+      "publicUrl": "/media/people/jon-favreau.webp"
+    },
+    "jon-lovett": {
+      "kind": "person",
+      "id": "jon-lovett",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Jon_Lovett_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJon_Lovett_2024_(cropped).jpg",
+      "match": "Jon Lovett",
+      "publicUrl": "/media/people/jon-lovett.webp"
+    },
+    "jon-stewart": {
+      "kind": "person",
+      "id": "jon-stewart",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Jon-stewart-9-11-nyc-mayor-office_%28cropped_to_face%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NYC Mayor's Office / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJon-stewart-9-11-nyc-mayor-office_(cropped_to_face).jpg",
+      "match": "Jon Stewart",
+      "publicUrl": "/media/people/jon-stewart.webp"
+    },
+    "jonathan-karl": {
+      "kind": "person",
+      "id": "jonathan-karl",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Jonathan_Karl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "JonDKarl / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJonathan_Karl.jpg",
+      "match": "Jonathan Karl",
+      "publicUrl": "/media/people/jonathan-karl.webp"
+    },
+    "jordan-peterson": {
+      "kind": "person",
+      "id": "jordan-peterson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Jordan_Peterson_in_2018_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJordan_Peterson_in_2018_(3x4_cropped).jpg",
+      "match": "Jordan Peterson",
+      "publicUrl": "/media/people/jordan-peterson.webp"
+    },
+    "kaitlan-collins": {
+      "kind": "person",
+      "id": "kaitlan-collins",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Kaitlan_Collins_at_Tribeca_Film_Festival_2026-3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "CaseyJNewell / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKaitlan_Collins_at_Tribeca_Film_Festival_2026-3_(cropped).jpg",
+      "match": "Kaitlan Collins",
+      "publicUrl": "/media/people/kaitlan-collins.webp"
+    },
+    "kara-swisher": {
+      "kind": "person",
+      "id": "kara-swisher",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Kara_Swisher_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "nrkbeta / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKara_Swisher_crop.jpg",
+      "match": "Kara Swisher",
+      "publicUrl": "/media/people/kara-swisher.webp"
+    },
+    "kasie-hunt": {
+      "kind": "person",
+      "id": "kasie-hunt",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Kasie_Hunt_on_Morning_Joe_14_July_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "MSNBC / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKasie_Hunt_on_Morning_Joe_14_July_2017.jpg",
+      "match": "Kasie Hunt",
+      "publicUrl": "/media/people/kasie-hunt.webp"
+    },
+    "ken-klippenstein": {
+      "kind": "person",
+      "id": "ken-klippenstein",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Ken_Klippenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Beth Bourdon / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKen_Klippenstein.jpg",
+      "match": "Ken Klippenstein",
+      "publicUrl": "/media/people/ken-klippenstein.webp"
+    },
+    "kmele-foster": {
+      "kind": "person",
+      "id": "kmele-foster",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kmele_Foster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKmele_Foster.jpg",
+      "match": "Kmele Foster",
+      "publicUrl": "/media/people/kmele-foster.webp"
+    },
+    "kristen-welker": {
+      "kind": "person",
+      "id": "kristen-welker",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Governor-healey-participates-in-fireside-chat-with-nh-gov-sununu_53662835948_o_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Joshua Qualls (Massachusetts Governor's Press Office) / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGovernor-healey-participates-in-fireside-chat-with-nh-gov-sununu_53662835948_o_(1).jpg",
+      "match": "Kristen Welker",
+      "publicUrl": "/media/people/kristen-welker.webp"
+    },
+    "krystal-ball": {
+      "kind": "person",
+      "id": "krystal-ball",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/The_Cycle_%28TV_program%29%2C_Krystal_Ball_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Anthony Quintano / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Cycle_(TV_program)%2C_Krystal_Ball_(cropped).jpg",
+      "match": "Krystal Ball",
+      "publicUrl": "/media/people/krystal-ball.webp"
+    },
+    "kyle-kulinski": {
+      "kind": "person",
+      "id": "kyle-kulinski",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Kyle_Kulinski_on_Kyle_%26_Corin_Live_in_2025.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Corin Chesterson / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKyle_Kulinski_on_Kyle_%26_Corin_Live_in_2025.png",
+      "match": "Kyle Kulinski",
+      "publicUrl": "/media/people/kyle-kulinski.webp"
+    },
+    "laura-coates": {
+      "kind": "person",
+      "id": "laura-coates",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Laura_Coates_%2853591493898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Maryland GovPics / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaura_Coates_(53591493898).jpg",
+      "match": "Laura Coates",
+      "publicUrl": "/media/people/laura-coates.webp"
+    },
+    "laura-ingraham": {
+      "kind": "person",
+      "id": "laura-ingraham",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Laura_Ingraham_%2852251744763%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaura_Ingraham_(52251744763)_(cropped).jpg",
+      "match": "Laura Ingraham",
+      "publicUrl": "/media/people/laura-ingraham.webp"
+    },
+    "lawrence-odonnell": {
+      "kind": "person",
+      "id": "lawrence-odonnell",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Last_Word_with_Lawrence_O%27Donnell_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Versant / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Last_Word_with_Lawrence_O'Donnell_logo.svg",
+      "match": "The Last Word with Lawrence O'Donnell",
+      "publicUrl": "/media/people/lawrence-odonnell.webp"
+    },
+    "lesley-stahl": {
+      "kind": "person",
+      "id": "lesley-stahl",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/LesleyStahl-byPhilipRomano_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALesleyStahl-byPhilipRomano_(3x4_cropped).jpg",
+      "match": "Lesley Stahl",
+      "publicUrl": "/media/people/lesley-stahl.webp"
+    },
+    "lester-holt": {
+      "kind": "person",
+      "id": "lester-holt",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Lester_Holt_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Colleen Sturtevant / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALester_Holt_2026.jpg",
+      "match": "Lester Holt",
+      "publicUrl": "/media/people/lester-holt.webp"
+    },
+    "lex-fridman": {
+      "kind": "person",
+      "id": "lex-fridman",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lex_Fridman_teaching_at_MIT_in_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "lexfridman / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALex_Fridman_teaching_at_MIT_in_2018.png",
+      "match": "Lex Fridman",
+      "publicUrl": "/media/people/lex-fridman.webp"
+    },
+    "linsey-davis": {
+      "kind": "person",
+      "id": "linsey-davis",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Linsey_Davis_at_BookExpo_%2805437%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Rhododendrites / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALinsey_Davis_at_BookExpo_(05437)_(cropped).jpg",
+      "match": "Linsey Davis",
+      "publicUrl": "/media/people/linsey-davis.webp"
+    },
+    "margaret-brennan": {
+      "kind": "person",
+      "id": "margaret-brennan",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Margaret_Brennan_Face_the_Nation_set_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Lance Frank / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMargaret_Brennan_Face_the_Nation_set_(cropped).jpg",
+      "match": "Margaret Brennan",
+      "publicUrl": "/media/people/margaret-brennan.webp"
+    },
+    "maria-bartiromo": {
+      "kind": "person",
+      "id": "maria-bartiromo",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/2026_Maria_Bartiromo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2026_Maria_Bartiromo_(cropped).jpg",
+      "match": "Maria Bartiromo",
+      "publicUrl": "/media/people/maria-bartiromo.webp"
+    },
+    "martha-raddatz": {
+      "kind": "person",
+      "id": "martha-raddatz",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Martha_Raddatz.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "United States Naval Forces Central Command / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMartha_Raddatz.png",
+      "match": "Martha Raddatz",
+      "publicUrl": "/media/people/martha-raddatz.webp"
+    },
+    "matt-taibbi": {
+      "kind": "person",
+      "id": "matt-taibbi",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Matt_Taibbi_on_ReasonTV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ReasonTV / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatt_Taibbi_on_ReasonTV.jpg",
+      "match": "Matt Taibbi",
+      "publicUrl": "/media/people/matt-taibbi.webp"
+    },
+    "matt-walsh": {
+      "kind": "person",
+      "id": "matt-walsh",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Matt_Walsh_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatt_Walsh_(cropped).jpg",
+      "match": "Matt Walsh (political commentator)",
+      "publicUrl": "/media/people/matt-walsh.webp"
+    },
+    "matthew-yglesias": {
+      "kind": "person",
+      "id": "matthew-yglesias",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Matthew_Yglesias_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Matthew Yglesias / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatthew_Yglesias_cropped.jpg",
+      "match": "Matthew Yglesias",
+      "publicUrl": "/media/people/matthew-yglesias.webp"
+    },
+    "megyn-kelly": {
+      "kind": "person",
+      "id": "megyn-kelly",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Megyn_Kelly_%2854670579634%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMegyn_Kelly_(54670579634)_(cropped).jpg",
+      "match": "Megyn Kelly",
+      "publicUrl": "/media/people/megyn-kelly.webp"
+    },
+    "mehdi-hasan": {
+      "kind": "person",
+      "id": "mehdi-hasan",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mehdi_Hasan_-_2026_Status_Summit_215_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "SWinxy / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMehdi_Hasan_-_2026_Status_Summit_215_(cropped).jpg",
+      "match": "Mehdi Hasan",
+      "publicUrl": "/media/people/mehdi-hasan.webp"
+    },
+    "michael-hudson": {
+      "kind": "person",
+      "id": "michael-hudson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/MHudson_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "author: Ian Buswell/copyright holder: Megan Ashcroft (Renegade Inc.) / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMHudson_(cropped).jpg",
+      "match": "Michael Hudson (economist)",
+      "publicUrl": "/media/people/michael-hudson.webp"
+    },
+    "michael-knowles": {
+      "kind": "person",
+      "id": "michael-knowles",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Michael_Knowles_September_2025_%283x4_cropped%2C_rule_of_thirds%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMichael_Knowles_September_2025_(3x4_cropped%2C_rule_of_thirds).jpg",
+      "match": "Michael Knowles (political commentator)",
+      "publicUrl": "/media/people/michael-knowles.webp"
+    },
+    "michael-moynihan": {
+      "kind": "person",
+      "id": "michael-moynihan",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Michael_C._Moynihan_on_Reason_TV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "@ReasonTV on YouTube / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMichael_C._Moynihan_on_Reason_TV.jpg",
+      "match": "Michael C. Moynihan",
+      "publicUrl": "/media/people/michael-moynihan.webp"
+    },
+    "mika-brzezinski": {
+      "kind": "person",
+      "id": "mika-brzezinski",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Mika_Brzezinski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "World Affairs Council of Philadelphia / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMika_Brzezinski.jpg",
+      "match": "Mika Brzezinski",
+      "publicUrl": "/media/people/mika-brzezinski.webp"
+    },
+    "nate-silver": {
+      "kind": "person",
+      "id": "nate-silver",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Nate_silver_poker_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Nikita Sokolsky / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANate_silver_poker_(cropped).jpg",
+      "match": "Nate Silver",
+      "publicUrl": "/media/people/nate-silver.webp"
+    },
+    "nathan-robinson": {
+      "kind": "person",
+      "id": "nathan-robinson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Nathan_J._Robinson_at_Austin_DSA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Austin DSA / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANathan_J._Robinson_at_Austin_DSA.jpg",
+      "match": "Nathan J. Robinson",
+      "publicUrl": "/media/people/nathan-robinson.webp"
+    },
+    "nick-gillespie": {
+      "kind": "person",
+      "id": "nick-gillespie",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Nick_Gillespie_by_Gage_Skidmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANick_Gillespie_by_Gage_Skidmore.jpg",
+      "match": "Nick Gillespie",
+      "publicUrl": "/media/people/nick-gillespie.webp"
+    },
+    "nicolle-wallace": {
+      "kind": "person",
+      "id": "nicolle-wallace",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/2023_Nicolle_Wallace_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2023_Nicolle_Wallace_(cropped).jpg",
+      "match": "Nicolle Wallace",
+      "publicUrl": "/media/people/nicolle-wallace.webp"
+    },
+    "norah-odonnell": {
+      "kind": "person",
+      "id": "norah-odonnell",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2025_Norah_O%E2%80%99Donnell_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Maryland GovPics / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2025_Norah_O%E2%80%99Donnell_(cropped).jpg",
+      "match": "Norah O'Donnell",
+      "publicUrl": "/media/people/norah-odonnell.webp"
+    },
+    "pamela-brown": {
+      "kind": "person",
+      "id": "pamela-brown",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Pamela_Brown_by_Gage_Skidmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APamela_Brown_by_Gage_Skidmore.jpg",
+      "match": "Pamela Brown (journalist)",
+      "publicUrl": "/media/people/pamela-brown.webp"
+    },
+    "patrick-bet-david": {
+      "kind": "person",
+      "id": "patrick-bet-david",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Patrick_Bet-David_%2854234423976%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APatrick_Bet-David_(54234423976)_(cropped).jpg",
+      "match": "Patrick Bet-David",
+      "publicUrl": "/media/people/patrick-bet-david.webp"
+    },
+    "peter-schiff": {
+      "kind": "person",
+      "id": "peter-schiff",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Peter_Schiff_by_Gage_Skidmore_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APeter_Schiff_by_Gage_Skidmore_3.jpg",
+      "match": "Peter Schiff",
+      "publicUrl": "/media/people/peter-schiff.webp"
+    },
+    "philip-defranco": {
+      "kind": "person",
+      "id": "philip-defranco",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Philip_DeFranco_in_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Philip Defranco / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APhilip_DeFranco_in_2018.jpg",
+      "match": "Philip DeFranco",
+      "publicUrl": "/media/people/philip-defranco.webp"
+    },
+    "rachel-maddow": {
+      "kind": "person",
+      "id": "rachel-maddow",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Rachel_Maddow_Show_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Versant / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Rachel_Maddow_Show_logo.svg",
+      "match": "The Rachel Maddow Show",
+      "publicUrl": "/media/people/rachel-maddow.webp"
+    },
+    "robby-soave": {
+      "kind": "person",
+      "id": "robby-soave",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Robby_Soave_by_Gage_Skidmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARobby_Soave_by_Gage_Skidmore.jpg",
+      "match": "Robby Soave",
+      "publicUrl": "/media/people/robby-soave.webp"
+    },
+    "robin-roberts": {
+      "kind": "person",
+      "id": "robin-roberts",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Robin_Roberts_%2833613523178%29_%28cropped%29_%28Better_Version%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Greg2600 / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARobin_Roberts_(33613523178)_(cropped)_(Better_Version).jpg",
+      "match": "Robin Roberts (newscaster)",
+      "publicUrl": "/media/people/robin-roberts.webp"
+    },
+    "ryan-grim": {
+      "kind": "person",
+      "id": "ryan-grim",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Ryan_Grim_%283907387132%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "New America / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARyan_Grim_(3907387132)_(cropped).jpg",
+      "match": "Ryan Grim",
+      "publicUrl": "/media/people/ryan-grim.webp"
+    },
+    "saagar-enjeti": {
+      "kind": "person",
+      "id": "saagar-enjeti",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Saagar_Enjeti_square_photo_2020.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chris Drevets / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASaagar_Enjeti_square_photo_2020.png",
+      "match": "Saagar Enjeti",
+      "publicUrl": "/media/people/saagar-enjeti.webp"
+    },
+    "sam-seder": {
+      "kind": "person",
+      "id": "sam-seder",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/The_Majority_Report_with_Sam_Seder_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The Majority Report with Sam Seder / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Majority_Report_with_Sam_Seder_logo.svg",
+      "match": "The Majority Report with Sam Seder",
+      "publicUrl": "/media/people/sam-seder.webp"
+    },
+    "savannah-guthrie": {
+      "kind": "person",
+      "id": "savannah-guthrie",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Savannah_Guthrie_2022_%28cropped%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Mass Communication Specialist 3rd Class Isaac Rodriguez / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASavannah_Guthrie_2022_(cropped)_(cropped).jpg",
+      "match": "Savannah Guthrie",
+      "publicUrl": "/media/people/savannah-guthrie.webp"
+    },
+    "scott-galloway": {
+      "kind": "person",
+      "id": "scott-galloway",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Scott_Galloway_%2851933097365%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Phil Whitehouse from London, United Kingdom / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AScott_Galloway_(51933097365)_(cropped).jpg",
+      "match": "Scott Galloway (professor)",
+      "publicUrl": "/media/people/scott-galloway.webp"
+    },
+    "scott-horton": {
+      "kind": "person",
+      "id": "scott-horton",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Scotthorton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Stubb05 / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AScotthorton.jpg",
+      "match": "Scott Horton (radio host)",
+      "publicUrl": "/media/people/scott-horton.webp"
+    },
+    "scott-pelley": {
+      "kind": "person",
+      "id": "scott-pelley",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Pelley_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "CBS News / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APelley_2014.jpg",
+      "match": "Scott Pelley",
+      "publicUrl": "/media/people/scott-pelley.webp"
+    },
+    "sean-hannity": {
+      "kind": "person",
+      "id": "sean-hannity",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Sean_Hannity_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House from Washington, DC / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASean_Hannity_2020.jpg",
+      "match": "Sean Hannity",
+      "publicUrl": "/media/people/sean-hannity.webp"
+    },
+    "stephanie-ruhle": {
+      "kind": "person",
+      "id": "stephanie-ruhle",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/StephanieRuhle-byPhilipRomano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AStephanieRuhle-byPhilipRomano.jpg",
+      "match": "Stephanie Ruhle",
+      "publicUrl": "/media/people/stephanie-ruhle.webp"
+    },
+    "steve-bannon": {
+      "kind": "person",
+      "id": "steve-bannon",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Steve_Bannon_%2854670596383%29_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASteve_Bannon_(54670596383)_(cropped2).jpg",
+      "match": "Steve Bannon",
+      "publicUrl": "/media/people/steve-bannon.webp"
+    },
+    "steven-crowder": {
+      "kind": "person",
+      "id": "steven-crowder",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Steven_Crowder_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "StevenCrowder / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASteven_Crowder_(cropped).png",
+      "match": "Steven Crowder",
+      "publicUrl": "/media/people/steven-crowder.webp"
+    },
+    "theo-von": {
+      "kind": "person",
+      "id": "theo-von",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Theo_Von_Edited_James_Tamim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Lisa Gansky from New York, NY, USA / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATheo_Von_Edited_James_Tamim.jpg",
+      "match": "Theo Von",
+      "publicUrl": "/media/people/theo-von.webp"
+    },
+    "thom-hartmann": {
+      "kind": "person",
+      "id": "thom-hartmann",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thom_Hartmann_at_2010_Chicago_Green_Fest_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chris Eaves / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThom_Hartmann_at_2010_Chicago_Green_Fest_(cropped).jpg",
+      "match": "Thom Hartmann",
+      "publicUrl": "/media/people/thom-hartmann.webp"
+    },
+    "tim-pool": {
+      "kind": "person",
+      "id": "tim-pool",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Tim_Pool_%2853425474894%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATim_Pool_(53425474894)_(cropped).jpg",
+      "match": "Tim Pool",
+      "publicUrl": "/media/people/tim-pool.webp"
+    },
+    "tom-llamas": {
+      "kind": "person",
+      "id": "tom-llamas",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/NOLA_NAHJ_2026_Conference_-_Tom_Llamas_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Spencer Najera / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANOLA_NAHJ_2026_Conference_-_Tom_Llamas_5.jpg",
+      "match": "Tom Llamas",
+      "publicUrl": "/media/people/tom-llamas.webp"
+    },
+    "tom-woods": {
+      "kind": "person",
+      "id": "tom-woods",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Thomas_Woods_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThomas_Woods_(3x4_cropped).jpg",
+      "match": "Tom Woods",
+      "publicUrl": "/media/people/tom-woods.webp"
+    },
+    "tommy-vietor": {
+      "kind": "person",
+      "id": "tommy-vietor",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Tommy_Vietor_SXSW_2017-03-14_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Marius Arnesen, nrkbeta / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATommy_Vietor_SXSW_2017-03-14_01_(cropped).jpg",
+      "match": "Tommy Vietor",
+      "publicUrl": "/media/people/tommy-vietor.webp"
+    },
+    "tony-dokoupil": {
+      "kind": "person",
+      "id": "tony-dokoupil",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Tony_Dokoupil_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Stephen Warns, U.S. Army Installation Management Command Public Affairs / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATony_Dokoupil_(cropped).jpg",
+      "match": "Tony Dokoupil",
+      "publicUrl": "/media/people/tony-dokoupil.webp"
+    },
+    "tucker-carlson": {
+      "kind": "person",
+      "id": "tucker-carlson",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Tucker_Carlson_%2854670577849%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATucker_Carlson_(54670577849)_(cropped_2).jpg",
+      "match": "Tucker Carlson",
+      "publicUrl": "/media/people/tucker-carlson.webp"
+    },
+    "wolf-blitzer": {
+      "kind": "person",
+      "id": "wolf-blitzer",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Wolf_Blitzer_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Edward Kimmel from Takoma Park, MD / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWolf_Blitzer_2017.jpg",
+      "match": "Wolf Blitzer",
+      "publicUrl": "/media/people/wolf-blitzer.webp"
+    },
+    "bhaskar-sunkara": {
+      "kind": "person",
+      "id": "bhaskar-sunkara",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Bhaskar_Sunkara_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Green Left / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhaskar_Sunkara_2018.png",
+      "match": "Bhaskar Sunkara",
+      "publicUrl": "/media/people/bhaskar-sunkara.webp"
+    },
+    "chris-hedges": {
+      "kind": "person",
+      "id": "chris-hedges",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Chris_hedges_blur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chris Hedges / Wikimedia Commons, Attribution",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChris_hedges_blur.jpg",
+      "match": "Chris Hedges",
+      "publicUrl": "/media/people/chris-hedges.webp"
+    },
+    "gene-epstein": {
+      "kind": "person",
+      "id": "gene-epstein",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Gene_Epstein_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGene_Epstein_(cropped).jpg",
+      "match": "Gene Epstein",
+      "publicUrl": "/media/people/gene-epstein.webp"
+    },
+    "jill-stein": {
+      "kind": "person",
+      "id": "jill-stein",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jill_Stein_by_Gage_Skidmore_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJill_Stein_by_Gage_Skidmore_3.jpg",
+      "match": "Jill Stein",
+      "publicUrl": "/media/people/jill-stein.webp"
+    },
+    "lee-camp": {
+      "kind": "person",
+      "id": "lee-camp",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Lee_Camp%2C_Rosario_Dawson_%26_Mark_Bartlett_%2827878598131%29_%28Lee_Camp_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALee_Camp%2C_Rosario_Dawson_%26_Mark_Bartlett_(27878598131)_(Lee_Camp_cropped).jpg",
+      "match": "Lee Camp (comedian)",
+      "publicUrl": "/media/people/lee-camp.webp"
+    },
+    "yanis-varoufakis": {
+      "kind": "person",
+      "id": "yanis-varoufakis",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/2019-04-13_Yanis_Varoufakis_by_Olaf_Kosinsky-0658_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Olaf Kosinsky / Wikimedia Commons, CC BY-SA 3.0 de",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2019-04-13_Yanis_Varoufakis_by_Olaf_Kosinsky-0658_(cropped).jpg",
+      "match": "Yanis Varoufakis",
+      "publicUrl": "/media/people/yanis-varoufakis.webp"
+    },
+    "chamath-palihapitiya": {
+      "kind": "person",
+      "id": "chamath-palihapitiya",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Chamath_Palihapitiya_in_2025.jpg",
+      "credit": "Cmichel67 / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chamath_Palihapitiya_in_2025.jpg",
+      "match": "Chamath Palihapitiya",
+      "publicUrl": "/media/people/chamath-palihapitiya.webp"
+    },
+    "peter-alexander": {
+      "kind": "person",
+      "id": "peter-alexander",
+      "imageKind": "photo",
+      "publicUrl": "/media/people/peter-alexander.webp",
+      "credit": "Official headshot, MS NOW",
+      "sourceUrl": "https://www.ms.now/host/peter-alexander",
+      "match": "Peter Alexander"
+    },
+    "richard-wolff": {
+      "kind": "person",
+      "id": "richard-wolff",
+      "imageKind": "photo",
+      "publicUrl": "/media/people/richard-wolff.webp",
+      "credit": "Wikiportraits / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richard_Wolff_Wikiportraits00012.jpg",
+      "match": "Richard D. Wolff"
+    },
+    "howie-hawkins": {
+      "kind": "person",
+      "id": "howie-hawkins",
+      "imageKind": "photo",
+      "publicUrl": "/media/people/howie-hawkins.webp",
+      "credit": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howie_Hawkins.jpg",
+      "match": "Howie Hawkins"
+    }
+  },
+  "shows": {
+    "show-60-minutes": {
+      "kind": "show",
+      "id": "show-60-minutes",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/60-minutes.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Paramount Global / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A60-minutes.svg",
+      "match": "60 Minutes",
+      "publicUrl": "/media/shows/show-60-minutes.webp"
+    },
+    "show-abc-world-news-tonight-20-20": {
+      "kind": "show",
+      "id": "show-abc-world-news-tonight-20-20",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/ABCWNT2021.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ABC / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AABCWNT2021.svg",
+      "match": "ABC World News Tonight",
+      "publicUrl": "/media/shows/show-abc-world-news-tonight-20-20.webp"
+    },
+    "show-all-in-with-chris-hayes": {
+      "kind": "show",
+      "id": "show-all-in-with-chris-hayes",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/MSNBC_host_Chris_Hayes_on_2012_Brooklyn_Book_Festival_panel_%288024131849%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Joann Jovinelly (editrrix) from NYC / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMSNBC_host_Chris_Hayes_on_2012_Brooklyn_Book_Festival_panel_(8024131849).jpg",
+      "match": "Chris Hayes",
+      "publicUrl": "/media/shows/show-all-in-with-chris-hayes.webp"
+    },
+    "show-anderson-cooper-360": {
+      "kind": "show",
+      "id": "show-anderson-cooper-360",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Anderson_Cooper_%2844675408934%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAnderson_Cooper_(44675408934)_(cropped).jpg",
+      "match": "Anderson Cooper",
+      "publicUrl": "/media/shows/show-anderson-cooper-360.webp"
+    },
+    "show-candace": {
+      "kind": "show",
+      "id": "show-candace",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Candace_Owens_%2853805331465%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACandace_Owens_(53805331465)_(cropped).jpg",
+      "match": "Candace Owens",
+      "publicUrl": "/media/shows/show-candace.webp"
+    },
+    "show-cbs-evening-news": {
+      "kind": "show",
+      "id": "show-cbs-evening-news",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/CBS_Evening_News_with_Tony_Dokoupil.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Paramount Skydance / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACBS_Evening_News_with_Tony_Dokoupil.svg",
+      "match": "CBS Evening News",
+      "publicUrl": "/media/shows/show-cbs-evening-news.webp"
+    },
+    "show-cnn-newsnight-with-abby-phillip": {
+      "kind": "show",
+      "id": "show-cnn-newsnight-with-abby-phillip",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Barbie_Movie_Reception_-_53054881689_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "UKinUSA / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABarbie_Movie_Reception_-_53054881689_(cropped).jpg",
+      "match": "Abby Phillip",
+      "publicUrl": "/media/shows/show-cnn-newsnight-with-abby-phillip.webp"
+    },
+    "show-current-affairs": {
+      "kind": "show",
+      "id": "show-current-affairs",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/American_Socialism_Flags_Symbol.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": ".mw-parser-output .ubx-floatdefault[dir=\"ltr\"],.mw-parser-output .ubx-floatopposite[dir=\"rtl\"],.mw-parser-output .ubx-floatleft{float:left}.mw-parser-output .ubx-floatdefault[dir=\"rtl\"],.mw-parser-output .ubx-floatopposite[dir=\"ltr\"],.mw-parser-output .ubx-floatright{float:right}.mw-parser-output .ubx-floatnone{float:none}\nWikiFlag / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAmerican_Socialism_Flags_Symbol.svg",
+      "match": "Current Affairs (magazine)",
+      "publicUrl": "/media/shows/show-current-affairs.webp"
+    },
+    "show-dateline-nbc": {
+      "kind": "show",
+      "id": "show-dateline-nbc",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Dateline_NBC_Journey_for_Justice_interview_with_Lester_Holt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "B1evins / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADateline_NBC_Journey_for_Justice_interview_with_Lester_Holt.jpg",
+      "match": "Dateline NBC",
+      "publicUrl": "/media/shows/show-dateline-nbc.webp"
+    },
+    "show-deadline-white-house": {
+      "kind": "show",
+      "id": "show-deadline-white-house",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Deadline_White_House_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Versant / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADeadline_White_House_logo.svg",
+      "match": "Deadline: White House",
+      "publicUrl": "/media/shows/show-deadline-white-house.webp"
+    },
+    "show-drop-site": {
+      "kind": "show",
+      "id": "show-drop-site",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Drop_Site_News_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Drop Site News, Inc. / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADrop_Site_News_logo.png",
+      "match": "Drop Site News",
+      "publicUrl": "/media/shows/show-drop-site.webp"
+    },
+    "show-erin-burnett-outfront": {
+      "kind": "show",
+      "id": "show-erin-burnett-outfront",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Erin_Burnett_interviewing_Leon_Panetta_in_Afghanistan_Dec_13%2C_2012_crop_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DoD photo by Erin A. Kirk-Cuomo (Released) / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AErin_Burnett_interviewing_Leon_Panetta_in_Afghanistan_Dec_13%2C_2012_crop_(cropped).jpg",
+      "match": "Erin Burnett",
+      "publicUrl": "/media/shows/show-erin-burnett-outfront.webp"
+    },
+    "show-hallie-jackson-now-nbc-nightly-news-sunday": {
+      "kind": "show",
+      "id": "show-hallie-jackson-now-nbc-nightly-news-sunday",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Hallie_Jackson_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Delanothord / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHallie_Jackson_2016.jpg",
+      "match": "Hallie Jackson",
+      "publicUrl": "/media/shows/show-hallie-jackson-now-nbc-nightly-news-sunday.webp"
+    },
+    "show-hannity-the-sean-hannity-show": {
+      "kind": "show",
+      "id": "show-hannity-the-sean-hannity-show",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_Sean_Hannity_Show_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sean Hannity / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Sean_Hannity_Show_logo.svg",
+      "match": "The Sean Hannity Show",
+      "publicUrl": "/media/shows/show-hannity-the-sean-hannity-show.webp"
+    },
+    "show-hasanabi": {
+      "kind": "show",
+      "id": "show-hasanabi",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/HasanStLouis-20260501-234558761_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Poisonwithahawkseye / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHasanStLouis-20260501-234558761_(cropped).jpg",
+      "match": "existing commons image",
+      "publicUrl": "/media/shows/show-hasanabi.webp"
+    },
+    "show-ken-klippenstein-substack": {
+      "kind": "show",
+      "id": "show-ken-klippenstein-substack",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Ken_Klippenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Beth Bourdon / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKen_Klippenstein.jpg",
+      "match": "Ken Klippenstein",
+      "publicUrl": "/media/shows/show-ken-klippenstein-substack.webp"
+    },
+    "show-laura-coates-live": {
+      "kind": "show",
+      "id": "show-laura-coates-live",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Laura_Coates_%2853591493898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Maryland GovPics / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaura_Coates_(53591493898).jpg",
+      "match": "Laura Coates",
+      "publicUrl": "/media/shows/show-laura-coates-live.webp"
+    },
+    "show-lex-fridman-podcast": {
+      "kind": "show",
+      "id": "show-lex-fridman-podcast",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lex_Fridman_teaching_at_MIT_in_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "lexfridman / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALex_Fridman_teaching_at_MIT_in_2018.png",
+      "match": "Lex Fridman",
+      "publicUrl": "/media/shows/show-lex-fridman-podcast.webp"
+    },
+    "show-meet-the-press": {
+      "kind": "show",
+      "id": "show-meet-the-press",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Meet_the_Press_2023.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NBC News / NBCUniversal / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMeet_the_Press_2023.svg",
+      "match": "Meet the Press",
+      "publicUrl": "/media/shows/show-meet-the-press.webp"
+    },
+    "show-mehdi-unfiltered-zeteo": {
+      "kind": "show",
+      "id": "show-mehdi-unfiltered-zeteo",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Logo_of_Zeteo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Zeteo / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALogo_of_Zeteo.png",
+      "match": "Zeteo",
+      "publicUrl": "/media/shows/show-mehdi-unfiltered-zeteo.webp"
+    },
+    "show-morning-joe": {
+      "kind": "show",
+      "id": "show-morning-joe",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Joe_Scarborough_%28NBC_News%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NBC News / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJoe_Scarborough_(NBC_News).jpg",
+      "match": "existing commons image",
+      "publicUrl": "/media/shows/show-morning-joe.webp"
+    },
+    "show-nbc-nightly-news-top-story": {
+      "kind": "show",
+      "id": "show-nbc-nightly-news-top-story",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/NBC_Nightly_News_2025.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "\u2122/\u00aeNBCUniversal Media, LLC. / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANBC_Nightly_News_2025.svg",
+      "match": "NBC Nightly News",
+      "publicUrl": "/media/shows/show-nbc-nightly-news-top-story.webp"
+    },
+    "show-no-lie-with-brian-tyler-cohen": {
+      "kind": "show",
+      "id": "show-no-lie-with-brian-tyler-cohen",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Brian_Tyler_Cohen_at_the_2023_Streamy_Awards.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Kathy Hutchins / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABrian_Tyler_Cohen_at_the_2023_Streamy_Awards.jpg",
+      "match": "Brian Tyler Cohen",
+      "publicUrl": "/media/shows/show-no-lie-with-brian-tyler-cohen.webp"
+    },
+    "show-pbd-podcast": {
+      "kind": "show",
+      "id": "show-pbd-podcast",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Patrick_Bet-David_%2854234423976%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APatrick_Bet-David_(54234423976)_(cropped).jpg",
+      "match": "existing commons image",
+      "publicUrl": "/media/shows/show-pbd-podcast.webp"
+    },
+    "show-special-report-with-bret-baier": {
+      "kind": "show",
+      "id": "show-special-report-with-bret-baier",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bret_Baier_headshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Andrew H. Walker/Getty Images for Yahoo News / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABret_Baier_headshot.jpg",
+      "match": "Bret Baier",
+      "publicUrl": "/media/shows/show-special-report-with-bret-baier.webp"
+    },
+    "show-the-andrew-klavan-show": {
+      "kind": "show",
+      "id": "show-the-andrew-klavan-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Andrew_Klavan_Headshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Embutler / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrew_Klavan_Headshot.jpg",
+      "match": "Andrew Klavan",
+      "publicUrl": "/media/shows/show-the-andrew-klavan-show.webp"
+    },
+    "show-the-arena-with-kasie-hunt": {
+      "kind": "show",
+      "id": "show-the-arena-with-kasie-hunt",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Kasie_Hunt_on_Morning_Joe_14_July_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "MSNBC / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKasie_Hunt_on_Morning_Joe_14_July_2017.jpg",
+      "match": "Kasie Hunt",
+      "publicUrl": "/media/shows/show-the-arena-with-kasie-hunt.webp"
+    },
+    "show-the-beat-with-ari-melber": {
+      "kind": "show",
+      "id": "show-the-beat-with-ari-melber",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Ari_Melber_2025.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Neal Brennan / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAri_Melber_2025.png",
+      "match": "Ari Melber",
+      "publicUrl": "/media/shows/show-the-beat-with-ari-melber.webp"
+    },
+    "show-ben-shapiro": {
+      "kind": "show",
+      "id": "show-ben-shapiro",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/The_Ben_Shapiro_Show_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Ben Shapiro of The Daily Wire / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Ben_Shapiro_Show_logo.png",
+      "match": "The Ben Shapiro Show",
+      "publicUrl": "/media/shows/show-ben-shapiro.webp"
+    },
+    "show-the-briefing-with-jen-psaki": {
+      "kind": "show",
+      "id": "show-the-briefing-with-jen-psaki",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/The_Briefing_with_Jen_Psaki_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Original: NBCUniversal\u2002Vector:  Limmidy / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Briefing_with_Jen_Psaki_logo.svg",
+      "match": "The Briefing with Jen Psaki",
+      "publicUrl": "/media/shows/show-the-briefing-with-jen-psaki.webp"
+    },
+    "show-the-chris-hedges-report": {
+      "kind": "show",
+      "id": "show-the-chris-hedges-report",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Chris_hedges_blur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chris Hedges / Wikimedia Commons, Attribution",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChris_hedges_blur.jpg",
+      "match": "Chris Hedges",
+      "publicUrl": "/media/shows/show-the-chris-hedges-report.webp"
+    },
+    "show-clay-buck": {
+      "kind": "show",
+      "id": "show-clay-buck",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Clay_and_Buck_Logo_2026.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Wikimedia Commons contributor / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AClay_and_Buck_Logo_2026.png",
+      "match": "The Clay Travis and Buck Sexton Show",
+      "publicUrl": "/media/shows/show-clay-buck.webp"
+    },
+    "show-the-daily-show-the-weekly-show-with-jon-stewart": {
+      "kind": "show",
+      "id": "show-the-daily-show-the-weekly-show-with-jon-stewart",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Jon-stewart-9-11-nyc-mayor-office_%28cropped_to_face%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NYC Mayor's Office / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJon-stewart-9-11-nyc-mayor-office_(cropped_to_face).jpg",
+      "match": "Jon Stewart",
+      "publicUrl": "/media/shows/show-the-daily-show-the-weekly-show-with-jon-stewart.webp"
+    },
+    "show-the-dan-bongino-show": {
+      "kind": "show",
+      "id": "show-the-dan-bongino-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dan_Bongino%2C_official_portrait_%282025%29_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Federal Bureau of Investigation / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADan_Bongino%2C_official_portrait_(2025)_(3x4_cropped).jpg",
+      "match": "Dan Bongino",
+      "publicUrl": "/media/shows/show-the-dan-bongino-show.webp"
+    },
+    "show-the-david-pakman-show": {
+      "kind": "show",
+      "id": "show-the-david-pakman-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/David_Pakman_2019_%283x4_cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Rebel Wisdom / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADavid_Pakman_2019_(3x4_cropped).png",
+      "match": "David Pakman",
+      "publicUrl": "/media/shows/show-the-david-pakman-show.webp"
+    },
+    "show-the-ezra-klein-show": {
+      "kind": "show",
+      "id": "show-the-ezra-klein-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ezra_Klein_2026-01-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "SWinxy / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEzra_Klein_2026-01-28.jpg",
+      "match": "Ezra Klein",
+      "publicUrl": "/media/shows/show-the-ezra-klein-show.webp"
+    },
+    "show-the-five": {
+      "kind": "show",
+      "id": "show-the-five",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/The_Five_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Fox News Channel / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Five_logo.png",
+      "match": "The Five (talk show)",
+      "publicUrl": "/media/shows/show-the-five.webp"
+    },
+    "show-the-glenn-beck-program": {
+      "kind": "show",
+      "id": "show-the-glenn-beck-program",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Glenn_Beck_%2855022715819%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlenn_Beck_(55022715819)_(cropped).jpg",
+      "match": "Glenn Beck",
+      "publicUrl": "/media/shows/show-the-glenn-beck-program.webp"
+    },
+    "show-the-ingraham-angle": {
+      "kind": "show",
+      "id": "show-the-ingraham-angle",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/The_Ingraham_Angle_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Fox Corporation / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Ingraham_Angle_logo.png",
+      "match": "The Ingraham Angle",
+      "publicUrl": "/media/shows/show-the-ingraham-angle.webp"
+    },
+    "show-the-joe-rogan-experience": {
+      "kind": "show",
+      "id": "show-the-joe-rogan-experience",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/2026_Joe_Rogan_at_the_White_House_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2026_Joe_Rogan_at_the_White_House_(cropped).jpg",
+      "match": "Joe Rogan",
+      "publicUrl": "/media/shows/show-the-joe-rogan-experience.webp"
+    },
+    "show-the-last-word-with-lawrence-o-donnell": {
+      "kind": "show",
+      "id": "show-the-last-word-with-lawrence-o-donnell",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Last_Word_with_Lawrence_O%27Donnell_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Versant / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Last_Word_with_Lawrence_O'Donnell_logo.svg",
+      "match": "The Last Word with Lawrence O'Donnell",
+      "publicUrl": "/media/shows/show-the-last-word-with-lawrence-o-donnell.webp"
+    },
+    "show-the-lead": {
+      "kind": "show",
+      "id": "show-the-lead",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/JakeTapper-byPhilipRomano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJakeTapper-byPhilipRomano.jpg",
+      "match": "Jake Tapper",
+      "publicUrl": "/media/shows/show-the-lead.webp"
+    },
+    "show-majority-report": {
+      "kind": "show",
+      "id": "show-majority-report",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/The_Majority_Report_with_Sam_Seder_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The Majority Report with Sam Seder / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Majority_Report_with_Sam_Seder_logo.svg",
+      "match": "The Majority Report with Sam Seder",
+      "publicUrl": "/media/shows/show-majority-report.webp"
+    },
+    "show-the-matt-walsh-show": {
+      "kind": "show",
+      "id": "show-the-matt-walsh-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Matt_Walsh_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatt_Walsh_(cropped).jpg",
+      "match": "Matt Walsh (political commentator)",
+      "publicUrl": "/media/shows/show-the-matt-walsh-show.webp"
+    },
+    "show-the-megyn-kelly-show": {
+      "kind": "show",
+      "id": "show-the-megyn-kelly-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Megyn_Kelly_%2854670579634%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMegyn_Kelly_(54670579634)_(cropped).jpg",
+      "match": "Megyn Kelly",
+      "publicUrl": "/media/shows/show-the-megyn-kelly-show.webp"
+    },
+    "show-the-michael-knowles-show": {
+      "kind": "show",
+      "id": "show-the-michael-knowles-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Michael_Knowles_September_2025_%283x4_cropped%2C_rule_of_thirds%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMichael_Knowles_September_2025_(3x4_cropped%2C_rule_of_thirds).jpg",
+      "match": "Michael Knowles (political commentator)",
+      "publicUrl": "/media/shows/show-the-michael-knowles-show.webp"
+    },
+    "show-the-peter-schiff-show": {
+      "kind": "show",
+      "id": "show-the-peter-schiff-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Peter_Schiff_by_Gage_Skidmore_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APeter_Schiff_by_Gage_Skidmore_3.jpg",
+      "match": "Peter Schiff",
+      "publicUrl": "/media/shows/show-the-peter-schiff-show.webp"
+    },
+    "show-the-philip-defranco-show": {
+      "kind": "show",
+      "id": "show-the-philip-defranco-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Philip_DeFranco_in_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Philip Defranco / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APhilip_DeFranco_in_2018.jpg",
+      "match": "Philip DeFranco",
+      "publicUrl": "/media/shows/show-the-philip-defranco-show.webp"
+    },
+    "show-the-rachel-maddow-show": {
+      "kind": "show",
+      "id": "show-the-rachel-maddow-show",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Rachel_Maddow_Show_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Versant / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Rachel_Maddow_Show_logo.svg",
+      "match": "The Rachel Maddow Show",
+      "publicUrl": "/media/shows/show-the-rachel-maddow-show.webp"
+    },
+    "show-the-rubin-report": {
+      "kind": "show",
+      "id": "show-the-rubin-report",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Dave_Rubin_Hosting_The_Rubin_Report.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DavidJanet88 / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADave_Rubin_Hosting_The_Rubin_Report.JPG",
+      "match": "The Rubin Report",
+      "publicUrl": "/media/shows/show-the-rubin-report.webp"
+    },
+    "show-the-scott-horton-show": {
+      "kind": "show",
+      "id": "show-the-scott-horton-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Scotthorton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Stubb05 / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AScotthorton.jpg",
+      "match": "Scott Horton (radio host)",
+      "publicUrl": "/media/shows/show-the-scott-horton-show.webp"
+    },
+    "show-situation-room": {
+      "kind": "show",
+      "id": "show-situation-room",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/CNN_The_Situation_Room_generic_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "CNN / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACNN_The_Situation_Room_generic_logo.png",
+      "match": "The Situation Room (TV program)",
+      "publicUrl": "/media/shows/show-situation-room.webp"
+    },
+    "show-the-source": {
+      "kind": "show",
+      "id": "show-the-source",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Kaitlan_Collins_at_Tribeca_Film_Festival_2026-3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "CaseyJNewell / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKaitlan_Collins_at_Tribeca_Film_Festival_2026-3_(cropped).jpg",
+      "match": "Kaitlan Collins",
+      "publicUrl": "/media/shows/show-the-source.webp"
+    },
+    "show-the-thom-hartmann-program": {
+      "kind": "show",
+      "id": "show-the-thom-hartmann-program",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thom_Hartmann_at_2010_Chicago_Green_Fest_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Chris Eaves / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThom_Hartmann_at_2010_Chicago_Green_Fest_(cropped).jpg",
+      "match": "Thom Hartmann",
+      "publicUrl": "/media/shows/show-the-thom-hartmann-program.webp"
+    },
+    "show-the-tom-woods-show": {
+      "kind": "show",
+      "id": "show-the-tom-woods-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Thomas_Woods_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThomas_Woods_(3x4_cropped).jpg",
+      "match": "Tom Woods",
+      "publicUrl": "/media/shows/show-the-tom-woods-show.webp"
+    },
+    "show-the-tucker-carlson-show": {
+      "kind": "show",
+      "id": "show-the-tucker-carlson-show",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Tucker_Carlson_%2854670577849%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATucker_Carlson_(54670577849)_(cropped_2).jpg",
+      "match": "Tucker Carlson",
+      "publicUrl": "/media/shows/show-the-tucker-carlson-show.webp"
+    },
+    "show-tyt": {
+      "kind": "show",
+      "id": "show-tyt",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/TYT_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "The Young Turks / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATYT_logo.svg",
+      "match": "The Young Turks",
+      "publicUrl": "/media/shows/show-tyt.webp"
+    },
+    "show-this-week": {
+      "kind": "show",
+      "id": "show-this-week",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/This_Week_with_George_Stephanopoulos_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Original: This Week with George Stephanopoulos\u2002Vector:  Designism / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThis_Week_with_George_Stephanopoulos_logo.svg",
+      "match": "This Week (American TV program)",
+      "publicUrl": "/media/shows/show-this-week.webp"
+    },
+    "show-timcast-irl": {
+      "kind": "show",
+      "id": "show-timcast-irl",
+      "imageKind": "photo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Tim_Pool_%2853425474894%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATim_Pool_(53425474894)_(cropped).jpg",
+      "match": "existing commons image",
+      "publicUrl": "/media/shows/show-timcast-irl.webp"
+    },
+    "show-today": {
+      "kind": "show",
+      "id": "show-today",
+      "imageKind": "logo",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Today_2023.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "NBCUniversal / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AToday_2023.svg",
+      "match": "Today (American TV program)",
+      "publicUrl": "/media/shows/show-today.webp"
+    },
+    "show-abc-news-live-prime-world-news-tonight-sunday": {
+      "kind": "show",
+      "id": "show-abc-news-live-prime-world-news-tonight-sunday",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-abc-news-live-prime-world-news-tonight-sunday.webp",
+      "credit": "Rhododendrites / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALinsey_Davis_at_BookExpo_(05437)_(cropped).jpg",
+      "match": "Host portrait: Linsey Davis"
+    },
+    "show-behind-the-headlines-moment-of-clarity": {
+      "kind": "show",
+      "id": "show-behind-the-headlines-moment-of-clarity",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-behind-the-headlines-moment-of-clarity.webp",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALee_Camp%2C_Rosario_Dawson_%26_Mark_Bartlett_(27878598131)_(Lee_Camp_cropped).jpg",
+      "match": "Host portrait: Lee Camp"
+    },
+    "show-breaking-points-krystal-kyle-and-friends": {
+      "kind": "show",
+      "id": "show-breaking-points-krystal-kyle-and-friends",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-breaking-points-krystal-kyle-and-friends.webp",
+      "credit": "Anthony Quintano / Wikimedia Commons, CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Cycle_(TV_program)%2C_Krystal_Ball_(cropped).jpg",
+      "match": "Host portrait: Krystal Ball"
+    },
+    "show-breaking-points-the-realignment": {
+      "kind": "show",
+      "id": "show-breaking-points-the-realignment",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-breaking-points-the-realignment.webp",
+      "credit": "Chris Drevets / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASaagar_Enjeti_square_photo_2020.png",
+      "match": "Host portrait: Saagar Enjeti"
+    },
+    "show-conversations-with-coleman": {
+      "kind": "show",
+      "id": "show-conversations-with-coleman",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-conversations-with-coleman.webp",
+      "credit": "Johan J\u00f6nsson (Julle) / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABokm%C3%A4ssan_2025_%E2%80%93_170.jpg",
+      "match": "Host portrait: Coleman Hughes"
+    },
+    "show-counter-points-undercurrents": {
+      "kind": "show",
+      "id": "show-counter-points-undercurrents",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-counter-points-undercurrents.webp",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEmily_Jashinsky_(33115470706).jpg",
+      "match": "Host portrait: Emily Jashinsky"
+    },
+    "show-diem25-independent-economic-commentary": {
+      "kind": "show",
+      "id": "show-diem25-independent-economic-commentary",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-diem25-independent-economic-commentary.webp",
+      "credit": "Olaf Kosinsky / Wikimedia Commons, CC BY-SA 3.0 de",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2019-04-13_Yanis_Varoufakis_by_Olaf_Kosinsky-0658_(cropped).jpg",
+      "match": "Host portrait: Yanis Varoufakis"
+    },
+    "show-economic-update": {
+      "kind": "show",
+      "id": "show-economic-update",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-economic-update.webp",
+      "credit": "Wikiportraits / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richard_Wolff_Wikiportraits00012.jpg",
+      "match": "Host portrait: Richard D. Wolff"
+    },
+    "show-face-the-nation": {
+      "kind": "show",
+      "id": "show-face-the-nation",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-face-the-nation.webp",
+      "credit": "Lance Frank / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMargaret_Brennan_Face_the_Nation_set_(cropped).jpg",
+      "match": "Host portrait: Margaret Brennan"
+    },
+    "show-flagrant-brilliant-idiots": {
+      "kind": "show",
+      "id": "show-flagrant-brilliant-idiots",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-flagrant-brilliant-idiots.webp",
+      "credit": "Brilliant Idiots / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrew_Schulz_FixBy_James_Tamim.jpeg",
+      "match": "Host portrait: Andrew Schulz"
+    },
+    "show-geopolitical-economy-report-independent": {
+      "kind": "show",
+      "id": "show-geopolitical-economy-report-independent",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-geopolitical-economy-report-independent.webp",
+      "credit": "author: Ian Buswell/copyright holder: Megan Ashcroft (Renegade Inc.) / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMHudson_(cropped).jpg",
+      "match": "Host portrait: Michael Hudson"
+    },
+    "show-green-party-forums-and-independent-media": {
+      "kind": "show",
+      "id": "show-green-party-forums-and-independent-media",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-green-party-forums-and-independent-media.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJill_Stein_by_Gage_Skidmore_3.jpg",
+      "match": "Host portrait: Jill Stein"
+    },
+    "show-green-socialist-notes": {
+      "kind": "show",
+      "id": "show-green-socialist-notes",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-green-socialist-notes.webp",
+      "credit": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howie_Hawkins.jpg",
+      "match": "Host portrait: Howie Hawkins"
+    },
+    "show-human-events-daily": {
+      "kind": "show",
+      "id": "show-human-events-daily",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-human-events-daily.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJack_Posobiec_(cropped).jpg",
+      "match": "Host portrait: Jack Posobiec"
+    },
+    "show-jacobin-catalyst": {
+      "kind": "show",
+      "id": "show-jacobin-catalyst",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-jacobin-catalyst.webp",
+      "credit": "Green Left / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhaskar_Sunkara_2018.png",
+      "match": "Host portrait: Bhaskar Sunkara"
+    },
+    "show-louder-with-crowder": {
+      "kind": "show",
+      "id": "show-louder-with-crowder",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-louder-with-crowder.webp",
+      "credit": "StevenCrowder / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASteven_Crowder_(cropped).png",
+      "match": "Host portrait: Steven Crowder"
+    },
+    "show-money-power-politics-the-11th-hour": {
+      "kind": "show",
+      "id": "show-money-power-politics-the-11th-hour",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-money-power-politics-the-11th-hour.webp",
+      "credit": "PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AStephanieRuhle-byPhilipRomano.jpg",
+      "match": "Host portrait: Stephanie Ruhle"
+    },
+    "show-mornings-with-maria-sunday-morning-futures": {
+      "kind": "show",
+      "id": "show-mornings-with-maria-sunday-morning-futures",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-mornings-with-maria-sunday-morning-futures.webp",
+      "credit": "The White House / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2026_Maria_Bartiromo_(cropped).jpg",
+      "match": "Host portrait: Maria Bartiromo"
+    },
+    "show-nbc-news-foreign-affairs-and-washington-coverage": {
+      "kind": "show",
+      "id": "show-nbc-news-foreign-affairs-and-washington-coverage",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-nbc-news-foreign-affairs-and-washington-coverage.webp",
+      "credit": "John Mathew Smith &amp; www.celebrity-photos.com / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAndrea_Mitchell_2026.jpg",
+      "match": "Host portrait: Andrea Mitchell"
+    },
+    "show-part-of-the-problem": {
+      "kind": "show",
+      "id": "show-part-of-the-problem",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-part-of-the-problem.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADave_Smith_by_Gage_Skidmore.jpg",
+      "match": "Host portrait: Dave Smith"
+    },
+    "show-plain-english-with-derek-thompson": {
+      "kind": "show",
+      "id": "show-plain-english-with-derek-thompson",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-plain-english-with-derek-thompson.webp",
+      "credit": "Mercatus Center / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADerek_Thompson_in_2017.png",
+      "match": "Host portrait: Derek Thompson"
+    },
+    "show-racket-news-america-this-week": {
+      "kind": "show",
+      "id": "show-racket-news-america-this-week",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-racket-news-america-this-week.webp",
+      "credit": "ReasonTV / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatt_Taibbi_on_ReasonTV.jpg",
+      "match": "Host portrait: Matt Taibbi"
+    },
+    "show-real-time": {
+      "kind": "show",
+      "id": "show-real-time",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-real-time.webp",
+      "credit": "Angela George at https://www.flickr.com/photos/sharongraphics/ / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABillMaherSept10.jpg",
+      "match": "Host portrait: Bill Maher"
+    },
+    "show-relatable": {
+      "kind": "show",
+      "id": "show-relatable",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-relatable.webp",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAllie_Stuckey_(52034462591)_(cropped).jpg",
+      "match": "Host portrait: Allie Beth Stuckey"
+    },
+    "show-secular-talk-krystal-kyle-and-friends": {
+      "kind": "show",
+      "id": "show-secular-talk-krystal-kyle-and-friends",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-secular-talk-krystal-kyle-and-friends.webp",
+      "credit": "Corin Chesterson / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKyle_Kulinski_on_Kyle_%26_Corin_Live_in_2025.png",
+      "match": "Host portrait: Kyle Kulinski"
+    },
+    "show-silver-bulletin-risky-business": {
+      "kind": "show",
+      "id": "show-silver-bulletin-risky-business",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-silver-bulletin-risky-business.webp",
+      "credit": "Nikita Sokolsky / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANate_silver_poker_(cropped).jpg",
+      "match": "Host portrait: Nate Silver"
+    },
+    "show-slow-boring-politix": {
+      "kind": "show",
+      "id": "show-slow-boring-politix",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-slow-boring-politix.webp",
+      "credit": "Matthew Yglesias / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMatthew_Yglesias_cropped.jpg",
+      "match": "Host portrait: Matthew Yglesias"
+    },
+    "show-state-of-play-with-peter-alexander": {
+      "kind": "show",
+      "id": "show-state-of-play-with-peter-alexander",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-state-of-play-with-peter-alexander.webp",
+      "credit": "Official headshot, MS NOW",
+      "sourceUrl": "https://www.ms.now/host/peter-alexander",
+      "match": "Host portrait: Peter Alexander"
+    },
+    "show-stossel-tv": {
+      "kind": "show",
+      "id": "show-stossel-tv",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-stossel-tv.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Stossel_(54510311971)_(cropped).jpg",
+      "match": "Host portrait: John Stossel"
+    },
+    "show-system-update": {
+      "kind": "show",
+      "id": "show-system-update",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-system-update.webp",
+      "credit": "David dos Dantos / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlenn_Greenwald_2014-01-20_001.jpg",
+      "match": "Host portrait: Glenn Greenwald"
+    },
+    "show-the-benny-show": {
+      "kind": "show",
+      "id": "show-the-benny-show",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-benny-show.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABenny_Johnson_2026_TPUSA_(cropped).jpg",
+      "match": "Host portrait: Benny Johnson"
+    },
+    "show-the-bitchuation-room": {
+      "kind": "show",
+      "id": "show-the-bitchuation-room",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-bitchuation-room.webp",
+      "credit": "Random Fuel / Wikimedia Commons, CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFrancesca_Fiorentini.jpg",
+      "match": "Host portrait: Francesca Fiorentini"
+    },
+    "show-the-damage-report": {
+      "kind": "show",
+      "id": "show-the-damage-report",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-damage-report.webp",
+      "credit": "User:Jiadarola / Wikimedia Commons, CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Iadarola_2014.jpg",
+      "match": "Host portrait: John Iadarola"
+    },
+    "show-the-jordan-b-peterson-podcast": {
+      "kind": "show",
+      "id": "show-the-jordan-b-peterson-podcast",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-jordan-b-peterson-podcast.webp",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJordan_Peterson_in_2018_(3x4_cropped).jpg",
+      "match": "Host portrait: Jordan Peterson"
+    },
+    "show-the-lever-lever-time": {
+      "kind": "show",
+      "id": "show-the-lever-lever-time",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-lever-lever-time.webp",
+      "credit": "Zach Lipp of Zach Lipp Photography / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASirotaHeadShot.jpg",
+      "match": "Host portrait: David Sirota"
+    },
+    "show-the-soho-forum": {
+      "kind": "show",
+      "id": "show-the-soho-forum",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-the-soho-forum.webp",
+      "credit": "Gage Skidmore from Peoria, AZ, United States of America / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGene_Epstein_(cropped).jpg",
+      "match": "Host portrait: Gene Epstein"
+    },
+    "show-this-past-weekend": {
+      "kind": "show",
+      "id": "show-this-past-weekend",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-this-past-weekend.webp",
+      "credit": "Lisa Gansky from New York, NY, USA / Wikimedia Commons, CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATheo_Von_Edited_James_Tamim.jpg",
+      "match": "Host portrait: Theo Von"
+    },
+    "show-turning-point-usa-leadership-and-broadcasts": {
+      "kind": "show",
+      "id": "show-turning-point-usa-leadership-and-broadcasts",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-turning-point-usa-leadership-and-broadcasts.webp",
+      "credit": "Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AErika_Kirk%2C_2025_(3x4_cropped).jpg",
+      "match": "Host portrait: Erika Kirk"
+    },
+    "show-war-room": {
+      "kind": "show",
+      "id": "show-war-room",
+      "imageKind": "photo",
+      "publicUrl": "/media/shows/show-war-room.webp",
+      "credit": "Gage Skidmore from Surprise, AZ, United States of America / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASteve_Bannon_(54670596383)_(cropped2).jpg",
+      "match": "Host portrait: Steve Bannon"
+    },
+    "show-gma": {
+      "kind": "show",
+      "id": "show-gma",
+      "imageKind": "logo",
+      "publicUrl": "/media/shows/show-gma.webp",
+      "credit": "American Broadcasting Company / Wikimedia Commons, Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Good_Morning_America_2021_logo.svg",
+      "match": "Good Morning America 2021 logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Good_Morning_America_2021_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "show-daily-wire": {
+      "kind": "show",
+      "id": "show-daily-wire",
+      "imageKind": "logo",
+      "publicUrl": "/media/shows/show-daily-wire.webp",
+      "credit": "The Daily Wire / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Daily_Wire_logo.png",
+      "match": "The Daily Wire logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/The_Daily_Wire_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    }
+  },
+  "unmatchedPeople": [
+    {
+      "id": "adam-sosnick",
+      "name": "Adam Sosnick",
+      "outlet": "Valuetainment",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "bari-weiss",
+      "name": "Bari Weiss",
+      "outlet": "CBS News / The Free Press",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "ben-norton",
+      "name": "Ben Norton",
+      "outlet": "Geopolitical Economy Report",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "bill-whitaker",
+      "name": "Bill Whitaker",
+      "outlet": "CBS News",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "butch-ware",
+      "name": "Butch Ware",
+      "outlet": "Independent / Green Party",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "david-doel",
+      "name": "David Doel",
+      "outlet": "YouTube",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "emma-vigeland",
+      "name": "Emma Vigeland",
+      "outlet": "The Majority Report",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "hakim",
+      "name": "Hakim",
+      "outlet": "YouTube / Podcast",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "johnny-harris",
+      "name": "Johnny Harris",
+      "outlet": "YouTube",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "jt-chapman",
+      "name": "JT Chapman",
+      "outlet": "YouTube / Nebula",
+      "reason": "No confident Commons portrait or official headshot found"
+    },
+    {
+      "id": "matt-lech",
+      "name": "Matt Lech",
+      "outlet": "The Majority Report",
+      "reason": "No confident Commons portrait or official headshot found"
+    }
+  ],
+  "unmatchedShows": [
+    {
+      "id": "show-all-in",
+      "name": "All-In Podcast",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-breaking-points",
+      "name": "Breaking Points / Counter Points",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-cbs-mornings",
+      "name": "CBS Mornings",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-cbs-free-press",
+      "name": "CBS News / The Free Press",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-cbs-news-editorial-leadership-the-free-press-honestly",
+      "name": "CBS News Editorial Leadership / The Free Press / Honestly",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-geopolitical-economy-report",
+      "name": "Geopolitical Economy Report",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-green-party-forums-and-independent-commentary",
+      "name": "Green Party Forums & Independent Commentary",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-johnny-harris-search-party",
+      "name": "Johnny Harris / Search Party",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-pbd-podcast-soscast",
+      "name": "PBD Podcast / SOSCAST",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-valuetainment",
+      "name": "PBD Podcast / Valuetainment",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-pivot",
+      "name": "Pivot",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-pod-save-america",
+      "name": "Pod Save America",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-reason",
+      "name": "Reason",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-state-of-the-union",
+      "name": "State of the Union",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-deprogram",
+      "name": "The Deprogram",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-fifth-column",
+      "name": "The Fifth Column",
+      "reason": "No confident official logo or single matching host portrait"
+    },
+    {
+      "id": "show-the-rational-national",
+      "name": "The Rational National",
+      "reason": "No confident official logo or single matching host portrait"
+    }
+  ]
+}

@@ -37,8 +37,10 @@ export default function MediaShowPage() {
       subtitle={show?.network_or_outlet}
       category={show?.media_category}
       photoUrl={show?.photo_url}
+      imageCredit={show?.image_credit}
+      imageSourceUrl={show?.image_source_url}
       initials={show?.monogram}
-      imageKind={show?.image_kind}
+      imageKind="logo"
       assessment={state.data?.assessment}
       bio={show?.bio}
       links={show?.links || []}
