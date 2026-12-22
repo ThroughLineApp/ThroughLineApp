@@ -252,9 +252,16 @@ function main() {
   }
 
   // Solo shows for roster people who are not already on a directory show.
+  // Also keep an unassessed person's primary roster show when they only appear on a panel.
   const covered = new Set(memberships.map((row) => row.commentator_id));
   for (const person of roster.entries) {
-    if (covered.has(person.id)) continue;
+    const onPrimary = memberships.some((row) => {
+      if (row.commentator_id !== person.id) return false;
+      const show = showById.get(row.show_id);
+      if (!show) return false;
+      return show.name === person.showName || person.showName.includes(show.name) || show.name.includes(person.showName);
+    });
+    if (covered.has(person.id) && (assessedPeople.has(person.id) || onPrimary)) continue;
     const showId = `show-${slugify(person.showName)}`;
     if (!showById.has(showId)) {
       const record = {
@@ -360,7 +367,10 @@ function main() {
   for (const show of shows) {
     const mappedId = SHOW_MAP[show.id];
     const fp = funding[show.fpId];
-    pushFundingAssessment("show", mappedId, fp);
+    const showSummary = show.hostIds.length > 1
+      ? `${show.name} is funded through ${fp.parentOrModel}.`
+      : fp.fundingSummary;
+    pushFundingAssessment("show", mappedId, fp, showSummary);
     const thumbId = show.thumbprintId;
     const thumb = protoByHost.get(thumbId);
     if (!thumb) continue;

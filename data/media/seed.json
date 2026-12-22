@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T00:19:10.064Z",
+  "generatedAt": "2026-12-22T00:32:27.167Z",
   "counts": {
     "people": 142,
-    "shows": 106,
-    "memberships": 148,
+    "shows": 118,
+    "memberships": 160,
     "assessments": 29,
     "fundingReceipts": 31,
     "pillarScores": 228,
@@ -3281,6 +3281,22 @@
       "funding_profile_id": "collins"
     },
     {
+      "id": "show-anderson-cooper-360",
+      "slug": "show-anderson-cooper-360",
+      "name": "Anderson Cooper 360°",
+      "media_category": "Mainstream",
+      "network_or_outlet": "CNN",
+      "parent_or_funding_model": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "bio": "8 p.m. ET primetime anchor of Anderson Cooper 360° on CNN and contributor to CBS's 60 Minutes.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "A3",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
       "id": "show-erin-burnett-outfront",
       "slug": "show-erin-burnett-outfront",
       "name": "Erin Burnett OutFront",
@@ -3649,6 +3665,22 @@
       "editorial_status": "approved"
     },
     {
+      "id": "show-cbs-news-editorial-leadership-the-free-press-honestly",
+      "slug": "show-cbs-news-editorial-leadership-the-free-press-honestly",
+      "name": "CBS News Editorial Leadership / The Free Press / Honestly",
+      "media_category": "Mainstream",
+      "network_or_outlet": "CBS News / The Free Press",
+      "parent_or_funding_model": "Paramount (a Skydance Corporation) — acquired The Free Press in Oct 2025",
+      "bio": "Named Editor-in-Chief of CBS News in Oct 2025 upon Paramount Skydance's acquisition of The Free Press, which she founded.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "CH",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
       "id": "show-cbs-evening-news",
       "slug": "show-cbs-evening-news",
       "name": "CBS Evening News",
@@ -3723,6 +3755,22 @@
       "photo_url": null,
       "image_kind": "photo",
       "monogram": "SF",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-breaking-points-krystal-kyle-and-friends",
+      "slug": "show-breaking-points-krystal-kyle-and-friends",
+      "name": "Breaking Points / Krystal Kyle & Friends",
+      "media_category": "Independent",
+      "network_or_outlet": "Breaking Points",
+      "parent_or_funding_model": "Creator-owned (co-owned with Saagar Enjeti); direct premium memberships and podcast ads",
+      "bio": "Co-founder and co-host of independent news show Breaking Points.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "BF",
       "links": [],
       "assessment_status": "unassessed",
       "published": true,
@@ -3809,6 +3857,22 @@
       "editorial_status": "approved"
     },
     {
+      "id": "show-the-damage-report",
+      "slug": "show-the-damage-report",
+      "name": "The Damage Report",
+      "media_category": "Independent",
+      "network_or_outlet": "TYT Network",
+      "parent_or_funding_model": "TYT Network digital media (memberships, YouTube ads, and prior VC backing)",
+      "bio": "Host of daily political news show The Damage Report on the TYT Network.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TR",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
       "id": "show-the-lever-lever-time",
       "slug": "show-the-lever-lever-time",
       "name": "The Lever / Lever Time",
@@ -3851,6 +3915,54 @@
       "photo_url": null,
       "image_kind": "photo",
       "monogram": "TP",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-the-matt-walsh-show",
+      "slug": "show-the-matt-walsh-show",
+      "name": "The Matt Walsh Show",
+      "media_category": "Independent",
+      "network_or_outlet": "The Daily Wire",
+      "parent_or_funding_model": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "bio": "Daily Wire host and documentary filmmaker hosting The Matt Walsh Show.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TS",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-the-michael-knowles-show",
+      "slug": "show-the-michael-knowles-show",
+      "name": "The Michael Knowles Show",
+      "media_category": "Independent",
+      "network_or_outlet": "The Daily Wire",
+      "parent_or_funding_model": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "bio": "Daily Wire host of The Michael Knowles Show and book/culture commentary.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TS",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-the-andrew-klavan-show",
+      "slug": "show-the-andrew-klavan-show",
+      "name": "The Andrew Klavan Show",
+      "media_category": "Independent",
+      "network_or_outlet": "The Daily Wire",
+      "parent_or_funding_model": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "bio": "Founding Daily Wire host of The Andrew Klavan Show.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TS",
       "links": [],
       "assessment_status": "unassessed",
       "published": true,
@@ -3937,6 +4049,22 @@
       "editorial_status": "approved"
     },
     {
+      "id": "show-pbd-podcast-soscast",
+      "slug": "show-pbd-podcast-soscast",
+      "name": "PBD Podcast / SOSCAST",
+      "media_category": "Independent",
+      "network_or_outlet": "Valuetainment",
+      "parent_or_funding_model": "Valuetainment media company (sponsorships, events, and memberships)",
+      "bio": "Co-host of PBD Podcast and host of SOSCAST under Valuetainment.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "PS",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
       "id": "show-the-rubin-report",
       "slug": "show-the-rubin-report",
       "name": "The Rubin Report",
@@ -3995,6 +4123,54 @@
       "photo_url": null,
       "image_kind": "photo",
       "monogram": "HD",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-breaking-points-the-realignment",
+      "slug": "show-breaking-points-the-realignment",
+      "name": "Breaking Points / The Realignment",
+      "media_category": "Independent",
+      "network_or_outlet": "Breaking Points",
+      "parent_or_funding_model": "Creator-owned (co-owned with Krystal Ball); direct premium memberships and podcast ads",
+      "bio": "Co-founder and co-host of independent news show Breaking Points.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "BR",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-counter-points-undercurrents",
+      "slug": "show-counter-points-undercurrents",
+      "name": "Counter Points / Undercurrents",
+      "media_category": "Independent",
+      "network_or_outlet": "Breaking Points / UnHerd",
+      "parent_or_funding_model": "Breaking Points network host + UnHerd Washington correspondent",
+      "bio": "Co-host of Counter Points on Breaking Points and D.C. correspondent for UnHerd.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "CU",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
+    },
+    {
+      "id": "show-the-jordan-b-peterson-podcast",
+      "slug": "show-the-jordan-b-peterson-podcast",
+      "name": "The Jordan B. Peterson Podcast",
+      "media_category": "Independent",
+      "network_or_outlet": "The Daily Wire / Independent",
+      "parent_or_funding_model": "Licensing partnership with The Daily Wire, book royalties, touring, and Peterson Academy",
+      "bio": "Hosts The Jordan B. Peterson Podcast and leads Peterson Academy.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TP",
       "links": [],
       "assessment_status": "unassessed",
       "published": true,
@@ -4495,6 +4671,22 @@
       "assessment_status": "unassessed",
       "published": true,
       "editorial_status": "approved"
+    },
+    {
+      "id": "show-the-soho-forum",
+      "slug": "show-the-soho-forum",
+      "name": "The Soho Forum",
+      "media_category": "Independent",
+      "network_or_outlet": "The Soho Forum / Reason",
+      "parent_or_funding_model": "Reason Foundation partnership, live ticket sales, and donor support",
+      "bio": "Former Barron's economics editor and director/moderator of The Soho Forum live debates.",
+      "photo_url": null,
+      "image_kind": "photo",
+      "monogram": "TF",
+      "links": [],
+      "assessment_status": "unassessed",
+      "published": true,
+      "editorial_status": "approved"
     }
   ],
   "memberships": [
@@ -4931,6 +5123,12 @@
       "sort_order": 0
     },
     {
+      "show_id": "show-anderson-cooper-360",
+      "commentator_id": "anderson-cooper",
+      "role": "Anchor",
+      "sort_order": 0
+    },
+    {
       "show_id": "show-erin-burnett-outfront",
       "commentator_id": "erin-burnett",
       "role": "Anchor",
@@ -5069,6 +5267,12 @@
       "sort_order": 0
     },
     {
+      "show_id": "show-cbs-news-editorial-leadership-the-free-press-honestly",
+      "commentator_id": "bari-weiss",
+      "role": "Owner / Editor",
+      "sort_order": 0
+    },
+    {
       "show_id": "show-cbs-evening-news",
       "commentator_id": "tony-dokoupil",
       "role": "Anchor",
@@ -5096,6 +5300,12 @@
       "show_id": "show-secular-talk-krystal-kyle-and-friends",
       "commentator_id": "kyle-kulinski",
       "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-breaking-points-krystal-kyle-and-friends",
+      "commentator_id": "krystal-ball",
+      "role": "Owner / Editor",
       "sort_order": 0
     },
     {
@@ -5129,6 +5339,12 @@
       "sort_order": 0
     },
     {
+      "show_id": "show-the-damage-report",
+      "commentator_id": "john-iadarola",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
       "show_id": "show-the-lever-lever-time",
       "commentator_id": "david-sirota",
       "role": "Owner / Editor",
@@ -5143,6 +5359,24 @@
     {
       "show_id": "show-the-thom-hartmann-program",
       "commentator_id": "thom-hartmann",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-the-matt-walsh-show",
+      "commentator_id": "matt-walsh",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-the-michael-knowles-show",
+      "commentator_id": "michael-knowles",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-the-andrew-klavan-show",
+      "commentator_id": "andrew-klavan",
       "role": "Host",
       "sort_order": 0
     },
@@ -5177,6 +5411,12 @@
       "sort_order": 0
     },
     {
+      "show_id": "show-pbd-podcast-soscast",
+      "commentator_id": "adam-sosnick",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
       "show_id": "show-the-rubin-report",
       "commentator_id": "dave-rubin",
       "role": "Host",
@@ -5197,6 +5437,24 @@
     {
       "show_id": "show-human-events-daily",
       "commentator_id": "jack-posobiec",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-breaking-points-the-realignment",
+      "commentator_id": "saagar-enjeti",
+      "role": "Owner / Editor",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-counter-points-undercurrents",
+      "commentator_id": "emily-jashinsky",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-the-jordan-b-peterson-podcast",
+      "commentator_id": "jordan-peterson",
       "role": "Host",
       "sort_order": 0
     },
@@ -5383,6 +5641,12 @@
     {
       "show_id": "show-the-peter-schiff-show",
       "commentator_id": "peter-schiff",
+      "role": "Host",
+      "sort_order": 0
+    },
+    {
+      "show_id": "show-the-soho-forum",
+      "commentator_id": "gene-epstein",
       "role": "Host",
       "sort_order": 0
     }
@@ -5594,7 +5858,7 @@
       "influence_level": "mid",
       "influence_label": "Corporate / Backer Ties",
       "parent_or_model": "TYT Network (VC-Backed + Memberships + Sponsors)",
-      "funding_summary": "Combines viewer memberships, YouTube ad revenue, and commercial sponsorships with institutional venture capital raised to scale the network.",
+      "funding_summary": "The Young Turks is funded through TYT Network (VC-Backed + Memberships + Sponsors).",
       "assessed": true
     },
     {
@@ -5605,7 +5869,7 @@
       "influence_level": "low",
       "influence_label": "No Documented Conflict",
       "parent_or_model": "Direct Audience-Funded (Memberships + Patreon)",
-      "funding_summary": "Independently owned daily show funded primarily by direct listener memberships (MajorityReport.fm and Patreon), YouTube revenue, and disclosed podcast sponsors.",
+      "funding_summary": "The Majority Report is funded through Direct Audience-Funded (Memberships + Patreon).",
       "assessed": true
     },
     {
@@ -5616,7 +5880,7 @@
       "influence_level": "mid",
       "influence_label": "Corporate / Backer Ties",
       "parent_or_model": "Fox News · Fox Corporation",
-      "funding_summary": "Salaried primetime cable host employed by Fox News Media under publicly traded parent Fox Corporation.",
+      "funding_summary": "The Five is funded through Fox News · Fox Corporation.",
       "assessed": true
     },
     {
