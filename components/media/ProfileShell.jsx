@@ -71,7 +71,7 @@ export default function ProfileShell({
               alt={title}
               initials={initials}
               category={category}
-              height={280}
+              height={kind === "person" ? 420 : 280}
               contain={imageKind === "logo"}
               credit={imageCredit}
             />
@@ -151,7 +151,7 @@ export default function ProfileShell({
                   onClick={() => router.push(personHref(host.slug))}
                   style={{ display: "flex", gap: 10, alignItems: "center", textAlign: "left", padding: 8, borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", background: "#11131a", color: "#e8dfc8", cursor: "pointer" }}
                 >
-                  <div style={{ width: 44, height: 44, borderRadius: 999, overflow: "hidden" }}>
+                  <div style={{ width: 44, height: 44, minWidth: 44, flexShrink: 0, borderRadius: 999, overflow: "hidden" }}>
                     <MediaPortrait src={host.photo_url} alt={host.name} initials={host.initials} category={host.media_category} height={44} />
                   </div>
                   <div>
