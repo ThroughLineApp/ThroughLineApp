@@ -120,7 +120,7 @@ function ShowCard({ show, hosts, assessments, router }) {
                 color: C.parchment,
               }}
             >
-              <div style={{ width: 42, height: 42, borderRadius: 999, overflow: "hidden", flexShrink: 0 }}>
+              <div style={{ width: 42, height: 42, minWidth: 42, borderRadius: 999, overflow: "hidden", flexShrink: 0 }}>
                 <MediaPortrait src={host.photo_url} alt={host.name} initials={host.initials} category={host.media_category} height={42} />
               </div>
               <div style={{ minWidth: 0, flex: 1 }}>
