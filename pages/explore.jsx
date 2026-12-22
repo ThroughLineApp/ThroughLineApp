@@ -15,6 +15,7 @@ const { dasDisplay } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
 const { matchingVoteScores } = pillarScores;
 import Nav from "../components/Nav";
+import MediaExplore from "../components/media/MediaExplore";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
@@ -406,6 +407,7 @@ export default function ExplorePage() {
   const [stateFilter,   setStateFilter]   = useState("All States");
   const [sortBy,        setSortBy]        = useState("prominence");
   const [queryReady,    setQueryReady]    = useState(false);
+  const [section,       setSection]       = useState("politicians");
 
   const quizScores = userDimensionScores(profile);
   const hasQuiz = quizScores != null;
@@ -414,8 +416,9 @@ export default function ExplorePage() {
   useEffect(() => {
     if (!router.isReady) return;
     setSearchTerm(exploreSearchFromQuery(router.query));
+    setSection(router.query.section === "media" ? "media" : "politicians");
     setQueryReady(true);
-  }, [router.isReady, router.query.q]);
+  }, [router.isReady, router.query.q, router.query.section]);
 
   // Mobile detection
   useEffect(() => {
@@ -491,11 +494,11 @@ export default function ExplorePage() {
   }, []);
 
   useEffect(() => {
-    if (!queryReady) return;
+    if (!queryReady || section !== "politicians") return;
     const delay = searchTerm.length > 0 ? 300 : 0;
     const timer = setTimeout(() => loadData(searchTerm), delay);
     return () => clearTimeout(timer);
-  }, [searchTerm, loadData, queryReady]);
+  }, [searchTerm, loadData, queryReady, section]);
 
   // Follow toggle
   const handleFollowToggle = async (politician) => {
@@ -569,6 +572,41 @@ export default function ExplorePage() {
 
       <Nav />
 
+      <div style={{ display: "flex", gap: 8, padding: "12px 16px 0", background: C.bg }}>
+        <button
+          type="button"
+          onClick={() => {
+            setSection("politicians");
+            router.replace({ pathname: "/explore", query: searchTerm ? { q: searchTerm } : {} }, undefined, { shallow: true });
+          }}
+          style={{
+            fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 20, cursor: "pointer",
+            background: section === "politicians" ? C.gold : "transparent",
+            border: `1px solid ${C.gold}`,
+            color: section === "politicians" ? "#0a0b0d" : C.gold,
+          }}
+        >
+          Politicians
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setSection("media");
+            router.replace({ pathname: "/explore", query: { section: "media" } }, undefined, { shallow: true });
+          }}
+          style={{
+            fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 20, cursor: "pointer",
+            background: section === "media" ? C.gold : "transparent",
+            border: `1px solid ${C.gold}`,
+            color: section === "media" ? "#0a0b0d" : C.gold,
+          }}
+        >
+          Media
+        </button>
+      </div>
+
+      {section === "media" ? <MediaExplore /> : (
+      <>
       {/* ── Sticky filter bar ──────────────────────────────────────────────── */}
       <div style={{ position:"sticky", top:0, zIndex:100, background:C.bg, borderBottom:`1px solid ${C.border}`, padding:"12px 16px" }}>
         {/* Search */}
@@ -684,6 +722,8 @@ export default function ExplorePage() {
           </div>
         )}
       </div>
+      </>
+      )}
 
     </div>
   );
