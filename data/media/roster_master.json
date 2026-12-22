@@ -1,0 +1,1706 @@
+{
+  "version": "2026-12-21",
+  "verifiedAsOf": "2026-12-21",
+  "summary": {
+    "totalIndividuals": 142,
+    "independentCount": 88,
+    "mainstreamCount": 54,
+    "totalShows": 23
+  },
+  "entries": [
+    {
+      "id": "jake-tapper",
+      "name": "Jake Tapper",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Lead with Jake Tapper / State of the Union",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief Washington Correspondent; anchors weekday The Lead and co-anchors Sunday State of the Union on CNN."
+    },
+    {
+      "id": "kaitlan-collins",
+      "name": "Kaitlan Collins",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Source with Kaitlan Collins",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief White House Correspondent and 9 p.m. ET primetime anchor of The Source on CNN."
+    },
+    {
+      "id": "anderson-cooper",
+      "name": "Anderson Cooper",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Anderson Cooper 360°",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "8 p.m. ET primetime anchor of Anderson Cooper 360° on CNN and contributor to CBS's 60 Minutes."
+    },
+    {
+      "id": "erin-burnett",
+      "name": "Erin Burnett",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Erin Burnett OutFront",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "7 p.m. ET weeknight anchor of Erin Burnett OutFront on CNN."
+    },
+    {
+      "id": "wolf-blitzer",
+      "name": "Wolf Blitzer",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Situation Room with Wolf Blitzer and Pamela Brown",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Co-anchors The Situation Room weekdays 10 a.m.–12 p.m. ET with Pamela Brown on CNN."
+    },
+    {
+      "id": "pamela-brown",
+      "name": "Pamela Brown",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Situation Room with Wolf Blitzer and Pamela Brown",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief Investigative Correspondent and weekday co-anchor of The Situation Room on CNN."
+    },
+    {
+      "id": "abby-phillip",
+      "name": "Abby Phillip",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "CNN NewsNight with Abby Phillip",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "10 p.m. ET weeknight anchor of CNN NewsNight with Abby Phillip."
+    },
+    {
+      "id": "kasie-hunt",
+      "name": "Kasie Hunt",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Arena with Kasie Hunt",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief National Affairs Analyst and anchor of The Arena with Kasie Hunt on CNN."
+    },
+    {
+      "id": "laura-coates",
+      "name": "Laura Coates",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Laura Coates Live",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief Legal Analyst and 11 p.m. ET weeknight anchor of Laura Coates Live on CNN."
+    },
+    {
+      "id": "dana-bash",
+      "name": "Dana Bash",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Inside Politics / State of the Union",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery (Publicly traded media conglomerate)",
+      "verified2026Status": "Chief Political Correspondent; anchors weekday Inside Politics and co-anchors Sunday State of the Union."
+    },
+    {
+      "id": "jesse-watters",
+      "name": "Jesse Watters",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Jesse Watters Primetime / The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Hosts 8 p.m. ET Jesse Watters Primetime and co-hosts weekday panel show The Five on Fox News."
+    },
+    {
+      "id": "greg-gutfeld",
+      "name": "Greg Gutfeld",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Gutfeld! / The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Hosts late-night Gutfeld! and co-hosts weekday panel show The Five on Fox News."
+    },
+    {
+      "id": "dana-perino",
+      "name": "Dana Perino",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "America's Newsroom / The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Co-anchors morning America's Newsroom and co-hosts weekday panel show The Five on Fox News."
+    },
+    {
+      "id": "jessica-tarlov",
+      "name": "Jessica Tarlov",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Rotating co-host on Fox News's The Five and political strategist/commentator."
+    },
+    {
+      "id": "harold-ford-jr",
+      "name": "Harold Ford Jr.",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Rotating co-host on Fox News's The Five and former U.S. Representative."
+    },
+    {
+      "id": "emily-compagno",
+      "name": "Emily Compagno",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Outnumbered / The Five",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Co-host of Outnumbered and frequent panelist on The Five and Gutfeld! on Fox News."
+    },
+    {
+      "id": "sean-hannity",
+      "name": "Sean Hannity",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Hannity / The Sean Hannity Show",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation / Premiere Networks (iHeartMedia)",
+      "verified2026Status": "9 p.m. ET primetime host of Hannity on Fox News and nationally syndicated radio host."
+    },
+    {
+      "id": "laura-ingraham",
+      "name": "Laura Ingraham",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Ingraham Angle",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "7 p.m. ET weeknight host of The Ingraham Angle on Fox News."
+    },
+    {
+      "id": "bret-baier",
+      "name": "Bret Baier",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Special Report with Bret Baier",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Chief Political Anchor and 6 p.m. ET anchor of Special Report with Bret Baier on Fox News."
+    },
+    {
+      "id": "maria-bartiromo",
+      "name": "Maria Bartiromo",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Mornings with Maria / Sunday Morning Futures",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation (Publicly traded; Murdoch family controlling voting stake)",
+      "verified2026Status": "Anchors Mornings with Maria on Fox Business and Sunday Morning Futures on Fox News."
+    },
+    {
+      "id": "joe-scarborough",
+      "name": "Joe Scarborough",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Morning Joe",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Co-hosts weekday Morning Joe on MS NOW (rebranded from MSNBC in Nov 2025 under Versant)."
+    },
+    {
+      "id": "mika-brzezinski",
+      "name": "Mika Brzezinski",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Morning Joe",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Co-hosts weekday Morning Joe on MS NOW under Versant Media Group."
+    },
+    {
+      "id": "rachel-maddow",
+      "name": "Rachel Maddow",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Rachel Maddow Show",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Hosts Monday primetime The Rachel Maddow Show and special coverage on MS NOW."
+    },
+    {
+      "id": "chris-hayes",
+      "name": "Chris Hayes",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "All In with Chris Hayes",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "8 p.m. ET weeknight host of All In with Chris Hayes and Why Is This Happening? podcast on MS NOW."
+    },
+    {
+      "id": "lawrence-odonnell",
+      "name": "Lawrence O'Donnell",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Last Word with Lawrence O'Donnell",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "10 p.m. ET weeknight host of The Last Word with Lawrence O'Donnell on MS NOW."
+    },
+    {
+      "id": "ari-melber",
+      "name": "Ari Melber",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "The Beat with Ari Melber",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Chief Legal Correspondent and 6 p.m. ET anchor of The Beat with Ari Melber on MS NOW."
+    },
+    {
+      "id": "nicolle-wallace",
+      "name": "Nicolle Wallace",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Deadline: White House",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "4–6 p.m. ET weekday anchor of Deadline: White House on MS NOW."
+    },
+    {
+      "id": "stephanie-ruhle",
+      "name": "Stephanie Ruhle",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Money, Power, Politics / The 11th Hour",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Senior business analyst and anchor on MS NOW (Money, Power, Politics and 11th Hour coverage)."
+    },
+    {
+      "id": "jen-psaki",
+      "name": "Jen Psaki",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Briefing with Jen Psaki",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Hosts primetime The Briefing with Jen Psaki on MS NOW."
+    },
+    {
+      "id": "peter-alexander",
+      "name": "Peter Alexander",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "State of Play with Peter Alexander",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group (Spun off from Comcast/NBCUniversal in late 2025)",
+      "verified2026Status": "Left NBC News in March 2026 to join MS NOW as anchor of State of Play with Peter Alexander."
+    },
+    {
+      "id": "tom-llamas",
+      "name": "Tom Llamas",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "NBC Nightly News / Top Story",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Succeeded Lester Holt as managing editor and weeknight anchor of NBC Nightly News; also anchors Top Story on NBC News NOW."
+    },
+    {
+      "id": "lester-holt",
+      "name": "Lester Holt",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Dateline NBC",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Stepped down from NBC Nightly News in 2025 to serve full-time as principal anchor of Dateline NBC."
+    },
+    {
+      "id": "kristen-welker",
+      "name": "Kristen Welker",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Meet the Press",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Moderator of NBC News's Sunday flagship Meet the Press."
+    },
+    {
+      "id": "savannah-guthrie",
+      "name": "Savannah Guthrie",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Today",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Co-anchor of NBC's morning flagship Today and Chief Legal Correspondent."
+    },
+    {
+      "id": "craig-melvin",
+      "name": "Craig Melvin",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Today",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Co-anchor of NBC's morning flagship Today alongside Savannah Guthrie."
+    },
+    {
+      "id": "hallie-jackson",
+      "name": "Hallie Jackson",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Hallie Jackson NOW / NBC Nightly News Sunday",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Senior Washington Correspondent; anchors Hallie Jackson NOW on NBC News NOW and Sunday NBC Nightly News."
+    },
+    {
+      "id": "andrea-mitchell",
+      "name": "Andrea Mitchell",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "NBC News Foreign Affairs & Washington Coverage",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast Corporation",
+      "verified2026Status": "Stepped down from her daily MSNBC noon show in 2025; remains Chief Washington & Foreign Affairs Correspondent for NBC News."
+    },
+    {
+      "id": "david-muir",
+      "name": "David Muir",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "ABC World News Tonight / 20/20",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Managing editor and weeknight anchor of ABC World News Tonight; co-anchor of 20/20."
+    },
+    {
+      "id": "george-stephanopoulos",
+      "name": "George Stephanopoulos",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Good Morning America / This Week",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Chief Anchor of ABC News; co-anchors Good Morning America and hosts Sunday's This Week."
+    },
+    {
+      "id": "martha-raddatz",
+      "name": "Martha Raddatz",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "This Week / ABC News Global Affairs",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Chief Global Affairs Correspondent and co-anchor of Sunday's This Week on ABC News."
+    },
+    {
+      "id": "jonathan-karl",
+      "name": "Jonathan Karl",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "This Week / ABC News Washington",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Chief Washington Correspondent and co-anchor of Sunday's This Week on ABC News."
+    },
+    {
+      "id": "linsey-davis",
+      "name": "Linsey Davis",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "ABC News Live Prime / World News Tonight Sunday",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Anchors weeknight ABC News Live Prime and Sunday editions of World News Tonight."
+    },
+    {
+      "id": "robin-roberts",
+      "name": "Robin Roberts",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Good Morning America",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "verified2026Status": "Co-anchor of ABC's morning flagship Good Morning America."
+    },
+    {
+      "id": "bari-weiss",
+      "name": "Bari Weiss",
+      "role": "Owner / Editor",
+      "mediaCategory": "Mainstream",
+      "showName": "CBS News Editorial Leadership / The Free Press / Honestly",
+      "networkOrOutlet": "CBS News / The Free Press",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation) — acquired The Free Press in Oct 2025",
+      "verified2026Status": "Named Editor-in-Chief of CBS News in Oct 2025 upon Paramount Skydance's acquisition of The Free Press, which she founded."
+    },
+    {
+      "id": "tony-dokoupil",
+      "name": "Tony Dokoupil",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "CBS Evening News",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Named anchor of CBS Evening News following the Dec 2025 departure of John Dickerson and Maurice DuBois."
+    },
+    {
+      "id": "norah-odonnell",
+      "name": "Norah O'Donnell",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "CBS Mornings / 60 Minutes",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Returned as co-host of CBS Mornings in Sept 2026 while continuing as a 60 Minutes correspondent."
+    },
+    {
+      "id": "gayle-king",
+      "name": "Gayle King",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "CBS Mornings",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Co-host of CBS Mornings on CBS News."
+    },
+    {
+      "id": "margaret-brennan",
+      "name": "Margaret Brennan",
+      "role": "Anchor",
+      "mediaCategory": "Mainstream",
+      "showName": "Face the Nation",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Moderator of CBS News's Sunday flagship Face the Nation and Chief Foreign Affairs Correspondent."
+    },
+    {
+      "id": "scott-pelley",
+      "name": "Scott Pelley",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "60 Minutes",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Senior correspondent for CBS News's 60 Minutes."
+    },
+    {
+      "id": "lesley-stahl",
+      "name": "Lesley Stahl",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "60 Minutes",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Longtime correspondent for CBS News's 60 Minutes."
+    },
+    {
+      "id": "bill-whitaker",
+      "name": "Bill Whitaker",
+      "role": "Correspondent",
+      "mediaCategory": "Mainstream",
+      "showName": "60 Minutes",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Correspondent for CBS News's 60 Minutes."
+    },
+    {
+      "id": "bill-maher",
+      "name": "Bill Maher",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "Real Time with Bill Maher / Club Random",
+      "networkOrOutlet": "HBO / Club Random",
+      "parentOrFundingModel": "Warner Bros. Discovery (HBO) + independent Club Random podcast sponsorships",
+      "verified2026Status": "Hosts weekly Real Time with Bill Maher on HBO alongside his independent Club Random podcast."
+    },
+    {
+      "id": "ezra-klein",
+      "name": "Ezra Klein",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Ezra Klein Show",
+      "networkOrOutlet": "The New York Times",
+      "parentOrFundingModel": "The New York Times Company (Publicly traded; Sulzberger family voting control)",
+      "verified2026Status": "Opinion columnist and host of The Ezra Klein Show at The New York Times."
+    },
+    {
+      "id": "jon-stewart",
+      "name": "Jon Stewart",
+      "role": "Host",
+      "mediaCategory": "Mainstream",
+      "showName": "The Daily Show / The Weekly Show with Jon Stewart",
+      "networkOrOutlet": "Comedy Central / Paramount Audio",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "verified2026Status": "Hosts Monday editions of The Daily Show and his interview podcast The Weekly Show with Jon Stewart."
+    },
+    {
+      "id": "hasan-piker",
+      "name": "Hasan Piker",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "HasanAbi",
+      "networkOrOutlet": "Twitch / YouTube",
+      "parentOrFundingModel": "Creator-owned; direct Twitch/YouTube subscriptions, ads, and Fear& Patreon",
+      "verified2026Status": "Independent political livestreamer and commentator broadcasting daily on Twitch and YouTube."
+    },
+    {
+      "id": "sam-seder",
+      "name": "Sam Seder",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Majority Report",
+      "networkOrOutlet": "The Majority Report",
+      "parentOrFundingModel": "Independent creator-owned; direct member subscriptions, Patreon, YouTube, and podcast ads",
+      "verified2026Status": "Creator and lead host of daily political show and podcast The Majority Report."
+    },
+    {
+      "id": "emma-vigeland",
+      "name": "Emma Vigeland",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Majority Report",
+      "networkOrOutlet": "The Majority Report",
+      "parentOrFundingModel": "Independent creator-owned; direct member subscriptions, Patreon, YouTube, and podcast ads",
+      "verified2026Status": "Co-host of daily political show and podcast The Majority Report."
+    },
+    {
+      "id": "matt-lech",
+      "name": "Matt Lech",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Majority Report / Left Reckoning",
+      "networkOrOutlet": "The Majority Report",
+      "parentOrFundingModel": "Independent; direct member subscriptions and Patreon",
+      "verified2026Status": "Producer and on-air contributor on The Majority Report; co-hosts Left Reckoning."
+    },
+    {
+      "id": "cenk-uygur",
+      "name": "Cenk Uygur",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Young Turks",
+      "networkOrOutlet": "TYT Network",
+      "parentOrFundingModel": "Independent digital network; memberships, ads, plus prior $20M VC round led by WndrCo",
+      "verified2026Status": "Founder, CEO, and lead co-host of The Young Turks flagship broadcast."
+    },
+    {
+      "id": "ana-kasparian",
+      "name": "Ana Kasparian",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Young Turks",
+      "networkOrOutlet": "TYT Network",
+      "parentOrFundingModel": "Independent digital network; memberships, ads, plus prior $20M VC round led by WndrCo",
+      "verified2026Status": "Executive producer and co-host of The Young Turks; also publishes independent Substack."
+    },
+    {
+      "id": "kyle-kulinski",
+      "name": "Kyle Kulinski",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Secular Talk / Krystal Kyle & Friends",
+      "networkOrOutlet": "Secular Talk",
+      "parentOrFundingModel": "Creator-owned; YouTube ad revenue, Patreon, and Substack subscriptions",
+      "verified2026Status": "Host of daily YouTube show Secular Talk and co-host of Krystal Kyle & Friends."
+    },
+    {
+      "id": "krystal-ball",
+      "name": "Krystal Ball",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Breaking Points / Krystal Kyle & Friends",
+      "networkOrOutlet": "Breaking Points",
+      "parentOrFundingModel": "Creator-owned (co-owned with Saagar Enjeti); direct premium memberships and podcast ads",
+      "verified2026Status": "Co-founder and co-host of independent news show Breaking Points."
+    },
+    {
+      "id": "david-pakman",
+      "name": "David Pakman",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The David Pakman Show",
+      "networkOrOutlet": "The David Pakman Show",
+      "parentOrFundingModel": "Creator-owned; direct website memberships, YouTube ads, and podcast sponsorships",
+      "verified2026Status": "Host of daily syndicated and digital program The David Pakman Show."
+    },
+    {
+      "id": "brian-tyler-cohen",
+      "name": "Brian Tyler Cohen",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "No Lie with Brian Tyler Cohen",
+      "networkOrOutlet": "YouTube / Podcast",
+      "parentOrFundingModel": "Creator-owned digital media; YouTube ads, podcast sponsorships, and direct memberships",
+      "verified2026Status": "Independent political YouTuber and host of No Lie with Brian Tyler Cohen."
+    },
+    {
+      "id": "mehdi-hasan",
+      "name": "Mehdi Hasan",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Mehdi Unfiltered / Zeteo",
+      "networkOrOutlet": "Zeteo",
+      "parentOrFundingModel": "Independent media company; paid Substack subscriptions plus seed investor funding (~$4M)",
+      "verified2026Status": "Founder and Editor-in-Chief of independent news outlet Zeteo, hosting interviews and debates."
+    },
+    {
+      "id": "ryan-grim",
+      "name": "Ryan Grim",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Drop Site News / Counter Points",
+      "networkOrOutlet": "Drop Site News / Breaking Points",
+      "parentOrFundingModel": "Reader-supported independent investigative outlet (Drop Site News) + Breaking Points co-host",
+      "verified2026Status": "Co-founder of Drop Site News and co-host of Counter Points on the Breaking Points network."
+    },
+    {
+      "id": "jeremy-scahill",
+      "name": "Jeremy Scahill",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Drop Site News",
+      "networkOrOutlet": "Drop Site News",
+      "parentOrFundingModel": "Reader-supported independent investigative journalism outlet",
+      "verified2026Status": "Co-founder and investigative journalist at Drop Site News."
+    },
+    {
+      "id": "ken-klippenstein",
+      "name": "Ken Klippenstein",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Ken Klippenstein Substack",
+      "networkOrOutlet": "Substack",
+      "parentOrFundingModel": "Direct reader-supported Substack newsletter",
+      "verified2026Status": "Independent investigative journalist publishing national security and political reporting on Substack."
+    },
+    {
+      "id": "francesca-fiorentini",
+      "name": "Francesca Fiorentini",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Bitchuation Room",
+      "networkOrOutlet": "The Bitchuation Room",
+      "parentOrFundingModel": "Creator-owned; Patreon, YouTube memberships, and podcast ads",
+      "verified2026Status": "Independent journalist, comedian, and host of The Bitchuation Room."
+    },
+    {
+      "id": "jon-favreau",
+      "name": "Jon Favreau",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Pod Save America / Offline",
+      "networkOrOutlet": "Crooked Media",
+      "parentOrFundingModel": "Founder-owned media company (Crooked Media); podcast ads, live tours, and Friends of the Pod memberships",
+      "verified2026Status": "Co-founder of Crooked Media and co-host of Pod Save America and Offline."
+    },
+    {
+      "id": "jon-lovett",
+      "name": "Jon Lovett",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Pod Save America / Lovett or Leave It",
+      "networkOrOutlet": "Crooked Media",
+      "parentOrFundingModel": "Founder-owned media company (Crooked Media); podcast ads, live tours, and memberships",
+      "verified2026Status": "Co-founder of Crooked Media; co-hosts Pod Save America and hosts Lovett or Leave It."
+    },
+    {
+      "id": "tommy-vietor",
+      "name": "Tommy Vietor",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Pod Save America / Pod Save the World",
+      "networkOrOutlet": "Crooked Media",
+      "parentOrFundingModel": "Founder-owned media company (Crooked Media); podcast ads and memberships",
+      "verified2026Status": "Co-founder of Crooked Media; co-hosts Pod Save America and foreign-policy show Pod Save the World."
+    },
+    {
+      "id": "dan-pfeiffer",
+      "name": "Dan Pfeiffer",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Pod Save America / Message Box",
+      "networkOrOutlet": "Crooked Media / Substack",
+      "parentOrFundingModel": "Crooked Media host + direct reader-supported Message Box Substack",
+      "verified2026Status": "Co-host of Pod Save America and author of the Message Box newsletter."
+    },
+    {
+      "id": "john-iadarola",
+      "name": "John Iadarola",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Damage Report",
+      "networkOrOutlet": "TYT Network",
+      "parentOrFundingModel": "TYT Network digital media (memberships, YouTube ads, and prior VC backing)",
+      "verified2026Status": "Host of daily political news show The Damage Report on the TYT Network."
+    },
+    {
+      "id": "david-sirota",
+      "name": "David Sirota",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Lever / Lever Time",
+      "networkOrOutlet": "The Lever",
+      "parentOrFundingModel": "Reader-supported independent investigative newsroom (no corporate ads)",
+      "verified2026Status": "Founder and editor-in-chief of investigative outlet The Lever and host of Lever Time."
+    },
+    {
+      "id": "david-doel",
+      "name": "David Doel",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Rational National",
+      "networkOrOutlet": "YouTube",
+      "parentOrFundingModel": "Creator-owned; YouTube ads, Patreon, and direct viewer support",
+      "verified2026Status": "Independent political commentator hosting The Rational National on YouTube."
+    },
+    {
+      "id": "thom-hartmann",
+      "name": "Thom Hartmann",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Thom Hartmann Program",
+      "networkOrOutlet": "Independent Syndication / Substack",
+      "parentOrFundingModel": "Independent radio syndication, YouTube, and Hartmann Report Substack subscriptions",
+      "verified2026Status": "Longtime daily political radio host and Substack publisher."
+    },
+    {
+      "id": "tim-pool",
+      "name": "Tim Pool",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Timcast IRL / The Culture War",
+      "networkOrOutlet": "Timcast",
+      "parentOrFundingModel": "Creator-owned (Timcast); memberships/ads; 2024 DOJ indictment documented ~$9.7M RT funding via Tenet Media",
+      "verified2026Status": "Founder and host of Timcast IRL; remains active on YouTube and Rumble following the 2024 Tenet Media DOJ indictment."
+    },
+    {
+      "id": "ben-shapiro",
+      "name": "Ben Shapiro",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Ben Shapiro Show",
+      "networkOrOutlet": "The Daily Wire",
+      "parentOrFundingModel": "Privately held media company; subscriber/ad revenue plus ~$4.7M early seed backing from Dan & Farris Wilks",
+      "verified2026Status": "Co-founder and editor emeritus of The Daily Wire; hosts daily The Ben Shapiro Show."
+    },
+    {
+      "id": "matt-walsh",
+      "name": "Matt Walsh",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Matt Walsh Show",
+      "networkOrOutlet": "The Daily Wire",
+      "parentOrFundingModel": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "verified2026Status": "Daily Wire host and documentary filmmaker hosting The Matt Walsh Show."
+    },
+    {
+      "id": "michael-knowles",
+      "name": "Michael Knowles",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Michael Knowles Show",
+      "networkOrOutlet": "The Daily Wire",
+      "parentOrFundingModel": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "verified2026Status": "Daily Wire host of The Michael Knowles Show and book/culture commentary."
+    },
+    {
+      "id": "andrew-klavan",
+      "name": "Andrew Klavan",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Andrew Klavan Show",
+      "networkOrOutlet": "The Daily Wire",
+      "parentOrFundingModel": "The Daily Wire (subscriptions, ads, and private seed backing from Wilks brothers)",
+      "verified2026Status": "Founding Daily Wire host of The Andrew Klavan Show."
+    },
+    {
+      "id": "candace-owens",
+      "name": "Candace Owens",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Candace",
+      "networkOrOutlet": "Independent (YouTube / Podcast)",
+      "parentOrFundingModel": "Creator-owned after 2024 Daily Wire exit; direct sponsorships, YouTube, and subscriber memberships",
+      "verified2026Status": "Independent commentator hosting daily podcast and livestream show Candace."
+    },
+    {
+      "id": "tucker-carlson",
+      "name": "Tucker Carlson",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Tucker Carlson Show",
+      "networkOrOutlet": "Tucker Carlson Network",
+      "parentOrFundingModel": "Founder-owned subscription network (TCN); backed by private seed investment (incl. 1789 Capital) + ads",
+      "verified2026Status": "Co-founder of Tucker Carlson Network; hosts long-form interview show across TCN, X, and YouTube."
+    },
+    {
+      "id": "megyn-kelly",
+      "name": "Megyn Kelly",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Megyn Kelly Show",
+      "networkOrOutlet": "MK Media / SiriusXM",
+      "parentOrFundingModel": "Founder-owned MK Media; SiriusXM licensing, YouTube ads, and direct podcast sponsorships",
+      "verified2026Status": "Founder of MK Media and host of daily radio/video show The Megyn Kelly Show."
+    },
+    {
+      "id": "dan-bongino",
+      "name": "Dan Bongino",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Dan Bongino Show",
+      "networkOrOutlet": "Rumble / Westwood One",
+      "parentOrFundingModel": "Independent syndication, Rumble licensing, and direct sponsorships",
+      "verified2026Status": "Served as FBI Deputy Director in 2025 before resigning at year-end and returning to The Dan Bongino Show in 2026."
+    },
+    {
+      "id": "steven-crowder",
+      "name": "Steven Crowder",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Louder with Crowder",
+      "networkOrOutlet": "MugClub / Rumble",
+      "parentOrFundingModel": "Creator-owned MugClub paid subscriptions and Rumble distribution",
+      "verified2026Status": "Host of daily political and comedy livestream Louder with Crowder."
+    },
+    {
+      "id": "patrick-bet-david",
+      "name": "Patrick Bet-David",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "PBD Podcast",
+      "networkOrOutlet": "Valuetainment",
+      "parentOrFundingModel": "Founder-owned Valuetainment (sponsorships, events, memberships); 2026 federal receiver subpoena re: Goliath Ventures",
+      "verified2026Status": "Founder of Valuetainment and host of PBD Podcast."
+    },
+    {
+      "id": "adam-sosnick",
+      "name": "Adam Sosnick",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "PBD Podcast / SOSCAST",
+      "networkOrOutlet": "Valuetainment",
+      "parentOrFundingModel": "Valuetainment media company (sponsorships, events, and memberships)",
+      "verified2026Status": "Co-host of PBD Podcast and host of SOSCAST under Valuetainment."
+    },
+    {
+      "id": "dave-rubin",
+      "name": "Dave Rubin",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Rubin Report",
+      "networkOrOutlet": "Blaze Media / Locals",
+      "parentOrFundingModel": "Blaze Media distribution + ads; named in 2024 DOJ Tenet Media indictment as contracted creator",
+      "verified2026Status": "Host of The Rubin Report on Blaze Media and YouTube."
+    },
+    {
+      "id": "benny-johnson",
+      "name": "Benny Johnson",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Benny Show",
+      "networkOrOutlet": "YouTube / Rumble",
+      "parentOrFundingModel": "Creator-owned digital show + ads; named in 2024 DOJ Tenet Media indictment as contracted creator",
+      "verified2026Status": "Host of daily digital commentary show The Benny Show."
+    },
+    {
+      "id": "glenn-beck",
+      "name": "Glenn Beck",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Glenn Beck Program",
+      "networkOrOutlet": "Blaze Media",
+      "parentOrFundingModel": "Co-founder of Blaze Media (subscriptions, syndicated radio, and direct sponsorships)",
+      "verified2026Status": "Co-founder of Blaze Media and host of daily syndicated The Glenn Beck Program."
+    },
+    {
+      "id": "jack-posobiec",
+      "name": "Jack Posobiec",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Human Events Daily",
+      "networkOrOutlet": "Real America's Voice / Human Events",
+      "parentOrFundingModel": "Real America's Voice / Human Events media sponsorships and digital subscriptions",
+      "verified2026Status": "Senior editor of Human Events and host of Human Events Daily on Real America's Voice."
+    },
+    {
+      "id": "saagar-enjeti",
+      "name": "Saagar Enjeti",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Breaking Points / The Realignment",
+      "networkOrOutlet": "Breaking Points",
+      "parentOrFundingModel": "Creator-owned (co-owned with Krystal Ball); direct premium memberships and podcast ads",
+      "verified2026Status": "Co-founder and co-host of independent news show Breaking Points."
+    },
+    {
+      "id": "emily-jashinsky",
+      "name": "Emily Jashinsky",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Counter Points / Undercurrents",
+      "networkOrOutlet": "Breaking Points / UnHerd",
+      "parentOrFundingModel": "Breaking Points network host + UnHerd Washington correspondent",
+      "verified2026Status": "Co-host of Counter Points on Breaking Points and D.C. correspondent for UnHerd."
+    },
+    {
+      "id": "clay-travis",
+      "name": "Clay Travis",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Clay Travis and Buck Sexton Show",
+      "networkOrOutlet": "Premiere Networks / OutKick",
+      "parentOrFundingModel": "Premiere Networks (iHeartMedia) radio syndication; founded OutKick (sold to Fox Corp)",
+      "verified2026Status": "Co-host of nationally syndicated daily radio show The Clay Travis and Buck Sexton Show."
+    },
+    {
+      "id": "buck-sexton",
+      "name": "Buck Sexton",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Clay Travis and Buck Sexton Show",
+      "networkOrOutlet": "Premiere Networks",
+      "parentOrFundingModel": "Premiere Networks (iHeartMedia) radio syndication and podcast ads",
+      "verified2026Status": "Co-host of nationally syndicated daily radio show The Clay Travis and Buck Sexton Show."
+    },
+    {
+      "id": "jordan-peterson",
+      "name": "Jordan Peterson",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Jordan B. Peterson Podcast",
+      "networkOrOutlet": "The Daily Wire / Independent",
+      "parentOrFundingModel": "Licensing partnership with The Daily Wire, book royalties, touring, and Peterson Academy",
+      "verified2026Status": "Hosts The Jordan B. Peterson Podcast and leads Peterson Academy."
+    },
+    {
+      "id": "steve-bannon",
+      "name": "Steve Bannon",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "War Room",
+      "networkOrOutlet": "Real America's Voice / Rumble",
+      "parentOrFundingModel": "Independent production distributed on Real America's Voice and Rumble via direct sponsorships",
+      "verified2026Status": "Hosts daily political broadcast and podcast War Room."
+    },
+    {
+      "id": "erika-kirk",
+      "name": "Erika Kirk",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Turning Point USA Leadership & Broadcasts",
+      "networkOrOutlet": "Turning Point USA",
+      "parentOrFundingModel": "501(c)(3)/501(c)(4) donor-funded political organization (Turning Point USA / Turning Point Action)",
+      "verified2026Status": "Prominent leader and public voice for Turning Point USA following Charlie Kirk's death in September 2025."
+    },
+    {
+      "id": "allie-beth-stuckey",
+      "name": "Allie Beth Stuckey",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Relatable",
+      "networkOrOutlet": "Blaze Media",
+      "parentOrFundingModel": "Blaze Media distribution, subscriptions, and podcast sponsorships",
+      "verified2026Status": "Hosts daily commentary podcast Relatable on Blaze Media."
+    },
+    {
+      "id": "joe-rogan",
+      "name": "Joe Rogan",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Joe Rogan Experience",
+      "networkOrOutlet": "Spotify / YouTube",
+      "parentOrFundingModel": "Creator-owned IP; multi-platform Spotify distribution/ad-share deal (~$250M reported 2024 renewal)",
+      "verified2026Status": "Hosts The Joe Rogan Experience across Spotify, YouTube, and Apple Podcasts."
+    },
+    {
+      "id": "lex-fridman",
+      "name": "Lex Fridman",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Lex Fridman Podcast",
+      "networkOrOutlet": "YouTube / Podcast",
+      "parentOrFundingModel": "Creator-owned; direct podcast sponsorships and YouTube ad revenue",
+      "verified2026Status": "Independent researcher and long-form interviewer hosting the Lex Fridman Podcast."
+    },
+    {
+      "id": "derek-thompson",
+      "name": "Derek Thompson",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Plain English with Derek Thompson",
+      "networkOrOutlet": "The Ringer / Substack",
+      "parentOrFundingModel": "The Ringer (Spotify) podcast + direct reader-supported Substack newsletter",
+      "verified2026Status": "Hosts Plain English podcast and publishes independent analysis on Substack."
+    },
+    {
+      "id": "matthew-yglesias",
+      "name": "Matthew Yglesias",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Slow Boring / Politix",
+      "networkOrOutlet": "Substack",
+      "parentOrFundingModel": "Direct reader-supported Substack subscriptions (Slow Boring)",
+      "verified2026Status": "Founder and writer of Slow Boring newsletter and co-host of Politix podcast."
+    },
+    {
+      "id": "nate-silver",
+      "name": "Nate Silver",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Silver Bulletin / Risky Business",
+      "networkOrOutlet": "Substack",
+      "parentOrFundingModel": "Direct reader-supported Substack subscriptions + Polymarket advisory role (disclosed)",
+      "verified2026Status": "Founder of Silver Bulletin statistical forecasting newsletter and co-host of Risky Business podcast."
+    },
+    {
+      "id": "andrew-schulz",
+      "name": "Andrew Schulz",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Flagrant / Brilliant Idiots",
+      "networkOrOutlet": "YouTube / Podcast",
+      "parentOrFundingModel": "Creator-owned; Patreon, YouTube ads, podcast sponsorships, and comedy touring",
+      "verified2026Status": "Comedian and co-host of political/culture podcasts Flagrant and Brilliant Idiots."
+    },
+    {
+      "id": "theo-von",
+      "name": "Theo Von",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "This Past Weekend",
+      "networkOrOutlet": "YouTube / Podcast",
+      "parentOrFundingModel": "Creator-owned; podcast sponsorships, YouTube ads, and comedy touring",
+      "verified2026Status": "Comedian and host of interview podcast This Past Weekend featuring political and cultural guests."
+    },
+    {
+      "id": "glenn-greenwald",
+      "name": "Glenn Greenwald",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "System Update",
+      "networkOrOutlet": "Rumble / Substack",
+      "parentOrFundingModel": "Rumble licensing contract + direct Substack/Locals subscriber revenue",
+      "verified2026Status": "Independent journalist hosting daily livestream System Update on Rumble."
+    },
+    {
+      "id": "matt-taibbi",
+      "name": "Matt Taibbi",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Racket News / America This Week",
+      "networkOrOutlet": "Substack",
+      "parentOrFundingModel": "Direct reader-supported Substack subscriptions (Racket News)",
+      "verified2026Status": "Founder of Racket News and co-host of America This Week podcast with Walter Kirn."
+    },
+    {
+      "id": "kara-swisher",
+      "name": "Kara Swisher",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "On with Kara Swisher / Pivot",
+      "networkOrOutlet": "Vox Media Podcast Network",
+      "parentOrFundingModel": "Vox Media Podcast Network ad-revenue partnership + independent production",
+      "verified2026Status": "Tech and media journalist hosting On with Kara Swisher and co-hosting Pivot."
+    },
+    {
+      "id": "scott-galloway",
+      "name": "Scott Galloway",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Prof G Pod / Pivot",
+      "networkOrOutlet": "Prof G Media / Vox Media",
+      "parentOrFundingModel": "Founder-owned Prof G Media (sponsorships, newsletters, Section) + Vox Media Pivot partnership",
+      "verified2026Status": "NYU Stern professor and commentator hosting The Prof G Pod and co-hosting Pivot."
+    },
+    {
+      "id": "philip-defranco",
+      "name": "Philip DeFranco",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Philip DeFranco Show",
+      "networkOrOutlet": "Rogue Rocket / YouTube",
+      "parentOrFundingModel": "Creator-owned Rogue Rocket; YouTube ads, direct sponsorships, and Patreon",
+      "verified2026Status": "Founder and host of daily digital news rundown The Philip DeFranco Show."
+    },
+    {
+      "id": "johnny-harris",
+      "name": "Johnny Harris",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Johnny Harris / Search Party",
+      "networkOrOutlet": "YouTube",
+      "parentOrFundingModel": "Creator-owned production studio; YouTube ads, sponsorships, and Patreon",
+      "verified2026Status": "Independent video journalist producing geopolitical and historical explainers on YouTube."
+    },
+    {
+      "id": "chamath-palihapitiya",
+      "name": "Chamath Palihapitiya",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "All-In Podcast",
+      "networkOrOutlet": "All-In Media",
+      "parentOrFundingModel": "Self-funded by venture-capital co-hosts + All-In Summit events and sponsorships",
+      "verified2026Status": "Venture investor (Social Capital) and co-host of the weekly All-In Podcast."
+    },
+    {
+      "id": "jason-calacanis",
+      "name": "Jason Calacanis",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "All-In Podcast / This Week in Startups",
+      "networkOrOutlet": "All-In Media / LAUNCH",
+      "parentOrFundingModel": "Self-funded investor/media operator + podcast sponsorships and live summits",
+      "verified2026Status": "Angel investor, moderator of All-In Podcast, and host of This Week in Startups."
+    },
+    {
+      "id": "david-sacks",
+      "name": "David Sacks",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "All-In Podcast",
+      "networkOrOutlet": "All-In Media",
+      "parentOrFundingModel": "Venture investor (Craft Ventures) + All-In Podcast co-host; served in White House AI/crypto advisory role",
+      "verified2026Status": "Venture investor and co-host of the All-In Podcast."
+    },
+    {
+      "id": "david-friedberg",
+      "name": "David Friedberg",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "All-In Podcast",
+      "networkOrOutlet": "All-In Media",
+      "parentOrFundingModel": "Venture investor (The Production Board) + All-In Media events and sponsorships",
+      "verified2026Status": "Investor and co-host of the weekly All-In Podcast."
+    },
+    {
+      "id": "coleman-hughes",
+      "name": "Coleman Hughes",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Conversations with Coleman",
+      "networkOrOutlet": "Independent / Substack",
+      "parentOrFundingModel": "Creator-owned podcast sponsorships, Substack subscriptions, and The Free Press contributor",
+      "verified2026Status": "Writer and host of interview podcast Conversations with Coleman."
+    },
+    {
+      "id": "kmele-foster",
+      "name": "Kmele Foster",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Fifth Column",
+      "networkOrOutlet": "The Fifth Column / Freethink",
+      "parentOrFundingModel": "Direct Substack/Patreon subscriber revenue + Freethink Media co-founder",
+      "verified2026Status": "Co-host of media-criticism podcast The Fifth Column and co-founder of Freethink."
+    },
+    {
+      "id": "michael-moynihan",
+      "name": "Michael Moynihan",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Fifth Column / The Moynihan Report",
+      "networkOrOutlet": "The Fifth Column",
+      "parentOrFundingModel": "Direct Substack/Patreon subscriber revenue",
+      "verified2026Status": "Journalist and co-host of The Fifth Column podcast."
+    },
+    {
+      "id": "jill-stein",
+      "name": "Jill Stein",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Green Party Forums & Independent Media",
+      "networkOrOutlet": "Green Party / Independent",
+      "parentOrFundingModel": "Small-dollar political donor campaigns and grassroots organizing (no corporate PACs)",
+      "verified2026Status": "2024 Green Party presidential nominee; hosts 2026 candidate forums and appears across independent media."
+    },
+    {
+      "id": "howie-hawkins",
+      "name": "Howie Hawkins",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Green Socialist Notes",
+      "networkOrOutlet": "Green Socialist Organizing Project",
+      "parentOrFundingModel": "Grassroots member-funded organizing project (no corporate ads or sponsors)",
+      "verified2026Status": "Co-founder of the U.S. Green Party; actively hosts weekly livestream/podcast Green Socialist Notes (340+ episodes)."
+    },
+    {
+      "id": "butch-ware",
+      "name": "Butch Ware",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Green Party Forums & Independent Commentary",
+      "networkOrOutlet": "Independent / Green Party",
+      "parentOrFundingModel": "Academic salary (UC Santa Barbara) + grassroots political organizing",
+      "verified2026Status": "Historian and 2024 Green Party vice-presidential nominee; active in 2026 Green Party forums and independent commentary."
+    },
+    {
+      "id": "chris-hedges",
+      "name": "Chris Hedges",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Chris Hedges Report",
+      "networkOrOutlet": "Substack / YouTube",
+      "parentOrFundingModel": "Direct reader-supported Substack subscriptions and independent syndication",
+      "verified2026Status": "Pulitzer Prize-winning journalist publishing The Chris Hedges Report newsletter and interview show."
+    },
+    {
+      "id": "lee-camp",
+      "name": "Lee Camp",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Behind the Headlines / Moment of Clarity",
+      "networkOrOutlet": "Independent / Substack",
+      "parentOrFundingModel": "Direct Patreon/Substack viewer support (previously hosted Redacted Tonight on RT America until 2022)",
+      "verified2026Status": "Independent political satirist and commentator hosting Moment of Clarity and MintPress/Substack commentary."
+    },
+    {
+      "id": "richard-wolff",
+      "name": "Richard D. Wolff",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Economic Update",
+      "networkOrOutlet": "Democracy at Work",
+      "parentOrFundingModel": "501(c)(3) nonprofit (Democracy at Work) funded by listener donations and Patreon",
+      "verified2026Status": "Professor of Economics Emeritus; hosts weekly syndicated radio/video show Economic Update."
+    },
+    {
+      "id": "jt-chapman",
+      "name": "JT Chapman",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Second Thought / The Deprogram",
+      "networkOrOutlet": "YouTube / Nebula",
+      "parentOrFundingModel": "Creator-owned; Patreon, Nebula streaming share, and YouTube ads",
+      "verified2026Status": "Produces political-economy video essays on Second Thought and co-hosts The Deprogram podcast."
+    },
+    {
+      "id": "bhaskar-sunkara",
+      "name": "Bhaskar Sunkara",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Jacobin / Catalyst",
+      "networkOrOutlet": "Jacobin",
+      "parentOrFundingModel": "Reader-funded print and digital magazine subscriptions; also president of The Nation",
+      "verified2026Status": "Founder and publisher of Jacobin magazine and regular political-economy commentator."
+    },
+    {
+      "id": "ben-norton",
+      "name": "Ben Norton",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Geopolitical Economy Report",
+      "networkOrOutlet": "Geopolitical Economy Report",
+      "parentOrFundingModel": "Reader/viewer-funded via Patreon, Substack, and YouTube memberships",
+      "verified2026Status": "Founder and host of Geopolitical Economy Report covering global finance, trade, and geopolitics."
+    },
+    {
+      "id": "yanis-varoufakis",
+      "name": "Yanis Varoufakis",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "DiEM25 / Independent Economic Commentary",
+      "networkOrOutlet": "DiEM25 / Independent",
+      "parentOrFundingModel": "Academic salary, book royalties, and member-funded European political movement DiEM25",
+      "verified2026Status": "Economist, former Greek Finance Minister, and frequent global commentator on technofeudalism and macroeconomics."
+    },
+    {
+      "id": "nathan-robinson",
+      "name": "Nathan J. Robinson",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "Current Affairs",
+      "networkOrOutlet": "Current Affairs",
+      "parentOrFundingModel": "Reader-funded print/digital magazine subscriptions and Patreon (no corporate ads)",
+      "verified2026Status": "Founder and editor-in-chief of Current Affairs magazine and host of the Current Affairs podcast."
+    },
+    {
+      "id": "hakim",
+      "name": "Hakim",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Deprogram / Hakim YouTube",
+      "networkOrOutlet": "YouTube / Podcast",
+      "parentOrFundingModel": "Creator-owned; Patreon and YouTube viewer support",
+      "verified2026Status": "Political-economy video essayist and co-host of The Deprogram podcast."
+    },
+    {
+      "id": "michael-hudson",
+      "name": "Michael Hudson",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Geopolitical Economy Report / Independent",
+      "networkOrOutlet": "Independent Economist",
+      "parentOrFundingModel": "Academic/author income and independent viewer-supported podcasts",
+      "verified2026Status": "Economist and author regularly appearing on Geopolitical Economy Report and independent finance shows."
+    },
+    {
+      "id": "dave-smith",
+      "name": "Dave Smith",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Part of the Problem",
+      "networkOrOutlet": "GaS Digital / YouTube",
+      "parentOrFundingModel": "Creator-owned; GaS Digital subscriptions, YouTube ads, podcast sponsorships, and comedy touring",
+      "verified2026Status": "Comedian and commentator hosting political/foreign-policy podcast Part of the Problem."
+    },
+    {
+      "id": "scott-horton",
+      "name": "Scott Horton",
+      "role": "Owner / Editor",
+      "mediaCategory": "Independent",
+      "showName": "The Scott Horton Show",
+      "networkOrOutlet": "Antiwar.com / Libertarian Institute",
+      "parentOrFundingModel": "Listener-funded 501(c)(3) nonprofit (Libertarian Institute / Antiwar.com) and Patreon",
+      "verified2026Status": "Editorial director of Antiwar.com and host of long-running foreign-policy interview show The Scott Horton Show."
+    },
+    {
+      "id": "tom-woods",
+      "name": "Tom Woods",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Tom Woods Show",
+      "networkOrOutlet": "Independent Podcast",
+      "parentOrFundingModel": "Creator-owned; direct listener memberships, Liberty Classroom courses, and podcast sponsorships",
+      "verified2026Status": "Historian and host of daily economics and politics podcast The Tom Woods Show."
+    },
+    {
+      "id": "nick-gillespie",
+      "name": "Nick Gillespie",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Reason Interview with Nick Gillespie",
+      "networkOrOutlet": "Reason",
+      "parentOrFundingModel": "Reason Foundation (501(c)(3) nonprofit funded by individual donors and foundations) + magazine subscriptions",
+      "verified2026Status": "Editor-at-large at Reason and host of The Reason Interview podcast."
+    },
+    {
+      "id": "robby-soave",
+      "name": "Robby Soave",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Rising / Reason",
+      "networkOrOutlet": "The Hill TV / Reason",
+      "parentOrFundingModel": "Reason Foundation senior editor + The Hill TV (Nexstar Media Group) co-host",
+      "verified2026Status": "Senior editor at Reason magazine and co-host of The Hill's daily web show Rising."
+    },
+    {
+      "id": "john-stossel",
+      "name": "John Stossel",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "Stossel TV",
+      "networkOrOutlet": "Stossel TV / YouTube",
+      "parentOrFundingModel": "501(c)(3) nonprofit (Center for Independent Thought) funded by individual donors + YouTube ads",
+      "verified2026Status": "Veteran broadcast journalist producing weekly free-market video commentary on Stossel TV."
+    },
+    {
+      "id": "peter-schiff",
+      "name": "Peter Schiff",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Peter Schiff Show",
+      "networkOrOutlet": "SchiffGold / YouTube",
+      "parentOrFundingModel": "Self-funded financial-services operator (Euro Pacific Asset Management, SchiffGold) + YouTube",
+      "verified2026Status": "Economist, financial broker, and host of macroeconomics podcast The Peter Schiff Show."
+    },
+    {
+      "id": "gene-epstein",
+      "name": "Gene Epstein",
+      "role": "Host",
+      "mediaCategory": "Independent",
+      "showName": "The Soho Forum",
+      "networkOrOutlet": "The Soho Forum / Reason",
+      "parentOrFundingModel": "Reason Foundation partnership, live ticket sales, and donor support",
+      "verified2026Status": "Former Barron's economics editor and director/moderator of The Soho Forum live debates."
+    }
+  ],
+  "shows": [
+    {
+      "id": "show-the-five",
+      "name": "The Five",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "Fox News",
+      "parentOrFundingModel": "Fox Corporation",
+      "memberIds": [
+        "jesse-watters",
+        "greg-gutfeld",
+        "dana-perino",
+        "jessica-tarlov",
+        "harold-ford-jr",
+        "emily-compagno"
+      ]
+    },
+    {
+      "id": "show-morning-joe",
+      "name": "Morning Joe",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "MS NOW",
+      "parentOrFundingModel": "Versant Media Group",
+      "memberIds": [
+        "joe-scarborough",
+        "mika-brzezinski"
+      ]
+    },
+    {
+      "id": "show-situation-room",
+      "name": "The Situation Room",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery",
+      "memberIds": [
+        "wolf-blitzer",
+        "pamela-brown"
+      ]
+    },
+    {
+      "id": "show-state-of-the-union",
+      "name": "State of the Union",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "CNN",
+      "parentOrFundingModel": "Warner Bros. Discovery",
+      "memberIds": [
+        "jake-tapper",
+        "dana-bash"
+      ]
+    },
+    {
+      "id": "show-today",
+      "name": "Today",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "NBC News",
+      "parentOrFundingModel": "NBCUniversal / Comcast",
+      "memberIds": [
+        "savannah-guthrie",
+        "craig-melvin"
+      ]
+    },
+    {
+      "id": "show-this-week",
+      "name": "This Week",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "memberIds": [
+        "george-stephanopoulos",
+        "martha-raddatz",
+        "jonathan-karl"
+      ]
+    },
+    {
+      "id": "show-gma",
+      "name": "Good Morning America",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "ABC News",
+      "parentOrFundingModel": "The Walt Disney Company",
+      "memberIds": [
+        "george-stephanopoulos",
+        "robin-roberts"
+      ]
+    },
+    {
+      "id": "show-cbs-mornings",
+      "name": "CBS Mornings",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "memberIds": [
+        "norah-odonnell",
+        "gayle-king"
+      ]
+    },
+    {
+      "id": "show-60-minutes",
+      "name": "60 Minutes",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "CBS News",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "memberIds": [
+        "scott-pelley",
+        "lesley-stahl",
+        "bill-whitaker",
+        "norah-odonnell",
+        "anderson-cooper"
+      ]
+    },
+    {
+      "id": "show-cbs-free-press",
+      "name": "CBS News / The Free Press",
+      "mediaCategory": "Mainstream",
+      "networkOrOutlet": "CBS News / The Free Press",
+      "parentOrFundingModel": "Paramount (a Skydance Corporation)",
+      "memberIds": [
+        "bari-weiss"
+      ]
+    },
+    {
+      "id": "show-tyt",
+      "name": "The Young Turks",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "TYT Network",
+      "parentOrFundingModel": "Independent digital network (memberships, ads, WndrCo VC round)",
+      "memberIds": [
+        "cenk-uygur",
+        "ana-kasparian",
+        "john-iadarola"
+      ]
+    },
+    {
+      "id": "show-majority-report",
+      "name": "The Majority Report",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "The Majority Report",
+      "parentOrFundingModel": "Independent creator-owned (member subscriptions, Patreon, ads)",
+      "memberIds": [
+        "sam-seder",
+        "emma-vigeland",
+        "matt-lech"
+      ]
+    },
+    {
+      "id": "show-breaking-points",
+      "name": "Breaking Points / Counter Points",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Breaking Points",
+      "parentOrFundingModel": "Creator-owned (direct premium memberships & podcast ads)",
+      "memberIds": [
+        "krystal-ball",
+        "saagar-enjeti",
+        "ryan-grim",
+        "emily-jashinsky"
+      ]
+    },
+    {
+      "id": "show-drop-site",
+      "name": "Drop Site News",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Drop Site News",
+      "parentOrFundingModel": "Reader-supported independent investigative outlet",
+      "memberIds": [
+        "ryan-grim",
+        "jeremy-scahill"
+      ]
+    },
+    {
+      "id": "show-pod-save-america",
+      "name": "Pod Save America",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Crooked Media",
+      "parentOrFundingModel": "Founder-owned Crooked Media (ads, tours, memberships)",
+      "memberIds": [
+        "jon-favreau",
+        "jon-lovett",
+        "tommy-vietor",
+        "dan-pfeiffer"
+      ]
+    },
+    {
+      "id": "show-daily-wire",
+      "name": "The Daily Wire",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "The Daily Wire",
+      "parentOrFundingModel": "Privately held (subscriptions, ads, Wilks brothers seed backing)",
+      "memberIds": [
+        "ben-shapiro",
+        "matt-walsh",
+        "michael-knowles",
+        "andrew-klavan",
+        "jordan-peterson"
+      ]
+    },
+    {
+      "id": "show-valuetainment",
+      "name": "PBD Podcast / Valuetainment",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Valuetainment",
+      "parentOrFundingModel": "Founder-owned Valuetainment (sponsorships, events, memberships)",
+      "memberIds": [
+        "patrick-bet-david",
+        "adam-sosnick"
+      ]
+    },
+    {
+      "id": "show-clay-buck",
+      "name": "The Clay Travis and Buck Sexton Show",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Premiere Networks",
+      "parentOrFundingModel": "Premiere Networks (iHeartMedia) radio syndication",
+      "memberIds": [
+        "clay-travis",
+        "buck-sexton"
+      ]
+    },
+    {
+      "id": "show-all-in",
+      "name": "All-In Podcast",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "All-In Media",
+      "parentOrFundingModel": "Self-funded investor co-hosts + summits & sponsorships",
+      "memberIds": [
+        "chamath-palihapitiya",
+        "jason-calacanis",
+        "david-sacks",
+        "david-friedberg"
+      ]
+    },
+    {
+      "id": "show-pivot",
+      "name": "Pivot",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Vox Media Podcast Network",
+      "parentOrFundingModel": "Vox Media Podcast Network partnership",
+      "memberIds": [
+        "kara-swisher",
+        "scott-galloway"
+      ]
+    },
+    {
+      "id": "show-fifth-column",
+      "name": "The Fifth Column",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "The Fifth Column",
+      "parentOrFundingModel": "Direct Substack/Patreon subscriber revenue",
+      "memberIds": [
+        "kmele-foster",
+        "michael-moynihan"
+      ]
+    },
+    {
+      "id": "show-deprogram",
+      "name": "The Deprogram",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Independent Podcast",
+      "parentOrFundingModel": "Creator-owned (Patreon & YouTube viewer support)",
+      "memberIds": [
+        "jt-chapman",
+        "hakim"
+      ]
+    },
+    {
+      "id": "show-reason",
+      "name": "Reason",
+      "mediaCategory": "Independent",
+      "networkOrOutlet": "Reason Foundation",
+      "parentOrFundingModel": "501(c)(3) nonprofit (Reason Foundation) + magazine subscriptions",
+      "memberIds": [
+        "nick-gillespie",
+        "robby-soave",
+        "gene-epstein"
+      ]
+    }
+  ]
+}

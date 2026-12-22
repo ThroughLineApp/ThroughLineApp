@@ -21,7 +21,9 @@ const BOTTOM_NAV = [
 
 function isActivePath(pathname, href) {
   if (href === "/") return pathname === "/" || pathname === "/feed";
-  if (href === "/explore") return pathname === "/explore" || pathname.startsWith("/politician");
+  if (href === "/explore") {
+    return pathname === "/explore" || pathname.startsWith("/politician") || pathname.startsWith("/media") || pathname.startsWith("/commentators");
+  }
   return pathname === href;
 }
 

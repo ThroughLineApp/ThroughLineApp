@@ -20,6 +20,10 @@ export const ROUTE_SEO = {
     title: "Explore Politicians — Throughline",
     description: "Explore every member of Congress. See their donor alignment score, match percentage, and funding sources.",
   },
+  "/commentators/submit": {
+    title: "Submit a Commentator — Throughline",
+    description: "Submit a commentator or show for a sourced funding and ownership review.",
+  },
   "/quiz": {
     title: "Your Political Thumbprint · Throughline",
     description: "Take the Throughline quiz and see how your views line up with the money behind congressional votes.",
