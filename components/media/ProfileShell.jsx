@@ -71,8 +71,9 @@ export default function ProfileShell({
               alt={title}
               initials={initials}
               category={category}
-              height={kind === "person" ? 420 : 280}
-              contain={imageKind === "logo"}
+              height={kind === "person" ? 460 : 280}
+              contain={kind === "person" || imageKind === "logo"}
+              containBackground={kind === "person" ? "#161922" : "#ffffff"}
               credit={imageCredit}
             />
             <div style={{ position: "absolute", top: 18, right: 14 }}>

@@ -9,6 +9,7 @@ export default function MediaPortrait({
   height = 220,
   contain = false,
   credit = null,
+  containBackground = "#ffffff",
 }) {
   const [failed, setFailed] = useState(false);
   const style = mediaStyle(category);
@@ -50,7 +51,7 @@ export default function MediaPortrait({
         objectPosition: contain ? "center" : "center 20%",
         padding: contain ? 18 : 0,
         display: "block",
-        background: contain ? "#ffffff" : "#161922",
+        background: contain ? containBackground : "#161922",
       }}
     />
   );
