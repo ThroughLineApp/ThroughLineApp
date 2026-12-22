@@ -37,6 +37,8 @@ export default function MediaPersonPage() {
       subtitle={person ? `${person.network_or_outlet} · ${person.show_name}` : ""}
       category={person?.media_category}
       photoUrl={person?.photo_url}
+      imageCredit={person?.image_credit}
+      imageSourceUrl={person?.image_source_url}
       initials={person?.initials}
       assessment={state.data?.assessment}
       bio={person?.bio}

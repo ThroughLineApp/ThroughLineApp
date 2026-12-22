@@ -13,6 +13,8 @@ export default function ProfileShell({
   subtitle,
   category,
   photoUrl,
+  imageCredit,
+  imageSourceUrl,
   initials,
   imageKind,
   assessment,
@@ -71,6 +73,7 @@ export default function ProfileShell({
               category={category}
               height={280}
               contain={imageKind === "logo"}
+              credit={imageCredit}
             />
             <div style={{ position: "absolute", top: 18, right: 14 }}>
               <MediaBadge category={category} solid />
@@ -179,6 +182,12 @@ export default function ProfileShell({
               ))}
             </div>
           </section>
+        ) : null}
+
+        {imageCredit ? (
+          <p style={{ marginTop: 14, fontSize: 11, color: "#a89d88", lineHeight: 1.4 }}>
+            Image: {imageSourceUrl ? <a href={imageSourceUrl} target="_blank" rel="noreferrer" style={{ color: "#a89d88" }}>{imageCredit}</a> : imageCredit}
+          </p>
         ) : null}
 
         <PillarThumbprint
