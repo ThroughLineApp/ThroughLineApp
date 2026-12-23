@@ -111,7 +111,7 @@ function mediaCategory(value) {
 function subjectResponseFromDetail(detail) {
   const text = String(detail || "");
   const pool = text.match(/Pool stated[^.]*\./i);
-  if (pool) return pool[0];
+  if (pool) return pool[0].replace(/\)+\.?$/, ".");
   const named = text.match(/([A-Z][A-Za-z .'-]{1,40}) (?:has )?stated[^.]*\./);
   if (named) return named[0];
   return null;
@@ -193,7 +193,7 @@ function main() {
       media_category: show.mediaCategory,
       network_or_outlet: show.networkOrOutlet,
       parent_or_funding_model: show.parentOrFundingModel,
-      bio: `${show.name} is a ${show.mediaCategory === "Independent" ? "independent" : "network"} program on ${show.networkOrOutlet}.`,
+      bio: `${show.name} is ${show.mediaCategory === "Independent" ? "an independent" : "a network"} program on ${show.networkOrOutlet}.`,
       photo_url: null,
       image_kind: "logo",
       monogram: initialsFor(show.name),

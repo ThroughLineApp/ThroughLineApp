@@ -132,7 +132,7 @@ export default function ProfileShell({
                 </>
               ) : (
                 <div style={{ fontSize: 14, color: "#a89d88", lineHeight: 1.45 }}>
-                  Ownership notes from the verified roster: {parentOrModel || "Not listed."} A sourced funding assessment has not been published.
+                  Listed outlet or funding model: {parentOrModel || "Not listed."} A sourced funding assessment has not been published.
                 </div>
               )}
             </section>
