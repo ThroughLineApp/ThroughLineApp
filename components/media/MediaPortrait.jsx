@@ -48,7 +48,7 @@ export default function MediaPortrait({
         width: "100%",
         height,
         objectFit: contain ? "contain" : "cover",
-        objectPosition: contain ? "center" : "center 20%",
+        objectPosition: contain ? "center" : "center top",
         padding: contain ? 18 : 0,
         display: "block",
         background: contain ? containBackground : "#161922",

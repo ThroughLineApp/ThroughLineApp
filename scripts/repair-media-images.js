@@ -97,7 +97,7 @@ async function savePerson(buffer, dest) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   await sharp(buffer, { failOn: "none", limitInputPixels: 80_000_000 })
     .rotate()
-    .resize({ width: 400, height: 500, fit: "cover", position: "attention" })
+    .resize({ width: 400, height: 500, fit: "cover", position: "top" })
     .webp({ quality: 82 })
     .toFile(dest);
 }
