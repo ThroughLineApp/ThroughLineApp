@@ -1,0 +1,1479 @@
+{
+  "reviewedAt": "2026-12-23",
+  "rule": "Only people with a clickable primary source for role or funding model. Documented Conflict is not assigned in this file.",
+  "assessments": [
+    {
+      "id": "david-muir",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists David Muir as anchor and managing editor of ABC World News Tonight and co-anchor of 20/20.",
+          "url": "https://abcnews.com/WN/david-muir/story?id=127316",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "george-stephanopoulos",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists George Stephanopoulos as co-anchor of Good Morning America and host of This Week.",
+          "url": "https://abcnews.com/GMA/george-stephanopoulos-good-morning-america-anchor-biography/story?id=133369",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "robin-roberts",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists Robin Roberts as co-anchor of Good Morning America.",
+          "url": "https://abcnews.com/GMA/robin-roberts-biography/story?id=128237",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "martha-raddatz",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists Martha Raddatz as chief global affairs correspondent and co-anchor of This Week.",
+          "url": "https://abcnews.com/News/martha-raddatz-abc-news-official-biography/story?id=127431",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "jonathan-karl",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists Jonathan Karl as chief Washington correspondent and co-anchor of This Week.",
+          "url": "https://abcnews.com/News/jonathan-karl-abc-news-official-biography/story?id=127047",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "linsey-davis",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "ABC News \u00b7 The Walt Disney Company",
+      "funding_summary": "Works for ABC News, part of The Walt Disney Company. Disney's ownership is disclosed through public investor filings. Pay for this role comes from the network, not from a separately disclosed personal funding vehicle.",
+      "receipts": [
+        {
+          "label": "ABC News official biography",
+          "detail": "ABC News lists Linsey Davis as anchor of ABC News Live Prime and World News Tonight Sunday.",
+          "url": "https://abcnews.com/News/linsey-davis-abc-news-official-biography/story?id=16087677",
+          "outlet": "ABC News",
+          "source_date": null
+        },
+        {
+          "label": "The Walt Disney Company investor relations",
+          "detail": "Disney publishes quarterly results and SEC filings through its investor relations site. ABC News is part of Disney's television news operations.",
+          "url": "https://investors.thewaltdisneycompany.com/overview/",
+          "outlet": "The Walt Disney Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "bill-whitaker",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Bill Whitaker as a 60 Minutes correspondent.",
+          "url": "https://www.cbsnews.com/team/bill-whitaker/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "margaret-brennan",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Margaret Brennan as moderator of Face the Nation and chief foreign affairs correspondent.",
+          "url": "https://www.cbsnews.com/team/margaret-brennan/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "gayle-king",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Gayle King as co-host of CBS Mornings.",
+          "url": "https://www.cbsnews.com/team/gayle-king/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "norah-odonnell",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Norah O'Donnell as a 60 Minutes correspondent and co-host of CBS Mornings.",
+          "url": "https://www.cbsnews.com/team/norah-odonnell/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "lesley-stahl",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Lesley Stahl as a 60 Minutes correspondent.",
+          "url": "https://www.cbsnews.com/team/lesley-stahl/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "tony-dokoupil",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CBS News. Skydance's October 6, 2026 completion release lists CBS News inside the publicly traded combined company. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CBS News official biography",
+          "detail": "CBS News lists Tony Dokoupil as anchor of CBS Evening News.",
+          "url": "https://www.cbsnews.com/team/tony-dokoupil/",
+          "outlet": "CBS News",
+          "source_date": null
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "bari-weiss",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CBS News / The Free Press \u00b7 Skydance Corporation",
+      "funding_summary": "CBS News reported that Paramount acquired The Free Press and named Bari Weiss editor-in-chief of CBS News. Skydance later completed the Warner Bros. Discovery acquisition and remains a publicly traded company. Her CBS role is paid by the parent company; The Free Press also sells subscriptions.",
+      "receipts": [
+        {
+          "label": "CBS News: Weiss named editor-in-chief",
+          "detail": "CBS News reported that Paramount acquired The Free Press and that Bari Weiss would join CBS News as editor-in-chief while The Free Press continued as a subscription publication.",
+          "url": "https://www.cbsnews.com/news/bari-weiss-editor-in-chief-cbs-news-paramount-the-free-press/",
+          "outlet": "CBS News",
+          "source_date": "October 6, 2025"
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "anderson-cooper",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Anderson Cooper.",
+          "url": "https://www.cnn.com/profiles/anderson-cooper-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "abby-phillip",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Abby Phillip.",
+          "url": "https://www.cnn.com/profiles/abby-phillip-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "dana-bash",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Dana Bash.",
+          "url": "https://www.cnn.com/profiles/dana-bash-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "erin-burnett",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Erin Burnett.",
+          "url": "https://www.cnn.com/profiles/erin-burnett-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "kasie-hunt",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Kasie Hunt.",
+          "url": "https://www.cnn.com/profiles/kasie-hunt",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "laura-coates",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Laura Coates.",
+          "url": "https://www.cnn.com/profiles/laura-coates",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "pamela-brown",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Pamela Brown.",
+          "url": "https://www.cnn.com/profiles/pamela-brown-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "wolf-blitzer",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "CNN \u00b7 Skydance Corporation",
+      "funding_summary": "Works for CNN. CNN's about page says CNN is a division of Skydance Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "CNN official profile",
+          "detail": "CNN publishes an official profile for Wolf Blitzer.",
+          "url": "https://www.cnn.com/profiles/wolf-blitzer-profile",
+          "outlet": "CNN",
+          "source_date": null
+        },
+        {
+          "label": "CNN is a division of Skydance Corporation",
+          "detail": "CNN's official about page states that CNN is a division of Skydance Corporation.",
+          "url": "https://www.cnn.com/about",
+          "outlet": "CNN",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "bret-baier",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Fox News \u00b7 Fox Corporation",
+      "funding_summary": "Works for Fox News. Fox Corporation publishes ownership and financial disclosures through its investor site. Pay for the television role comes from the network.",
+      "receipts": [
+        {
+          "label": "Fox News official biography",
+          "detail": "Fox News lists Bret Baier as anchor and executive editor of Special Report.",
+          "url": "https://www.foxnews.com/person/b/bret-baier",
+          "outlet": "Fox News",
+          "source_date": null
+        },
+        {
+          "label": "Fox Corporation investor relations",
+          "detail": "Fox Corporation's investor site describes the company as a media business whose portfolio includes FOX News Media, and it publishes annual reports and SEC filings.",
+          "url": "https://investor.foxcorporation.com/",
+          "outlet": "Fox Corporation",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "sean-hannity",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Fox News \u00b7 Fox Corporation",
+      "funding_summary": "Works for Fox News. Fox Corporation publishes ownership and financial disclosures through its investor site. Pay for the television role comes from the network.",
+      "receipts": [
+        {
+          "label": "Fox News official biography",
+          "detail": "Fox News lists Sean Hannity as host of Hannity. The same biography also describes a syndicated radio program.",
+          "url": "https://www.foxnews.com/person/h/sean-hannity",
+          "outlet": "Fox News",
+          "source_date": null
+        },
+        {
+          "label": "Fox Corporation investor relations",
+          "detail": "Fox Corporation's investor site describes the company as a media business whose portfolio includes FOX News Media, and it publishes annual reports and SEC filings.",
+          "url": "https://investor.foxcorporation.com/",
+          "outlet": "Fox Corporation",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "laura-ingraham",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Fox News \u00b7 Fox Corporation",
+      "funding_summary": "Works for Fox News. Fox Corporation publishes ownership and financial disclosures through its investor site. Pay for the television role comes from the network.",
+      "receipts": [
+        {
+          "label": "Fox News official biography",
+          "detail": "Fox News lists Laura Ingraham as host of The Ingraham Angle.",
+          "url": "https://www.foxnews.com/person/i/laura-ingraham",
+          "outlet": "Fox News",
+          "source_date": null
+        },
+        {
+          "label": "Fox Corporation investor relations",
+          "detail": "Fox Corporation's investor site describes the company as a media business whose portfolio includes FOX News Media, and it publishes annual reports and SEC filings.",
+          "url": "https://investor.foxcorporation.com/",
+          "outlet": "Fox Corporation",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "rachel-maddow",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Rachel Maddow.",
+          "url": "https://www.ms.now/host/rachel-maddow",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "chris-hayes",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Chris Hayes.",
+          "url": "https://www.ms.now/host/chris-hayes",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "ari-melber",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Ari Melber.",
+          "url": "https://www.ms.now/host/ari-melber",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "lawrence-odonnell",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Lawrence O'Donnell.",
+          "url": "https://www.ms.now/host/lawrence-odonnell",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "nicolle-wallace",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Nicolle Wallace.",
+          "url": "https://www.ms.now/host/nicolle-wallace",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "jen-psaki",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Jen Psaki.",
+          "url": "https://www.ms.now/host/jen-psaki",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "stephanie-ruhle",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Stephanie Ruhle.",
+          "url": "https://www.ms.now/host/stephanie-ruhle",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "mika-brzezinski",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Mika Brzezinski.",
+          "url": "https://www.ms.now/host/mika-brzezinski",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "peter-alexander",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "MS NOW \u00b7 Versant Media Group",
+      "funding_summary": "Works for MS NOW. Versant said it began trading on Nasdaq in January 2026 and listed MS NOW among its brands. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "MS NOW official host page",
+          "detail": "MS NOW publishes an official host page for Peter Alexander.",
+          "url": "https://www.ms.now/host/peter-alexander",
+          "outlet": "MS NOW",
+          "source_date": null
+        },
+        {
+          "label": "Versant begins Nasdaq trading and lists MS NOW",
+          "detail": "Versant said its shares began trading on Nasdaq under VSNT on January 5, 2026, after the Comcast spin-off, and listed MS NOW among its brands.",
+          "url": "https://investors.versantmedia.com/news-releases/news-release-details/versant-begins-trading-nasdaq-today-independent-company",
+          "outlet": "Versant Investor Relations",
+          "source_date": "January 5, 2026"
+        }
+      ]
+    },
+    {
+      "id": "tom-llamas",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "NBC News lists Tom Llamas as anchor of NBC Nightly News.",
+          "url": "https://www.nbcnews.com/nightly-news/biography/tom-llamas-nbc-nightly-news-anchor-rcna209845",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "lester-holt",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "NBC News lists Lester Holt as anchor of Dateline.",
+          "url": "https://www.nbcnews.com/nightly-news/biography/lester-holt-dateline-host-former-nightly-news-anchor-rcna210063",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "savannah-guthrie",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "TODAY's official about page lists Savannah Guthrie as co-anchor of TODAY and says TODAY is part of NBC News, owned through NBCUniversal by Comcast.",
+          "url": "https://www.today.com/about/today-rcna226078",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "craig-melvin",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "TODAY's official about page lists Craig Melvin as co-anchor of TODAY and says TODAY is part of NBC News, owned through NBCUniversal by Comcast.",
+          "url": "https://www.today.com/about/today-rcna226078",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "kristen-welker",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "NBC News lists Kristen Welker as moderator of Meet the Press.",
+          "url": "https://www.nbcnews.com/author/kristen-welker-ncpn6396",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "andrea-mitchell",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "NBC News publishes an official author page for Andrea Mitchell.",
+          "url": "https://www.nbcnews.com/author/andrea-mitchell-ncpn3416",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "hallie-jackson",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "NBC News \u00b7 NBCUniversal / Comcast",
+      "funding_summary": "Works for NBC News. NBCUniversal's about page says NBC News is an NBCUniversal brand and that NBCUniversal is a subsidiary of Comcast Corporation. Pay for this role comes from the network.",
+      "receipts": [
+        {
+          "label": "NBC News official role page",
+          "detail": "An October 18, 2026 Meet the Press transcript on NBC News identifies Hallie Jackson as NBC News senior Washington correspondent.",
+          "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-october-18-2026-rcna604150",
+          "outlet": "NBC News",
+          "source_date": null
+        },
+        {
+          "label": "NBCUniversal is a subsidiary of Comcast",
+          "detail": "NBCUniversal's official about page says NBC News is one of its brands and that NBCUniversal is a subsidiary of Comcast Corporation.",
+          "url": "https://www.nbcuniversal.com/about",
+          "outlet": "NBCUniversal",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "jon-stewart",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Comedy Central \u00b7 Skydance Corporation",
+      "funding_summary": "Skydance Television announced that Jon Stewart will continue to host The Daily Show and serve as executive producer through December 2028. The program is part of Comedy Central, which Skydance lists in its portfolio. Pay for this role comes from the company.",
+      "receipts": [
+        {
+          "label": "Skydance Television: Stewart through 2028",
+          "detail": "Paramount Press Express, publishing for Skydance Television, said Jon Stewart will host Comedy Central's The Daily Show and serve as executive producer through December 2028.",
+          "url": "https://www.paramountpressexpress.com/comedy-central/shows/the-daily-show/releases?view=113439-jon-stewart-to-host-comedy-centrals-the-daily-show-through-2028",
+          "outlet": "Paramount Press Express",
+          "source_date": "October 19, 2026"
+        },
+        {
+          "label": "Skydance completes Warner Bros. Discovery acquisition",
+          "detail": "Skydance Corporation said it completed its acquisition of Warner Bros. Discovery on October 6, 2026, and that the combined company includes CBS News and CNN. Class B shares trade on the NYSE under SKYD.",
+          "url": "https://ir.skydance.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating",
+          "outlet": "Skydance Investor Relations",
+          "source_date": "October 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "ezra-klein",
+      "transparency_level": "low",
+      "transparency_label": "Publicly Owned",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "The New York Times Company",
+      "funding_summary": "The New York Times Company announced Ezra Klein as an Opinion columnist and podcast host. The company trades on the NYSE under NYT and publishes annual reports. Pay for this role comes from the company.",
+      "receipts": [
+        {
+          "label": "NYT Company: Klein joins Times Opinion",
+          "detail": "The New York Times Company announced that Ezra Klein would become an Opinion columnist and podcast host.",
+          "url": "https://www.nytco.com/press/ezra-klein-joins-times-opinion-as-columnist-and-podcast-host/",
+          "outlet": "The New York Times Company",
+          "source_date": "November 20, 2020"
+        },
+        {
+          "label": "The New York Times Company trades on the NYSE",
+          "detail": "The New York Times Company investor FAQ states that the company trades on the NYSE under the ticker NYT and publishes annual reports and proxy statements.",
+          "url": "https://investors.nytco.com/",
+          "outlet": "The New York Times Company",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "krystal-ball",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Breaking Points premium memberships",
+      "funding_summary": "Breaking Points publishes a paid premium membership and states that premium episodes have no ads and zero corporate sponsors. No legal filing of covert funding was found for this host in this review. Company ownership filings were not located, so the label rests on the show's own membership disclosure.",
+      "receipts": [
+        {
+          "label": "Breaking Points premium membership",
+          "detail": "The official Breaking Points premium page offers paid memberships and says premium access includes full shows with no ads and zero corporate sponsors.",
+          "url": "https://www.breakingpoints.com/",
+          "outlet": "Breaking Points",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "saagar-enjeti",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Breaking Points premium memberships",
+      "funding_summary": "Breaking Points publishes a paid premium membership and states that premium episodes have no ads and zero corporate sponsors. No legal filing of covert funding was found for this host in this review. Company ownership filings were not located, so the label rests on the show's own membership disclosure.",
+      "receipts": [
+        {
+          "label": "Breaking Points premium membership",
+          "detail": "The official Breaking Points premium page offers paid memberships and says premium access includes full shows with no ads and zero corporate sponsors.",
+          "url": "https://www.breakingpoints.com/",
+          "outlet": "Breaking Points",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "jon-favreau",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Crooked Media memberships and podcast advertising",
+      "funding_summary": "Crooked Media sells paid Friends of the Pod memberships and also distributes ad-supported episodes. The company is private, and a full investor list was not found. No legal filing of covert funding was found for this host in this review.",
+      "receipts": [
+        {
+          "label": "Crooked Media Friends of the Pod",
+          "detail": "Crooked Media's official membership page offers paid Friends of the Pod subscriptions for ad-free episodes and says the subscription supports the shows.",
+          "url": "https://crooked.com/friends-of-the-pod-subscription/",
+          "outlet": "Crooked Media",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "jon-lovett",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Crooked Media memberships and podcast advertising",
+      "funding_summary": "Crooked Media sells paid Friends of the Pod memberships and also distributes ad-supported episodes. The company is private, and a full investor list was not found. No legal filing of covert funding was found for this host in this review.",
+      "receipts": [
+        {
+          "label": "Crooked Media Friends of the Pod",
+          "detail": "Crooked Media's official membership page offers paid Friends of the Pod subscriptions for ad-free episodes and says the subscription supports the shows.",
+          "url": "https://crooked.com/friends-of-the-pod-subscription/",
+          "outlet": "Crooked Media",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "tommy-vietor",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Crooked Media memberships and podcast advertising",
+      "funding_summary": "Crooked Media sells paid Friends of the Pod memberships and also distributes ad-supported episodes. The company is private, and a full investor list was not found. No legal filing of covert funding was found for this host in this review.",
+      "receipts": [
+        {
+          "label": "Crooked Media Friends of the Pod",
+          "detail": "Crooked Media's official membership page offers paid Friends of the Pod subscriptions for ad-free episodes and says the subscription supports the shows.",
+          "url": "https://crooked.com/friends-of-the-pod-subscription/",
+          "outlet": "Crooked Media",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "dan-pfeiffer",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Crooked Media memberships and podcast advertising",
+      "funding_summary": "Crooked Media sells paid Friends of the Pod memberships and also distributes ad-supported episodes. The company is private, and a full investor list was not found. No legal filing of covert funding was found for this host in this review.",
+      "receipts": [
+        {
+          "label": "Crooked Media Friends of the Pod",
+          "detail": "Crooked Media's official membership page offers paid Friends of the Pod subscriptions for ad-free episodes and says the subscription supports the shows.",
+          "url": "https://crooked.com/friends-of-the-pod-subscription/",
+          "outlet": "Crooked Media",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "matt-lech",
+      "transparency_level": "low",
+      "transparency_label": "Clean & Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Majority Report memberships",
+      "funding_summary": "The Majority Report site says members provide the funds needed to keep the show running and offers a paid membership. No legal filing of covert funding was found for this host in this review.",
+      "receipts": [
+        {
+          "label": "Majority Report membership",
+          "detail": "The Majority Report homepage says members provide the funds needed to keep the show running and invites listeners to become members.",
+          "url": "https://majority.fm/",
+          "outlet": "The Majority Report",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "david-sirota",
+      "transparency_level": "low",
+      "transparency_label": "Clean & Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "The Lever reader subscriptions",
+      "funding_summary": "The Lever's about page says it is a reader-supported investigative news outlet founded by David Sirota. No legal filing of covert funding was found for Sirota in this review.",
+      "receipts": [
+        {
+          "label": "The Lever about page",
+          "detail": "The Lever says it is a reader-supported investigative news outlet founded in 2020 by David Sirota, and that it is reader-supported and independent.",
+          "url": "https://www.levernews.com/about",
+          "outlet": "The Lever",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "ken-klippenstein",
+      "transparency_level": "low",
+      "transparency_label": "Clean & Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "KlipNews reader subscriptions",
+      "funding_summary": "Ken Klippenstein's official about page says the work is 100 percent reader supported and asks readers to subscribe. No legal filing of covert funding was found for him in this review.",
+      "receipts": [
+        {
+          "label": "Ken Klippenstein about page",
+          "detail": "The official about page says the work is 100 percent reader supported and that survival depends on readers who subscribe.",
+          "url": "https://kenklippenstein.com/about",
+          "outlet": "Ken Klippenstein",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "matt-taibbi",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Racket News subscriptions",
+      "funding_summary": "Racket News offers paid subscriptions for full access. The publication is private, and a full ownership filing was not found. No legal filing of covert funding was found for Taibbi in this review.",
+      "receipts": [
+        {
+          "label": "Racket News about page",
+          "detail": "Racket News asks readers to subscribe for full access to its reporting.",
+          "url": "https://www.racket.news/about",
+          "outlet": "Racket News",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "matthew-yglesias",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Slow Boring subscriptions",
+      "funding_summary": "Slow Boring offers free and paid subscriptions. The newsletter is private, and a full ownership filing was not found. No legal filing of covert funding was found for Yglesias in this review.",
+      "receipts": [
+        {
+          "label": "Slow Boring about page",
+          "detail": "Slow Boring's about page describes free and paid subscriber access.",
+          "url": "https://www.slowboring.com/about",
+          "outlet": "Slow Boring",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "glenn-greenwald",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "System Update subscriptions",
+      "funding_summary": "Glenn Greenwald's official Substack about page offers paid subscriptions and lists sponsorship inquiries. A separate platform licensing contract was not confirmed on that page. No legal filing of covert funding was found for him in this review.",
+      "receipts": [
+        {
+          "label": "Glenn Greenwald Substack about page",
+          "detail": "The official about page handles subscription questions and lists sponsorship opportunities.",
+          "url": "https://greenwald.substack.com/about",
+          "outlet": "Glenn Greenwald",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "nick-gillespie",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Reason Foundation donations and subscriptions",
+      "funding_summary": "Reason's about page offers magazine subscriptions and donations to Reason Foundation. Donor lists are not fully itemized on that page. No legal filing of covert funding was found for Gillespie in this review.",
+      "receipts": [
+        {
+          "label": "Reason about page",
+          "detail": "Reason's official about page offers subscriptions and ways to donate to Reason Foundation.",
+          "url": "https://reason.com/about/",
+          "outlet": "Reason",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "bhaskar-sunkara",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Jacobin subscriptions and donations",
+      "funding_summary": "Jacobin's about page offers magazine subscriptions and donations. A full donor or ownership filing was not found. No legal filing of covert funding was found for Sunkara in this review.",
+      "receipts": [
+        {
+          "label": "Jacobin about page",
+          "detail": "Jacobin's official about page offers subscriptions and donations and describes the print magazine's subscriber base.",
+          "url": "https://www.jacobinmag.com/about",
+          "outlet": "Jacobin",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "david-pakman",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "David Pakman Show memberships and sponsors",
+      "funding_summary": "The David Pakman Show site offers paid memberships and has a sponsors page. Sponsor contracts are not fully published. No legal filing of covert funding was found for Pakman in this review.",
+      "receipts": [
+        {
+          "label": "David Pakman Show homepage",
+          "detail": "The official site offers membership and links to a sponsors page.",
+          "url": "https://davidpakman.com/",
+          "outlet": "The David Pakman Show",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "mehdi-hasan",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Zeteo paid subscriptions",
+      "funding_summary": "Zeteo's about page asks readers to become paid subscribers. A seed-investor filing was not found in this review, so the label rests on the published subscription model. No legal filing of covert funding was found for Hasan in this review.",
+      "receipts": [
+        {
+          "label": "Zeteo about page",
+          "detail": "Zeteo's official about page asks readers to become paid subscribers for bonus content and full access.",
+          "url": "https://zeteo.com/about",
+          "outlet": "Zeteo",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "matt-walsh",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "The Daily Wire (subscriptions and disclosed seed investment)",
+      "funding_summary": "The Daily Wire's official about page says the company launched with a $4.7 million investment from Farris Wilks, sells subscriptions through DailyWire+, and remains majority owned by its original co-founders. The same page lists The Matt Walsh Show among its podcasts.",
+      "receipts": [
+        {
+          "label": "Daily Wire about and ownership page",
+          "detail": "The Daily Wire says it launched in 2015 with an initial investment of $4.7 million by Farris Wilks, that DailyWire+ is owned by The Daily Wire, LLC, and that the company remains majority owned by the original co-founders. The page lists The Matt Walsh Show.",
+          "url": "https://www.dailywire.com/about",
+          "outlet": "The Daily Wire",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "michael-knowles",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "The Daily Wire (subscriptions and disclosed seed investment)",
+      "funding_summary": "The Daily Wire's official about page says the company launched with a $4.7 million investment from Farris Wilks, sells subscriptions through DailyWire+, and remains majority owned by its original co-founders. The same page lists The Michael Knowles Show among its podcasts.",
+      "receipts": [
+        {
+          "label": "Daily Wire about and ownership page",
+          "detail": "The Daily Wire says it launched in 2015 with an initial investment of $4.7 million by Farris Wilks, that DailyWire+ is owned by The Daily Wire, LLC, and that the company remains majority owned by the original co-founders. The page lists The Michael Knowles Show.",
+          "url": "https://www.dailywire.com/about",
+          "outlet": "The Daily Wire",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "jordan-peterson",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "DailyWire+ distribution of The Jordan B. Peterson Podcast",
+      "funding_summary": "The Daily Wire's official about page lists The Jordan B. Peterson Podcast on DailyWire+ and describes the company's subscription model and majority founder ownership. The page does not publish the contract terms for that podcast.",
+      "receipts": [
+        {
+          "label": "Daily Wire about and ownership page",
+          "detail": "The Daily Wire says DailyWire+ covers The World of Jordan Peterson and lists The Jordan B. Peterson Podcast. The page also discloses the 2015 Farris Wilks investment and majority founder ownership.",
+          "url": "https://www.dailywire.com/about",
+          "outlet": "The Daily Wire",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "joe-rogan",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Joe Rogan Experience licensing agreement with Spotify",
+      "funding_summary": "Spotify announced a new multi-year licensing agreement for The Joe Rogan Experience on October 8, 2026. The announcement does not publish the payment amount. Rogan said he was glad to continue the partnership.",
+      "receipts": [
+        {
+          "label": "Spotify newsroom licensing announcement",
+          "detail": "Spotify said it is continuing its relationship with Joe Rogan through a new multi-year licensing agreement for The Joe Rogan Experience, and quoted Rogan saying he is happy to continue with Spotify.",
+          "url": "https://newsroom.spotify.com/2026-10-08/joe-rogan-experience-partnership/",
+          "outlet": "Spotify",
+          "source_date": "October 8, 2026",
+          "subject_response": "The partnership with Spotify has been an amazing fit, and they're incredible to work with. I'm extremely happy and excited to continue with them for years to come.",
+          "subject_response_url": "https://newsroom.spotify.com/2026-10-08/joe-rogan-experience-partnership/"
+        }
+      ]
+    },
+    {
+      "id": "tucker-carlson",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Tucker Carlson Network memberships; reported seed investment",
+      "funding_summary": "The Tucker Carlson Network join page says members make the service possible and sells monthly memberships through Last Country, Inc. The Wall Street Journal reported a seed investment led by 1789 Capital. The company site does not publish that investment's terms.",
+      "receipts": [
+        {
+          "label": "Tucker Carlson Network membership page",
+          "detail": "The official join page says members make the network possible and offers a monthly membership. The page identifies the company as Last Country, Inc.",
+          "url": "https://tuckercarlson.com/join",
+          "outlet": "Tucker Carlson Network",
+          "source_date": "2026"
+        },
+        {
+          "label": "Wall Street Journal report on seed investment",
+          "detail": "The Wall Street Journal reported that Tucker Carlson's media company secured an investment led by 1789 Capital.",
+          "url": "https://www.wsj.com/business/media/tucker-carlsons-media-company-secures-investment-led-by-new-anti-woke-firm-1789-capital-a47d20dd",
+          "outlet": "The Wall Street Journal",
+          "source_date": "October 17, 2023"
+        }
+      ]
+    },
+    {
+      "id": "megyn-kelly",
+      "transparency_level": "mid",
+      "transparency_label": "Partially Transparent",
+      "influence_level": "mid",
+      "influence_label": "Corporate / Backer Ties",
+      "parent_or_model": "Devil May Care Media and SiriusXM distribution",
+      "funding_summary": "SiriusXM's official host page says Megyn Kelly hosts The Megyn Kelly Show on SiriusXM and is the founder of Devil May Care Media. The licensing payment is not published on that page.",
+      "receipts": [
+        {
+          "label": "SiriusXM official host page",
+          "detail": "SiriusXM says Megyn Kelly hosts The Megyn Kelly Show on SiriusXM's The Megyn Kelly Channel and is the founder of Devil May Care Media.",
+          "url": "https://www.siriusxm.com/hosts/megyn-kelly",
+          "outlet": "SiriusXM",
+          "source_date": "2026"
+        }
+      ]
+    },
+    {
+      "id": "kyle-kulinski",
+      "transparency_level": "low",
+      "transparency_label": "Clean & Transparent",
+      "influence_level": "low",
+      "influence_label": "No Documented Conflict",
+      "parent_or_model": "Secular Talk audience memberships on Patreon",
+      "funding_summary": "Kyle Kulinski's official Patreon page says the show continues because of audience support and asks for monthly donations. No legal filing of covert funding was found for him in this review.",
+      "receipts": [
+        {
+          "label": "Secular Talk Patreon page",
+          "detail": "The official Patreon page says the show is still going because of audience support and asks supporters for a monthly donation.",
+          "url": "https://www.patreon.com/seculartalk",
+          "outlet": "Patreon",
+          "source_date": "2026"
+        }
+      ]
+    }
+  ]
+}

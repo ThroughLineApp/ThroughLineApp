@@ -30,7 +30,9 @@ export default function PillarThumbprint({ pillars, receipts, note, unassessed }
       <div style={{ fontSize: 13, color: "#a89d88", marginTop: 4, lineHeight: 1.45 }}>
         {unassessed
           ? "Not yet assessed. No pillar score is shown until a sourced review is complete."
-          : `${scored} of 12 pillars have a cited position. Open a scored pillar to see its sources.`}
+          : scored === 1
+            ? "1 of 12 pillars has a cited position. Open a scored pillar to see its sources."
+            : `${scored} of 12 pillars have a cited position. Open a scored pillar to see its sources.`}
         {note ? ` ${note}` : ""}
       </div>
 
