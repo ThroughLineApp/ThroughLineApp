@@ -130,7 +130,7 @@ async function saveWebp(buffer, dest, kind) {
   if (kind === "logo") {
     image = image.resize({ width: 400, height: 400, fit: "inside", withoutEnlargement: false, background: { r: 255, g: 255, b: 255, alpha: 0 } });
   } else {
-    image = image.resize({ width: 400, height: 500, fit: "cover", position: "attention" });
+    image = image.resize({ width: 400, height: 500, fit: "cover", position: "top" });
   }
   await image.webp({ quality: 82 }).toFile(dest);
 }
