@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useAuth } from "../lib/auth";
 import supabase from "../lib/supabase";
 import { PRIMARY } from "../lib/buttons";
+import { groundlineHref } from "../lib/groundline";
 
 // Federal money-and-voting mission only. Quiz is the optional fast path
 // for views; the feed still works without it.
@@ -99,6 +100,15 @@ export default function Nav() {
             {label}
           </button>
         ))}
+        <a
+          href={groundlineHref()}
+          style={{
+            ...linkStyle("/groundline"),
+            textDecoration: "none",
+          }}
+        >
+          Groundline
+        </a>
       </div>
 
       <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
@@ -264,6 +274,21 @@ export default function Nav() {
             }}
           >{label}</button>
         ))}
+        <a
+          href={groundlineHref()}
+          style={{
+            display: "block", width: "100%",
+            padding: "14px 24px",
+            fontFamily: "var(--tl-sans)", fontSize: 15,
+            color: "#F0ECE4",
+            background: "none",
+            borderLeft: "3px solid transparent",
+            textAlign: "left",
+            textDecoration: "none",
+            boxSizing: "border-box",
+            touchAction: "manipulation",
+          }}
+        >Groundline</a>
       </div>
     </>
   );

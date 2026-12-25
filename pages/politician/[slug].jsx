@@ -4,6 +4,7 @@ import Head from "next/head";
 import supabase from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import Nav from "../../components/Nav";
+import GroundlineCta from "../../components/GroundlineCta";
 import { billHref } from "../../lib/billLinks";
 import { PRIMARY, SECONDARY } from "../../lib/buttons";
 import dasLib from "../../lib/das";
@@ -822,6 +823,10 @@ export default function PoliticianPage({ politician, dualTrace }) {
             {formatCoverage(latestDonation) ? `Donation matches through ${formatCoverage(latestDonation)}` : "Not enough donation data yet"}
           </div>
           {followButton}
+        </div>
+
+        <div style={{ padding: "16px 20px 0", maxWidth: 640 }}>
+          <GroundlineCta />
         </div>
 
         {/* STAT CARDS */}

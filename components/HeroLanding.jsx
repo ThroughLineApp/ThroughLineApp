@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { resolveHeroSearch } from "../lib/heroSearch";
+import GroundlineCta from "./GroundlineCta";
 
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
@@ -330,6 +331,10 @@ export default function HeroLanding({ onZipSubmit }) {
             >
               Browse politicians
             </a>
+          </div>
+
+          <div style={{ marginTop: 18 }}>
+            <GroundlineCta />
           </div>
         </div>
       </div>
