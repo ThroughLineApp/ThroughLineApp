@@ -1,4 +1,5 @@
 import SupportThroughline from "./SupportThroughline";
+import { groundlineHref } from "../lib/groundline";
 
 export default function SiteFooter() {
   return (
@@ -38,7 +39,23 @@ export default function SiteFooter() {
         >
           THROUGHLINE
         </span>
-        <SupportThroughline variant="footer" />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center" }}>
+          <a
+            href={groundlineHref()}
+            style={{
+              fontFamily: "var(--tl-sans)",
+              fontWeight: 600,
+              fontSize: 13,
+              lineHeight: 1.4,
+              color: "#c9a84c",
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
+            }}
+          >
+            Groundline
+          </a>
+          <SupportThroughline variant="footer" />
+        </div>
       </div>
     </footer>
   );
