@@ -10,6 +10,7 @@ import beliefScoring from "../../lib/beliefScoring";
 import { viewerVoteAlignment } from "../../lib/feedAlignment";
 import { enrichFeedEvents } from "../../lib/enrichFeed";
 import { billBrief } from "../../lib/billBrief";
+import { billBriefStore } from "../../lib/billBriefStore";
 
 const { userDimensionScores } = beliefScoring;
 
@@ -110,6 +111,6 @@ export async function getServerSideProps({ params }) {
     billId: event.bill_id,
     voteDate: event.vote_date,
     policyArea: enriched?.policy_area,
-  });
+  }, billBriefStore());
   return { props: { event: { ...(enriched || event), bill_summary: brief.summary || null }, politician } };
 }

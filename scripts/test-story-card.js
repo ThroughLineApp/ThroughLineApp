@@ -100,6 +100,36 @@ assert.strictEqual(donorMatchesBill(
   { policy_area: "Environmental Protection", bill_title: "EPA emission standards" }
 ), true);
 assert.strictEqual(donorMatchesBill(
+  { pacId: "C00236489", name: "KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)", industry: "oil_gas" },
+  {
+    bill_title: "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2025",
+    policy_area: "Environmental Protection",
+    subjects: ["Marine and coastal resources, fisheries", "Wildlife conservation and habitat protection"],
+  }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { pacId: "C00236489", name: "KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)", industry: "oil_gas" },
+  {
+    bill_title: "To amend the Clean Air Act with respect to the ethanol waiver for Reid Vapor Pressure under that Act, and for other purposes.",
+    policy_area: "Environmental Protection",
+    subjects: ["Air quality", "Gasoline", "Petroleum"],
+  }
+), true);
+assert.strictEqual(donorMatchesBill(
+  { pacId: "C00236489", name: "KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)", industry: "oil_gas" },
+  {
+    bill_title: "Continuing Appropriations and Extensions Act, 2027",
+    subjects: ["Air quality", "Oil and gas", "Petroleum"],
+  }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { pacId: "C00236489", name: "KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)", industry: "oil_gas" },
+  {
+    bill_title: "Ukraine Support Act",
+    subjects: ["Oil and gas", "Sanctions", "Ukraine", ...Array.from({ length: 30 }, (_, i) => `Subject ${i}`)],
+  }
+), false);
+assert.strictEqual(donorMatchesBill(
   { industry: "finance", name: "AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)" },
   {
     bill_id: "S CON RES 33",
