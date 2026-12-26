@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import { useAuth } from "../lib/auth";
 import supabase from "../lib/supabase";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
+import { repsFromLookup, resolveSavedZip } from "../lib/savedZip";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 const C = {
@@ -102,11 +103,12 @@ export default function CallPage() {
       .then(({ count }) => { if (count > 0) setActionCount(count); });
   }, []);
 
-  // ── If profile has zip, pre-load reps ────────────────────────────────────
+  // ── If a ZIP is already saved, load reps and skip the ZIP prompt ─────────
   useEffect(() => {
-    const profileZip = profile?.zip_code;
-    if (!profileZip || reps.length > 0) return;
-    fetchRepsForZip(profileZip);
+    const savedZip = resolveSavedZip(profile);
+    if (!savedZip || reps.length > 0) return;
+    setZip(savedZip);
+    fetchRepsForZip(savedZip);
   }, [profile]);
 
   // ── Load bills when entering step 1 ──────────────────────────────────────
@@ -124,7 +126,7 @@ export default function CallPage() {
       const res  = await fetch(`/api/call/lookup-zip?zip=${z}`);
       const data = await res.json();
       if (!res.ok || data.error) { setZipError(data.error || "Could not find reps for that ZIP."); }
-      else { setReps(data.reps || []); }
+      else { setReps(repsFromLookup(data)); }
     } catch {
       setZipError("Something went wrong. Please try again.");
     } finally {
@@ -280,8 +282,8 @@ export default function CallPage() {
         Select one of your representatives to see what they&apos;re voting on.
       </div>
 
-      {/* ZIP input — only shown if no reps loaded yet */}
-      {reps.length === 0 && (
+      {/* ZIP input — hidden when a signed-in account already has a saved ZIP */}
+      {reps.length === 0 && !(user && resolveSavedZip(profile)) && (
         <div style={{ marginBottom: 24 }}>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2, marginBottom: 10 }}>
             Enter your ZIP code to find your representatives.

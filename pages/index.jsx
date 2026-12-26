@@ -7,6 +7,14 @@ import { alignmentNote, feedCardAlignment } from "../lib/feedAlignment";
 import { chamberLabel } from "../lib/chamber";
 import { assembleHomeFeedCards } from "../lib/homeFeed";
 import { readStoredZip, writeStoredZip } from "../lib/heroSearch";
+import { persistZipForUser, repsFromLookup, resolveSavedZip } from "../lib/savedZip";
+import storyLib from "../lib/throughlineStories";
+
+const { hasAnyFollows } = storyLib;
+import landingThroughlineData from "../data/landingThroughlines";
+
+const landingThroughlines = landingThroughlineData.landingThroughlines;
+import supabase from "../lib/supabase";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
 
@@ -15,6 +23,8 @@ const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
 import PlainEnglishTldr from "../components/PlainEnglishTldr";
 import HeroLanding from "../components/HeroLanding";
+import ThroughlineStoryCard from "../components/ThroughlineStoryCard";
+import RepDelegationCards from "../components/RepDelegationCards";
 
 // ── Global styles ────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
@@ -197,9 +207,8 @@ function partyColor(party) {
 }
 
 function partyLabel(party) {
-  if (party === "D") return "Democrat";
-  if (party === "R") return "Republican";
-  return "Independent";
+  if (!party) return "";
+  return `Party ${party}`;
 }
 
 function fromApiEvent(event) {
@@ -662,13 +671,14 @@ function ZipDelegationForm({ zip, setZip, onSave, savedZip }) {
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function FeedPage() {
   const router = useRouter();
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading, followDonor, isFollowingDonor } = useAuth();
   const [cards, setCards] = useState([]);
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError, setFeedError] = useState(null);
   const [savedZip, setSavedZip] = useState("");
   const [zipDraft, setZipDraft] = useState("");
   const [delegation, setDelegation] = useState([]);
+  const [stories, setStories] = useState([]);
   const feedAnchor = useRef(null);
 
   const quizScores = userDimensionScores(profile);
@@ -679,7 +689,7 @@ export default function FeedPage() {
 
   useEffect(() => {
     const stored = readStoredZip();
-    const zip = profile?.zip_code || stored || "";
+    const zip = resolveSavedZip(profile) || stored || "";
     if (zip) {
       setSavedZip(zip);
       setZipDraft(zip);
@@ -696,8 +706,7 @@ export default function FeedPage() {
       .then((res) => res.json())
       .then((data) => {
         if (cancelled) return;
-        const reps = [...(data.senators || []), data.rep].filter(Boolean);
-        setDelegation(reps);
+        setDelegation(repsFromLookup(data));
       })
       .catch(() => {
         if (!cancelled) setDelegation([]);
@@ -715,7 +724,7 @@ export default function FeedPage() {
       setFeedError(null);
       try {
         const params = new URLSearchParams({ page: "0", pageSize: "20" });
-        const zip = profile?.zip_code || savedZip || readStoredZip() || "";
+        const zip = resolveSavedZip(profile) || savedZip || "";
         const state = zipToState(String(zip || ""));
         if (state && state !== "AA") params.set("state", state);
         if (!authLoading && user && profile?.followed_politicians?.length > 0) {
@@ -761,12 +770,48 @@ export default function FeedPage() {
     };
   }, [authLoading, user?.id, profile?.zip_code, savedZip, hasQuiz, followsKey, topicsKey]);
 
+  useEffect(() => {
+    if (authLoading || !user) {
+      setStories([]);
+      return;
+    }
+    const follows = {
+      politicians: profile?.followed_politicians || [],
+      topics: followedTopics,
+      donors: profile?.followed_donors || [],
+    };
+    if (!hasAnyFollows(follows)) {
+      setStories([]);
+      setFeedLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setFeedLoading(true);
+    const params = new URLSearchParams();
+    if (follows.politicians.length) params.set("follows", follows.politicians.join(","));
+    if (follows.topics.length) params.set("topics", follows.topics.join(","));
+    if (follows.donors.length) params.set("donors", follows.donors.join(","));
+    fetch(`/api/feed/personalized?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) setStories(data.stories || []);
+      })
+      .catch(() => {
+        if (!cancelled) setFeedError("Something went wrong loading the feed.");
+      })
+      .finally(() => {
+        if (!cancelled) setFeedLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [authLoading, user?.id, followsKey, topicsKey, (profile?.followed_donors || []).join("|")]);
+
   const applyZip = (rawZip) => {
     const zip = String(rawZip || "").replace(/\D/g, "").slice(0, 5);
     if (zip.length !== 5) return;
     writeStoredZip(zip);
     setSavedZip(zip);
     setZipDraft(zip);
+    if (user) persistZipForUser({ zip, user, supabase });
     requestAnimationFrame(() => {
       (feedAnchor.current || document.getElementById("receipt-feed"))
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -822,8 +867,42 @@ export default function FeedPage() {
           </div>
         </div>
 
-        <DelegationStrip zip={savedZip} reps={delegation} onClear={profile?.zip_code ? null : clearZip} />
-        <ZipDelegationForm zip={zipDraft} setZip={setZipDraft} onSave={applyZip} savedZip={savedZip} />
+        {user && savedZip ? (
+          <RepDelegationCards zip={savedZip} reps={delegation} />
+        ) : (
+          <>
+            <DelegationStrip zip={savedZip} reps={delegation} onClear={profile?.zip_code ? null : clearZip} />
+            <ZipDelegationForm zip={zipDraft} setZip={setZipDraft} onSave={applyZip} savedZip={savedZip} />
+          </>
+        )}
+
+        {!user && (
+          <section style={{ marginBottom: 28 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment, marginBottom: 8 }}>
+              Example throughlines
+            </div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginBottom: 14 }}>
+              Each card pairs a recorded vote with FEC committee receipts. Open the links to check the source.
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {landingThroughlines.map((story) => (
+                <ThroughlineStoryCard key={story.id} story={story} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {user && !hasAnyFollows({ politicians: profile?.followed_politicians, topics: followedTopics, donors: profile?.followed_donors }) && (
+          <div style={{ textAlign: "center", padding: "36px 16px", marginBottom: 20, border: `1px solid ${C.border}`, borderRadius: 8 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 16, color: C.parchment, marginBottom: 8 }}>
+              Follow a few people, committees, or issues
+            </div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginBottom: 14 }}>
+              Your feed fills in with vote-and-donation stories about what you follow.
+            </div>
+            <a href="/explore" style={{ color: C.gold, fontFamily: "var(--tl-sans)", fontWeight: 700 }}>Browse politicians</a>
+          </div>
+        )}
 
         {feedLoading ? (
           // Skeleton loading state
@@ -852,7 +931,18 @@ export default function FeedPage() {
             }}>Something went wrong</div>
             {feedError}
           </div>
-        ) : cards.length === 0 ? (
+        ) : user && stories.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {stories.map((story) => (
+              <ThroughlineStoryCard
+                key={story.id}
+                story={story}
+                onFollowDonor={followDonor}
+                followingDonor={isFollowingDonor}
+              />
+            ))}
+          </div>
+        ) : user ? null : cards.length === 0 ? (
           // Empty state
           <div style={{
             textAlign: "center",
