@@ -43,6 +43,8 @@ export default function ThroughlineDetailPage() {
       whoTheyAre: attribution.who_they_are,
       donationKind: attribution.donation_kind,
       logoUrl: attribution.logo_url,
+      committeeType: attribution.committee_type,
+      designation: attribution.designation,
     } : donor),
   } : null;
 

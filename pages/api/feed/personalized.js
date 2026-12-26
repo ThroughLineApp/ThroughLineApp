@@ -1,6 +1,7 @@
 import supabase from "../../../lib/supabase";
 import { topicsFromProfile } from "../../../lib/feedUtils";
 import storyLib from "../../../lib/throughlineStories";
+import { enrichStories } from "../../../lib/enrichFeed";
 
 const { groupThroughlineStories, hasAnyFollows, rankThroughlineStories } = storyLib;
 
@@ -71,7 +72,7 @@ export default async function handler(req, res) {
     });
 
     return res.status(200).json({
-      stories: rankThroughlineStories(stories, follows).slice(0, 30),
+      stories: await enrichStories(rankThroughlineStories(stories, follows).slice(0, 30)),
       empty: false,
     });
   } catch (err) {

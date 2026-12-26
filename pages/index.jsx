@@ -23,7 +23,7 @@ const { dasDisplay, DAS_NOTE } = dasLib;
 import Nav from "../components/Nav";
 import PlainEnglishTldr from "../components/PlainEnglishTldr";
 import HeroLanding from "../components/HeroLanding";
-import ThroughlineStoryCard from "../components/ThroughlineStoryCard";
+import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
 import RepDelegationCards from "../components/RepDelegationCards";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -228,6 +228,11 @@ function fromApiEvent(event) {
     vote_impact: event.vote_impact,
     bill_name: event.bill_name,
     bill_name_enriched: event.bill_name_enriched,
+    bill_title: event.bill_title || null,
+    procedural_step: event.procedural_step || null,
+    vote_question: event.vote_question || null,
+    policy_area: event.policy_area || null,
+    donor_share: event.donor_share ?? null,
     bill_id: event.bill_id,
     throughline_summary: event.throughline_summary,
     relevant_excerpt: event.relevant_excerpt,
@@ -281,6 +286,9 @@ function withAttribution(story, attributions) {
       whoTheyAre: row.who_they_are || donor.whoTheyAre,
       donationKind: row.donation_kind || donor.donationKind,
       logoUrl: row.logo_url || donor.logoUrl,
+      committeeType: row.committee_type || donor.committeeType,
+      designation: row.designation || donor.designation,
+      industry: row.industry || donor.industry,
     };
   });
   return { ...story, donors };
@@ -297,10 +305,15 @@ function eventToStory(event, alignment) {
     bioguideId: pol.bioguide_id,
     party: pol.party,
     state: pol.state,
-    billName: event.bill_name_enriched || event.bill_name,
+    billName: event.bill_title || event.bill_name_enriched || event.bill_name,
+    billTitle: event.bill_title || null,
+    proceduralStep: event.procedural_step || null,
+    voteQuestion: event.vote_question || event.bill_name,
+    bill_id: event.bill_id || null,
+    policyArea: event.policy_area || null,
     voteDate: event.vote_date,
     howVoted: event.how_voted,
-    issues: event.issue_tags?.length ? event.issue_tags : (event.dimension ? [event.dimension] : []),
+    issues: event.issue_tags?.length ? event.issue_tags : [],
     alignmentLabel: alignment?.tone && alignment.tone !== "neutral" ? alignment.label : null,
     dimension: event.dimension || null,
     donors: [{
@@ -795,9 +808,10 @@ export default function FeedPage() {
             <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment, marginBottom: 8 }}>
               Example throughlines
             </div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginBottom: 14 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginBottom: 10 }}>
               Each card pairs a recorded vote with FEC records. Open the links to check the source.
             </div>
+            <div style={{ marginBottom: 14 }}><DonationLegend /></div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {landingThroughlines.map((story) => (
                 <ThroughlineStoryCard key={story.id} story={withViewerAlignment(withAttribution(story, attributions), null, null)} />
@@ -817,6 +831,8 @@ export default function FeedPage() {
             <a href="/explore" style={{ color: C.gold, fontFamily: "var(--tl-sans)", fontWeight: 700 }}>Browse politicians</a>
           </div>
         )}
+
+        <div style={{ marginBottom: 12 }}><DonationLegend /></div>
 
         {feedLoading ? (
           // Skeleton loading state

@@ -1,6 +1,7 @@
 import supabase from "../../lib/supabase";
 import { billHref } from "../../lib/billLinks";
 import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
+import { enrichFeedEvents } from "../../lib/enrichFeed";
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
@@ -223,6 +224,7 @@ function shapeRow(row) {
     donation_amount:         row.donation_amount,
     donation_date:           row.donation_date,
     bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
+    vote_question:           row.bill_name || null,
     bill_name_enriched:      row.bill_name_enriched || null,
     bill_id:                 row.bill_id || null,
     bill_link:               billHref(row.bill_link, row.source_url),
@@ -308,9 +310,10 @@ export default async function handler(req, res) {
       mode: topicMode,
     });
     const prepared = prepareFeed(filtered, { state, page, pageSize });
+    const events = await enrichFeedEvents(prepared.rows.map(shapeRow));
 
     return res.status(200).json({
-      events:   prepared.rows.map(shapeRow),
+      events,
       hasMore:  prepared.hasMore,
       page,
       fallback: false,

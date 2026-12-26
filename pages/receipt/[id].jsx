@@ -8,6 +8,7 @@ import { billHref } from "../../lib/billLinks";
 import { useAuth } from "../../lib/auth";
 import beliefScoring from "../../lib/beliefScoring";
 import { viewerVoteAlignment } from "../../lib/feedAlignment";
+import { enrichFeedEvents } from "../../lib/enrichFeed";
 
 const { userDimensionScores } = beliefScoring;
 
@@ -20,11 +21,16 @@ function storyFromEvent(event, politician, attribution) {
     bioguideId: politician?.bioguide_id || null,
     party: politician?.party || null,
     state: politician?.state || null,
-    billName: event.bill_name_enriched || event.bill_name || "Recorded vote",
+    billName: event.bill_title || event.bill_name_enriched || event.bill_name || "Recorded vote",
+    billTitle: event.bill_title || null,
+    proceduralStep: event.procedural_step || null,
+    voteQuestion: event.vote_question || event.bill_name || null,
+    bill_id: event.bill_id || null,
+    policyArea: event.policy_area || null,
     billSummary: event.throughline_summary || null,
     voteDate: event.vote_date,
     howVoted: event.how_voted,
-    issues: event.issue_tags?.length ? event.issue_tags : (event.dimension ? [event.dimension] : []),
+    issues: event.issue_tags?.length ? event.issue_tags : [],
     dimension: event.dimension || null,
     billUrl: billHref(event.bill_link, event.source_url),
     voteUrl: event.source_url || null,
@@ -40,6 +46,8 @@ function storyFromEvent(event, politician, attribution) {
       connectedOrganization: attribution?.connected_organization || null,
       whoTheyAre: attribution?.who_they_are || null,
       logoUrl: attribution?.logo_url || null,
+      committeeType: attribution?.committee_type || null,
+      designation: attribution?.designation || null,
     }],
   };
 }
@@ -89,5 +97,11 @@ export async function getServerSideProps({ params }) {
       .single();
     politician = data || null;
   }
-  return { props: { event, politician } };
+  const pacId = /^C\d{8}$/i.test(event.donor_name || "") ? String(event.donor_name).toUpperCase() : null;
+  const [enriched] = await enrichFeedEvents([{
+    ...event,
+    donor_pac_id: pacId,
+    vote_question: event.bill_name,
+  }]);
+  return { props: { event: enriched || event, politician } };
 }

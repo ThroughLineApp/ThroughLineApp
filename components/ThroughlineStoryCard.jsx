@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
+import { circleSize, donorMonogram, donorSubtitle } from "../lib/committeeLabel";
+import { confidentIssueTags } from "../lib/issueConfidence";
+import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
   card: "#12141c",
-  border: "rgba(201,168,76,0.22)",
+  border: "rgba(201,168,76,0.28)",
   gold: "#c9a84c",
   teal: "#06b6d4",
   violet: "#8b5cf6",
   warm: "#e08a3c",
-  parchment: "#e8dfc8",
-  dim: "#a89d88",
+  parchment: "#f3ead4",
+  dim: "#cbbfa6",
 };
 
 const KIND = {
@@ -35,14 +38,6 @@ function gapLabel(donationDate, voteDate) {
   return `${days} days earlier`;
 }
 
-function circleSize(amount) {
-  const value = Math.abs(Number(amount) || 0);
-  if (value >= 1000000) return 72;
-  if (value >= 100000) return 62;
-  if (value >= 10000) return 52;
-  return 42;
-}
-
 function photoUrl(bioguide) {
   if (!bioguide) return null;
   return `https://bioguide.congress.gov/bioguide/photo/${bioguide[0].toUpperCase()}/${bioguide}.jpg`;
@@ -54,12 +49,18 @@ function voteAccent(tone) {
   return C.gold;
 }
 
+function shareLabel(share) {
+  const pct = share * 100;
+  if (pct > 0 && pct < 1) return "<1%";
+  return `${Math.round(pct)}%`;
+}
+
 export function DonationLegend() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
       {Object.entries(KIND).map(([key, item]) => (
-        <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: item.color }} />
+        <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim }}>
+          <span style={{ width: 9, height: 9, borderRadius: "50%", background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
           {item.label}
         </span>
       ))}
@@ -67,11 +68,51 @@ export function DonationLegend() {
   );
 }
 
+function DonorMark({ donor, kind, compact }) {
+  const size = circleSize(donor.amount, { compact });
+  const [logoFailed, setLogoFailed] = useState(false);
+  const showLogo = donor.logoUrl && !logoFailed;
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        flexShrink: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        background: `radial-gradient(circle at 32% 28%, #fff6, ${kind.color} 42%, #0b0d12 100%)`,
+        border: `2px solid ${kind.color}`,
+        boxShadow: `0 0 0 4px ${kind.color}33, 0 0 18px ${kind.color}66`,
+        color: "#0b0d12",
+        fontFamily: "var(--tl-sans)",
+        fontWeight: 800,
+        fontSize: size >= 64 ? 16 : 13,
+        letterSpacing: "0.04em",
+      }}
+    >
+      {showLogo ? (
+        <img src={donor.logoUrl} alt="" onError={() => setLogoFailed(true)} style={{ width: "72%", height: "72%", objectFit: "contain" }} />
+      ) : donorMonogram(donor.name)}
+    </div>
+  );
+}
+
 export function ThroughlineTimeline({ story, compact = false }) {
   const donor = story.donors?.[0] || {};
   const kind = KIND[donor.donationKind] || KIND.pac;
-  const size = circleSize(donor.amount);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const titles = splitVoteTitle({
+    rawName: story.voteQuestion || story.bill_name || story.billName,
+    enriched: story.bill_name_enriched,
+    billTitle: story.billTitle || story.billName,
+    billId: story.bill_id,
+  });
+  const shortTitle = story.billTitle || titles.shortTitle;
+  const step = story.proceduralStep || titles.proceduralStep;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -84,7 +125,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
   return (
     <div className="tl-timeline" style={{ display: "grid", gap: 12 }}>
       <style>{`
-        .tl-timeline-track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(88px, 0.7fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+        .tl-timeline-track { display: grid; grid-template-columns: minmax(0, 1.15fr) 118px minmax(0, 1fr); gap: 10px; align-items: center; }
         .tl-travel { position: absolute; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: ${kind.color}; box-shadow: 0 0 0 4px ${kind.color}33; animation: tlPauseTravel 2.4s ease-in-out infinite; }
         .tl-travel-static { left: calc(100% - 10px); animation: none; }
         @keyframes tlPauseTravel {
@@ -95,7 +136,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
         }
         @media (max-width: 640px) {
           .tl-timeline-track { grid-template-columns: 1fr; }
-          .tl-timeline-line { min-height: 54px; }
+          .tl-timeline-line { min-height: 72px; }
           .tl-travel { left: 50% !important; margin-left: -5px; animation-name: tlPauseTravelVertical; }
           .tl-travel-static { top: calc(100% - 12px); }
           @keyframes tlPauseTravelVertical {
@@ -111,42 +152,49 @@ export function ThroughlineTimeline({ story, compact = false }) {
       `}</style>
       <div className="tl-timeline-track">
         <div>
-          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.14em", color: kind.color }}>DONATION</div>
+          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.16em", color: kind.color }}>DONATION</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{formatDate(donor.date)}</div>
-          <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 8 }}>
-            <div style={{
-              width: size, height: size, borderRadius: "50%", flexShrink: 0,
-              background: `${kind.color}22`, border: `2px solid ${kind.color}`,
-            }} />
+          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: compact ? 20 : 24, color: C.parchment, letterSpacing: "-0.02em", marginTop: 8, overflowWrap: "anywhere" }}>{formatAmountFull(donor.amount)}</div>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}>
+            <DonorMark donor={donor} kind={kind} compact={compact} />
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 16, color: C.parchment }}>{formatAmountFull(donor.amount)}</div>
-              {donor.logoUrl ? <img src={donor.logoUrl} alt="" style={{ width: 28, height: 28, objectFit: "contain", marginBottom: 4 }} /> : null}
-              <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 14, fontWeight: 700, color: C.parchment, lineHeight: 1.3 }}>{donor.name || "Donor not recorded"}</div>
-              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 2 }}>
-                {donor.causeLabel || donor.connectedOrganization || "No connected organization on file"}
-              </div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 15, fontWeight: 700, color: C.parchment, lineHeight: 1.3 }}>{donor.name || "Donor not recorded"}</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>{donorSubtitle(donor)}</div>
             </div>
           </div>
         </div>
 
-        <div className="tl-timeline-line" style={{ position: "relative", height: 46, paddingTop: 16 }}>
-          <div style={{ textAlign: "center", fontFamily: "var(--tl-sans)", fontSize: 11, color: C.gold, marginBottom: 6 }}>
-            {gapLabel(donor.date, story.voteDate)}
+        <div className="tl-timeline-line" style={{ position: "relative", minHeight: 64, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 8 }}>
+            <span style={{
+              fontFamily: "var(--tl-sans)",
+              fontSize: 12,
+              fontWeight: 800,
+              color: "#1a1408",
+              background: C.gold,
+              borderRadius: 999,
+              padding: "4px 10px",
+              boxShadow: "0 0 16px rgba(201,168,76,0.35)",
+              whiteSpace: "nowrap",
+            }}>{gapLabel(donor.date, story.voteDate)}</span>
           </div>
           <div style={{ position: "relative", height: 12 }}>
-            <div style={{ position: "absolute", left: 0, right: 8, top: 5, height: 2, background: `linear-gradient(90deg, ${kind.color}, ${C.gold})` }} />
+            <div style={{ position: "absolute", left: 0, right: 8, top: 5, height: 3, borderRadius: 99, background: `linear-gradient(90deg, ${kind.color}, ${C.gold})` }} />
             <div style={{ position: "absolute", right: 0, top: 1, width: 0, height: 0, borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderLeft: `8px solid ${C.gold}` }} />
             <span className={reduceMotion ? "tl-travel tl-travel-static" : "tl-travel"} />
           </div>
         </div>
 
         <div>
-          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.14em", color: C.gold }}>VOTE</div>
+          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.16em", color: C.gold }}>VOTE</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{formatDate(story.voteDate)}</div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 15, fontWeight: 700, color: C.parchment, lineHeight: 1.35, marginTop: 8 }}>{story.billName}</div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 15 : 17, fontWeight: 800, color: C.parchment, lineHeight: 1.3, marginTop: 8 }}>{shortTitle}</div>
+          {step ? (
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{step}</div>
+          ) : null}
           {story.howVoted ? (
             <span style={{
-              display: "inline-block", marginTop: 8, padding: "3px 10px", borderRadius: 999,
+              display: "inline-block", marginTop: 8, padding: "4px 10px", borderRadius: 999,
               border: `1px solid ${voteAccent(story.voteAlignment?.tone)}`,
               color: voteAccent(story.voteAlignment?.tone),
               fontFamily: "var(--tl-sans)", fontSize: 12, fontWeight: 700,
@@ -169,28 +217,50 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
   const photo = photoUrl(story.bioguideId);
   const share = story.donorShare;
   const href = detailHref || story.detailHref || (story.id ? `/receipt/${story.id}` : null);
+  const chips = confidentIssueTags({
+    tags: story.issues,
+    title: story.billTitle || story.billName,
+    policyArea: story.policyArea,
+    billName: story.voteQuestion || story.bill_name,
+  });
 
   return (
     <article style={{
-      background: "linear-gradient(180deg, #171a24 0%, #101218 100%)",
-      border: `1px solid ${C.border}`,
-      borderRadius: 16,
+      background: `linear-gradient(165deg, ${kind.color}22 0%, #171a24 38%, #0e1016 100%)`,
+      border: `1px solid ${kind.color}55`,
+      borderRadius: 18,
       padding: 16,
       display: "flex",
       flexDirection: "column",
       gap: 14,
-      boxShadow: "0 16px 40px rgba(0,0,0,0.28)",
+      boxShadow: `0 18px 40px rgba(0,0,0,0.34), inset 0 1px 0 ${kind.color}33`,
     }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         {photo && !imgError ? (
-          <img src={photo} alt="" onError={() => setImgError(true)} style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", border: `2px solid ${kind.color}` }} />
+          <img
+            src={photo}
+            alt=""
+            onError={() => setImgError(true)}
+            style={{
+              width: 68,
+              height: 68,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: `4px solid ${kind.color}`,
+              boxShadow: `0 0 0 3px #0b0d12, 0 0 16px ${kind.color}88`,
+            }}
+          />
         ) : (
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#1c2030", color: C.parchment, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
+          <div style={{
+            width: 68, height: 68, borderRadius: "50%", background: "#1c2030", color: C.parchment,
+            display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800,
+            border: `4px solid ${kind.color}`,
+          }}>
             {(story.politicianName || "?").charAt(0)}
           </div>
         )}
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 20, color: C.parchment }}>{story.politicianName}</div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment, letterSpacing: "-0.02em" }}>{story.politicianName}</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>
             {[story.party ? `Party ${story.party}` : null, story.state].filter(Boolean).join(" · ")}
           </div>
@@ -203,20 +273,20 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
         <ThroughlineTimeline story={story} compact />
       )}
 
-      {share != null && (
+      {share != null && Number.isFinite(Number(share)) && (
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, marginBottom: 4 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginBottom: 5 }}>
             <span>Share of this member&apos;s PAC money</span>
-            <span>{Math.round(share * 100)}%</span>
+            <span style={{ fontWeight: 800, color: kind.color }}>{shareLabel(Number(share))}</span>
           </div>
-          <div style={{ height: 8, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
-            <div style={{ width: `${Math.max(4, Math.min(100, share * 100))}%`, height: "100%", background: kind.color }} />
+          <div style={{ height: 7, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+            <div style={{ width: `${Math.max(2, Math.min(100, Number(share) * 100))}%`, height: "100%", background: kind.color, boxShadow: `0 0 8px ${kind.color}` }} />
           </div>
         </div>
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        {(story.issues || []).slice(0, 2).map((issue) => (
+        {chips.slice(0, 2).map((issue) => (
           <span key={issue} style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.08em", color: C.teal, border: `1px solid ${C.teal}55`, borderRadius: 999, padding: "2px 8px", textTransform: "uppercase" }}>{issue}</span>
         ))}
         {story.alignmentLabel ? (
@@ -231,8 +301,6 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
           </button>
         ) : null}
       </div>
-
-      <DonationLegend />
 
       {href ? (
         <a href={href} style={{ fontFamily: "var(--tl-sans)", fontSize: 13, fontWeight: 700, color: C.gold, textDecoration: "none" }}>See more</a>

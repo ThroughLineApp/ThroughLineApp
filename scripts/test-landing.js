@@ -157,6 +157,9 @@ async function main() {
   assert.ok(indexSrc.includes("@media (min-width: 768px)"));
   assert.ok(indexSrc.includes("ThroughlineStoryCard"));
   assert.ok(read("components/ThroughlineStoryCard.jsx").includes("Party ${story.party}"));
+  assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("DonationLegend />"));
+  assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("No connected organization on file"));
+  assert.ok(indexSrc.includes("DonationLegend"));
   assert.ok(!indexSrc.includes('pol.chamber === "senate"'));
 
   assert.ok(exploreSrc.includes("exploreSearchFromQuery"));
