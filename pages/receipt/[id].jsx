@@ -49,6 +49,7 @@ function storyFromEvent(event, politician, attribution) {
       logoUrl: attribution?.logo_url || null,
       committeeType: attribution?.committee_type || null,
       designation: attribution?.designation || null,
+      organizationType: attribution?.organization_type || event.organization_type || null,
     }],
   };
 }

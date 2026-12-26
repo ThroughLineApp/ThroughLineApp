@@ -21,7 +21,12 @@ assert.strictEqual(donorMonogram("AMERICAN PETROLEUM INSTITUTE POLITICAL ACTION 
 assert.strictEqual(committeeTypeLabel({ donationKind: "super_pac", committeeType: "O" }), "Super PAC");
 assert.strictEqual(committeeTypeLabel({ designation: "D", committeeType: "Q" }), "Leadership PAC");
 assert.strictEqual(committeeTypeLabel({ committeeType: "Y", name: "DSCC" }), "Party committee");
-assert.strictEqual(committeeTypeLabel({ designation: "B", committeeType: "Q", connectedOrganization: "L3HARRIS TECHNOLOGIES, INC." }), "Corporate PAC");
+assert.strictEqual(committeeTypeLabel({ designation: "B", committeeType: "Q", organizationType: "C", connectedOrganization: "L3HARRIS TECHNOLOGIES, INC." }), "Corporate PAC");
+assert.strictEqual(committeeTypeLabel({ designation: "B", committeeType: "Q", organizationType: "T", name: "AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)", connectedOrganization: "AMERICAN BANKERS ASSOCIATION (ABA)" }), "Trade association PAC");
+assert.strictEqual(committeeTypeLabel({ organizationType: "L" }), "Labor union PAC");
+assert.strictEqual(committeeTypeLabel({ organizationType: "M" }), "Membership PAC");
+assert.strictEqual(committeeTypeLabel({ organizationType: "V" }), "Cooperative PAC");
+assert.strictEqual(committeeTypeLabel({ organizationType: "W" }), "Corporation without capital stock PAC");
 assert.strictEqual(
   donorSubtitle({ donationKind: "super_pac", committeeType: "O", causeLabel: "crypto industry" }),
   "Super PAC · crypto industry"

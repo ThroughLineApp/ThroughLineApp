@@ -288,6 +288,7 @@ function withAttribution(story, attributions) {
       logoUrl: row.logo_url || donor.logoUrl,
       committeeType: row.committee_type || donor.committeeType,
       designation: row.designation || donor.designation,
+      organizationType: row.organization_type || donor.organizationType,
       industry: row.industry || donor.industry,
     };
   });
@@ -325,6 +326,7 @@ function eventToStory(event, alignment) {
       donationKind: event.donation_kind || "pac",
       causeLabel: event.cause_label || event.donor_industry || null,
       industry: event.industry || null,
+      organizationType: event.organization_type || null,
       logoUrl: event.logo_url || null,
     }],
     donorShare: event.donor_share ?? null,

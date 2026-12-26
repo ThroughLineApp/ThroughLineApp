@@ -314,90 +314,24 @@ export default async function handler(req, res) {
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
 
-    // Each follow source is its own recent pool, ordered by vote_date, then
-    // unioned. A topic query must not also filter politician_id. issue_tags
-    // qualify a card; dimension is only the fallback for an empty tag list.
-    const sources = feedFollowQueries({
-      politicians: followsArray,
-      topics,
-      mode: topicMode,
+    const politicianIds = followsArray.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+    const topicIds = topicMode === "following"
+      ? topics.filter((topic) => /^[A-Za-z0-9_-]+$/.test(topic))
+      : [];
+    const { data, error } = await supabase.rpc("read_matched_feed", {
+      p_page: page,
+      p_page_size: pageSize,
+      p_state: state,
+      p_politicians: politicianIds.length ? politicianIds : null,
+      p_topics: topicIds.length ? topicIds : null,
     });
-
-    // First paint only needs enough recent rows to rank the opening page.
-    // Later pages keep the full pool so ranking stays stable after page 0.
-    const firstPagePool = page === 0 && followsArray.length === 0 && topics.length === 0 ? 800 : null;
-
-    async function loadRows(includeTags, narrativeColumns) {
-      try {
-        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true, narrativeColumns, firstPagePool)));
-      } catch (err) {
-        if (!missingColumn(err, "source_url")) throw err;
-        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false, narrativeColumns, firstPagePool)));
-      }
-    }
-
-    let narrative = [...NARRATIVE_COLUMNS];
-    let includeTags = true;
-    let fetched;
-    for (;;) {
-      try {
-        fetched = await loadRows(includeTags, narrative);
-        break;
-      } catch (err) {
-        if (includeTags && missingColumn(err, "issue_tags")) {
-          includeTags = false;
-          continue;
-        }
-        const dropped = narrative.find((column) => missingColumn(err, column));
-        if (!dropped) throw err;
-        narrative = narrative.filter((column) => column !== dropped);
-      }
-    }
-    const matchedBillRows = await loadPolicyMatchedRows(includeTags, narrative);
-    const recentRows = followsArray.length || topics.length ? fetched.flat() : [];
-    const rows = dedupeById([...recentRows, ...matchedBillRows]);
-    const filtered = selectFeedByFollows(rows, {
-      politicians: followsArray,
-      topics,
-      mode: topicMode,
-    });
-    const shaped = filtered.map(shapeRow);
-    const pacIds = [...new Set(shaped.map((row) => row.donor_pac_id).filter(Boolean))];
-    const industries = new Map();
-    for (let i = 0; i < pacIds.length; i += 200) {
-      const { data } = await supabase
-        .from("pac_attributions")
-        .select("committee_id, committee_name, connected_organization, industry, cause_label")
-        .in("committee_id", pacIds.slice(i, i + 200));
-      for (const row of data || []) industries.set(row.committee_id, row);
-    }
-    const likely = shaped.filter((row) => {
-      const attr = industries.get(row.donor_pac_id) || {};
-      const industry = String(attr.industry || "").toLowerCase();
-      return Boolean(industry && DONOR_BILL_MATCH[industry]);
-    });
-    const enriched = await enrichFeedEvents(likely);
-    const matched = matchedReceipts(enriched);
-    const prepared = prepareFeed(matched, { state, page, pageSize });
-    const ranked = prepareFeed(matched, { state, page: 0, pageSize: Math.max(matched.length, pageSize) });
-    const seen = new Set();
-    const events = [];
-    const start = page * pageSize;
-    for (const row of ranked.rows.slice(start)) {
-      const id = politicianId(row);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      events.push(row);
-      if (events.length >= pageSize) break;
-    }
-
+    if (error) throw error;
     return res.status(200).json({
-      events,
-      hasMore:  prepared.hasMore,
+      events: data?.events || [],
+      hasMore: Boolean(data?.hasMore),
       page,
       fallback: false,
     });
-
   } catch (err) {
     console.error("Feed API error:", err.message);
     return res.status(200).json({ events: [], hasMore: false, fallback: true });

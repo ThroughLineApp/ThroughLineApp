@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   if (!ids.length) return res.status(200).json({ attributions: {} });
   const { data, error } = await supabase
     .from("pac_attributions")
-    .select("committee_id, committee_name, connected_organization, designation, committee_type, industry, cause, cause_label, who_they_are, donation_kind, logo_url")
+    .select("committee_id, committee_name, connected_organization, designation, committee_type, organization_type, industry, cause, cause_label, who_they_are, donation_kind, logo_url")
     .in("committee_id", ids);
   if (error) return res.status(200).json({ attributions: {}, fallback: true });
   const attributions = {};

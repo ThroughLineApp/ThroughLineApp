@@ -35,55 +35,55 @@ export default async function handler(req, res) {
   }
 
   try {
-    let query = supabase
-      .from("throughline_events")
-      .select(`${EVENT_COLUMNS}, ${POLITICIAN_COLUMNS}`)
-      .not("vote_date", "is", null)
-      .not("donation_date", "is", null)
-      .order("vote_date", { ascending: false })
-      .limit(400);
-
-    const filters = [];
-    if (follows.politicians.length) filters.push(`politician_id.in.(${follows.politicians.join(",")})`);
-    if (follows.donors.length) filters.push(`donor_name.in.(${follows.donors.join(",")})`);
-    if (follows.topics.length) {
-      const topics = follows.topics.filter((topic) => /^[A-Za-z0-9_-]+$/.test(topic));
-      if (topics.length) filters.push(`issue_tags.ov.{${topics.join(",")}}`, `dimension.in.(${topics.join(",")})`);
-    }
-    if (filters.length) query = query.or(filters.join(","));
-
-    const { data, error } = await query;
-    if (error) throw error;
-
-    const politicianIds = [...new Set((data || []).map((row) => row.politician_id).filter(Boolean))];
-    let statements = [];
-    if (politicianIds.length) {
-      const statementQuery = await supabase
-        .from("politician_statements")
-        .select("politician_id, pillar, quote, source_url, published_at")
-        .in("politician_id", politicianIds);
-      statements = statementQuery.data || [];
-    }
-
-    const stories = groupThroughlineStories(data || []).map((story) => {
-      const match = statements.find((row) => row.politician_id === story.politicianId && story.issues.includes(row.pillar));
-      return match
-        ? { ...story, statement: { quote: match.quote, sourceUrl: match.source_url, publishedAt: match.published_at } }
-        : story;
+    const { data, error } = await supabase.rpc("read_matched_feed", {
+      p_page: 0,
+      p_page_size: 30,
+      p_state: null,
+      p_politicians: follows.politicians.length ? follows.politicians : null,
+      p_topics: follows.topics.length ? follows.topics : null,
     });
+    if (error) throw error;
+    let events = data?.events || [];
+    if (follows.donors.length) {
+      const donors = new Set(follows.donors);
+      events = events.filter((event) => donors.has(String(event.donor_pac_id || "").toUpperCase()));
+    }
+    const stories = events.map((event) => ({
+      id: event.id,
+      kind: "throughline",
+      politicianId: event.politician_id,
+      politicianName: event.politician_name,
+      politicianSlug: event.politician_slug,
+      party: event.politician_party,
+      state: event.politician_state,
+      chamber: event.politician_chamber,
+      bioguideId: event.politician_bioguide_id,
+      billName: event.bill_title || event.bill_name,
+      billTitle: event.bill_title || event.bill_name,
+      voteQuestion: event.vote_question,
+      policyArea: event.policy_area,
+      voteDate: event.vote_date,
+      howVoted: event.how_voted,
+      issues: event.issue_tags || [],
+      donorShare: event.donor_share ?? null,
+      detailHref: event.id ? `/receipt/${event.id}` : null,
+      billUrl: event.bill_link || null,
+      voteUrl: event.source_url || null,
+      donors: [{
+        pacId: event.donor_pac_id,
+        name: event.donor_name,
+        amount: event.donation_amount,
+        date: event.donation_date,
+        donationKind: event.donation_kind || "pac",
+        causeLabel: event.cause_label || null,
+        industry: event.industry || null,
+        organizationType: event.organization_type || null,
+        connectedOrganization: event.connected_organization || null,
+      }],
+    }));
 
     return res.status(200).json({
-      stories: (await enrichStories(rankThroughlineStories(stories, follows))).filter((story) => donorMatchesBill({
-        industry: story.industry || story.donors?.[0]?.industry,
-        causeLabel: story.causeLabel || story.donors?.[0]?.causeLabel,
-        name: story.donors?.[0]?.name,
-        connectedOrganization: story.donors?.[0]?.connectedOrganization,
-      }, {
-        policyArea: story.policyArea,
-        billTitle: story.billTitle || story.billName,
-        issues: story.issues,
-        dimension: story.dimension,
-      })).slice(0, 30),
+      stories: rankThroughlineStories(stories, follows).slice(0, 30),
       empty: false,
     });
   } catch (err) {
