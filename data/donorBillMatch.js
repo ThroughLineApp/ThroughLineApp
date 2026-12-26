@@ -7,7 +7,7 @@ const DONOR_BILL_MATCH = {
     policyAreas: ["armed forces and national security", "international affairs"],
     tightPolicyAreas: [],
     topics: ["foreign"],
-    titleTerms: ["defense", "armed forces", "national security", "ndaa", "armed services", "war powers"],
+    titleTerms: ["defense", "armed forces", "ndaa", "armed services", "war powers"],
   },
   crypto: {
     labels: ["crypto", "crypto industry"],

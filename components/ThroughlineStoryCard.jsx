@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
-import { confidentIssueTags } from "../lib/issueConfidence";
+import { matchedIssueChips } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
@@ -217,11 +217,11 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
   const photo = photoUrl(story.bioguideId);
   const share = story.donorShare;
   const href = detailHref || story.detailHref || (story.id ? `/receipt/${story.id}` : null);
-  const chips = confidentIssueTags({
-    tags: story.issues,
-    title: story.billTitle || story.billName,
-    policyArea: story.policyArea,
-    billName: story.voteQuestion || story.bill_name,
+  const chips = matchedIssueChips({
+    industry: donor.industry || story.industry,
+    causeLabel: donor.causeLabel,
+    name: donor.name,
+    connectedOrganization: donor.connectedOrganization,
   });
 
   return (

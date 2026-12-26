@@ -65,6 +65,8 @@ export default async function handler(req, res) {
       voteDate: event.vote_date,
       howVoted: event.how_voted,
       issues: event.issue_tags || [],
+      days_between: event.days_between ?? null,
+      industry: event.industry || null,
       donorShare: event.donor_share ?? null,
       detailHref: event.id ? `/receipt/${event.id}` : null,
       billUrl: event.bill_link || null,

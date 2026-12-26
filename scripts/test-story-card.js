@@ -6,7 +6,8 @@ const { circleSize, donorMonogram, donorSubtitle, committeeTypeLabel } = require
 const { splitVoteTitle } = require("../lib/voteTitle");
 const { confidentIssueTags } = require("../lib/issueConfidence");
 const { mapBillMetadata } = require("../lib/billTags");
-const { donorMatchesBill, matchedReceipts } = require("../lib/donorBillMatch");
+const { donorMatchesBill, matchedReceipts, matchedIssueChips, donationPrecedesVoteWithinGap, MAX_DONATION_VOTE_GAP_DAYS } = require("../lib/donorBillMatch");
+const { landingThroughlines } = require("../data/landingThroughlines");
 const { shareCaption } = require("../lib/committeeLabel");
 const { sentences, fallbackBrief } = require("../lib/billBrief");
 
@@ -111,5 +112,16 @@ assert.strictEqual(
   fallbackBrief({ policyArea: "Health", latestAction: "Passed Senate." }),
   "Health. Latest action: Passed Senate."
 );
+
+assert.strictEqual(MAX_DONATION_VOTE_GAP_DAYS, 730);
+assert.deepStrictEqual(matchedIssueChips({ industry: "defense" }), ["foreign"]);
+assert.strictEqual(donationPrecedesVoteWithinGap("2024-09-23", "2026-09-15"), true);
+assert.strictEqual(donationPrecedesVoteWithinGap("2024-03-26", "2026-07-22"), false);
+assert.strictEqual(donationPrecedesVoteWithinGap("2026-09-16", "2026-09-15"), false);
+for (const story of landingThroughlines.filter((item) => item.kind === "throughline")) {
+  const donor = story.donors[0];
+  const gapOk = donationPrecedesVoteWithinGap(donor.date, story.voteDate);
+  if (!gapOk) console.log(`landing gap over ${MAX_DONATION_VOTE_GAP_DAYS} days: ${story.id} ${donor.date} -> ${story.voteDate}`);
+}
 
 console.log("story card tests passed");
