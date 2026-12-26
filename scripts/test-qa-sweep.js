@@ -7,7 +7,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-const { issueLabelFromEvent, donorIndustryLabel } = require("../lib/issueLabels");
+const { issueLabelFromEvent, issueKeysFromEvent, presentIssueKeys, donorIndustryLabel } = require("../lib/issueLabels");
 const { donorDisplayName } = require("../lib/donorDisplay");
 const { politicianPhotoUrl } = require("../lib/politicianPhoto");
 const { SITE_URL } = require("../lib/siteUrl");
@@ -16,6 +16,15 @@ assert.ok(read("lib/mediaCatalog.js").includes("formatMediaPersonSubtitle"));
 assert.ok(read("pages/media/person/[slug].jsx").includes("formatMediaPersonSubtitle"));
 assert.strictEqual(issueLabelFromEvent({ issue_tags: ["healthcare"], dimension: null }), "Healthcare");
 assert.strictEqual(issueLabelFromEvent({ issue_tags: [], dimension: null, donor_industry: null }), null);
+assert.deepStrictEqual(issueKeysFromEvent({ issue_tags: ["criminal", "immigration", "tech"], dimension: null }), ["criminal", "immigration", "tech"]);
+assert.deepStrictEqual(
+  presentIssueKeys([
+    { dimension: "education", issue_tags: [] },
+    { dimension: "economic", issue_tags: [] },
+    { dimension: null, issue_tags: ["criminal", "immigration", "tech"] },
+  ]),
+  ["economic", "criminal", "immigration", "education", "tech"]
+);
 assert.strictEqual(donorIndustryLabel("Unknown"), null);
 assert.strictEqual(donorIndustryLabel("economic"), "Economic Policy");
 assert.strictEqual(donorDisplayName({ donor_name: "C00042366", donor_pac_name: "DSCC" }), "DSCC");
@@ -44,9 +53,12 @@ assert.ok(!profile.includes("Coming when Census"));
 assert.ok(!profile.includes("Narrative analysis for this donation-vote match is being generated"));
 assert.ok(profile.includes('id: "voting"'));
 assert.ok(!profile.includes('id: "district"'));
-assert.ok(profile.includes("issueLabelFromEvent"));
-assert.ok(profile.includes(".tl-issue-chips { display: flex; flex-wrap: wrap;"));
-assert.ok(!profile.includes(".tl-issue-chips { display: flex; gap: 0; margin-bottom: 20px; overflow-x: auto; }"));
+assert.ok(profile.includes("presentIssueKeys"));
+assert.ok(profile.includes("issueKeysFromEvent"));
+assert.ok(profile.includes("tl-match-pager"));
+assert.ok(profile.includes("of {filtered.length}"));
+assert.ok(!profile.includes("issueChips.slice(0, 20)"));
+assert.ok(!profile.includes("e.dimension === filter"));
 
 const nav = read("components/Nav.jsx");
 assert.ok(nav.includes('{ label: "Profile", href: "/profile" }'));
