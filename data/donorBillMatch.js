@@ -1,48 +1,67 @@
-// Donor industry or cause, matched to a bill's policy area, topic, or title.
-// Feed ranking reads this table. A defense contractor does not match a sports bill.
+// Donor industry or cause, matched to a bill's Congress.gov policy area,
+// legislative subjects, or a specific title. Broad budget, continuing-resolution,
+// appropriations, and omnibus vehicles match only when those subjects or the
+// title specifically target the industry.
 
 const DONOR_BILL_MATCH = {
   defense: {
     labels: ["defense", "defense contractor", "defense contracting"],
-    policyAreas: ["armed forces and national security", "international affairs"],
-    tightPolicyAreas: [],
+    specificPolicyAreas: [],
     topics: ["foreign"],
-    titleTerms: ["defense", "armed forces", "ndaa", "armed services", "war powers"],
+    subjectTerms: [
+      "defense spending", "military personnel", "military procurement", "military operations",
+      "armed forces", "national defense", "defense contracts", "war powers",
+    ],
+    titleTerms: [
+      "national defense authorization", "ndaa", "war powers", "armed forces",
+      "department of defense", "defense appropriations", "military construction",
+    ],
   },
   crypto: {
     labels: ["crypto", "crypto industry"],
-    policyAreas: ["finance and financial sector", "science, technology, communications"],
-    tightPolicyAreas: [],
+    specificPolicyAreas: [],
     topics: ["economic", "tech"],
-    titleTerms: ["digital asset", "crypto", "blockchain", "digital commodit"],
+    subjectTerms: ["digital assets", "cryptocurrency", "blockchain", "digital commodities", "virtual currency"],
+    titleTerms: ["digital asset", "crypto", "blockchain", "digital commodity", "digital commodities"],
   },
   oil_gas: {
     labels: ["oil_gas", "oil & gas", "oil and gas"],
-    policyAreas: ["energy", "environmental protection", "public lands and natural resources"],
-    tightPolicyAreas: ["energy", "environmental protection"],
+    specificPolicyAreas: ["energy", "environmental protection"],
     topics: ["climate"],
-    titleTerms: ["energy", "oil", "gas", "emission", "epa", "environment", "climate", "pipeline"],
+    subjectTerms: [
+      "oil and gas", "petroleum", "natural gas", "pipeline", "energy efficiency",
+      "air quality", "emissions", "climate change", "environmental protection",
+    ],
+    titleTerms: ["oil", "natural gas", "petroleum", "pipeline", "emission", "epa", "climate"],
   },
   healthcare: {
     labels: ["healthcare", "health industry"],
-    policyAreas: ["health"],
-    tightPolicyAreas: ["health"],
+    specificPolicyAreas: ["health"],
     topics: ["healthcare"],
-    titleTerms: ["health", "medicare", "medicaid", "drug", "pharma", "hospital", "insurer"],
+    subjectTerms: ["medicare", "medicaid", "prescription drugs", "health insurance", "hospitals", "public health"],
+    titleTerms: ["medicare", "medicaid", "prescription drug", "hospital", "health insurance", "public health"],
   },
   finance: {
     labels: ["finance", "banking & finance", "banking and finance"],
-    policyAreas: ["finance and financial sector", "economics and public finance", "taxation", "commerce", "foreign trade and international finance"],
-    tightPolicyAreas: ["finance and financial sector", "taxation"],
+    specificPolicyAreas: ["finance and financial sector"],
     topics: ["economic"],
-    titleTerms: ["bank", "financ", "tax", "credit", "securities", "lending", "digital asset"],
+    subjectTerms: [
+      "banks and banking", "banking and financial institutions regulation", "banking",
+      "securities", "mortgages", "housing finance", "housing finance and home ownership",
+      "financial services", "financial services and investments", "consumer credit",
+      "digital assets", "cryptocurrency",
+    ],
+    titleTerms: [
+      "bank", "banks", "banking", "credit union", "securities", "mortgage", "mortgages", "housing finance",
+      "financial services", "lending", "digital asset", "digital assets", "crypto",
+    ],
   },
   labor: {
     labels: ["labor", "labor union"],
-    policyAreas: ["labor and employment", "education"],
-    tightPolicyAreas: ["labor and employment"],
+    specificPolicyAreas: ["labor and employment"],
     topics: ["economic", "education"],
-    titleTerms: ["labor", "wage", "union", "worker", "employment"],
+    subjectTerms: ["labor unions", "collective bargaining", "labor-management relations"],
+    titleTerms: ["labor union", "collective bargaining", "minimum wage", "workplace", "worker"],
   },
 };
 

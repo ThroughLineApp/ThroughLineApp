@@ -66,6 +66,10 @@ function keyChecks() {
     bill_id: "S. 0012",
   }), "119:s:12");
   assert.strictEqual(canonicalBillKey({
+    congress: 119,
+    bill_id: "S CON RES 33",
+  }), "119:sconres:33");
+  assert.strictEqual(canonicalBillKey({
     bill_link: "https://www.congress.gov/bill/119th-congress/senate-bill/12",
   }), "119:s:12");
   assert.strictEqual(

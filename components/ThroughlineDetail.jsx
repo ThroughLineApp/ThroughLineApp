@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ThroughlineTimeline, DonationLegend } from "./ThroughlineStoryCard";
 import { formatAmountFull } from "../lib/feedUtils";
 import { donorSubtitle, shareCaption } from "../lib/committeeLabel";
@@ -22,6 +23,11 @@ function shortDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value || "");
   return date.toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+}
+
+function photoUrl(bioguide) {
+  if (!bioguide) return null;
+  return `https://bioguide.congress.gov/bioguide/photo/${bioguide[0].toUpperCase()}/${bioguide}.jpg`;
 }
 
 function Receipt({ href, children }) {
@@ -84,6 +90,7 @@ function ShareChart({ share, color, donationKind }) {
 }
 
 export default function ThroughlineDetail({ story, profile }) {
+  const [imgError, setImgError] = useState(false);
   if (!story) return null;
   const donor = story.donors?.[0] || {};
   const bars = profile?.contributions?.length
@@ -96,11 +103,38 @@ export default function ThroughlineDetail({ story, profile }) {
     billId: story.bill_id,
   });
   const connected = donor.connectedOrganization;
+  const photo = photoUrl(story.bioguideId);
+  const ring = donor.donationKind === "super_pac" ? "#8b5cf6" : "#06b6d4";
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <section style={{ background: "linear-gradient(165deg, #1a1e2a 0%, #101218 100%)", borderRadius: 16, padding: 16, border: "1px solid rgba(201,168,76,0.28)" }}>
-        <div style={{ color: C.parchment, fontWeight: 800, fontSize: 22, marginBottom: 12 }}>{story.politicianName}</div>
+        <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
+          {photo && !imgError ? (
+            <img
+              src={photo}
+              alt=""
+              onError={() => setImgError(true)}
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: "50%",
+                objectFit: "cover",
+                border: `4px solid ${ring}`,
+                boxShadow: `0 0 0 3px #0b0d12, 0 0 16px ${ring}88`,
+              }}
+            />
+          ) : (
+            <div style={{
+              width: 68, height: 68, borderRadius: "50%", background: "#1c2030", color: C.parchment,
+              display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800,
+              border: `4px solid ${ring}`,
+            }}>
+              {(story.politicianName || "?").charAt(0)}
+            </div>
+          )}
+          <div style={{ color: C.parchment, fontWeight: 800, fontSize: 22 }}>{story.politicianName}</div>
+        </div>
         <ThroughlineTimeline story={story} />
         <div style={{ marginTop: 12 }}><DonationLegend /></div>
       </section>
