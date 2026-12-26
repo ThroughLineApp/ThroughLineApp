@@ -1,0 +1,38 @@
+import supabase from "../../lib/supabase";
+
+export default async function handler(req, res) {
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  const politicianId = String(req.query.politician_id || "");
+  const pacId = String(req.query.pac_id || "").toUpperCase();
+  if (!/^[0-9a-f-]{36}$/i.test(politicianId) || !/^C\d{8}$/.test(pacId)) {
+    return res.status(400).json({ error: "politician_id and pac_id are required" });
+  }
+
+  const [{ data: donor }, { data: allDonors }, { data: events }, { data: attribution }] = await Promise.all([
+    supabase.from("pac_donors").select("total_amount, latest_date, pac_name").eq("politician_id", politicianId).eq("pac_id", pacId).maybeSingle(),
+    supabase.from("pac_donors").select("total_amount").eq("politician_id", politicianId),
+    supabase.from("throughline_events").select("donation_date, donation_amount").eq("politician_id", politicianId).eq("donor_name", pacId).not("donation_date", "is", null).limit(40),
+    supabase.from("pac_attributions").select("*").eq("committee_id", pacId).maybeSingle(),
+  ]);
+
+  const totalAll = (allDonors || []).reduce((sum, row) => sum + (Number(row.total_amount) || 0), 0);
+  const seen = new Set();
+  const contributions = [];
+  for (const row of events || []) {
+    const key = `${row.donation_date}|${row.donation_amount}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    contributions.push({ date: row.donation_date, amount: row.donation_amount });
+  }
+  if (!contributions.length && donor?.latest_date) {
+    contributions.push({ date: donor.latest_date, amount: donor.total_amount });
+  }
+  contributions.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  return res.status(200).json({
+    total: donor?.total_amount ?? null,
+    share: totalAll > 0 && donor?.total_amount != null ? donor.total_amount / totalAll : null,
+    contributions,
+    attribution: attribution || null,
+  });
+}

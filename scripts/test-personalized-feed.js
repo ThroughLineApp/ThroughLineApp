@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 async function main() {
-  const { groupThroughlineStories, rankThroughlineStories, followMatchCount, hasAnyFollows } = require("../lib/throughlineStories");
+  const { groupThroughlineStories, rankThroughlineStories, followMatchCount, hasAnyFollows } = await import("../lib/throughlineStories.js");
   const { landingThroughlines } = require("../data/landingThroughlines");
   const { repsFromLookup, normalizeZip } = await import("../lib/savedZip.js");
 

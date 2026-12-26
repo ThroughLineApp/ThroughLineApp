@@ -27,7 +27,7 @@ function event(overrides = {}) {
 }
 
 async function main() {
-  const { feedCardAlignment, stanceAlignment, alignmentNote, expectedSide } = await import("../lib/feedAlignment.js");
+  const { feedCardAlignment, stanceAlignment, alignmentNote, expectedSide, viewerVoteAlignment } = await import("../lib/feedAlignment.js");
   const { cardMatchesTopic } = await import("../lib/feedUtils.js");
 
   const progressive = { climate: 80, guns: 20, healthcare: 50, economic: 61 };
@@ -358,6 +358,17 @@ async function main() {
   }), {
     politicians: ["", "  "],
   }).tone, "neutral");
+
+  const wary = viewerVoteAlignment("Nay", ["economic"], { economic: 20 });
+  assert.strictEqual(wary.tone, "with");
+  assert.strictEqual(wary.label, "Voted Nay · with your views");
+  const against = viewerVoteAlignment("Yea", ["economic"], { economic: 20 });
+  assert.strictEqual(against.tone, "against");
+  assert.strictEqual(against.label, "Voted Yea · against your views");
+  const noQuiz = viewerVoteAlignment("Nay", ["economic"], null);
+  assert.strictEqual(noQuiz.tone, "neutral");
+  assert.ok(noQuiz.hint.includes("optional quiz"));
+  assert.ok(!/red|yellow|green/i.test(`${wary.label} ${against.label} ${noQuiz.hint}`));
 
   console.log("feed alignment tests passed");
 }

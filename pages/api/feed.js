@@ -110,7 +110,7 @@ async function fetchSource(source, includeTags, includeSourceUrl, narrativeColum
       includeTags,
       includeSourceUrl,
       narrativeColumns
-    ).limit(80);
+    ).limit(800);
     if (error) throw error;
     return data || [];
   }
@@ -209,6 +209,7 @@ function shapeRow(row) {
     donor_alignment_score:   row.politicians.donor_alignment_score,
     das_scored_votes:        row.politicians.das_scored_votes,
     politician_scores:       politicianScores(row.politicians),
+    donor_pac_id: isRawPacId(row.donor_name) ? String(row.donor_name).toUpperCase() : null,
     donor_name: (() => {
       const name = row.donor_pac_name || row.donor_name;
       if (isRawPacId(name)) {
@@ -272,7 +273,7 @@ export default async function handler(req, res) {
 
     // First paint only needs enough recent rows to rank the opening page.
     // Later pages keep the full pool so ranking stays stable after page 0.
-    const firstPagePool = page === 0 && followsArray.length === 0 && topics.length === 0 ? 200 : null;
+    const firstPagePool = page === 0 && followsArray.length === 0 && topics.length === 0 ? 800 : null;
 
     async function loadRows(includeTags, narrativeColumns) {
       try {

@@ -7,10 +7,10 @@ const { groupThroughlineStories, hasAnyFollows, rankThroughlineStories } = story
 const EVENT_COLUMNS = [
   "id", "politician_id", "donor_name", "donor_pac_name", "donation_amount",
   "donation_date", "bill_name", "bill_name_enriched", "bill_link", "source_url",
-  "vote_date", "how_voted", "dimension", "issue_tags",
+  "vote_date", "how_voted", "dimension", "issue_tags", "days_between", "donor_industry", "throughline_summary",
 ].join(", ");
 
-const POLITICIAN_COLUMNS = "politicians!inner(id, name, party, state, chamber, slug)";
+const POLITICIAN_COLUMNS = "politicians!inner(id, name, party, state, chamber, slug, bioguide_id)";
 
 function listParam(value) {
   if (typeof value !== "string" || !value.trim()) return [];

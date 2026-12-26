@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import { useAuth } from "../lib/auth";
 import SeoHead from "../components/SeoHead";
 import { topicsFromProfile, zipToState } from "../lib/feedUtils";
-import { alignmentNote, feedCardAlignment } from "../lib/feedAlignment";
+import { alignmentNote, feedCardAlignment, viewerVoteAlignment } from "../lib/feedAlignment";
 import { chamberLabel } from "../lib/chamber";
 import { assembleHomeFeedCards } from "../lib/homeFeed";
 import { readStoredZip, writeStoredZip } from "../lib/heroSearch";
@@ -216,6 +216,7 @@ function fromApiEvent(event) {
     id: event.id,
     politician_id: event.politician_id,
     donor_name: event.donor_name,
+    donor_pac_id: event.donor_pac_id || null,
     donor_industry: event.donor_industry,
     donor_goal: event.donor_goal,
     donation_amount: event.donation_amount,
@@ -258,191 +259,75 @@ function bioguidePhotoUrl(bioguide_id) {
 }
 
 // ── ReceiptFeedCard ───────────────────────────────────────────────────────────
-function ReceiptFeedCard({ event, userDimensions, followedTopics, followedPoliticians, router, noLeftBorder, pacNameMap }) {
-  const [imgError, setImgError] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const pol = event.politicians || {};
-  const photoUrl = bioguidePhotoUrl(pol.bioguide_id);
-  const pColor = partyColor(pol.party);
-  const dasView = dasDisplay(pol);
-  const das = dasView.ready ? dasView.score : null;
+function withViewerAlignment(story, userScores, alignment) {
+  const issues = story.issues?.length ? story.issues : (story.dimension ? [story.dimension] : []);
+  const cares = userScores && issues.find((issue) => userScores[issue] != null);
+  return {
+    ...story,
+    voteAlignment: viewerVoteAlignment(story.howVoted, issues, userScores),
+    alignmentLabel: alignment?.tone && alignment.tone !== "neutral" ? alignment.label : story.alignmentLabel || null,
+    caresIssue: cares || null,
+  };
+}
 
-  const donorDisplay = pacNameMap?.[event.donor_name] || event.donor_name;
-  const dimColor = DIMENSION_COLORS[event.dimension] || C.gold;
-  const dimLabel = DIMENSION_LABELS[event.dimension] || event.dimension;
-  const userCaresDimension =
-    userDimensions &&
-    event.dimension &&
-    userDimensions[event.dimension] != null;
+function withAttribution(story, attributions) {
+  const donors = (story.donors || []).map((donor) => {
+    const row = donor.pacId ? attributions[donor.pacId] : null;
+    if (!row) return donor;
+    return {
+      ...donor,
+      causeLabel: row.cause_label || donor.causeLabel,
+      connectedOrganization: row.connected_organization || donor.connectedOrganization,
+      whoTheyAre: row.who_they_are || donor.whoTheyAre,
+      donationKind: row.donation_kind || donor.donationKind,
+      logoUrl: row.logo_url || donor.logoUrl,
+    };
+  });
+  return { ...story, donors };
+}
+
+function eventToStory(event, alignment) {
+  const pol = event.politicians || {};
+  const pacId = event.donor_pac_id || (/^C\d{8}$/i.test(event.donor_name || "") ? String(event.donor_name).toUpperCase() : null);
+  return {
+    id: event.id,
+    kind: "throughline",
+    politicianName: pol.name || event.politician_name,
+    politicianSlug: pol.slug,
+    bioguideId: pol.bioguide_id,
+    party: pol.party,
+    state: pol.state,
+    billName: event.bill_name_enriched || event.bill_name,
+    voteDate: event.vote_date,
+    howVoted: event.how_voted,
+    issues: event.issue_tags?.length ? event.issue_tags : (event.dimension ? [event.dimension] : []),
+    alignmentLabel: alignment?.tone && alignment.tone !== "neutral" ? alignment.label : null,
+    dimension: event.dimension || null,
+    donors: [{
+      pacId,
+      name: event.donor_name,
+      amount: event.donation_amount,
+      date: event.donation_date,
+      fecUrl: pacId ? `https://www.fec.gov/data/committee/${pacId}/` : null,
+      donationKind: event.donation_kind || "pac",
+      causeLabel: event.cause_label || event.donor_industry || null,
+      logoUrl: event.logo_url || null,
+    }],
+    donorShare: event.donor_share ?? null,
+    detailHref: event.id ? `/receipt/${event.id}` : null,
+    voteUrl: event.source_url || null,
+    billUrl: event.bill_link || null,
+  };
+}
+
+function ReceiptFeedCard({ event, userDimensions, followedTopics, followedPoliticians, attributions }) {
   const alignment = feedCardAlignment(event, {
     topics: followedTopics,
     politicians: followedPoliticians,
     userScores: userDimensions,
   });
-  const alignmentNoteText = alignmentNote(alignment);
-  const accent = alignment.tone === "aligned" ? C.green : alignment.tone === "misaligned" ? C.red : "#c9a84c";
-
-  return (
-    <div
-      data-alignment={alignment.tone}
-      onClick={() => pol.slug && router.push("/politician/" + pol.slug)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: hovered ? C.cardHover : C.card,
-        borderRadius: noLeftBorder ? 0 : 8,
-        borderLeft: noLeftBorder ? "none" : `3px solid ${accent}`,
-        overflow: "hidden",
-        padding: 16,
-        cursor: pol.slug ? "pointer" : "default",
-        transition: "background 0.15s ease",
-        animation: "fadeIn 0.3s ease forwards",
-      }}
-    >
-      {/* Top row */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ position: "relative", flexShrink: 0 }}>
-          {photoUrl && !imgError ? (
-            <img
-              src={photoUrl}
-              alt={pol.name || "Politician"}
-              onError={() => setImgError(true)}
-              style={{
-                width: 44, height: 44, borderRadius: "50%",
-                objectFit: "cover", border: `2px solid ${pColor}`,
-              }}
-            />
-          ) : (
-            <div style={{
-              width: 44, height: 44, borderRadius: "50%",
-              background: pColor,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              fontFamily: "var(--tl-sans)",
-              fontSize: 18, fontWeight: 700, color: "#e8dfc8",
-            }}>
-              {pol.name ? pol.name.charAt(0) : "?"}
-            </div>
-          )}
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{
-            fontFamily: "var(--tl-sans)",
-            fontWeight: 700, fontSize: 16,
-            color: C.parchment,
-            whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-          }}>{pol.name || "Unknown"}</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 2, flexWrap: "wrap" }}>
-            <span style={{
-              fontFamily: "var(--tl-mono)",
-              fontSize: 10, fontWeight: 600,
-              color: pColor,
-              background: pColor + "22",
-              padding: "1px 6px", borderRadius: 10,
-              letterSpacing: "0.04em",
-            }}>{partyLabel(pol.party)}</span>
-            {pol.state && (
-              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-                {pol.state}
-              </span>
-            )}
-            {pol.chamber && (
-              <span style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>
-                · {chamberLabel(pol.chamber)}
-              </span>
-            )}
-          </div>
-        </div>
-        {das != null && (
-          <div style={{ flexShrink: 0, textAlign: "center" }}>
-            <div style={{
-              fontFamily: "var(--tl-mono)",
-              fontSize: 20, fontWeight: 600,
-              color: dasColor(das),
-            }}>{das}</div>
-            <div style={{
-              fontFamily: "var(--tl-mono)",
-              fontSize: 9, color: C.parchmentDim,
-              letterSpacing: "0.08em",
-            }}>DAS</div>
-          </div>
-        )}
-      </div>
-
-      <PlainEnglishTldr
-        record={{
-          ...event,
-          politician_name: pol.name,
-          donor_name: donorDisplay,
-        }}
-      />
-
-      {/* Dimension pill */}
-      {(event.dimension || alignment.tone !== "neutral") && (
-        <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          {event.dimension && (
-            <span style={{
-              display: "inline-block",
-              background: dimColor + "22",
-              border: `1px solid ${dimColor}44`,
-              color: dimColor,
-              fontFamily: "var(--tl-mono)",
-              fontSize: 10, fontWeight: 700,
-              letterSpacing: "0.1em",
-              padding: "2px 8px", borderRadius: 10,
-              textTransform: "uppercase",
-            }}>{dimLabel}</span>
-          )}
-          {alignment.tone !== "neutral" && (
-            <span
-              title={alignmentNoteText}
-              aria-label={alignmentNoteText}
-              style={{
-                display: "inline-block",
-                background: alignment.tone === "aligned" ? "rgba(76,168,124,0.12)" : "rgba(201,76,76,0.12)",
-                border: `1px solid ${alignment.tone === "aligned" ? "rgba(76,168,124,0.35)" : "rgba(201,76,76,0.35)"}`,
-                color: accent,
-                fontFamily: "var(--tl-mono)",
-                fontSize: 10, fontWeight: 700,
-                letterSpacing: "0.1em",
-                padding: "2px 8px", borderRadius: 10,
-                textTransform: "uppercase",
-              }}
-            >{alignment.label}</span>
-          )}
-        </div>
-      )}
-
-      {/* DAS impact line */}
-      <div style={{
-        fontFamily: "var(--tl-sans)",
-        fontSize: 11, color: C.parchmentDim,
-        marginTop: 6, lineHeight: 1.4,
-      }}>{dasView.text}. {dasView.ready ? DAS_NOTE : ""}</div>
-
-      {/* Ideology match line */}
-      {userCaresDimension && (
-        <div style={{
-          fontFamily: "var(--tl-sans)",
-          fontSize: 15, color: C.gold,
-          lineHeight: 1.55,
-          marginTop: 8,
-        }}>This affects an issue you care about: {dimLabel}</div>
-      )}
-
-      {/* CTA row */}
-      <div style={{
-        marginTop: 12,
-        borderTop: "1px solid rgba(201,168,76,0.10)",
-        paddingTop: 10,
-      }}>
-        <span style={{
-          fontFamily: "var(--tl-sans)",
-          fontSize: 11, letterSpacing: "0.15em",
-          color: C.gold,
-        }}>VIEW THROUGHLINE →</span>
-      </div>
-    </div>
-  );
+  const story = withViewerAlignment(withAttribution(eventToStory(event, alignment), attributions || {}), userDimensions, alignment);
+  return <ThroughlineStoryCard story={story} detailHref={event.id ? `/receipt/${event.id}` : null} />;
 }
 
 function OptionalQuizCard({ router }) {
@@ -679,7 +564,36 @@ export default function FeedPage() {
   const [zipDraft, setZipDraft] = useState("");
   const [delegation, setDelegation] = useState([]);
   const [stories, setStories] = useState([]);
+  const [attributions, setAttributions] = useState({});
   const feedAnchor = useRef(null);
+
+  useEffect(() => {
+    const ids = new Set();
+    for (const story of landingThroughlineData.landingThroughlines) {
+      for (const donor of story.donors || []) if (donor.pacId) ids.add(donor.pacId);
+    }
+    for (const story of stories) {
+      for (const donor of story.donors || []) if (donor.pacId) ids.add(donor.pacId);
+    }
+    for (const card of cards) {
+      if (card.event?.donor_pac_id) ids.add(card.event.donor_pac_id);
+    }
+    if (!ids.size) return;
+    let cancelled = false;
+    const list = [...ids];
+    Promise.all(Array.from({ length: Math.ceil(list.length / 40) }, (_, index) => {
+      const chunk = list.slice(index * 40, index * 40 + 40);
+      return fetch(`/api/pac-attributions?ids=${chunk.join(",")}`).then((res) => res.json());
+    }))
+      .then((pages) => {
+        if (cancelled) return;
+        const merged = {};
+        for (const page of pages) Object.assign(merged, page.attributions || {});
+        setAttributions(merged);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [stories, cards]);
 
   const quizScores = userDimensionScores(profile);
   const hasQuiz = quizScores != null;
@@ -886,7 +800,7 @@ export default function FeedPage() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {landingThroughlines.map((story) => (
-                <ThroughlineStoryCard key={story.id} story={story} />
+                <ThroughlineStoryCard key={story.id} story={withViewerAlignment(withAttribution(story, attributions), null, null)} />
               ))}
             </div>
           </section>
@@ -936,7 +850,12 @@ export default function FeedPage() {
             {stories.map((story) => (
               <ThroughlineStoryCard
                 key={story.id}
-                story={story}
+                story={withViewerAlignment(withAttribution(story, attributions), quizScores, feedCardAlignment({
+                  how_voted: story.howVoted,
+                  dimension: story.dimension,
+                  issue_tags: story.issues,
+                  politician_id: story.politicianId,
+                }, { topics: followedTopics, politicians: profile?.followed_politicians, userScores: quizScores }))}
                 onFollowDonor={followDonor}
                 followingDonor={isFollowingDonor}
               />
@@ -979,6 +898,7 @@ export default function FeedPage() {
                   userDimensions={quizScores}
                   followedTopics={followedTopics}
                   followedPoliticians={profile?.followed_politicians}
+                  attributions={attributions}
                   router={router}
                 />
               );
