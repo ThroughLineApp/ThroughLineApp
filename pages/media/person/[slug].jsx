@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import ProfileShell from "../../../components/media/ProfileShell";
 import { loadPersonProfile } from "../../../lib/mediaQueries";
+import { formatMediaPersonSubtitle } from "../../../lib/mediaCatalog";
 
 export default function MediaPersonPage() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function MediaPersonPage() {
       kind="person"
       missing={state.missing}
       title={person?.name}
-      subtitle={person ? `${person.network_or_outlet} · ${person.show_name}` : ""}
+      subtitle={person ? formatMediaPersonSubtitle(person.network_or_outlet, person.show_name) : ""}
       category={person?.media_category}
       photoUrl={person?.photo_url}
       imageCredit={person?.image_credit}

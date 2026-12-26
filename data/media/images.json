@@ -1514,9 +1514,9 @@
       "kind": "show",
       "id": "show-drop-site",
       "imageKind": "logo",
-      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Drop_Site_News_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Drop Site News, Inc. / Wikimedia Commons, Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADrop_Site_News_logo.png",
+      "downloadUrl": "https://substack-post-media.s3.amazonaws.com/public/images/8307f367-0105-4ebc-a41e-38fdf31669ac_1344x256.png",
+      "credit": "Drop Site News, Inc. official wordmark",
+      "sourceUrl": "https://www.dropsitenews.com/",
       "match": "Drop Site News",
       "publicUrl": "/media/shows/show-drop-site.webp"
     },

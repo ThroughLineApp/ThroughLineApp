@@ -17,6 +17,8 @@ import {
   mergeDisplayScores,
   readLocalScores,
 } from "../../lib/userScoreStore";
+import { DIMENSION_LABELS, donorIndustryLabel, issueLabelFromEvent } from "../../lib/issueLabels";
+import { donorDisplayName } from "../../lib/donorDisplay";
 
 const { dasDisplay, DAS_NOTE } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
@@ -44,10 +46,7 @@ const TABS = [
   { id: "receipt",    label: "The Receipt"     },
   { id: "throughline",label: "The Throughline" },
   { id: "compare",    label: "Compare Me"      },
-  { id: "district",   label: "District"        },
   { id: "voting",     label: "Voting Record"   },
-  { id: "network",    label: "Network"         },
-  { id: "timeline",   label: "Timeline"        },
 ];
 
 const DIMENSION_COLORS = {
@@ -55,13 +54,6 @@ const DIMENSION_COLORS = {
   criminal:"#c97c4c", immigration:"#4c78c9", foreign:"#8e4cc9",
   education:"#c98e4c", freedom:"#4cc9c9", guns:"#c94c4c",
   housing:"#78c94c", tech:"#4c8ec9", voting:"#c94c9e",
-};
-
-const DIMENSION_LABELS = {
-  economic:"Economic Policy", healthcare:"Healthcare", climate:"Climate & Energy",
-  criminal:"Criminal Justice", immigration:"Immigration", foreign:"Foreign Policy",
-  education:"Education", freedom:"Personal Freedom", guns:"Gun Policy",
-  housing:"Housing & Urban", tech:"Tech & Privacy", voting:"Electoral Rights",
 };
 
 const DIMS = Object.keys(DIMENSION_COLORS);
@@ -91,10 +83,15 @@ const GLOBAL_STYLES = `
   }
   .tl-pol-tabs { display: flex; overflow-x: auto; padding: 0 12px; gap: 0; ms-overflow-style: none; scrollbar-width: none; }
   .tl-pol-tabs button { font-family: var(--tl-sans); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; padding: 12px 16px; background: transparent; border: none; cursor: pointer; white-space: nowrap; }
+  .tl-issue-chips { display: flex; gap: 0; margin-bottom: 20px; overflow-x: auto; }
+  .tl-issue-chips button { flex-shrink: 0; }
   @media (max-width: 768px) {
-    .tl-pol-tabs { padding: 0 8px; }
-    .tl-pol-tabs button { font-size: 11px; letter-spacing: 0.04em; padding: 12px 10px; }
+    .tl-pol-tabs { padding: 0 8px; flex-wrap: wrap; overflow: visible; }
+    .tl-pol-tabs button { font-size: 11px; letter-spacing: 0.04em; padding: 12px 10px; min-height: 44px; }
+    .tl-issue-chips { flex-wrap: wrap; overflow: visible; }
+    .tl-issue-chips button { min-height: 44px; }
     .tl-compare-prints { grid-template-columns: 1fr !important; }
+    .tl-sticky-das { display: none; }
   }
 `;
 
@@ -130,9 +127,9 @@ function formatDate(dateStr) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-const btnWhite    = { fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 13, letterSpacing: "0.1em", color: "#0a0b0d", backgroundColor: "#ffffff", border: "2px solid #ffffff", borderRadius: 2, padding: "7px 16px", cursor: "pointer" };
+const btnWhite    = { fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 13, letterSpacing: "0.1em", color: "#0a0b0d", backgroundColor: "#ffffff", border: "2px solid #ffffff", borderRadius: 2, padding: "7px 16px", cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" };
 const btnGold     = { fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.1em", color: "#0a0b0d", backgroundColor: C.gold, border: `2px solid ${C.gold}`, borderRadius: 2, padding: "7px 16px", cursor: "pointer" };
-const btnFollowing = { fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.1em", color: C.green, backgroundColor: "rgba(76,168,124,0.1)", border: `2px solid ${C.green}`, borderRadius: 2, padding: "7px 16px", cursor: "pointer" };
+const btnFollowing = { fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.1em", color: C.green, backgroundColor: "rgba(76,168,124,0.1)", border: `2px solid ${C.green}`, borderRadius: 2, padding: "7px 16px", cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" };
 
 function sinkHover(e)  { e.currentTarget.style.transform = "scale(0.96)"; e.currentTarget.style.boxShadow = "inset 0 2px 5px rgba(0,0,0,0.25)"; }
 function sinkLeave(e)  { e.currentTarget.style.transform = "scale(1)";    e.currentTarget.style.boxShadow = "none"; }
@@ -213,15 +210,17 @@ function TabReceipt({ politicianId }) {
         // Group by donor_pac_name, sum amounts
         const grouped = {};
         data.forEach(row => {
-          const key = row.donor_pac_name || row.donor_name || "Unknown PAC";
+          const key = donorDisplayName(row);
           if (!grouped[key]) {
             grouped[key] = {
               pac:        key,
-              industry:   row.donor_industry || "Unknown",
+              industry:   donorIndustryLabel(row.donor_industry),
               dimension:  row.dimension || null,
               amount:     0,
               eventCount: 0,
             };
+          } else if (!grouped[key].industry) {
+            grouped[key].industry = donorIndustryLabel(row.donor_industry);
           }
           grouped[key].amount     += row.donation_amount || 0;
           grouped[key].eventCount += 1;
@@ -272,7 +271,7 @@ function TabReceipt({ politicianId }) {
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                   <div>
                     <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 15, color: C.parchment, marginBottom: 2 }}>{d.pac}</div>
-                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color, marginBottom: 4 }}>{d.industry}</div>
+                    {d.industry ? <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color, marginBottom: 4 }}>{d.industry}</div> : null}
                     <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.5 }}>
                       {d.eventCount} donation-vote {d.eventCount === 1 ? "match" : "matches"} tracked
                     </div>
@@ -292,7 +291,7 @@ function TabReceipt({ politicianId }) {
           <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 600, fontSize: 28, color: C.gold }}>{formatAmount(total)}</div>
         </div>
         <div style={{ fontFamily: "var(--tl-sans)", fontStyle: "italic", fontSize: 15, color: C.parchmentDim, lineHeight: 1.5 }}>
-          PAC contributions matched to roll-call votes from FEC bulk data. Full breakdown available in journalist view.
+          PAC contributions matched to roll-call votes from FEC bulk data.
         </div>
       </div>
 
@@ -343,6 +342,7 @@ function TabThroughline({ politicianId }) {
         relevant_excerpt,
         throughline_summary,
         dimension,
+        issue_tags,
         corruption_contribution
       `)
       .eq("politician_id", politicianId)
@@ -383,11 +383,12 @@ function TabThroughline({ politicianId }) {
   const tl = filtered[safeIdx] || filtered[0];
   if (!tl) return null;
 
-  const rawPac = tl.donor_pac_name || tl.donor_name || "";
-  const pacName = (rawPac && !rawPac.match(/^C\d{8}$/i))
-    ? rawPac
-    : (tl.donor_industry ? tl.donor_industry + " PAC" : "Unknown PAC");
-  const industry   = tl.donor_industry || "Unknown";
+  const pacName = donorDisplayName(tl);
+  const industry   = donorIndustryLabel(tl.donor_industry);
+  const issueChips = filtered
+    .map((event, index) => ({ event, index, label: issueLabelFromEvent(event) }))
+    .filter((row) => row.label);
+  const showIssueChips = issueChips.length > 1;
   const color      = tl.dimension ? DIMENSION_COLORS[tl.dimension] : C.gold;
   const howVoted   = tl.how_voted || "—";
   const voteColor  = ["yea","yes"].includes((howVoted).toLowerCase()) ? C.green : C.red;
@@ -414,14 +415,14 @@ function TabThroughline({ politicianId }) {
       )}
 
       {/* Event selector — horizontal scroll list */}
-      {filtered.length > 1 && (
-        <div style={{ display: "flex", gap: 0, marginBottom: 20, overflowX: "auto" }}>
-          {filtered.slice(0, 20).map((e, i) => {
-            const c = e.dimension ? DIMENSION_COLORS[e.dimension] : C.gold;
+      {showIssueChips && (
+        <div className="tl-issue-chips">
+          {issueChips.slice(0, 20).map(({ event, index, label }) => {
+            const c = event.dimension ? DIMENSION_COLORS[event.dimension] : C.gold;
             return (
-              <button key={i} onClick={() => setActiveIdx(i)}
-                style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, letterSpacing: "0.08em", padding: "8px 14px", background: "transparent", border: "none", borderBottom: safeIdx === i ? `2px solid ${c}` : `2px solid ${C.goldBorderDim}`, cursor: "pointer", color: safeIdx === i ? c : C.parchmentDim, whiteSpace: "nowrap", flexShrink: 0 }}>
-                {(e.donor_industry || "Unknown").toUpperCase().slice(0, 12)}
+              <button key={event.id || index} onClick={() => setActiveIdx(index)}
+                style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, letterSpacing: "0.08em", padding: "8px 14px", background: "transparent", border: "none", borderBottom: safeIdx === index ? `2px solid ${c}` : `2px solid ${C.goldBorderDim}`, cursor: "pointer", color: safeIdx === index ? c : C.parchmentDim, whiteSpace: "nowrap", flexShrink: 0 }}>
+                {label}
               </button>
             );
           })}
@@ -432,7 +433,7 @@ function TabThroughline({ politicianId }) {
       <div style={{ background: C.bgDeep, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 16, marginBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
           <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 18, color: C.parchment }}>{pacName}</div>
-          <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 600, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", padding: "3px 8px", borderRadius: 2, background: color + "22", color, border: `1px solid ${color}44` }}>{industry}</div>
+          {industry ? <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 600, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", padding: "3px 8px", borderRadius: 2, background: color + "22", color, border: `1px solid ${color}44` }}>{industry}</div> : null}
         </div>
         <div style={{ fontFamily: "var(--tl-mono)", fontWeight: 600, fontSize: 22, color: C.gold, marginBottom: 8 }}>
           {formatAmount(tl.donation_amount)} donated
@@ -521,14 +522,6 @@ function TabThroughline({ politicianId }) {
         </div>
       )}
 
-      {/* No narrative yet — show a note */}
-      {!tl.throughline_summary && !tl.vote_impact && (
-        <div style={{ padding: "12px 16px", background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2 }}>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6 }}>
-            Narrative analysis for this donation-vote match is being generated. Raw FEC data is verified.
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -652,15 +645,6 @@ function TabVoting({ politicianId }) {
   );
 }
 
-function TabPlaceholder({ label, description }) {
-  return (
-    <div style={{ padding: "40px 0", textAlign: "center" }}>
-      <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchmentDim, marginBottom: 8 }}>{label}</div>
-      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.6, maxWidth: 360, margin: "0 auto" }}>{description}</div>
-    </div>
-  );
-}
-
 export default function PoliticianPage({ politician, dualTrace }) {
   const router = useRouter();
   const { user, profile, openAuthModal, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
@@ -772,12 +756,12 @@ export default function PoliticianPage({ politician, dualTrace }) {
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>{partyLabel} · {state} · {chamber}</div>
           </div>
           {das !== null && das !== undefined && (
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
+            <div className="tl-sticky-das" style={{ textAlign: "center", flexShrink: 0 }}>
               <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim }}>DAS</div>
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 20, color: dasColor(das), lineHeight: 1 }}>{das}</div>
             </div>
           )}
-          {followButton}
+          {isSticky ? followButton : null}
         </div>
 
         {/* HERO */}
@@ -822,7 +806,7 @@ export default function PoliticianPage({ politician, dualTrace }) {
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>
             {formatCoverage(latestDonation) ? `Donation matches through ${formatCoverage(latestDonation)}` : "Not enough donation data yet"}
           </div>
-          {followButton}
+          {isSticky ? null : followButton}
         </div>
 
         <div style={{ padding: "16px 20px 0", maxWidth: 640 }}>
@@ -877,9 +861,6 @@ export default function PoliticianPage({ politician, dualTrace }) {
           {activeTab === "throughline" && <TabThroughline politicianId={politician.id} />}
           {activeTab === "compare"     && <TabCompare     politician={politician} dualTrace={dualTrace} />}
           {activeTab === "voting"      && <TabVoting      politicianId={politician.id} />}
-          {activeTab === "district"    && <TabPlaceholder label="District" description="Constituent demographics and needs compared against voting record. Coming when Census data integration is live." />}
-          {activeTab === "network"     && <TabPlaceholder label="Network" description="Politicians funded by the same PACs, and who votes in near-identical patterns. Coming in Phase 4." />}
-          {activeTab === "timeline"    && <TabPlaceholder label="Timeline" description="Full career arc — donation events and corresponding votes plotted chronologically. Coming in Phase 4." />}
         </div>
 
       </div>

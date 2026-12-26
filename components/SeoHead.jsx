@@ -1,7 +1,9 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
 
-export const SITE_URL = "https://throughlinenews.org";
+const { SITE_URL } = require("../lib/siteUrl");
+
+export { SITE_URL };
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const DEFAULT_TITLE = "Throughline — Every vote has a price. We show you the receipt.";

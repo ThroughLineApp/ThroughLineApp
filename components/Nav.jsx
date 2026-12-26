@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: "Feed", href: "/" },
   { label: "Explore", href: "/explore" },
   { label: "Quiz", href: "/quiz" },
+  { label: "Profile", href: "/profile" },
 ];
 
 const BOTTOM_NAV = [
@@ -113,15 +114,10 @@ export default function Nav() {
 
       <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
         {user ? (
-          <>
-            <button onClick={() => router.push("/profile")} style={linkStyle("/profile")}>
-              Profile
-            </button>
-            <button onClick={handleSignOut} style={{
-              fontFamily: "var(--tl-sans)", fontSize: 12, color: "#9A9488",
-              background: "none", border: "none", cursor: "pointer",
-            }}>Sign Out</button>
-          </>
+          <button onClick={handleSignOut} style={{
+            fontFamily: "var(--tl-sans)", fontSize: 12, color: "#9A9488",
+            background: "none", border: "none", cursor: "pointer",
+          }}>Sign Out</button>
         ) : (
           <button onClick={openAuth} style={{
             ...PRIMARY, fontSize: 12, padding: "8px 18px",
@@ -137,7 +133,7 @@ export default function Nav() {
       display: "flex", justifyContent: "space-between", alignItems: "center",
       padding: "14px 20px",
       borderBottom: "0.5px solid rgba(201,168,76,0.15)",
-      position: "sticky", top: 0, zIndex: 400, background: "#0a0b0d",
+      position: "sticky", top: 0, zIndex: drawerOpen ? 470 : 400, background: "#0a0b0d",
     }}>
       <button onClick={() => router.push("/")} style={{
         fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.25em",
@@ -162,10 +158,7 @@ export default function Nav() {
     </nav>
   );
 
-  const drawerLinks = [
-    ...NAV_LINKS,
-    { label: "Profile", href: "/profile" },
-  ];
+  const drawerLinks = NAV_LINKS;
 
   const Drawer = (
     <>

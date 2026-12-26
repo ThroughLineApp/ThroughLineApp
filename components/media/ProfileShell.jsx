@@ -34,6 +34,10 @@ export default function ProfileShell({
   const style = mediaStyle(category);
   const fundingReceipts = (receipts || []).filter((row) => row.kind === "funding");
   const assessed = Boolean(assessment);
+  const listedModel = String(parentOrModel || "").trim();
+  const listedModelSentence = listedModel
+    ? (/[.!?]$/.test(listedModel) ? listedModel : `${listedModel}.`)
+    : "Not listed.";
 
   if (missing) {
     return (
@@ -132,7 +136,7 @@ export default function ProfileShell({
                 </>
               ) : (
                 <div style={{ fontSize: 14, color: "#a89d88", lineHeight: 1.45 }}>
-                  Listed outlet or funding model: {parentOrModel || "Not listed."} A sourced funding assessment has not been published.
+                  Listed outlet or funding model: {listedModelSentence} A sourced funding assessment has not been published.
                 </div>
               )}
             </section>

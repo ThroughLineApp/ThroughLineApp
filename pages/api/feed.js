@@ -77,8 +77,8 @@ function sourceQuery(table, source, includeTags, includeSourceUrl, narrativeColu
   return query.order("vote_date", { ascending: false });
 }
 
-async function fetchSource(source, includeTags, includeSourceUrl, narrativeColumns) {
-  const pool = source.topics.length > 0 ? TOPIC_POOL : POOL;
+async function fetchSource(source, includeTags, includeSourceUrl, narrativeColumns, poolOverride) {
+  const pool = poolOverride || (source.topics.length > 0 ? TOPIC_POOL : POOL);
   try {
     let rows = [];
     let offset = 0;
@@ -270,12 +270,16 @@ export default async function handler(req, res) {
       mode: topicMode,
     });
 
+    // First paint only needs enough recent rows to rank the opening page.
+    // Later pages keep the full pool so ranking stays stable after page 0.
+    const firstPagePool = page === 0 && followsArray.length === 0 && topics.length === 0 ? 200 : null;
+
     async function loadRows(includeTags, narrativeColumns) {
       try {
-        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true, narrativeColumns)));
+        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true, narrativeColumns, firstPagePool)));
       } catch (err) {
         if (!missingColumn(err, "source_url")) throw err;
-        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false, narrativeColumns)));
+        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false, narrativeColumns, firstPagePool)));
       }
     }
 

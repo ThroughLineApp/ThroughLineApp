@@ -7,6 +7,8 @@ import { topicsFromProfile } from "../../lib/feedUtils";
 import Nav from "../../components/Nav";
 import { billHref } from "../../lib/billLinks";
 import PlainEnglishTldr from "../../components/PlainEnglishTldr";
+import { donorIndustryLabel } from "../../lib/issueLabels";
+import { donorDisplayName } from "../../lib/donorDisplay";
 
 const C = {
   bg:            "#0a0b0d",
@@ -103,11 +105,8 @@ export default function ReceiptPage({ event, politician }) {
   }
 
   // Derived values
-  const rawPac   = event.donor_pac_name || event.donor_name || "";
-  const pacName  = (rawPac && !rawPac.match(/^C\d{8}$/i))
-    ? rawPac
-    : (event.donor_industry ? event.donor_industry + " PAC" : "Unknown PAC");
-  const industry  = event.donor_industry || "Unknown";
+  const pacName  = donorDisplayName(event);
+  const industry  = donorIndustryLabel(event.donor_industry);
   const howVoted  = event.how_voted || "—";
   const voteColor = ["yea","yes"].includes(howVoted.toLowerCase()) ? C.green : C.red;
   const days      = event.days_between != null ? Math.abs(event.days_between) : null;
@@ -241,10 +240,11 @@ export default function ReceiptPage({ event, politician }) {
               </div>
             </div>
 
-            {/* Industry badge */}
+            {industry ? (
             <div style={{ display: "inline-block", fontFamily: "var(--tl-mono)", fontSize: 10, fontWeight: 600, letterSpacing: "0.12em", padding: "3px 10px", borderRadius: 6, background: dimColor + "22", color: dimColor, border: `1px solid ${dimColor}44` }}>
               {industry.toUpperCase()}
             </div>
+            ) : null}
           </div>
 
           {/* ── TIMELINE STRIP ───────────────────────────────── */}

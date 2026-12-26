@@ -16,6 +16,7 @@ const { politicianMatchPercent } = politicianMatch;
 const { matchingVoteScores } = pillarScores;
 import Nav from "../components/Nav";
 import MediaExplore from "../components/media/MediaExplore";
+import { bioguidePhotoUrl } from "../lib/politicianPhoto";
 
 // ── Global styles ─────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
@@ -92,11 +93,6 @@ function dasColor(score) {
   return C.gold;
 }
 
-function bioguidePhotoUrl(bioguide_id) {
-  if (!bioguide_id) return null;
-  return `https://bioguide.congress.gov/bioguide/photo/${bioguide_id[0].toUpperCase()}/${bioguide_id}.jpg`;
-}
-
 function matchColor(pct) {
   if (pct > 65) return C.green;
   if (pct >= 40) return C.gold;
@@ -166,12 +162,13 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
   const matchPct = calcMatch(quizScores, politician);
 
   // Donation bar
-  const smallTotal = donationData?.small_dollar_total ?? 0;
-  const pacTotal   = donationData?.pac_total ?? 0;
+  const smallTotal = Number(donationData?.small_dollar_total) || 0;
+  const pacTotal   = Number(donationData?.pac_total) || 0;
   const donTotal   = smallTotal + pacTotal;
   const smallPct   = donTotal > 0 ? Math.round((smallTotal / donTotal) * 100) : 0;
   const pacPct     = donTotal > 0 ? Math.round((pacTotal   / donTotal) * 100) : 0;
-  const donLoading = !donationData;
+  const donLoading = donationData == null;
+  const hasDonationTotals = donTotal > 0;
 
   // Top 3 issue alignment
   const topDims = quizScores ? getTopDims(quizScores) : [];
@@ -203,7 +200,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 
         {/* Name + meta */}
         <div style={{ flex:1, minWidth:0 }}>
-          <div style={{ fontFamily:"var(--tl-sans)", fontSize:22, fontWeight:700, color:C.parchment, lineHeight:1, marginBottom:2, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+          <div style={{ fontFamily:"var(--tl-sans)", fontSize:22, fontWeight:700, color:C.parchment, lineHeight:1.15, marginBottom:2, display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical", overflow:"hidden" }}>
             {politician.name}
           </div>
           <div style={{ fontSize:12, color:C.parchmentDim, marginBottom:6 }}>
@@ -275,10 +272,17 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
           {donLoading ? (
             <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"var(--tl-sans)", paddingTop:6 }}>Loading...</div>
-          ) : (
+          ) : hasDonationTotals ? (
             <>
               <div style={{ fontFamily:"var(--tl-sans)", fontSize:11, fontWeight:700, lineHeight:1.3, color: smallTotal > pacTotal ? C.green : C.red }}>
                 {smallTotal > pacTotal ? "Mostly small $" : "Mostly PAC $"}
+              </div>
+              <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>funding source</div>
+            </>
+          ) : (
+            <>
+              <div style={{ fontFamily:"var(--tl-sans)", fontSize:11, fontWeight:700, lineHeight:1.3, color:C.parchmentDim }}>
+                No donation data
               </div>
               <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>funding source</div>
             </>
@@ -294,10 +298,10 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         <div style={{ width:"100%", height:12, borderRadius:6, overflow:"hidden", background:C.bg, display:"flex", position:"relative", alignItems:"center", justifyContent:"center" }}>
           {donLoading ? (
             <div style={{ flex:1, background:"#1a1d26", animation:"shimmer 1.5s infinite", backgroundSize:"800px 100%", height:"100%" }} />
-          ) : (smallPct === 0 && pacPct === 0) ? (
+          ) : !hasDonationTotals ? (
             <>
               <div style={{ position:"absolute", inset:0, background:"#1a1d26" }} />
-              <span style={{ position:"relative", zIndex:1, fontSize:10, color:C.parchmentDim, fontFamily:"var(--tl-sans)" }}>Donation data loading</span>
+              <span style={{ position:"relative", zIndex:1, fontSize:10, color:C.parchmentDim, fontFamily:"var(--tl-sans)" }}>No donation data</span>
             </>
           ) : (
             <>
@@ -376,8 +380,8 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
 // ── Pill button helper ────────────────────────────────────────────────────────
 function Pill({ label, active, onClick, disabled }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled}
-      style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 14px", borderRadius:20, cursor:disabled?"default":"pointer", whiteSpace:"nowrap", transition:"all 0.15s",
+    <button type="button" className="tl-filter-chip" onClick={onClick} disabled={disabled}
+      style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 14px", borderRadius:20, cursor:disabled?"default":"pointer", whiteSpace:"nowrap", flexShrink:0, transition:"all 0.15s",
         background: active ? C.gold : "transparent",
         border: `1px solid ${active ? C.gold : (disabled ? C.parchmentDim : C.gold)}`,
         color: active ? "#0a0b0d" : (disabled ? C.parchmentDim : C.gold),
@@ -482,7 +486,9 @@ export default function ExplorePage() {
           )
         );
         const map = {};
-        results.forEach(r => { if (r.data) map[r.id] = r.data; });
+        results.forEach(r => {
+          map[r.id] = r.data || { small_dollar_total: 0, pac_total: 0 };
+        });
         setDonationMap(map);
       }
     } catch (e) {
@@ -581,6 +587,7 @@ export default function ExplorePage() {
           }}
           style={{
             fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 20, cursor: "pointer",
+            minHeight: isMobile ? 44 : undefined,
             background: section === "politicians" ? C.gold : "transparent",
             border: `1px solid ${C.gold}`,
             color: section === "politicians" ? "#0a0b0d" : C.gold,
@@ -596,6 +603,7 @@ export default function ExplorePage() {
           }}
           style={{
             fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 20, cursor: "pointer",
+            minHeight: isMobile ? 44 : undefined,
             background: section === "media" ? C.gold : "transparent",
             border: `1px solid ${C.gold}`,
             color: section === "media" ? "#0a0b0d" : C.gold,
@@ -620,7 +628,7 @@ export default function ExplorePage() {
 
         {/* Filter pills + sort — scrollable with right-fade hint */}
         <div style={{ position:"relative", marginTop:8 }}>
-          <div style={{ display:"flex", gap:8, overflowX:"auto", paddingBottom:2, alignItems:"center", WebkitOverflowScrolling:"touch", scrollbarWidth:"none", msOverflowStyle:"none" }}>
+          <div className="tl-filter-row" style={{ paddingBottom:2, WebkitOverflowScrolling:"touch", scrollbarWidth:"none", msOverflowStyle:"none" }}>
           {/* Party */}
           {["All","D","R","I"].map(v => (
             <Pill key={v} label={v === "All" ? "All Parties" : v} active={partyFilter === v} onClick={() => setPartyFilter(v)} />
@@ -636,7 +644,7 @@ export default function ExplorePage() {
           <div style={{ width:1, height:20, background:C.border, flexShrink:0, margin:"0 4px" }} />
 
           {/* State dropdown */}
-          <select value={stateFilter} onChange={e => setStateFilter(e.target.value)}
+          <select className="tl-filter-chip" value={stateFilter} onChange={e => setStateFilter(e.target.value)}
             style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 10px", borderRadius:20, background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, cursor:"pointer", width:90, flexShrink:0, outline:"none" }}>
             <option value="All States" style={{ background:C.card }}>All States</option>
             {US_STATES.map(s => <option key={s} value={s} style={{ background:C.card }}>{s}</option>)}
@@ -651,7 +659,7 @@ export default function ExplorePage() {
           <Pill label="DAS" active={sortBy === "das"} onClick={() => setSortBy("das")} />
           </div>
           {/* Right-edge scroll fade */}
-          <div style={{ position:"absolute", right:0, top:0, bottom:0, width:40, background:"linear-gradient(to right, transparent, #0a0b0d)", pointerEvents:"none", zIndex:2 }} />
+          <div className="tl-filter-fade" style={{ position:"absolute", right:0, top:0, bottom:0, width:40, background:"linear-gradient(to right, transparent, #0a0b0d)", pointerEvents:"none", zIndex:2 }} />
         </div>
       </div>
 

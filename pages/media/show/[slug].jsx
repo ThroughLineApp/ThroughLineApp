@@ -40,7 +40,7 @@ export default function MediaShowPage() {
       imageCredit={show?.image_credit}
       imageSourceUrl={show?.image_source_url}
       initials={show?.monogram}
-      imageKind="logo"
+      imageKind={show?.image_kind || "logo"}
       assessment={state.data?.assessment}
       bio={show?.bio}
       links={show?.links || []}

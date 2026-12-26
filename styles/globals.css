@@ -41,6 +41,35 @@ a {
   text-decoration: none;
 }
 
+.tl-filter-chip {
+  flex-shrink: 0;
+}
+
+.tl-filter-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .tl-filter-chip {
+    min-height: 44px;
+    padding: 12px 16px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tl-filter-row {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .tl-filter-fade {
+    display: none;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
