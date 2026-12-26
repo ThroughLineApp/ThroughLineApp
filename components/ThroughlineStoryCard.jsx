@@ -64,14 +64,16 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
         <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, lineHeight: 1.4 }}>
           {story.billName}
         </div>
-        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.dim, marginTop: 6 }}>
-          Voted {story.howVoted || "—"} on {formatDate(story.voteDate)}
-        </div>
+        {story.howVoted && (
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.dim, marginTop: 6 }}>
+            Voted {story.howVoted} on {formatDate(story.voteDate)}
+          </div>
+        )}
       </div>
 
       {contrast && story.pacTotal != null && (
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchment, lineHeight: 1.5 }}>
-          FEC records show {story.pacCount} committees totaling {formatAmountFull(story.pacTotal)}. The largest listed committee gave {formatAmountFull(story.donors?.[0]?.amount)}.
+          {story.contrastText || `FEC records show ${story.pacCount} committees totaling ${formatAmountFull(story.pacTotal)}.`}
         </div>
       )}
 
@@ -82,8 +84,9 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment, lineHeight: 1.4 }}>{donor.name}</div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 2 }}>
                 {formatAmountFull(donor.amount)} · {formatDate(donor.date)}
+                {donor.note ? ` · ${donor.note}` : ""}
               </div>
-              <ReceiptLink href={donor.fecUrl}>FEC committee record</ReceiptLink>
+              <ReceiptLink href={donor.fecUrl}>{donor.linkLabel || "FEC committee record"}</ReceiptLink>
             </div>
             {onFollowDonor && donor.pacId && (
               <button
@@ -121,7 +124,7 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <ReceiptLink href={story.voteUrl}>Roll-call receipt</ReceiptLink>
+        <ReceiptLink href={story.voteUrl}>{story.howVoted ? "Roll-call receipt" : "FEC receipt"}</ReceiptLink>
         <ReceiptLink href={story.billUrl}>Bill receipt</ReceiptLink>
       </div>
     </article>

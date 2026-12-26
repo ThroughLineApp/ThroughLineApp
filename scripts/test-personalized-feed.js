@@ -60,10 +60,20 @@ async function main() {
 
   assert.ok(landingThroughlines.length >= 4);
   assert.ok(landingThroughlines.some((story) => story.kind === "contrast"));
+  const ids = landingThroughlines.map((story) => story.id);
+  for (const dropped of ["hawley-insider-trading", "warren-cms-sjres-197", "fetterman-farm-bill", "cruz-iran-sjres-185"]) {
+    assert.ok(!ids.includes(dropped), `${dropped} should not be a landing example`);
+  }
+  assert.ok(landingThroughlines.some((story) => story.party === "D" && story.kind === "throughline"));
+  assert.ok(landingThroughlines.some((story) => story.party === "R" && story.kind === "throughline"));
+  const contrast = landingThroughlines.find((story) => story.kind === "contrast");
+  assert.ok(contrast.contrastText.includes("labor-union"));
+  assert.ok(contrast.contrastText.includes("AKSM Urology"));
+  assert.ok(!contrast.contrastText.toLowerCase().includes("far smaller"));
   for (const story of landingThroughlines) {
     assert.ok(story.voteUrl);
     assert.ok(story.donors.every((donor) => donor.fecUrl && donor.name && donor.amount != null));
-    const narrative = [story.billName, story.statement?.quote || "", story.kind].join(" ").toLowerCase();
+    const narrative = [story.billName, story.contrastText || "", story.statement?.quote || "", story.kind].join(" ").toLowerCase();
     for (const banned of ["corrupt", "grifter", "progressive", "liberal", "democrat", "republican", "paid by israel"]) {
       assert.ok(!narrative.includes(banned), `${story.id} contains ${banned}`);
     }

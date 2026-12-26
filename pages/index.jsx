@@ -882,7 +882,7 @@ export default function FeedPage() {
               Example throughlines
             </div>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchmentDim, lineHeight: 1.5, marginBottom: 14 }}>
-              Each card pairs a recorded vote with FEC committee receipts. Open the links to check the source.
+              Each card pairs a recorded vote with FEC records. Open the links to check the source.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {landingThroughlines.map((story) => (
