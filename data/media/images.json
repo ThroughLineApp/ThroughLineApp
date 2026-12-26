@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:04:46.183Z",
+  "generatedAt": "2026-12-26T02:34:37.589Z",
   "people": {
     "abby-phillip": {
       "kind": "person",
@@ -1307,6 +1307,106 @@
       "credit": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howie_Hawkins.jpg",
       "match": "Howie Hawkins"
+    },
+    "adam-sosnick": {
+      "kind": "person",
+      "id": "adam-sosnick",
+      "imageKind": "photo",
+      "downloadUrl": "https://valuetainment.com/wp-content/uploads/2022/02/Headshots-Updated-2_22_0002s_0000_Layer-7.png",
+      "credit": "Photo: Adam Sosnick / Valuetainment",
+      "sourceUrl": "https://valuetainment.com/adam-sosnick/",
+      "match": "Adam Sosnick",
+      "publicUrl": "/media/people/adam-sosnick.webp"
+    },
+    "bari-weiss": {
+      "kind": "person",
+      "id": "bari-weiss",
+      "imageKind": "photo",
+      "downloadUrl": "https://images.squarespace-cdn.com/content/v1/5d6ada3c9e0b8f000161db2a/7f24bcf3-630c-453b-bd02-0f0f9e2b0a46/Headshot+blazer+JPEG.jpeg",
+      "credit": "Photo: Bari Weiss / bariweiss.com",
+      "sourceUrl": "https://www.bariweiss.com",
+      "match": "Bari Weiss",
+      "publicUrl": "/media/people/bari-weiss.webp"
+    },
+    "ben-norton": {
+      "kind": "person",
+      "id": "ben-norton",
+      "imageKind": "photo",
+      "downloadUrl": "https://bennorton.com/wp-content/uploads/2024/09/head-shot-journalist-Ben-Norton-China-2024.jpg",
+      "credit": "Photo: Ben Norton / bennorton.com",
+      "sourceUrl": "https://bennorton.com",
+      "match": "Ben Norton",
+      "publicUrl": "/media/people/ben-norton.webp"
+    },
+    "bill-whitaker": {
+      "kind": "person",
+      "id": "bill-whitaker",
+      "imageKind": "photo",
+      "downloadUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2024/05/22/2df24ca4-00ea-41e0-92a1-a87678e5ec58/thumbnail/600x600/6f15d6897bfedbe14951e4b7f8133984/headshot-600-bill-whitaker2.jpg",
+      "credit": "Photo: Bill Whitaker / CBS News",
+      "sourceUrl": "https://www.cbsnews.com/team/bill-whitaker/",
+      "match": "Bill Whitaker",
+      "publicUrl": "/media/people/bill-whitaker.webp"
+    },
+    "butch-ware": {
+      "kind": "person",
+      "id": "butch-ware",
+      "imageKind": "photo",
+      "downloadUrl": "https://history.ucsb.edu/wp-content/uploads/Butch-Ware-2018.jpg",
+      "credit": "Photo: Butch Ware / UC Santa Barbara",
+      "sourceUrl": "https://history.ucsb.edu/faculty/bware/",
+      "match": "Butch Ware",
+      "publicUrl": "/media/people/butch-ware.webp"
+    },
+    "david-doel": {
+      "kind": "person",
+      "id": "david-doel",
+      "imageKind": "photo",
+      "downloadUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:f7w2qqt3dpc4xlvwis7zhcjz/bafkreib2zdkfs5uqdxyosv77fhifotxpl6zjvq2cqgdmmwmkjc52wujbiq",
+      "credit": "Photo: David Doel / Bluesky",
+      "sourceUrl": "https://bsky.app/profile/daviddoel.bsky.social",
+      "match": "David Doel",
+      "publicUrl": "/media/people/david-doel.webp"
+    },
+    "emma-vigeland": {
+      "kind": "person",
+      "id": "emma-vigeland",
+      "imageKind": "photo",
+      "downloadUrl": "https://majorityreportradio.com/-/media/Headshot_EmmaVigeland_By_CassandraHanks_379A6034-Edit-2.jpg",
+      "credit": "Photo: Emma Vigeland / The Majority Report",
+      "sourceUrl": "https://majorityreportradio.com/about/",
+      "match": "Emma Vigeland",
+      "publicUrl": "/media/people/emma-vigeland.webp"
+    },
+    "johnny-harris": {
+      "kind": "person",
+      "id": "johnny-harris",
+      "imageKind": "photo",
+      "downloadUrl": "https://images.squarespace-cdn.com/content/v1/60ba48d21910445b9c977256/1624898505213-XO5SKEJXTV5RWSZWR0IT/Johnny+7.jpeg",
+      "credit": "Photo: Johnny Harris / johnnyharris.ch",
+      "sourceUrl": "https://www.johnnyharris.ch/about",
+      "match": "Johnny Harris",
+      "publicUrl": "/media/people/johnny-harris.webp"
+    },
+    "jt-chapman": {
+      "kind": "person",
+      "id": "jt-chapman",
+      "imageKind": "photo",
+      "downloadUrl": "https://yt3.googleusercontent.com/gLO2CQSAx4_6YhX9WOO_tVrFnbhbw4XaqpzkATVk2eLFlm8c_VX80yFZAS7eTTGO0cbCDU8rYw=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Photo: JT Chapman / YouTube",
+      "sourceUrl": "https://www.youtube.com/@JTChapman",
+      "match": "JT Chapman",
+      "publicUrl": "/media/people/jt-chapman.webp"
+    },
+    "matt-lech": {
+      "kind": "person",
+      "id": "matt-lech",
+      "imageKind": "photo",
+      "downloadUrl": "https://majorityreportradio.com/-/media/YEE0e9AQ_400x400.jpg",
+      "credit": "Photo: Matt Lech / The Majority Report",
+      "sourceUrl": "https://majorityreportradio.com/about/",
+      "match": "Matt Lech",
+      "publicUrl": "/media/people/matt-lech.webp"
     }
   },
   "shows": {
@@ -2280,161 +2380,181 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Daily_Wire_logo.png",
       "match": "The Daily Wire logo.png",
       "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/The_Daily_Wire_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "show-all-in": {
+      "kind": "show",
+      "id": "show-all-in",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/HJsWqJXc6uQ9Jyrkdjqyx6AT6HnMCi3tpf0PXsv0VaRizZAkivXCiSwyJjKJcd4iOLeVm0-DqDg=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: All-In Podcast / YouTube",
+      "sourceUrl": "https://www.youtube.com/@allin",
+      "match": "All-In Podcast",
+      "publicUrl": "/media/shows/show-all-in.webp"
+    },
+    "show-breaking-points": {
+      "kind": "show",
+      "id": "show-breaking-points",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/cGmY4x-DMQwLeGiQH3uHc0qQzQdrv-ygrASjf8hI0XPshxoYtWn1X2CdrMo5uAae4HqLFl06wg=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: Breaking Points / YouTube",
+      "sourceUrl": "https://www.youtube.com/@BreakingPoints",
+      "match": "Breaking Points",
+      "publicUrl": "/media/shows/show-breaking-points.webp"
+    },
+    "show-cbs-free-press": {
+      "kind": "show",
+      "id": "show-cbs-free-press",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/ytc/AIdro_niBFv49gSx4rr1afMZU_Pv7SeuPKO2SMHvv0Ar7OKxM4o=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: CBS News / YouTube",
+      "sourceUrl": "https://www.youtube.com/@CBSNews",
+      "match": "CBS News",
+      "publicUrl": "/media/shows/show-cbs-free-press.webp"
+    },
+    "show-cbs-mornings": {
+      "kind": "show",
+      "id": "show-cbs-mornings",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/BOo7m5snf6odQJgTCXT4D1C4bbzkWkkR6Qcbo2MM2A6iNMz3_KHIrUtlwXns1ZDSEuKnlQM5ug=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: CBS Mornings / YouTube",
+      "sourceUrl": "https://www.youtube.com/@CBSMornings",
+      "match": "CBS Mornings",
+      "publicUrl": "/media/shows/show-cbs-mornings.webp"
+    },
+    "show-cbs-news-editorial-leadership-the-free-press-honestly": {
+      "kind": "show",
+      "id": "show-cbs-news-editorial-leadership-the-free-press-honestly",
+      "imageKind": "logo",
+      "downloadUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/80/b9/57/80b95791-d8df-472a-a989-4057ed1b61b2/mza_13638634069244681091.jpeg/600x600bb.jpg",
+      "credit": "Logo: Honestly with Bari Weiss / Apple Podcasts",
+      "sourceUrl": "https://podcasts.apple.com/us/podcast/honestly-with-bari-weiss/id1570872415",
+      "match": "Honestly with Bari Weiss",
+      "publicUrl": "/media/shows/show-cbs-news-editorial-leadership-the-free-press-honestly.webp"
+    },
+    "show-deprogram": {
+      "kind": "show",
+      "id": "show-deprogram",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/8C5ZOgbiDVuCgLNTjTU_qz-X669MM5KUt1jSoRmQnWQe_82iIQSSdaC0VoXjeLSyXVDm2Lbm=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: The Deprogram / YouTube",
+      "sourceUrl": "https://www.youtube.com/@thedeprogram9999",
+      "match": "The Deprogram",
+      "publicUrl": "/media/shows/show-deprogram.webp"
+    },
+    "show-fifth-column": {
+      "kind": "show",
+      "id": "show-fifth-column",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/KqziK64nMGWubBsHSnM18Vaz4RqzSZbifPe2DDfHobJozCFJVweRt307V2RasZiEM-PpenIvLA=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: The Fifth Column / YouTube",
+      "sourceUrl": "https://www.youtube.com/@wethefifth",
+      "match": "The Fifth Column",
+      "publicUrl": "/media/shows/show-fifth-column.webp"
+    },
+    "show-geopolitical-economy-report": {
+      "kind": "show",
+      "id": "show-geopolitical-economy-report",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/PCKwGB0Y4S-3U0B5Ir-hQy6LfGBjbYaW9D1XPjoInnvwR_ix8A2Z2K_fpE9DqbJBi-IxgAF2buU=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: Geopolitical Economy Report / YouTube",
+      "sourceUrl": "https://www.youtube.com/@GeopoliticalEconomyReport",
+      "match": "Geopolitical Economy Report",
+      "publicUrl": "/media/shows/show-geopolitical-economy-report.webp"
+    },
+    "show-johnny-harris-search-party": {
+      "kind": "show",
+      "id": "show-johnny-harris-search-party",
+      "imageKind": "logo",
+      "downloadUrl": "https://images.squarespace-cdn.com/content/v1/60ba48d21910445b9c977256/1624053385528-2RPHMTS5WF1A4XJJWVBY/Asset+Asset+15.png",
+      "credit": "Logo: Johnny Harris / johnnyharris.ch",
+      "sourceUrl": "https://www.johnnyharris.ch/about",
+      "match": "Johnny Harris",
+      "publicUrl": "/media/shows/show-johnny-harris-search-party.webp"
+    },
+    "show-pbd-podcast-soscast": {
+      "kind": "show",
+      "id": "show-pbd-podcast-soscast",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/d2IID2loX1_ET_6U5qMAap97jQfBjAz9qXXRRDBclOsll4Fqm88MQQFNoUEas8kSdwLZlk32=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: PBD Podcast / YouTube",
+      "sourceUrl": "https://www.youtube.com/@PBDPodcast",
+      "match": "PBD Podcast",
+      "publicUrl": "/media/shows/show-pbd-podcast-soscast.webp"
+    },
+    "show-pivot": {
+      "kind": "show",
+      "id": "show-pivot",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/a9R_JLEdfQfjv94rA3wqjHlcJY5mSIhrp5ffW5rLTtm-TlwCJA8iLELCZArsWebWTiagPIN9=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: Pivot / YouTube",
+      "sourceUrl": "https://www.youtube.com/@pivot",
+      "match": "Pivot",
+      "publicUrl": "/media/shows/show-pivot.webp"
+    },
+    "show-pod-save-america": {
+      "kind": "show",
+      "id": "show-pod-save-america",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/CMHv4okRAUPnM7wRVoJWSP2lwnuRkJn8Ly2rLqpdkB4k-CdfMl3t-4Rrqt4DiK1UZ72U9ikNRg=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: Pod Save America / YouTube",
+      "sourceUrl": "https://www.youtube.com/@PodSaveAmerica",
+      "match": "Pod Save America",
+      "publicUrl": "/media/shows/show-pod-save-america.webp"
+    },
+    "show-reason": {
+      "kind": "show",
+      "id": "show-reason",
+      "imageKind": "logo",
+      "downloadUrl": "https://d2eehagpk5cl65.cloudfront.net/wp-content/themes/reason-dot-com-theme/dist/./logo_2ea65906.svg",
+      "credit": "Logo: Reason / reason.com",
+      "sourceUrl": "https://reason.com",
+      "match": "Reason",
+      "publicUrl": "/media/shows/show-reason.webp"
+    },
+    "show-state-of-the-union": {
+      "kind": "show",
+      "id": "show-state-of-the-union",
+      "imageKind": "logo",
+      "downloadUrl": "https://media.cnn.com/api/v1/images/stellar/prod/lp-state-of-union-1050x456px-logo-left-aligned-all-white.png",
+      "credit": "Logo: CNN / State of the Union",
+      "sourceUrl": "https://www.cnn.com/shows/state-of-the-union",
+      "match": "State of the Union",
+      "publicUrl": "/media/shows/show-state-of-the-union.webp"
+    },
+    "show-the-rational-national": {
+      "kind": "show",
+      "id": "show-the-rational-national",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/ytc/AIdro_kkb37Xi62wCMB01Fm1kjGv-Ae851CA3nNRX1V1KOrTICw=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: The Rational National / YouTube",
+      "sourceUrl": "https://www.youtube.com/@therationalnational",
+      "match": "The Rational National",
+      "publicUrl": "/media/shows/show-the-rational-national.webp"
+    },
+    "show-valuetainment": {
+      "kind": "show",
+      "id": "show-valuetainment",
+      "imageKind": "logo",
+      "downloadUrl": "https://yt3.googleusercontent.com/d2IID2loX1_ET_6U5qMAap97jQfBjAz9qXXRRDBclOsll4Fqm88MQQFNoUEas8kSdwLZlk32=s900-c-k-c0x00ffffff-no-rj",
+      "credit": "Logo: PBD Podcast / YouTube",
+      "sourceUrl": "https://www.youtube.com/@PBDPodcast",
+      "match": "PBD Podcast",
+      "publicUrl": "/media/shows/show-valuetainment.webp"
     }
   },
   "unmatchedPeople": [
     {
-      "id": "adam-sosnick",
-      "name": "Adam Sosnick",
-      "outlet": "Valuetainment",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "bari-weiss",
-      "name": "Bari Weiss",
-      "outlet": "CBS News / The Free Press",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "ben-norton",
-      "name": "Ben Norton",
-      "outlet": "Geopolitical Economy Report",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "bill-whitaker",
-      "name": "Bill Whitaker",
-      "outlet": "CBS News",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "butch-ware",
-      "name": "Butch Ware",
-      "outlet": "Independent / Green Party",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "david-doel",
-      "name": "David Doel",
-      "outlet": "YouTube",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "emma-vigeland",
-      "name": "Emma Vigeland",
-      "outlet": "The Majority Report",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
       "id": "hakim",
       "name": "Hakim",
       "outlet": "YouTube / Podcast",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "johnny-harris",
-      "name": "Johnny Harris",
-      "outlet": "YouTube",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "jt-chapman",
-      "name": "JT Chapman",
-      "outlet": "YouTube / Nebula",
-      "reason": "No confident Commons portrait or official headshot found"
-    },
-    {
-      "id": "matt-lech",
-      "name": "Matt Lech",
-      "outlet": "The Majority Report",
-      "reason": "No confident Commons portrait or official headshot found"
+      "reason": "Confirmed commentator on The Deprogram; published images are a stylized avatar, not a clear face photo"
     }
   ],
   "unmatchedShows": [
     {
-      "id": "show-all-in",
-      "name": "All-In Podcast",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-breaking-points",
-      "name": "Breaking Points / Counter Points",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-cbs-mornings",
-      "name": "CBS Mornings",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-cbs-free-press",
-      "name": "CBS News / The Free Press",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-cbs-news-editorial-leadership-the-free-press-honestly",
-      "name": "CBS News Editorial Leadership / The Free Press / Honestly",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-geopolitical-economy-report",
-      "name": "Geopolitical Economy Report",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
       "id": "show-green-party-forums-and-independent-commentary",
       "name": "Green Party Forums & Independent Commentary",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-johnny-harris-search-party",
-      "name": "Johnny Harris / Search Party",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-pbd-podcast-soscast",
-      "name": "PBD Podcast / SOSCAST",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-valuetainment",
-      "name": "PBD Podcast / Valuetainment",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-pivot",
-      "name": "Pivot",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-pod-save-america",
-      "name": "Pod Save America",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-reason",
-      "name": "Reason",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-state-of-the-union",
-      "name": "State of the Union",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-deprogram",
-      "name": "The Deprogram",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-fifth-column",
-      "name": "The Fifth Column",
-      "reason": "No confident official logo or single matching host portrait"
-    },
-    {
-      "id": "show-the-rational-national",
-      "name": "The Rational National",
-      "reason": "No confident official logo or single matching host portrait"
+      "reason": "No dedicated show logo or cover art; the entry is a commentary bucket rather than a named program"
     }
   ]
 }
