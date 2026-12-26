@@ -17,7 +17,7 @@ import {
   mergeDisplayScores,
   readLocalScores,
 } from "../../lib/userScoreStore";
-import { DIMENSION_LABELS, donorIndustryLabel, issueLabelFromEvent } from "../../lib/issueLabels";
+import { DIMENSION_LABELS, donorIndustryLabel, issueKeyFromEvent, issueKeysFromEvent, presentIssueKeys } from "../../lib/issueLabels";
 import { donorDisplayName } from "../../lib/donorDisplay";
 
 const { dasDisplay, DAS_NOTE } = dasLib;
@@ -83,12 +83,14 @@ const GLOBAL_STYLES = `
   }
   .tl-pol-tabs { display: flex; overflow-x: auto; padding: 0 12px; gap: 0; ms-overflow-style: none; scrollbar-width: none; }
   .tl-pol-tabs button { font-family: var(--tl-sans); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; padding: 12px 16px; background: transparent; border: none; cursor: pointer; white-space: nowrap; }
-  .tl-issue-chips { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; overflow: visible; }
-  .tl-issue-chips button { flex-shrink: 0; }
+  .tl-issue-filters { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 16px; border-bottom: 1px solid rgba(201,168,76,0.12); }
+  .tl-match-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .tl-match-pager button { min-height: 44px; min-width: 88px; }
   @media (max-width: 768px) {
     .tl-pol-tabs { padding: 0 8px; flex-wrap: wrap; overflow: visible; }
     .tl-pol-tabs button { font-size: 11px; letter-spacing: 0.04em; padding: 12px 10px; min-height: 44px; }
-    .tl-issue-chips button { min-height: 44px; }
+    .tl-match-pager { gap: 8px; }
+    .tl-match-pager button { min-width: 76px; padding-left: 10px; padding-right: 10px; }
     .tl-compare-prints { grid-template-columns: 1fr !important; }
     .tl-sticky-das { display: none; }
   }
@@ -373,9 +375,8 @@ function TabThroughline({ politicianId }) {
     );
   }
 
-  // Unique dimensions present in the events
-  const presentDims = [...new Set(events.map(e => e.dimension).filter(Boolean))];
-  const filtered = filter ? events.filter(e => e.dimension === filter) : events;
+  const presentIssues = presentIssueKeys(events);
+  const filtered = filter ? events.filter((event) => issueKeysFromEvent(event).includes(filter)) : events;
 
   // Clamp activeIdx if filter changed
   const safeIdx = Math.min(activeIdx, filtered.length - 1);
@@ -384,11 +385,9 @@ function TabThroughline({ politicianId }) {
 
   const pacName = donorDisplayName(tl);
   const industry   = donorIndustryLabel(tl.donor_industry);
-  const issueChips = filtered
-    .map((event, index) => ({ event, index, label: issueLabelFromEvent(event) }))
-    .filter((row) => row.label);
-  const showIssueChips = issueChips.length > 1;
-  const color      = tl.dimension ? DIMENSION_COLORS[tl.dimension] : C.gold;
+  const issueKey   = issueKeyFromEvent(tl);
+  const color      = issueKey ? DIMENSION_COLORS[issueKey] : C.gold;
+  const shortDonor = pacName.length > 32 ? `${pacName.slice(0, 31).trimEnd()}…` : pacName;
   const howVoted   = tl.how_voted || "—";
   const voteColor  = ["yea","yes"].includes((howVoted).toLowerCase()) ? C.green : C.red;
   const days       = tl.days_between != null ? Math.abs(tl.days_between) : null;
@@ -397,34 +396,48 @@ function TabThroughline({ politicianId }) {
   return (
     <div style={{ paddingBottom: 40, animation: "fadeSlideIn 0.4s ease forwards" }}>
 
-      {/* Dimension filter tabs */}
-      {presentDims.length > 1 && (
-        <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: `1px solid ${C.goldBorderDim}`, overflowX: "auto" }}>
+      {/* Issue filter tabs */}
+      {presentIssues.length > 1 && (
+        <div className="tl-issue-filters">
           <button onClick={() => { setFilter(null); setActiveIdx(0); }}
             style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", padding: "10px 14px", background: "transparent", border: "none", cursor: "pointer", borderBottom: !filter ? `2px solid ${C.gold}` : "2px solid transparent", color: !filter ? C.gold : C.parchmentDim, whiteSpace: "nowrap" }}>
             ALL
           </button>
-          {presentDims.map(dim => (
-            <button key={dim} onClick={() => { setFilter(dim === filter ? null : dim); setActiveIdx(0); }}
-              style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", padding: "10px 14px", background: "transparent", border: "none", cursor: "pointer", borderBottom: filter === dim ? `2px solid ${DIMENSION_COLORS[dim]}` : "2px solid transparent", color: filter === dim ? DIMENSION_COLORS[dim] : C.parchmentDim, whiteSpace: "nowrap" }}>
-              {(DIMENSION_LABELS[dim] || dim).toUpperCase()}
+          {presentIssues.map((issue) => (
+            <button key={issue} onClick={() => { setFilter(issue === filter ? null : issue); setActiveIdx(0); }}
+              style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", padding: "10px 14px", background: "transparent", border: "none", cursor: "pointer", borderBottom: filter === issue ? `2px solid ${DIMENSION_COLORS[issue]}` : "2px solid transparent", color: filter === issue ? DIMENSION_COLORS[issue] : C.parchmentDim, whiteSpace: "nowrap" }}>
+              {(DIMENSION_LABELS[issue] || issue).toUpperCase()}
             </button>
           ))}
         </div>
       )}
 
-      {/* Event selector — horizontal scroll list */}
-      {showIssueChips && (
-        <div className="tl-issue-chips">
-          {issueChips.slice(0, 20).map(({ event, index, label }) => {
-            const c = event.dimension ? DIMENSION_COLORS[event.dimension] : C.gold;
-            return (
-              <button key={event.id || index} onClick={() => setActiveIdx(index)}
-                style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 11, letterSpacing: "0.08em", padding: "8px 14px", background: "transparent", border: "none", borderBottom: safeIdx === index ? `2px solid ${c}` : `2px solid ${C.goldBorderDim}`, cursor: "pointer", color: safeIdx === index ? c : C.parchmentDim, whiteSpace: "nowrap", flexShrink: 0 }}>
-                {label}
-              </button>
-            );
-          })}
+      {filtered.length > 1 && (
+        <div className="tl-match-pager">
+          <button
+            type="button"
+            onClick={() => setActiveIdx(Math.max(0, safeIdx - 1))}
+            disabled={safeIdx <= 0}
+            style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.08em", padding: "10px 14px", background: "transparent", border: `1px solid ${safeIdx <= 0 ? C.goldBorderDim : C.goldBorder}`, color: safeIdx <= 0 ? C.parchmentDim : C.gold, cursor: safeIdx <= 0 ? "default" : "pointer", opacity: safeIdx <= 0 ? 0.45 : 1 }}
+          >
+            Previous
+          </button>
+          <div style={{ textAlign: "center", minWidth: 0, flex: 1 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 14, color: C.parchment }}>
+              {safeIdx + 1} of {filtered.length}
+            </div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim, marginTop: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {shortDonor} · {formatDate(tl.donation_date)}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveIdx(Math.min(filtered.length - 1, safeIdx + 1))}
+            disabled={safeIdx >= filtered.length - 1}
+            style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.08em", padding: "10px 14px", background: "transparent", border: `1px solid ${safeIdx >= filtered.length - 1 ? C.goldBorderDim : C.goldBorder}`, color: safeIdx >= filtered.length - 1 ? C.parchmentDim : C.gold, cursor: safeIdx >= filtered.length - 1 ? "default" : "pointer", opacity: safeIdx >= filtered.length - 1 ? 0.45 : 1 }}
+          >
+            Next
+          </button>
         </div>
       )}
 
