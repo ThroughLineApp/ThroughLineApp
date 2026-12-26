@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { refreshMatchedFeed } from "../../../lib/refreshMatchedFeed";
 
-export const config = { maxDuration: 60 };
+export const config = { maxDuration: 300 };
 
 function authorized(req) {
   const secret = process.env.CRON_SECRET;

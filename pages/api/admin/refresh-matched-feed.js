@@ -1,7 +1,7 @@
 import { isAdminRequest } from "../../../lib/adminAuth";
 import { refreshMatchedFeed } from "../../../lib/refreshMatchedFeed";
 
-export const config = { maxDuration: 60 };
+export const config = { maxDuration: 300 };
 
 export default async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "POST") {
