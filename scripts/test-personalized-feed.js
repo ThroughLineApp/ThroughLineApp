@@ -67,9 +67,15 @@ async function main() {
   assert.ok(landingThroughlines.some((story) => story.party === "D" && story.kind === "throughline"));
   assert.ok(landingThroughlines.some((story) => story.party === "R" && story.kind === "throughline"));
   const contrast = landingThroughlines.find((story) => story.kind === "contrast");
-  assert.ok(contrast.contrastText.includes("labor-union"));
-  assert.ok(contrast.contrastText.includes("AKSM Urology"));
+  assert.ok(contrast.contrastText.includes("$117,612"));
+  assert.ok(contrast.contrastText.includes("labor unions"));
+  assert.ok(contrast.contrastText.includes("Courage to Change"));
+  assert.ok(contrast.contrastText.includes("AKSM Urology PAC"));
+  assert.ok(contrast.contrastText.includes("End Citizens United"));
+  assert.ok(!contrast.contrastText.toLowerCase().includes("largest non-union"));
   assert.ok(!contrast.contrastText.toLowerCase().includes("far smaller"));
+  assert.ok(landingThroughlines.some((story) => story.id === "gallego-sjres-3"));
+  assert.ok(!landingThroughlines.some((story) => story.id === "wicker-ndaa-2027"));
   for (const story of landingThroughlines) {
     assert.ok(story.voteUrl);
     assert.ok(story.donors.every((donor) => donor.fecUrl && donor.name && donor.amount != null));
