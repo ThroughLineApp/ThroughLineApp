@@ -91,9 +91,11 @@ export default function ThroughlineDetail({ story, profile }) {
   const [imgError, setImgError] = useState(false);
   if (!story) return null;
   const donor = story.donors?.[0] || {};
-  const bars = profile?.contributions?.length
-    ? profile.contributions
-    : (donor.date ? [{ date: donor.date, amount: donor.amount }] : []);
+  const profileBars = profile?.contributions?.length ? profile.contributions : [];
+  const receiptBar = donor.date ? [{ date: donor.date, amount: donor.amount }] : [];
+  const bars = [...profileBars, ...receiptBar]
+    .filter((row, index, list) => list.findIndex((item) => item.date === row.date && Number(item.amount) === Number(row.amount)) === index)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const titles = splitVoteTitle({
     rawName: story.voteQuestion || story.bill_name || story.billName,
     enriched: story.bill_name_enriched,
