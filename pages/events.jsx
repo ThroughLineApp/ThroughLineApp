@@ -176,6 +176,7 @@ export default function EventsPage() {
                     key={t.value}
                     type="button"
                     onClick={() => toggleType(t.value)}
+                    className="tl-filter-chip"
                     style={{
                       fontFamily: "var(--tl-sans)",
                       fontSize: 12,
@@ -195,6 +196,7 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedTypes([])}
+                  className="tl-filter-chip"
                   style={{
                     fontFamily: "var(--tl-sans)",
                     fontSize: 12,
@@ -229,7 +231,12 @@ export default function EventsPage() {
               borderRadius: 16,
               border: `0.5px solid ${C.border}`,
             }}>
-              <div style={{ fontSize: 32, marginBottom: 12 }}>📅</div>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: 12 }} aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18" />
+                <path d="M8 3v4" />
+                <path d="M16 3v4" />
+              </svg>
               <div style={{
                 fontFamily: "var(--tl-sans)",
                 fontSize: 15,

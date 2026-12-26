@@ -27,6 +27,10 @@ const GLOBAL_STYLES = `
   @keyframes fadeIn  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
   @keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:0.4} }
   @keyframes copied  { 0%{background:#4CAF7D} 100%{background:#C9A84C} }
+  @media (max-width: 480px) {
+    .tl-call-zip-row { flex-direction: column; }
+    .tl-call-zip-row button { width: 100%; }
+  }
 `;
 
 // ── Dimension colors (matches rest of app) ────────────────────────────────────
@@ -282,7 +286,7 @@ export default function CallPage() {
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.text2, marginBottom: 10 }}>
             Enter your ZIP code to find your representatives.
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div className="tl-call-zip-row" style={{ display: "flex", gap: 8, width: "100%" }}>
             <input
               type="text"
               inputMode="numeric"
@@ -293,6 +297,9 @@ export default function CallPage() {
               placeholder="Enter ZIP code"
               style={{
                 flex:        1,
+                minWidth:    0,
+                width:       "100%",
+                boxSizing:   "border-box",
                 background:  C.surface,
                 border:      `1.5px solid ${zipError ? C.red : C.border}`,
                 borderRadius:10,
@@ -319,6 +326,7 @@ export default function CallPage() {
                 color:       "#0A0B0D",
                 cursor:      zip.length >= 5 && !zipLoading ? "pointer" : "default",
                 whiteSpace:  "nowrap",
+                flexShrink:  0,
               }}
             >
               {zipLoading ? "…" : "FIND MY REPS"}
@@ -978,9 +986,9 @@ export default function CallPage() {
     <>
       <Head><title>Call Your Rep — Throughline</title></Head>
       <style>{GLOBAL_STYLES}</style>
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "var(--tl-sans)" }}>
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, fontFamily: "var(--tl-sans)", overflowX: "hidden", maxWidth: "100%" }}>
         <Nav />
-        <div style={{ maxWidth: 560, margin: "0 auto", padding: "32px 20px 80px" }}>
+        <div style={{ maxWidth: 560, margin: "0 auto", padding: "32px 20px 80px", width: "100%", boxSizing: "border-box" }}>
 
           {/* Progress dots */}
           <div style={{ display: "flex", gap: 5, marginBottom: 28 }}>

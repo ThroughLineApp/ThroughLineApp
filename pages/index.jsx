@@ -706,8 +706,9 @@ export default function FeedPage() {
   }, [savedZip]);
 
   useEffect(() => {
-    if (authLoading) return;
     let cancelled = false;
+    let idleId = null;
+    let timeoutId = null;
 
     async function loadFeed() {
       setFeedLoading(true);
@@ -717,10 +718,10 @@ export default function FeedPage() {
         const zip = profile?.zip_code || savedZip || readStoredZip() || "";
         const state = zipToState(String(zip || ""));
         if (state && state !== "AA") params.set("state", state);
-        if (user && profile?.followed_politicians?.length > 0) {
+        if (!authLoading && user && profile?.followed_politicians?.length > 0) {
           params.set("follows", profile.followed_politicians.join(","));
         }
-        if (user && followedTopics.length > 0) {
+        if (!authLoading && user && followedTopics.length > 0) {
           params.set("topicMode", "following");
           params.set("topics", followedTopics.join(","));
         }
@@ -740,8 +741,24 @@ export default function FeedPage() {
       }
     }
 
-    loadFeed();
-    return () => { cancelled = true; };
+    const startFeed = () => {
+      if (!cancelled) loadFeed();
+    };
+
+    // Paint the hero and first screen before the receipt feed request starts.
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(startFeed, { timeout: 600 });
+    } else {
+      timeoutId = window.setTimeout(startFeed, 0);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId != null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId != null) window.clearTimeout(timeoutId);
+    };
   }, [authLoading, user?.id, profile?.zip_code, savedZip, hasQuiz, followsKey, topicsKey]);
 
   const applyZip = (rawZip) => {

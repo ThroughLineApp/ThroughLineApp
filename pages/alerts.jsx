@@ -19,6 +19,8 @@ import dasLib from "../lib/das";
 
 const { fecCommitteeUrl, DAS_NOTE } = dasLib;
 import { topicsFromProfile } from "../lib/feedUtils";
+import { donorDisplayName } from "../lib/donorDisplay";
+import { politicianPhotoUrl } from "../lib/politicianPhoto";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -122,10 +124,15 @@ function PacLogo({ pacName, size = 36 }) {
   );
 }
 
-function PolPhoto({ bioguideId, name, party, size = 44 }) {
-  const [failed, setFailed] = useState(false);
+function PolPhoto({ bioguideId, wikipediaPhotoUrl, name, party, size = 44 }) {
+  const sources = [
+    politicianPhotoUrl({ wikipediaPhotoUrl, bioguideId }),
+    politicianPhotoUrl({ bioguideId }),
+  ].filter((src, index, list) => src && list.indexOf(src) === index);
+  const [sourceIdx, setSourceIdx] = useState(0);
+  const src = sources[sourceIdx] || null;
 
-  if (failed || !bioguideId) {
+  if (!src) {
     return (
       <div style={{
         width: size, height: size, borderRadius: "50%",
@@ -142,8 +149,8 @@ function PolPhoto({ bioguideId, name, party, size = 44 }) {
 
   return (
     <img
-      src={`https://theunitedstates.io/images/congress/225x275/${bioguideId}.jpg`}
-      onError={() => setFailed(true)}
+      src={src}
+      onError={() => setSourceIdx((idx) => idx + 1)}
       style={{
         width: size, height: size, borderRadius: "50%",
         objectFit: "cover", objectPosition: "center top",
@@ -155,6 +162,7 @@ function PolPhoto({ bioguideId, name, party, size = 44 }) {
 }
 
 function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
+  const donorName = donorDisplayName(event);
   const dim      = event.dimension || "";
   const dimColor = DIM_COLORS[dim] || "#c9a84c";
   const dimLabel = DIM_LABELS[dim] || dim.toUpperCase();
@@ -229,6 +237,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <PolPhoto
             bioguideId={event.bioguide_id}
+            wikipediaPhotoUrl={event.wikipedia_photo_url}
             name={event.name}
             party={event.party}
             size={44}
@@ -246,7 +255,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
             </div>
           </div>
         </div>
-        <PacLogo pacName={event.donor_name} size={36} />
+        <PacLogo pacName={donorName} size={36} />
       </div>
 
       {/* ROW 3 — Headline */}
@@ -262,7 +271,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
         </span>{" "}
         on <em>{event.bill_name}</em> — {daysAbs} day{daysAbs !== 1 ? "s" : ""} after
         a {formatAmount(event.donation_amount)} donation from{" "}
-        <strong style={{ fontStyle: "normal" }}>{event.donor_name}</strong>
+        <strong style={{ fontStyle: "normal" }}>{donorName}</strong>
       </div>
 
       {/* ROW 4 — Belief conflict line */}
@@ -282,7 +291,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
       }}>
         Funded by:{" "}
         <a
-          href={fecCommitteeUrl(event.donor_name) || `https://www.fec.gov/data/committee/?name=${encodeURIComponent(event.donor_name || "")}`}
+          href={fecCommitteeUrl(event.donor_name) || `https://www.fec.gov/data/committee/?name=${encodeURIComponent(donorName || "")}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={e => e.stopPropagation()}
@@ -290,7 +299,7 @@ function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
           onMouseEnter={e => (e.currentTarget.style.textDecoration = "underline")}
           onMouseLeave={e => (e.currentTarget.style.textDecoration = "none")}
         >
-          {event.donor_name}
+          {donorName}
         </a>
         <div style={{ marginTop: 6, lineHeight: 1.4 }}>{DAS_NOTE}</div>
       </div>
@@ -383,7 +392,7 @@ export default function AlertsPage() {
       // ── Query 1: fetch events (no join — avoids PostgREST FK issues) ───────
       let eventsQuery = supabase
         .from("throughline_events")
-        .select("id, politician_id, donor_name, donor_industry, donation_amount, donation_date, bill_name, bill_id, bill_link, vote_date, days_between, how_voted, dimension, corruption_contribution")
+        .select("id, politician_id, donor_name, donor_pac_name, donor_industry, donation_amount, donation_date, bill_name, bill_id, bill_link, vote_date, days_between, how_voted, dimension, corruption_contribution")
         .order("vote_date", { ascending: false });
 
       if (user && hasFollowedPols) {
@@ -403,7 +412,7 @@ export default function AlertsPage() {
       if (polIds.length > 0) {
         const { data: polRows, error: polError } = await supabase
           .from("politicians")
-          .select("id, name, party, chamber, state, bioguide_id, slug")
+          .select("id, name, party, chamber, state, bioguide_id, slug, wikipedia_photo_url")
           .in("id", polIds);
         if (polError) throw polError;
         (polRows || []).forEach(p => { polMap[p.id] = p; });
@@ -419,6 +428,7 @@ export default function AlertsPage() {
           chamber:     pol.chamber     || null,
           state:       pol.state       || null,
           bioguide_id: pol.bioguide_id || null,
+          wikipedia_photo_url: pol.wikipedia_photo_url || null,
           slug:        pol.slug        || null,
         };
       });

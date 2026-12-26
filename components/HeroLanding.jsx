@@ -133,7 +133,7 @@ export default function HeroLanding({ onZipSubmit }) {
     width: "100%",
     height: "100%",
     objectFit: "cover",
-    objectPosition: "center center",
+    objectPosition: isMobile ? "center center" : "center 18%",
     display: "block",
   };
 
@@ -186,7 +186,7 @@ export default function HeroLanding({ onZipSubmit }) {
         .tl-hero-media-frame img,
         .tl-hero-media-frame video {
           object-fit: cover;
-          object-position: center center;
+          object-position: center 18%;
         }
         @media (prefers-reduced-motion: reduce) {
           .tl-hero-copy,
@@ -201,6 +201,11 @@ export default function HeroLanding({ onZipSubmit }) {
           }
         }
         @media (max-width: 768px) {
+          .tl-hero-media-frame,
+          .tl-hero-media-frame img,
+          .tl-hero-media-frame video {
+            object-position: center center;
+          }
           .tl-hero-media { height: 52vw !important; min-height: 220px !important; max-height: 320px !important; }
           .tl-hero-overlay { position: relative !important; padding: 28px 20px 32px !important; background: ${BG} !important; }
           .tl-hero-scrim { display: none !important; }

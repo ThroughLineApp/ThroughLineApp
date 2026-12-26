@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { loadMediaDirectory } from "../../lib/mediaQueries";
-import { matchesMediaSearch, mediaStyle, personHref, showHref } from "../../lib/mediaCatalog";
+import { formatMediaPersonSubtitle, matchesMediaSearch, mediaStyle, personHref, showHref } from "../../lib/mediaCatalog";
 import MediaPortrait from "./MediaPortrait";
 import { FundingIndicators, MediaBadge } from "./MediaBadges";
 
@@ -19,6 +19,7 @@ function Pill({ label, active, onClick, color }) {
   return (
     <button
       type="button"
+      className="tl-filter-chip"
       onClick={onClick}
       style={{
         fontFamily: "var(--tl-sans)",
@@ -28,6 +29,7 @@ function Pill({ label, active, onClick, color }) {
         borderRadius: 20,
         cursor: "pointer",
         whiteSpace: "nowrap",
+        flexShrink: 0,
         background: active ? accent : "transparent",
         border: `1px solid ${accent}`,
         color: active ? "#0a0b0d" : accent,
@@ -170,7 +172,7 @@ function PersonCard({ person, assessment, router }) {
         </div>
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(10,12,16,0.88) 0%, rgba(10,12,16,0.2) 50%, rgba(10,12,16,0) 100%)", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "12px 14px" }}>
           <div style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>{person.name}</div>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.86)" }}>{person.network_or_outlet} · {person.show_name}</div>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.86)" }}>{formatMediaPersonSubtitle(person.network_or_outlet, person.show_name)}</div>
         </div>
       </div>
       <div style={{ padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
@@ -268,7 +270,7 @@ export default function MediaExplore() {
           onChange={(event) => setSearch(event.target.value)}
           style={{ width: "100%", background: "#11131a", border: `1px solid ${C.border}`, borderRadius: 8, padding: "10px 14px", color: C.parchment, fontFamily: "var(--tl-sans)", fontSize: 14, outline: "none" }}
         />
-        <div style={{ display: "flex", gap: 8, overflowX: "auto", marginTop: 8, alignItems: "center" }}>
+        <div className="tl-filter-row" style={{ marginTop: 8 }}>
           <Pill label="Shows" active={browse === "shows"} onClick={() => setBrowse("shows")} />
           <Pill label="People" active={browse === "people"} onClick={() => setBrowse("people")} />
           <div style={{ width: 1, height: 20, background: C.border, flexShrink: 0 }} />
