@@ -644,8 +644,8 @@ export default function ExplorePage() {
           <div style={{ width:1, height:20, background:C.border, flexShrink:0, margin:"0 4px" }} />
 
           {/* State dropdown */}
-          <select className="tl-filter-chip" value={stateFilter} onChange={e => setStateFilter(e.target.value)}
-            style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 10px", borderRadius:20, background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, cursor:"pointer", width:90, flexShrink:0, outline:"none" }}>
+          <select className="tl-filter-chip tl-state-select" value={stateFilter} onChange={e => setStateFilter(e.target.value)}
+            style={{ fontFamily:"var(--tl-sans)", fontSize:12, letterSpacing:"0.08em", padding:"5px 28px 5px 10px", borderRadius:20, background:"transparent", border:`1px solid ${C.gold}`, color:C.gold, cursor:"pointer", flexShrink:0, outline:"none" }}>
             <option value="All States" style={{ background:C.card }}>All States</option>
             {US_STATES.map(s => <option key={s} value={s} style={{ background:C.card }}>{s}</option>)}
           </select>

@@ -28,6 +28,10 @@ assert.ok(explore.includes("No donation data"));
 assert.ok(!explore.includes("Donation data loading"));
 assert.ok(explore.includes("WebkitLineClamp:2"));
 assert.ok(explore.includes("tl-filter-row"));
+assert.ok(explore.includes("tl-state-select"));
+assert.ok(!explore.includes("width:90"));
+assert.ok(read("styles/globals.css").includes(".tl-state-select"));
+assert.ok(read("styles/globals.css").includes("width: max-content"));
 
 const mediaExplore = read("components/media/MediaExplore.jsx");
 assert.ok(mediaExplore.includes("tl-filter-row"));
@@ -41,6 +45,8 @@ assert.ok(!profile.includes("Narrative analysis for this donation-vote match is 
 assert.ok(profile.includes('id: "voting"'));
 assert.ok(!profile.includes('id: "district"'));
 assert.ok(profile.includes("issueLabelFromEvent"));
+assert.ok(profile.includes(".tl-issue-chips { display: flex; flex-wrap: wrap;"));
+assert.ok(!profile.includes(".tl-issue-chips { display: flex; gap: 0; margin-bottom: 20px; overflow-x: auto; }"));
 
 const nav = read("components/Nav.jsx");
 assert.ok(nav.includes('{ label: "Profile", href: "/profile" }'));
