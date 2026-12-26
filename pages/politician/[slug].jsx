@@ -83,12 +83,11 @@ const GLOBAL_STYLES = `
   }
   .tl-pol-tabs { display: flex; overflow-x: auto; padding: 0 12px; gap: 0; ms-overflow-style: none; scrollbar-width: none; }
   .tl-pol-tabs button { font-family: var(--tl-sans); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; padding: 12px 16px; background: transparent; border: none; cursor: pointer; white-space: nowrap; }
-  .tl-issue-chips { display: flex; gap: 0; margin-bottom: 20px; overflow-x: auto; }
+  .tl-issue-chips { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; overflow: visible; }
   .tl-issue-chips button { flex-shrink: 0; }
   @media (max-width: 768px) {
     .tl-pol-tabs { padding: 0 8px; flex-wrap: wrap; overflow: visible; }
     .tl-pol-tabs button { font-size: 11px; letter-spacing: 0.04em; padding: 12px 10px; min-height: 44px; }
-    .tl-issue-chips { flex-wrap: wrap; overflow: visible; }
     .tl-issue-chips button { min-height: 44px; }
     .tl-compare-prints { grid-template-columns: 1fr !important; }
     .tl-sticky-das { display: none; }

@@ -45,6 +45,13 @@ a {
   flex-shrink: 0;
 }
 
+.tl-state-select {
+  width: max-content;
+  min-width: max-content;
+  max-width: 100%;
+  field-sizing: content;
+}
+
 .tl-filter-row {
   display: flex;
   gap: 8px;
@@ -58,6 +65,10 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  select.tl-state-select.tl-filter-chip {
+    padding: 12px 28px 12px 16px !important;
   }
 
   .tl-filter-row {
