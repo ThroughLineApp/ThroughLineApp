@@ -1,0 +1,16 @@
+import { billBrief } from "../../lib/billBrief";
+import { billBriefStore } from "../../lib/billBriefStore";
+
+export default async function handler(req, res) {
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  const billLink = typeof req.query.url === "string" ? req.query.url : "";
+  const policyArea = typeof req.query.policy_area === "string" ? req.query.policy_area : "";
+  const voteDate = typeof req.query.vote_date === "string" ? req.query.vote_date : "";
+  if (!billLink && !policyArea) return res.status(400).json({ error: "url or policy_area is required" });
+  try {
+    const brief = await billBrief({ billLink, policyArea, voteDate }, billBriefStore());
+    return res.status(200).json(brief);
+  } catch (err) {
+    return res.status(200).json({ summary: null, latestAction: null, policyArea: policyArea || null });
+  }
+}

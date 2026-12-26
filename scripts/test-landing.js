@@ -155,7 +155,11 @@ async function main() {
   assert.ok(!indexSrc.includes("minmax(160px, 1fr)"));
   assert.ok(indexSrc.includes("grid-template-columns: repeat(3, minmax(0, 1fr))"));
   assert.ok(indexSrc.includes("@media (min-width: 768px)"));
-  assert.ok(indexSrc.includes("chamberLabel(pol.chamber)"));
+  assert.ok(indexSrc.includes("ThroughlineStoryCard"));
+  assert.ok(read("components/ThroughlineStoryCard.jsx").includes("Party ${story.party}"));
+  assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("DonationLegend />"));
+  assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("No connected organization on file"));
+  assert.ok(indexSrc.includes("DonationLegend"));
   assert.ok(!indexSrc.includes('pol.chamber === "senate"'));
 
   assert.ok(exploreSrc.includes("exploreSearchFromQuery"));

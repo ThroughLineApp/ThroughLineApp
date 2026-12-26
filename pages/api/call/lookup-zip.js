@@ -300,7 +300,8 @@ export default async function handler(req, res) {
           const t = l.terms[l.terms.length - 1];
           return t.type === "rep" && t.state === state && t.district === districtNum;
         });
-        return res.status(200).json({ senators, rep: repMatch ? _fmt(repMatch) : null, state, districtFallback: false });
+        const rep = repMatch ? _fmt(repMatch) : null;
+        return res.status(200).json({ senators, rep, reps: [...senators, rep].filter(Boolean), state, districtFallback: false });
       }
     }
   } catch (_) {
@@ -313,6 +314,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       senators,
       rep,
+      reps: [...(senators || []), rep].filter(Boolean),
       state: zipToState(zip),
       districtFallback,
     });

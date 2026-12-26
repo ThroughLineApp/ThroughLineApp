@@ -1,6 +1,57 @@
 import supabase from "../../lib/supabase";
 import { billHref } from "../../lib/billLinks";
-import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
+import { feedFollowQueries, politicianId, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
+import { enrichFeedEvents } from "../../lib/enrichFeed";
+import { matchedReceipts } from "../../lib/donorBillMatch";
+import { DONOR_BILL_MATCH } from "../../data/donorBillMatch";
+
+const BILL_ID_CODES = {
+  hr: "HR",
+  s: "S",
+  hjres: "HJRES",
+  sjres: "SJRES",
+  hconres: "HCONRES",
+  sconres: "SCONRES",
+  hres: "HRES",
+  sres: "SRES",
+};
+
+function billIdsForKey(billKey) {
+  const [, type, number] = String(billKey || "").split(":");
+  const code = BILL_ID_CODES[type];
+  if (!code || !number) return [];
+  return [`${code} ${number}`];
+}
+
+async function loadPolicyMatchedRows(includeTags, narrativeColumns) {
+  const areas = new Set(Object.values(DONOR_BILL_MATCH).flatMap((rule) => rule.policyAreas));
+  const { data: bills, error: billError } = await supabase
+    .from("bill_issue_tags")
+    .select("bill_key, policy_area");
+  if (billError) return [];
+  const ids = [...new Set((bills || [])
+    .filter((bill) => areas.has(String(bill.policy_area || "").trim().toLowerCase()))
+    .flatMap((bill) => billIdsForKey(bill.bill_key)))];
+  if (!ids.length) return [];
+  const rows = [];
+  for (let i = 0; i < ids.length; i += 16) {
+    const chunk = ids.slice(i, i + 16);
+    const pages = await Promise.all(chunk.map(async (billId) => {
+      const { data, error } = await supabase
+        .from("throughline_events")
+        .select(feedSelect(includeTags, true, narrativeColumns))
+        .eq("bill_id", billId)
+        .not("donation_date", "is", null)
+        .not("vote_date", "is", null)
+        .order("vote_date", { ascending: false })
+        .limit(36);
+      if (error) return [];
+      return data || [];
+    }));
+    for (const page of pages) rows.push(...page);
+  }
+  return rows;
+}
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
@@ -110,7 +161,7 @@ async function fetchSource(source, includeTags, includeSourceUrl, narrativeColum
       includeTags,
       includeSourceUrl,
       narrativeColumns
-    ).limit(80);
+    ).limit(800);
     if (error) throw error;
     return data || [];
   }
@@ -209,6 +260,7 @@ function shapeRow(row) {
     donor_alignment_score:   row.politicians.donor_alignment_score,
     das_scored_votes:        row.politicians.das_scored_votes,
     politician_scores:       politicianScores(row.politicians),
+    donor_pac_id: isRawPacId(row.donor_name) ? String(row.donor_name).toUpperCase() : null,
     donor_name: (() => {
       const name = row.donor_pac_name || row.donor_name;
       if (isRawPacId(name)) {
@@ -222,6 +274,7 @@ function shapeRow(row) {
     donation_amount:         row.donation_amount,
     donation_date:           row.donation_date,
     bill_name:               cleanBillName(row.bill_name_enriched, row.bill_name, row.dimension),
+    vote_question:           row.bill_name || null,
     bill_name_enriched:      row.bill_name_enriched || null,
     bill_id:                 row.bill_id || null,
     bill_link:               billHref(row.bill_link, row.source_url),
@@ -261,60 +314,24 @@ export default async function handler(req, res) {
       ? req.query.topics.split(",").map(s => s.trim()).filter(Boolean)
       : [];
 
-    // Each follow source is its own recent pool, ordered by vote_date, then
-    // unioned. A topic query must not also filter politician_id. issue_tags
-    // qualify a card; dimension is only the fallback for an empty tag list.
-    const sources = feedFollowQueries({
-      politicians: followsArray,
-      topics,
-      mode: topicMode,
+    const politicianIds = followsArray.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+    const topicIds = topicMode === "following"
+      ? topics.filter((topic) => /^[A-Za-z0-9_-]+$/.test(topic))
+      : [];
+    const { data, error } = await supabase.rpc("read_matched_feed", {
+      p_page: page,
+      p_page_size: pageSize,
+      p_state: state,
+      p_politicians: politicianIds.length ? politicianIds : null,
+      p_topics: topicIds.length ? topicIds : null,
     });
-
-    // First paint only needs enough recent rows to rank the opening page.
-    // Later pages keep the full pool so ranking stays stable after page 0.
-    const firstPagePool = page === 0 && followsArray.length === 0 && topics.length === 0 ? 200 : null;
-
-    async function loadRows(includeTags, narrativeColumns) {
-      try {
-        return await Promise.all(sources.map((source) => fetchSource(source, includeTags, true, narrativeColumns, firstPagePool)));
-      } catch (err) {
-        if (!missingColumn(err, "source_url")) throw err;
-        return Promise.all(sources.map((source) => fetchSource(source, includeTags, false, narrativeColumns, firstPagePool)));
-      }
-    }
-
-    let narrative = [...NARRATIVE_COLUMNS];
-    let includeTags = true;
-    let fetched;
-    for (;;) {
-      try {
-        fetched = await loadRows(includeTags, narrative);
-        break;
-      } catch (err) {
-        if (includeTags && missingColumn(err, "issue_tags")) {
-          includeTags = false;
-          continue;
-        }
-        const dropped = narrative.find((column) => missingColumn(err, column));
-        if (!dropped) throw err;
-        narrative = narrative.filter((column) => column !== dropped);
-      }
-    }
-    const rows = dedupeById(fetched.flat());
-    const filtered = selectFeedByFollows(rows, {
-      politicians: followsArray,
-      topics,
-      mode: topicMode,
-    });
-    const prepared = prepareFeed(filtered, { state, page, pageSize });
-
+    if (error) throw error;
     return res.status(200).json({
-      events:   prepared.rows.map(shapeRow),
-      hasMore:  prepared.hasMore,
+      events: data?.events || [],
+      hasMore: Boolean(data?.hasMore),
       page,
       fallback: false,
     });
-
   } catch (err) {
     console.error("Feed API error:", err.message);
     return res.status(200).json({ events: [], hasMore: false, fallback: true });

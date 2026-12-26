@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS public.bill_issue_tags (
   issue_tags text[] NOT NULL DEFAULT '{}'::text[],
   policy_area text,
   bill_title text,
+  subjects text[] NOT NULL DEFAULT '{}'::text[],
   source text NOT NULL DEFAULT 'rules',
   tagged_at timestamptz NOT NULL DEFAULT now()
 );
