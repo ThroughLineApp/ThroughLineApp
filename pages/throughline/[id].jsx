@@ -17,6 +17,7 @@ export default function ThroughlineDetailPage() {
   const base = landingThroughlineData.landingThroughlines.find((item) => item.id === id) || null;
   const [donorProfile, setDonorProfile] = useState(null);
   const [attribution, setAttribution] = useState(null);
+  const [billSummary, setBillSummary] = useState(null);
   const pacId = base?.donors?.[0]?.pacId;
 
   useEffect(() => {
@@ -29,6 +30,13 @@ export default function ThroughlineDetailPage() {
       .then((res) => res.json())
       .then((data) => setAttribution(data.attributions?.[pacId] || null))
       .catch(() => setAttribution(null));
+    if (base.billUrl) {
+      const params = new URLSearchParams({ url: base.billUrl, vote_date: base.voteDate || "" });
+      fetch(`/api/bill-brief?${params.toString()}`)
+        .then((res) => res.json())
+        .then((data) => setBillSummary(data.summary || null))
+        .catch(() => setBillSummary(null));
+    }
   }, [base, pacId]);
 
   const scores = user ? userDimensionScores(profile) : null;
@@ -36,6 +44,7 @@ export default function ThroughlineDetailPage() {
     ...base,
     voteAlignment: viewerVoteAlignment(base.howVoted, base.issues, scores),
     caresIssue: scores && (base.issues || []).find((issue) => scores[issue] != null) || null,
+    billSummary: billSummary || base.billSummary || null,
     donors: (base.donors || []).map((donor, index) => index === 0 && attribution ? {
       ...donor,
       causeLabel: attribution.cause_label,

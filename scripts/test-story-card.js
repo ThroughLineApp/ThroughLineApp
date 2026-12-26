@@ -6,6 +6,9 @@ const { circleSize, donorMonogram, donorSubtitle, committeeTypeLabel } = require
 const { splitVoteTitle } = require("../lib/voteTitle");
 const { confidentIssueTags } = require("../lib/issueConfidence");
 const { mapBillMetadata } = require("../lib/billTags");
+const { donorMatchesBill, matchedReceipts } = require("../lib/donorBillMatch");
+const { shareCaption } = require("../lib/committeeLabel");
+const { sentences, fallbackBrief } = require("../lib/billBrief");
 
 const small = circleSize(10000);
 const large = circleSize(40000000);
@@ -65,5 +68,43 @@ assert.deepStrictEqual(confidentIssueTags({
   tags: ["economic"],
   title: "Digital Asset Market Clarity Act",
 }), ["economic"]);
+
+assert.strictEqual(donorMatchesBill(
+  { industry: "defense", name: "THE BOEING COMPANY PAC" },
+  { policy_area: "Sports and Recreation", bill_title: "Protect College Sports Act of 2026", dimension: "foreign" }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { industry: "defense", name: "THE BOEING COMPANY PAC" },
+  { policy_area: "Armed Forces and National Security", bill_title: "National Defense Authorization Act for Fiscal Year 2027" }
+), true);
+assert.strictEqual(donorMatchesBill(
+  { industry: "crypto", cause_label: "crypto industry" },
+  { policy_area: "Finance and Financial Sector", bill_title: "Digital Asset Market Clarity Act" }
+), true);
+assert.strictEqual(donorMatchesBill(
+  { industry: "crypto", name: "FAIRSHAKE" },
+  { policy_area: "Commerce", bill_title: "KIDS Act" }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { industry: "defense", name: "LOCKHEED MARTIN CORPORATION EMPLOYEES' POLITICAL ACTION COMMITTEE" },
+  { policy_area: "Armed Forces and National Security", bill_title: "Fiscal Year 2025 Veterans Affairs Major Medical Facility Authorization Act" }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { industry: "oil_gas" },
+  { policy_area: "Environmental Protection", bill_title: "EPA emission standards" }
+), true);
+assert.deepStrictEqual(matchedReceipts([
+  { industry: "defense", policy_area: "Sports and Recreation", bill_title: "Protect College Sports Act of 2026", donor_name: "BOEING" },
+  { industry: "defense", policy_area: "Armed Forces and National Security", bill_title: "NDAA", donor_name: "BOEING" },
+]).map((row) => row.bill_title), ["NDAA"]);
+
+assert.strictEqual(shareCaption("super_pac"), "Share of outside money spent for this member");
+assert.strictEqual(shareCaption("pac"), "Share of this member's PAC money");
+assert.ok(sentences("<p>One sentence. Two sentence. Three sentence. Four sentence.</p>").includes("Three sentence."));
+assert.ok(!sentences("<p>One sentence. Two sentence. Three sentence. Four sentence.</p>").includes("Four sentence."));
+assert.strictEqual(
+  fallbackBrief({ policyArea: "Health", latestAction: "Passed Senate." }),
+  "Health. Latest action: Passed Senate."
+);
 
 console.log("story card tests passed");

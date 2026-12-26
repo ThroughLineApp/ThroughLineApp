@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
-import { circleSize, donorMonogram, donorSubtitle } from "../lib/committeeLabel";
+import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
 import { confidentIssueTags } from "../lib/issueConfidence";
 import { splitVoteTitle } from "../lib/voteTitle";
 
@@ -276,7 +276,7 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
       {share != null && Number.isFinite(Number(share)) && (
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginBottom: 5 }}>
-            <span>Share of this member&apos;s PAC money</span>
+            <span>{shareCaption(donor.donationKind)}</span>
             <span style={{ fontWeight: 800, color: kind.color }}>{shareLabel(Number(share))}</span>
           </div>
           <div style={{ height: 7, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>

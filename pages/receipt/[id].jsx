@@ -9,6 +9,7 @@ import { useAuth } from "../../lib/auth";
 import beliefScoring from "../../lib/beliefScoring";
 import { viewerVoteAlignment } from "../../lib/feedAlignment";
 import { enrichFeedEvents } from "../../lib/enrichFeed";
+import { billBrief } from "../../lib/billBrief";
 
 const { userDimensionScores } = beliefScoring;
 
@@ -27,7 +28,7 @@ function storyFromEvent(event, politician, attribution) {
     voteQuestion: event.vote_question || event.bill_name || null,
     bill_id: event.bill_id || null,
     policyArea: event.policy_area || null,
-    billSummary: event.throughline_summary || null,
+    billSummary: event.bill_summary || event.throughline_summary || null,
     voteDate: event.vote_date,
     howVoted: event.how_voted,
     issues: event.issue_tags?.length ? event.issue_tags : [],
@@ -41,7 +42,7 @@ function storyFromEvent(event, politician, attribution) {
       amount: event.donation_amount,
       date: event.donation_date,
       fecUrl: pacId ? `https://www.fec.gov/data/committee/${pacId}/` : null,
-      donationKind: attribution?.donation_kind || "pac",
+      donationKind: attribution?.donation_kind || event.donation_kind || "pac",
       causeLabel: attribution?.cause_label || event.donor_industry || null,
       connectedOrganization: attribution?.connected_organization || null,
       whoTheyAre: attribution?.who_they_are || null,
@@ -103,5 +104,11 @@ export async function getServerSideProps({ params }) {
     donor_pac_id: pacId,
     vote_question: event.bill_name,
   }]);
-  return { props: { event: enriched || event, politician } };
+  const brief = await billBrief({
+    billLink: event.bill_link,
+    billId: event.bill_id,
+    voteDate: event.vote_date,
+    policyArea: enriched?.policy_area,
+  });
+  return { props: { event: { ...(enriched || event), bill_summary: brief.summary || null }, politician } };
 }

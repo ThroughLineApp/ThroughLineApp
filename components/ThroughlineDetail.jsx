@@ -1,6 +1,6 @@
 import { ThroughlineTimeline, DonationLegend } from "./ThroughlineStoryCard";
 import { formatAmountFull } from "../lib/feedUtils";
-import { donorSubtitle } from "../lib/committeeLabel";
+import { donorSubtitle, shareCaption } from "../lib/committeeLabel";
 import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
@@ -62,14 +62,14 @@ function ContributionChart({ bars, color }) {
   );
 }
 
-function ShareChart({ share, color }) {
+function ShareChart({ share, color, donationKind }) {
   if (share == null || !Number.isFinite(Number(share))) return null;
   const pct = Number(share) * 100;
   const label = pct > 0 && pct < 1 ? "<1%" : `${Math.round(pct)}%`;
   return (
     <div style={{ marginTop: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, color: C.parchment, fontSize: 13, fontWeight: 700 }}>
-        <span>Share of this member&apos;s PAC money</span>
+        <span>{shareCaption(donationKind)}</span>
         <span style={{ color }}>{label}</span>
       </div>
       <div style={{ height: 10, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden", marginTop: 6 }}>
@@ -116,7 +116,7 @@ export default function ThroughlineDetail({ story, profile }) {
           </div>
           <div style={{ color: C.parchment, fontSize: 14, marginTop: 8 }}>Committee total on file for this member: {formatAmountFull(profile?.total ?? donor.amount)}</div>
           <ContributionChart bars={bars} color={C.teal} />
-          <ShareChart share={profile?.share ?? story.donorShare} color={C.teal} />
+          <ShareChart share={profile?.share ?? story.donorShare} color={C.teal} donationKind={donor.donationKind} />
         </div>
         <div style={{ background: C.card, borderRadius: 16, padding: 16 }}>
           <div style={{ color: C.gold, fontSize: 11, letterSpacing: "0.12em" }}>BILL</div>
@@ -125,7 +125,7 @@ export default function ThroughlineDetail({ story, profile }) {
             <div style={{ color: C.dim, fontSize: 13 }}>{story.proceduralStep || titles.proceduralStep}</div>
           ) : null}
           <div style={{ color: C.dim, fontSize: 13, marginTop: 4 }}>{formatDate(story.voteDate)} · {story.howVoted || "Vote not recorded"}</div>
-          <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.5 }}>{story.billSummary || "This is the recorded vote named above. Open the bill link for the full text."}</p>
+          <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.5 }}>{story.billSummary || (story.policyArea ? `${story.policyArea}.` : "Open the bill link for the full text.")}</p>
           <Receipt href={story.billUrl}>Full bill</Receipt>
         </div>
       </section>

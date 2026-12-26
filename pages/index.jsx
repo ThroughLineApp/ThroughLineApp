@@ -324,6 +324,7 @@ function eventToStory(event, alignment) {
       fecUrl: pacId ? `https://www.fec.gov/data/committee/${pacId}/` : null,
       donationKind: event.donation_kind || "pac",
       causeLabel: event.cause_label || event.donor_industry || null,
+      industry: event.industry || null,
       logoUrl: event.logo_url || null,
     }],
     donorShare: event.donor_share ?? null,

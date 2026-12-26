@@ -1,7 +1,57 @@
 import supabase from "../../lib/supabase";
 import { billHref } from "../../lib/billLinks";
-import { feedFollowQueries, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
+import { feedFollowQueries, politicianId, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
 import { enrichFeedEvents } from "../../lib/enrichFeed";
+import { matchedReceipts } from "../../lib/donorBillMatch";
+import { DONOR_BILL_MATCH } from "../../data/donorBillMatch";
+
+const BILL_ID_CODES = {
+  hr: "HR",
+  s: "S",
+  hjres: "HJRES",
+  sjres: "SJRES",
+  hconres: "HCONRES",
+  sconres: "SCONRES",
+  hres: "HRES",
+  sres: "SRES",
+};
+
+function billIdsForKey(billKey) {
+  const [, type, number] = String(billKey || "").split(":");
+  const code = BILL_ID_CODES[type];
+  if (!code || !number) return [];
+  return [`${code} ${number}`];
+}
+
+async function loadPolicyMatchedRows(includeTags, narrativeColumns) {
+  const areas = new Set(Object.values(DONOR_BILL_MATCH).flatMap((rule) => rule.policyAreas));
+  const { data: bills, error: billError } = await supabase
+    .from("bill_issue_tags")
+    .select("bill_key, policy_area");
+  if (billError) return [];
+  const ids = [...new Set((bills || [])
+    .filter((bill) => areas.has(String(bill.policy_area || "").trim().toLowerCase()))
+    .flatMap((bill) => billIdsForKey(bill.bill_key)))];
+  if (!ids.length) return [];
+  const rows = [];
+  for (let i = 0; i < ids.length; i += 16) {
+    const chunk = ids.slice(i, i + 16);
+    const pages = await Promise.all(chunk.map(async (billId) => {
+      const { data, error } = await supabase
+        .from("throughline_events")
+        .select(feedSelect(includeTags, true, narrativeColumns))
+        .eq("bill_id", billId)
+        .not("donation_date", "is", null)
+        .not("vote_date", "is", null)
+        .order("vote_date", { ascending: false })
+        .limit(36);
+      if (error) return [];
+      return data || [];
+    }));
+    for (const page of pages) rows.push(...page);
+  }
+  return rows;
+}
 
 const PAGE_SIZE = 10;
 const PAGE_SIZE_MAX = 30;
@@ -303,14 +353,43 @@ export default async function handler(req, res) {
         narrative = narrative.filter((column) => column !== dropped);
       }
     }
-    const rows = dedupeById(fetched.flat());
+    const matchedBillRows = await loadPolicyMatchedRows(includeTags, narrative);
+    const recentRows = followsArray.length || topics.length ? fetched.flat() : [];
+    const rows = dedupeById([...recentRows, ...matchedBillRows]);
     const filtered = selectFeedByFollows(rows, {
       politicians: followsArray,
       topics,
       mode: topicMode,
     });
-    const prepared = prepareFeed(filtered, { state, page, pageSize });
-    const events = await enrichFeedEvents(prepared.rows.map(shapeRow));
+    const shaped = filtered.map(shapeRow);
+    const pacIds = [...new Set(shaped.map((row) => row.donor_pac_id).filter(Boolean))];
+    const industries = new Map();
+    for (let i = 0; i < pacIds.length; i += 200) {
+      const { data } = await supabase
+        .from("pac_attributions")
+        .select("committee_id, committee_name, connected_organization, industry, cause_label")
+        .in("committee_id", pacIds.slice(i, i + 200));
+      for (const row of data || []) industries.set(row.committee_id, row);
+    }
+    const likely = shaped.filter((row) => {
+      const attr = industries.get(row.donor_pac_id) || {};
+      const industry = String(attr.industry || "").toLowerCase();
+      return Boolean(industry && DONOR_BILL_MATCH[industry]);
+    });
+    const enriched = await enrichFeedEvents(likely);
+    const matched = matchedReceipts(enriched);
+    const prepared = prepareFeed(matched, { state, page, pageSize });
+    const ranked = prepareFeed(matched, { state, page: 0, pageSize: Math.max(matched.length, pageSize) });
+    const seen = new Set();
+    const events = [];
+    const start = page * pageSize;
+    for (const row of ranked.rows.slice(start)) {
+      const id = politicianId(row);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      events.push(row);
+      if (events.length >= pageSize) break;
+    }
 
     return res.status(200).json({
       events,

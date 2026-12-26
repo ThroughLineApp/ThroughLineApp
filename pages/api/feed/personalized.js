@@ -2,6 +2,7 @@ import supabase from "../../../lib/supabase";
 import { topicsFromProfile } from "../../../lib/feedUtils";
 import storyLib from "../../../lib/throughlineStories";
 import { enrichStories } from "../../../lib/enrichFeed";
+import { donorMatchesBill } from "../../../lib/donorBillMatch";
 
 const { groupThroughlineStories, hasAnyFollows, rankThroughlineStories } = storyLib;
 
@@ -72,7 +73,17 @@ export default async function handler(req, res) {
     });
 
     return res.status(200).json({
-      stories: await enrichStories(rankThroughlineStories(stories, follows).slice(0, 30)),
+      stories: (await enrichStories(rankThroughlineStories(stories, follows))).filter((story) => donorMatchesBill({
+        industry: story.industry || story.donors?.[0]?.industry,
+        causeLabel: story.causeLabel || story.donors?.[0]?.causeLabel,
+        name: story.donors?.[0]?.name,
+        connectedOrganization: story.donors?.[0]?.connectedOrganization,
+      }, {
+        policyArea: story.policyArea,
+        billTitle: story.billTitle || story.billName,
+        issues: story.issues,
+        dimension: story.dimension,
+      })).slice(0, 30),
       empty: false,
     });
   } catch (err) {
