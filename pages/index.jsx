@@ -24,6 +24,7 @@ import Nav from "../components/Nav";
 import PlainEnglishTldr from "../components/PlainEnglishTldr";
 import HeroLanding from "../components/HeroLanding";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
+import FeedDashboard from "../components/FeedDashboard";
 import RepDelegationCards from "../components/RepDelegationCards";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -835,6 +836,7 @@ export default function FeedPage() {
           </div>
         )}
 
+        <FeedDashboard stories={user ? stories : cards.filter((card) => card.type === "receipt").map((card) => eventToStory(card.event, null))} />
         <div style={{ marginBottom: 12 }}><DonationLegend /></div>
 
         {feedLoading ? (
