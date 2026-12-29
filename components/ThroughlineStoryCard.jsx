@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
 import { pacLogoUrl } from "../lib/pacLogos";
-import { matchedIssueChips } from "../lib/donorBillMatch";
+import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
@@ -58,13 +58,18 @@ function shareLabel(share) {
 
 export function DonationLegend() {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-      {Object.entries(KIND).map(([key, item]) => (
-        <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim }}>
-          <span style={{ width: 9, height: 9, borderRadius: "50%", background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
-          {item.label}
-        </span>
-      ))}
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        {Object.entries(KIND).map(([key, item]) => (
+          <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim }}>
+            <span style={{ width: 9, height: 9, borderRadius: "50%", background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
+            {item.label}
+          </span>
+        ))}
+      </div>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, lineHeight: 1.45 }}>
+        Vote pill: warm means the vote matches the donor industry's interest. Teal means it goes against that interest. Gold means the donor interest is not clear. If you took the quiz, a second line says whether the vote matches your views.
+      </div>
     </div>
   );
 }
@@ -73,19 +78,23 @@ function DonationSplitChart({ amount, share, color }) {
   const total = amount / share;
   const other = Math.max(0, total - amount);
   const max = Math.max(amount, other, 1);
-  const bars = [
-    ["This gift", amount],
-    ["Other PAC money", other],
+  const rows = [
+    ["This gift", amount, color],
+    ["Other PAC money", other, "rgba(255,255,255,0.28)"],
   ];
   return (
     <div>
-      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginBottom: 6 }}>This gift compared with the member's other PAC money</div>
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 16, height: 72 }}>
-        {bars.map(([label, value]) => (
-          <div key={label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchment }}>{formatAmountFull(value)}</div>
-            <div style={{ width: "100%", height: Math.max(8, Math.round((value / max) * 42)), background: label === "This gift" ? color : "rgba(255,255,255,0.18)", borderRadius: "4px 4px 0 0" }} />
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, textAlign: "center" }}>{label}</div>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginBottom: 8 }}>This gift compared with the member's other PAC money</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {rows.map(([label, value, fill]) => (
+          <div key={label}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginBottom: 4 }}>
+              <span>{label}</span>
+              <span>{formatAmountFull(value)}</span>
+            </div>
+            <div style={{ height: 10, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+              <div style={{ width: `${Math.max(2, Math.round((value / max) * 100))}%`, height: "100%", background: fill }} />
+            </div>
           </div>
         ))}
       </div>
@@ -94,15 +103,17 @@ function DonationSplitChart({ amount, share, color }) {
 }
 
 function DonorMark({ donor, kind, compact }) {
-  const size = circleSize(donor.amount, { compact });
+  const size = Math.round(circleSize(donor.amount, { compact }) * 1.15);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [wide, setWide] = useState(false);
   const logoUrl = donor.logoUrl || pacLogoUrl(donor.pacId);
   const showLogo = logoUrl && !logoFailed;
-  return (
+  const href = donor.pacId ? `/pac/${donor.pacId}` : null;
+  const mark = (
     <div
       aria-hidden="true"
       style={{
-        width: size,
+        width: showLogo && wide ? Math.round(size * 1.7) : size,
         height: size,
         borderRadius: showLogo ? 10 : "50%",
         flexShrink: 0,
@@ -110,7 +121,9 @@ function DonorMark({ donor, kind, compact }) {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        background: showLogo ? "#f7f4ec" : `radial-gradient(circle at 32% 28%, #fff6, ${kind.color} 42%, #0b0d12 100%)`,
+        padding: showLogo ? 6 : 0,
+        boxSizing: "border-box",
+        background: showLogo ? "#ffffff" : `radial-gradient(circle at 32% 28%, #fff6, ${kind.color} 42%, #0b0d12 100%)`,
         border: `2px solid ${kind.color}`,
         boxShadow: `0 0 0 4px ${kind.color}33, 0 0 18px ${kind.color}66`,
         color: "#0b0d12",
@@ -121,10 +134,18 @@ function DonorMark({ donor, kind, compact }) {
       }}
     >
       {showLogo ? (
-        <img src={logoUrl} alt="" onError={() => setLogoFailed(true)} style={{ width: "86%", height: "86%", objectFit: "contain" }} />
+        <img
+          src={logoUrl}
+          alt=""
+          onError={() => setLogoFailed(true)}
+          onLoad={(event) => setWide(event.currentTarget.naturalWidth > event.currentTarget.naturalHeight * 1.25)}
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
       ) : donorMonogram(donor.name)}
     </div>
   );
+  if (!href) return mark;
+  return <a href={href} aria-label={`${donor.name || "Committee"} page`} style={{ display: "inline-flex" }}>{mark}</a>;
 }
 
 export function ThroughlineTimeline({ story, compact = false }) {
@@ -185,7 +206,9 @@ export function ThroughlineTimeline({ story, compact = false }) {
           <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}>
             <DonorMark donor={donor} kind={kind} compact={compact} />
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 15, fontWeight: 700, color: C.parchment, lineHeight: 1.3 }}>{donor.name || "Donor not recorded"}</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 15, fontWeight: 700, color: C.parchment, lineHeight: 1.3 }}>
+                {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment, textDecoration: "none" }}>{donor.name || "Donor not recorded"}</a> : (donor.name || "Donor not recorded")}
+              </div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>{donorSubtitle(donor)}</div>
             </div>
           </div>
@@ -219,17 +242,34 @@ export function ThroughlineTimeline({ story, compact = false }) {
           {step ? (
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{step}</div>
           ) : null}
-          {story.howVoted ? (
-            <span style={{
-              display: "inline-block", marginTop: 8, padding: "4px 10px", borderRadius: 999,
-              border: `1px solid ${voteAccent(story.voteAlignment?.tone)}`,
-              color: voteAccent(story.voteAlignment?.tone),
-              fontFamily: "var(--tl-sans)", fontSize: 12, fontWeight: 700,
-            }}>{story.voteAlignment?.label || `Voted ${story.howVoted}`}</span>
-          ) : null}
-          {story.voteAlignment?.hint ? (
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, marginTop: 6 }}>{story.voteAlignment.hint}</div>
-          ) : null}
+          {story.howVoted ? (() => {
+            const interest = story.donorInterestVote || donorInterestVote({
+              industry: donor.industry,
+              bill_id: story.bill_id,
+              bill_title: story.officialTitle || story.billTitle,
+              short_title: shortTitle,
+              vote_question: story.voteQuestion,
+            });
+            const donorVote = donorInterestAlignment(story.howVoted, interest);
+            const quiz = story.voteAlignment;
+            const quizClear = quiz && quiz.tone && quiz.tone !== "neutral";
+            return (
+              <>
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 8 }}>Voted {donorVote.voteWord || story.howVoted}</div>
+                <span style={{
+                  display: "inline-block", marginTop: 6, padding: "4px 10px", borderRadius: 999,
+                  border: `1px solid ${voteAccent(donorVote.tone)}`,
+                  color: voteAccent(donorVote.tone),
+                  fontFamily: "var(--tl-sans)", fontSize: 12, fontWeight: 700,
+                }}>{donorVote.tone === "neutral" ? `Voted ${story.howVoted}` : donorVote.label}</span>
+                {quizClear ? (
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 6 }}>{quiz.label}</div>
+                ) : quiz?.hint ? (
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, marginTop: 6 }}>{quiz.hint}</div>
+                ) : null}
+              </>
+            );
+          })() : null}
         </div>
       </div>
     </div>

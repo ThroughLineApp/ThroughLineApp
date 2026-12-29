@@ -317,6 +317,7 @@ function eventToStory(event, alignment) {
     policyArea: event.policy_area || null,
     voteDate: event.vote_date,
     howVoted: event.how_voted,
+    donorInterestVote: event.donor_interest_vote || null,
     issues: event.issue_tags?.length ? event.issue_tags : [],
     alignmentLabel: alignment?.tone && alignment.tone !== "neutral" ? alignment.label : null,
     dimension: event.dimension || null,

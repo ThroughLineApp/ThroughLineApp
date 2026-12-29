@@ -184,6 +184,14 @@ assert.strictEqual(donorMatchesBill(
   { policy_area: "International Affairs", bill_title: "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran." }
 ), true);
 assert.strictEqual(donorMatchesBill(
+  { industry: "defense", name: "THE BOEING COMPANY PAC" },
+  { policy_area: "Economics and Public Finance", bill_title: "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027" }
+), false);
+assert.strictEqual(donorMatchesBill(
+  { industry: "finance", name: "AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)" },
+  { policy_area: "Armed Forces and National Security", bill_title: "Sharri Briley and Eric Edmundson Veterans Benefits Expansion Act of 2026", subjects: ["Housing finance and home ownership", "Veterans' loans, housing, homeless programs"] }
+), false);
+assert.strictEqual(donorMatchesBill(
   { industry: "oil_gas" },
   { bill_title: "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes." }
 ), false);
@@ -232,7 +240,7 @@ assert.strictEqual(
   fallbackBrief({
     officialTitle: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Coal- and Oil-Fired Electric Utility Steam Generating Units: Final Repeal\".",
   }),
-  "No Congress.gov summary yet. From the official title: Disapproval of EPA rule on power plant air standards."
+  "No Congress.gov summary yet. From the official title: Disapproval of EPA power plant emissions repeal."
 );
 
 assert.strictEqual(MAX_DONATION_VOTE_GAP_DAYS, 730);

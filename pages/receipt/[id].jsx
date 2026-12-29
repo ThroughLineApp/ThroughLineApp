@@ -34,6 +34,7 @@ function storyFromEvent(event, politician, attribution) {
     billSummary: event.bill_summary || event.throughline_summary || null,
     voteDate: event.vote_date,
     howVoted: event.how_voted,
+    donorInterestVote: event.donor_interest_vote || null,
     issues: event.issue_tags?.length ? event.issue_tags : [],
     dimension: event.dimension || null,
     billUrl: billHref(event.bill_link, event.source_url),

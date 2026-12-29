@@ -3,7 +3,6 @@ import { useRouter } from "next/router";
 import Nav from "../../components/Nav";
 import SeoHead from "../../components/SeoHead";
 import { formatAmountFull } from "../../lib/feedUtils";
-import { splitVoteTitle } from "../../lib/voteTitle";
 
 const C = { card: "#12141c", gold: "#c9a84c", parchment: "#f3ead4", dim: "#cbbfa6", teal: "#06b6d4" };
 
@@ -43,7 +42,7 @@ export default function PacExplorerPage() {
         {data ? (
           <>
             <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-              {data.logoUrl ? <img src={data.logoUrl} alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ width: 72, height: 72, objectFit: "contain", background: "#f7f4ec", borderRadius: 10 }} /> : null}
+              {data.logoUrl ? <img src={data.logoUrl} alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ maxWidth: 148, height: 72, objectFit: "contain", background: "#ffffff", borderRadius: 10, padding: 8, boxSizing: "border-box" }} /> : null}
               <div>
                 <h1 style={{ fontFamily: "var(--tl-sans)", fontSize: 26, margin: 0 }}>{data.name}</h1>
                 <div style={{ color: C.dim, marginTop: 6 }}>{data.connectedOrganization || data.pacId}</div>
@@ -55,14 +54,20 @@ export default function PacExplorerPage() {
             <section style={{ marginTop: 22, background: C.card, borderRadius: 16, padding: 16 }}>
               <h2 style={{ fontSize: 18, marginTop: 0 }}>Totals over time</h2>
               {data.months.length ? (
-                <div style={{ display: "flex", alignItems: "flex-end", gap: 8, minHeight: 120 }}>
-                  {data.months.map((row) => (
-                    <div key={row.month} style={{ flex: 1, textAlign: "center" }}>
-                      <div style={{ height: Math.max(8, Math.round((row.amount / maxMonth) * 80)), background: C.teal, borderRadius: "4px 4px 0 0" }} />
-                      <div style={{ color: C.dim, fontSize: 11, marginTop: 4 }}>{row.month}</div>
+                <>
+                <div style={{ display: "flex", justifyContent: "space-between", color: C.dim, fontSize: 12, marginBottom: 8 }}>
+                  <span>$0</span>
+                  <span>{formatAmountFull(maxMonth)}</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: 4, minHeight: 120 }}>
+                  {data.months.map((row, index) => (
+                    <div key={row.month} style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
+                      <div title={formatAmountFull(row.amount)} style={{ height: Math.max(8, Math.round((row.amount / maxMonth) * 80)), background: C.teal, borderRadius: "4px 4px 0 0" }} />
+                      <div style={{ color: C.dim, fontSize: 9, marginTop: 4, height: 12, whiteSpace: "nowrap" }}>{index % 2 === 0 ? row.month.slice(2) : "\u00a0"}</div>
                     </div>
                   ))}
                 </div>
+                </>
               ) : <p style={{ color: C.dim }}>No dated gifts are on file for this chart.</p>}
             </section>
 
@@ -79,11 +84,10 @@ export default function PacExplorerPage() {
             <section style={{ marginTop: 16, background: C.card, borderRadius: 16, padding: 16 }}>
               <h2 style={{ fontSize: 18, marginTop: 0 }}>Votes by members this committee funded</h2>
               {data.votes.length ? data.votes.map((row) => {
-                const title = splitVoteTitle({ billTitle: row.billTitle, rawName: row.billTitle }).shortTitle;
+                const title = row.billTitle;
                 return (
                   <div key={`${row.politicianName}-${row.voteDate}-${title}`} style={{ padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                    <div>{row.politicianName} voted {row.howVoted || "on"} {title}</div>
-                    <div style={{ color: C.dim, fontSize: 13 }}>{formatDate(row.voteDate)}</div>
+                    <div>{row.politicianName} · Voted {row.howVoted || "on"} · {title} · {formatDate(row.voteDate)}</div>
                     <div style={{ display: "flex", gap: 12, marginTop: 4 }}>
                       {row.receiptHref ? <a href={row.receiptHref} style={{ color: C.gold, fontSize: 13 }}>Receipt</a> : null}
                       {row.voteUrl ? <a href={row.voteUrl} target="_blank" rel="noopener noreferrer" style={{ color: C.gold, fontSize: 13 }}>Roll call</a> : null}

@@ -1,4 +1,9 @@
 import supabase from "../../../lib/supabase";
+import donorBillMatch from "../../../lib/donorBillMatch";
+import voteTitle from "../../../lib/voteTitle";
+
+const { donorMatchesBill } = donorBillMatch;
+const { splitVoteTitle } = voteTitle;
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -8,12 +13,16 @@ export default async function handler(req, res) {
   const [{ data: attribution }, { data: donors }, { data: gifts }, { data: cards }] = await Promise.all([
     supabase.from("pac_attributions").select("committee_id, committee_name, connected_organization, industry, cause_label, donation_kind, logo_url").eq("committee_id", pacId).maybeSingle(),
     supabase.from("pac_donors").select("politician_id, total_amount, latest_date, pac_name, politicians(name, slug, state, party)").eq("pac_id", pacId).order("total_amount", { ascending: false }).limit(40),
-    supabase.from("throughline_events").select("donation_date, donation_amount").eq("donor_name", pacId).not("donation_date", "is", null).limit(500),
-    supabase.from("matched_feed_cards").select("payload").eq("payload->>donor_pac_id", pacId).limit(20),
+    supabase.from("throughline_events").select("politician_id, donation_date, donation_amount").eq("donor_name", pacId).not("donation_date", "is", null).limit(1000),
+    supabase.from("matched_feed_cards").select("payload").eq("payload->>donor_pac_id", pacId).limit(200),
   ]);
 
+  const seenGifts = new Set();
   const months = new Map();
   for (const row of gifts || []) {
+    const key = `${row.politician_id}|${row.donation_date}|${row.donation_amount}`;
+    if (seenGifts.has(key)) continue;
+    seenGifts.add(key);
     const month = String(row.donation_date).slice(0, 7);
     months.set(month, (months.get(month) || 0) + (Number(row.donation_amount) || 0));
   }
@@ -27,17 +36,36 @@ export default async function handler(req, res) {
     latestDate: row.latest_date,
   }));
 
-  const votes = (cards || []).map((row) => {
+  const seenVotes = new Set();
+  const votes = [];
+  for (const row of cards || []) {
     const payload = row.payload || {};
-    return {
+    const bill = {
+      bill_title: payload.bill_title || payload.bill_name,
+      bill_id: payload.bill_id,
+      policy_area: payload.policy_area,
+      subjects: payload.subjects,
+    };
+    if (!donorMatchesBill({
+      industry: attribution?.industry || payload.industry,
+      name: attribution?.committee_name || payload.donor_name,
+      pacId,
+      connected_organization: attribution?.connected_organization,
+    }, bill)) continue;
+    const title = payload.short_title || splitVoteTitle({ billTitle: bill.bill_title, billId: payload.bill_id }).shortTitle;
+    const key = `${payload.politician_id || payload.politician_name}|${payload.bill_id || title}`;
+    if (seenVotes.has(key)) continue;
+    seenVotes.add(key);
+    votes.push({
       politicianName: payload.politician_name,
-      billTitle: payload.bill_title || payload.bill_name,
+      billTitle: title,
       voteDate: payload.vote_date,
       howVoted: payload.how_voted,
       voteUrl: payload.source_url || null,
       receiptHref: payload.id ? `/receipt/${payload.id}` : null,
-    };
-  });
+    });
+  }
+  votes.sort((a, b) => String(b.voteDate || "").localeCompare(String(a.voteDate || "")));
 
   const name = attribution?.committee_name || donors?.[0]?.pac_name || pacId;
   return res.status(200).json({
