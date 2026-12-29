@@ -11,7 +11,7 @@ const vote = voteItem({
   politicians: { name: "Lindsey Graham" },
 });
 assert.strictEqual(vote.howVoted, "Nay");
-assert.strictEqual(vote.title, "Removal of U.S. forces from hostilities with Iran");
+assert.strictEqual(vote.title, "Remove U.S. forces from hostilities with Iran");
 assert.strictEqual(voteItem({ id: "2", vote_position: "Not Voting", source_url: "https://example.com" }), null);
 assert.strictEqual(voteItem({ id: "5", vote_position: "Gingrich", source_url: "https://example.com", bill_title: "ELECTION OF SPEAKER" }), null);
 

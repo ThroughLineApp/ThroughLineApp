@@ -51,7 +51,7 @@ function ContributionChart({ bars, color }) {
           const amount = Number(row.amount) || 0;
           const height = Math.max(10, Math.round((amount / max) * 84));
           return (
-            <div key={`${row.date}-${row.amount}`} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div key={row.date} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ height: 28, color: C.parchment, fontSize: 11, fontWeight: 700, textAlign: "center", lineHeight: "28px", whiteSpace: "nowrap" }}>{formatAmountFull(amount)}</div>
               <div style={{ height: 92, display: "flex", alignItems: "flex-end" }}>
                 <div title={`${formatDate(row.date)} ${formatAmountFull(amount)}`} style={{ width: 28, height, background: color, borderRadius: "4px 4px 0 0" }} />
@@ -93,14 +93,24 @@ export default function ThroughlineDetail({ story, profile }) {
   const donor = story.donors?.[0] || {};
   const profileBars = profile?.contributions?.length ? profile.contributions : [];
   const receiptBar = donor.date ? [{ date: donor.date, amount: donor.amount }] : [];
-  const bars = [...profileBars, ...receiptBar]
-    .filter((row, index, list) => list.findIndex((item) => item.date === row.date && Number(item.amount) === Number(row.amount)) === index)
+  const byDate = new Map();
+  for (const row of [...profileBars, ...receiptBar]) {
+    const date = String(row?.date || "").slice(0, 10);
+    const amount = Number(row?.amount) || 0;
+    if (!date || amount <= 0) continue;
+    const prior = byDate.get(date);
+    if (prior == null) byDate.set(date, amount);
+    else if (prior !== amount) byDate.set(date, Math.max(prior, amount));
+  }
+  const bars = [...byDate.entries()]
+    .map(([date, amount]) => ({ date, amount }))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const titles = splitVoteTitle({
     rawName: story.voteQuestion || story.bill_name || story.billName,
     enriched: story.bill_name_enriched,
     billTitle: story.officialTitle || story.billTitle || story.billName,
     billId: story.bill_id,
+    shortTitle: story.shortTitle || story.short_title,
   });
   const connected = donor.connectedOrganization;
   const photo = photoUrl(story.bioguideId);
@@ -198,13 +208,16 @@ export default function ThroughlineDetail({ story, profile }) {
         </div>
         <div style={{ background: C.card, borderRadius: 16, padding: 16 }}>
           <div style={{ color: C.gold, fontSize: 11, letterSpacing: "0.12em" }}>BILL</div>
-          <h2 style={{ color: C.parchment, fontSize: 20, margin: "8px 0" }}>{titles.officialTitle || story.billTitle || titles.shortTitle}</h2>
+          <h2 style={{ color: C.parchment, fontSize: 20, margin: "8px 0" }}>{titles.shortTitle}</h2>
           {(story.proceduralStep || titles.proceduralStep) ? (
             <div style={{ color: C.dim, fontSize: 13 }}>{story.proceduralStep || titles.proceduralStep}</div>
           ) : null}
+          {titles.officialTitle && titles.officialTitle !== titles.shortTitle ? (
+            <div style={{ color: C.dim, fontSize: 12, marginTop: 4 }}>{titles.officialTitle}</div>
+          ) : null}
           <div style={{ color: C.dim, fontSize: 13, marginTop: 4 }}>{formatDate(story.voteDate)} · {story.howVoted || "Vote not recorded"}</div>
           <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.5 }}>{story.billSummary || (story.policyArea ? `${story.policyArea}.` : "Open the bill link for the full text.")}</p>
-          <Receipt href={story.billUrl}>Full bill</Receipt>
+          <Receipt href={story.billUrl}>Congress.gov</Receipt>
         </div>
       </section>
 

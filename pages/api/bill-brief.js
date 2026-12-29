@@ -6,10 +6,11 @@ export default async function handler(req, res) {
   const billLink = typeof req.query.url === "string" ? req.query.url : "";
   const policyArea = typeof req.query.policy_area === "string" ? req.query.policy_area : "";
   const voteDate = typeof req.query.vote_date === "string" ? req.query.vote_date : "";
+  const officialTitle = typeof req.query.title === "string" ? req.query.title : "";
   if (!billLink && !policyArea) return res.status(400).json({ error: "url or policy_area is required" });
   try {
     // Detail pages read the cached brief. Congress.gov is fetched by the backfill job.
-    const brief = await billBrief({ billLink, policyArea, voteDate, cacheOnly: true }, billBriefStore());
+    const brief = await billBrief({ billLink, policyArea, voteDate, officialTitle, cacheOnly: true }, billBriefStore());
     return res.status(200).json(brief);
   } catch (err) {
     console.error("bill-brief failed:", err.message);

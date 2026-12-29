@@ -26,6 +26,7 @@ import HeroLanding from "../components/HeroLanding";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
 import MixedFeedCard from "../components/MixedFeedCard";
 import mixedFeed from "../lib/mixedFeed";
+import FeedDashboard from "../components/FeedDashboard";
 
 const { interleaveFeed } = mixedFeed;
 import RepDelegationCards from "../components/RepDelegationCards";
@@ -310,8 +311,10 @@ function eventToStory(event, alignment) {
     bioguideId: pol.bioguide_id,
     party: pol.party,
     state: pol.state,
-    billName: event.bill_title || event.bill_name_enriched || event.bill_name,
+    billName: event.short_title || event.bill_title || event.bill_name_enriched || event.bill_name,
     billTitle: event.bill_title || null,
+    officialTitle: event.bill_title || event.bill_name_enriched || null,
+    shortTitle: event.short_title || null,
     proceduralStep: event.procedural_step || null,
     voteQuestion: event.vote_question || event.bill_name,
     bill_id: event.bill_id || null,
@@ -861,6 +864,7 @@ export default function FeedPage() {
           </div>
         )}
 
+        <FeedDashboard stories={user ? stories : cards.filter((card) => card.type === "receipt").map((card) => eventToStory(card.event, null))} />
         <div style={{ marginBottom: 12 }}><DonationLegend /></div>
 
         {feedLoading ? (

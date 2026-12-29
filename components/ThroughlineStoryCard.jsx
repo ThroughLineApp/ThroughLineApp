@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
+import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
 
@@ -68,23 +69,48 @@ export function DonationLegend() {
   );
 }
 
+function DonationSplitChart({ amount, share, color }) {
+  const total = amount / share;
+  const other = Math.max(0, total - amount);
+  const max = Math.max(amount, other, 1);
+  const bars = [
+    ["This gift", amount],
+    ["Other PAC money", other],
+  ];
+  return (
+    <div>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginBottom: 6 }}>This gift compared with the member's other PAC money</div>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 16, height: 72 }}>
+        {bars.map(([label, value]) => (
+          <div key={label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchment }}>{formatAmountFull(value)}</div>
+            <div style={{ width: "100%", height: Math.max(8, Math.round((value / max) * 42)), background: label === "This gift" ? color : "rgba(255,255,255,0.18)", borderRadius: "4px 4px 0 0" }} />
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, textAlign: "center" }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function DonorMark({ donor, kind, compact }) {
   const size = circleSize(donor.amount, { compact });
   const [logoFailed, setLogoFailed] = useState(false);
-  const showLogo = donor.logoUrl && !logoFailed;
+  const logoUrl = donor.logoUrl || pacLogoUrl(donor.pacId);
+  const showLogo = logoUrl && !logoFailed;
   return (
     <div
       aria-hidden="true"
       style={{
         width: size,
         height: size,
-        borderRadius: "50%",
+        borderRadius: showLogo ? 10 : "50%",
         flexShrink: 0,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        background: `radial-gradient(circle at 32% 28%, #fff6, ${kind.color} 42%, #0b0d12 100%)`,
+        background: showLogo ? "#f7f4ec" : `radial-gradient(circle at 32% 28%, #fff6, ${kind.color} 42%, #0b0d12 100%)`,
         border: `2px solid ${kind.color}`,
         boxShadow: `0 0 0 4px ${kind.color}33, 0 0 18px ${kind.color}66`,
         color: "#0b0d12",
@@ -95,7 +121,7 @@ function DonorMark({ donor, kind, compact }) {
       }}
     >
       {showLogo ? (
-        <img src={donor.logoUrl} alt="" onError={() => setLogoFailed(true)} style={{ width: "72%", height: "72%", objectFit: "contain" }} />
+        <img src={logoUrl} alt="" onError={() => setLogoFailed(true)} style={{ width: "86%", height: "86%", objectFit: "contain" }} />
       ) : donorMonogram(donor.name)}
     </div>
   );
@@ -108,8 +134,9 @@ export function ThroughlineTimeline({ story, compact = false }) {
   const titles = splitVoteTitle({
     rawName: story.voteQuestion || story.bill_name || story.billName,
     enriched: story.bill_name_enriched,
-    billTitle: story.billTitle || story.billName,
+    billTitle: story.officialTitle || story.billTitle || story.billName,
     billId: story.bill_id,
+    shortTitle: story.shortTitle || story.short_title,
   });
   const shortTitle = titles.shortTitle;
   const step = story.proceduralStep || titles.proceduralStep;
@@ -272,6 +299,10 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
       ) : (
         <ThroughlineTimeline story={story} compact />
       )}
+
+      {donor.amount != null && share != null && Number(share) > 0 && Number(share) < 1 ? (
+        <DonationSplitChart amount={Number(donor.amount)} share={Number(share)} color={kind.color} />
+      ) : null}
 
       {share != null && Number.isFinite(Number(share)) && (
         <div>

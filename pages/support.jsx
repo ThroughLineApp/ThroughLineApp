@@ -17,7 +17,8 @@ export default function SupportPage() {
   const payHref = settings.stripeSupportHref();
 
   function goBack() {
-    if (typeof window !== "undefined" && window.history.length > 1) {
+    const idx = typeof window !== "undefined" ? window.history.state?.idx : null;
+    if (typeof idx === "number" && idx > 0) {
       router.back();
       return;
     }
