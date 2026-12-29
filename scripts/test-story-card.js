@@ -58,6 +58,24 @@ const cfpb = splitVoteTitle({
   billId: "SJRES 132",
 });
 assert.strictEqual(cfpb.shortTitle, "Disapproval of CFPB rule on servicemember exams");
+const warPowers = splitVoteTitle({
+  rawName: "HCONRES 86: Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+  billTitle: "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+  billId: "HCONRES 86",
+});
+assert.strictEqual(warPowers.shortTitle, "Remove U.S. forces from hostilities with Iran");
+assert.ok(!warPowers.shortTitle.includes("…"));
+const ethanol = splitVoteTitle({
+  rawName: "On Motion to Recommit: HR 1346 — To amend the Clean Air Act with respect to the ethanol waiver for Reid Vapor Pressure under that Act, and for other purposes.",
+  billTitle: "To amend the Clean Air Act with respect to the ethanol waiver for Reid Vapor Pressure under that Act, and for other purposes.",
+  billId: "HR 1346",
+});
+assert.strictEqual(ethanol.shortTitle, "Clean Air Act ethanol waiver for gasoline vapor pressure");
+assert.strictEqual(ethanol.proceduralStep, "Motion to recommit");
+assert.strictEqual(
+  splitVoteTitle({ shortTitle: "Stored short title", billTitle: "A very long official title that should not be the heading" }).shortTitle,
+  "Stored short title"
+);
 assert.ok(cfpb.officialTitle.startsWith("A joint resolution"));
 assert.strictEqual(donorMatchesBill(
   { industry: "defense", name: "EMPLOYEES OF RTX CORPORATION POLITICAL ACTION COMMITTEE" },
@@ -211,8 +229,10 @@ assert.strictEqual(shareCaption("pac"), "Share of this member's PAC money");
 assert.ok(sentences("<p>One sentence. Two sentence. Three sentence. Four sentence.</p>").includes("Three sentence."));
 assert.ok(!sentences("<p>One sentence. Two sentence. Three sentence. Four sentence.</p>").includes("Four sentence."));
 assert.strictEqual(
-  fallbackBrief({ policyArea: "Health", latestAction: "Passed Senate." }),
-  "Health. Latest action: Passed Senate."
+  fallbackBrief({
+    officialTitle: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Coal- and Oil-Fired Electric Utility Steam Generating Units: Final Repeal\".",
+  }),
+  "No Congress.gov summary yet. From the official title: Disapproval of EPA rule on power plant air standards."
 );
 
 assert.strictEqual(MAX_DONATION_VOTE_GAP_DAYS, 730);

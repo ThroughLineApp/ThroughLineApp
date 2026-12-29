@@ -108,8 +108,9 @@ export function ThroughlineTimeline({ story, compact = false }) {
   const titles = splitVoteTitle({
     rawName: story.voteQuestion || story.bill_name || story.billName,
     enriched: story.bill_name_enriched,
-    billTitle: story.billTitle || story.billName,
+    billTitle: story.officialTitle || story.billTitle || story.billName,
     billId: story.bill_id,
+    shortTitle: story.shortTitle || story.short_title,
   });
   const shortTitle = titles.shortTitle;
   const step = story.proceduralStep || titles.proceduralStep;

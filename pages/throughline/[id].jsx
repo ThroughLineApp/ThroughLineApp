@@ -32,7 +32,7 @@ export default function ThroughlineDetailPage() {
       .then((data) => setAttribution(data.attributions?.[pacId] || null))
       .catch(() => setAttribution(null));
     if (base.billUrl) {
-      const params = new URLSearchParams({ url: base.billUrl, vote_date: base.voteDate || "" });
+      const params = new URLSearchParams({ url: base.billUrl, vote_date: base.voteDate || "", title: base.billTitle || base.billName || "" });
       fetch(`/api/bill-brief?${params.toString()}`)
         .then((res) => res.json())
         .then((data) => {

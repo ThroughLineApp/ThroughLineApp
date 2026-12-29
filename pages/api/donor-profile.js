@@ -16,14 +16,18 @@ export default async function handler(req, res) {
   ]);
 
   const totalAll = (allDonors || []).reduce((sum, row) => sum + (Number(row.total_amount) || 0), 0);
-  const seen = new Set();
-  const contributions = [];
+  const byDate = new Map();
   for (const row of events || []) {
-    const key = `${row.donation_date}|${row.donation_amount}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    contributions.push({ date: row.donation_date, amount: row.donation_amount });
+    const date = String(row.donation_date || "").slice(0, 10);
+    const amount = Number(row.donation_amount) || 0;
+    if (!date || amount <= 0) continue;
+    const prior = byDate.get(date);
+    // The same gift is copied onto every matched vote. Keep one amount per date
+    // unless a later row records a different gift, then add those gifts.
+    if (prior == null) byDate.set(date, amount);
+    else if (prior !== amount) byDate.set(date, prior + amount);
   }
+  const contributions = [...byDate.entries()].map(([date, amount]) => ({ date, amount }));
   if (!contributions.length && donor?.latest_date) {
     contributions.push({ date: donor.latest_date, amount: donor.total_amount });
   }
