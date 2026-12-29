@@ -23,6 +23,7 @@ const FILES = [
   "components/CivicInsightsSettings.jsx",
   "components/SupportThroughline.jsx",
   "components/SiteFooter.jsx",
+  "pages/support.jsx",
   "supabase/migrations/20261217231100_add_share_anonymized_insights.sql",
 ];
 
@@ -117,13 +118,17 @@ function copyGuardrails() {
   assert.match(app, /SiteFooter/);
 
   const support = read("components/SupportThroughline.jsx");
-  assert.match(support, /stripeSupportHref/);
-  assert.match(support, /target="_blank"/);
-  assert.match(support, /rel="noopener noreferrer"/);
+  assert.match(support, /href="\/support"/);
   assert.match(support, /SUPPORT_LABEL/);
-  assert.match(support, /SUPPORT_UNAVAILABLE/);
+  assert.doesNotMatch(support, /buy\.stripe\.com/);
   assert.doesNotMatch(support, /href=["']#["']/);
   assert.doesNotMatch(sources, /href=["']#["']/);
+  const page = read("pages/support.jsx");
+  assert.match(page, /stripeSupportHref/);
+  assert.match(page, /thanks/);
+  assert.match(page, /Groundline/);
+  assert.match(page, /browser Back button/);
+  assert.match(read("components/SiteFooter.jsx"), /SupportThroughline/);
 }
 
 function stripeUrls() {
