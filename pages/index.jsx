@@ -24,6 +24,10 @@ import Nav from "../components/Nav";
 import PlainEnglishTldr from "../components/PlainEnglishTldr";
 import HeroLanding from "../components/HeroLanding";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
+import MixedFeedCard from "../components/MixedFeedCard";
+import mixedFeed from "../lib/mixedFeed";
+
+const { interleaveFeed } = mixedFeed;
 import RepDelegationCards from "../components/RepDelegationCards";
 
 // ── Global styles ────────────────────────────────────────────────────────────
@@ -580,6 +584,7 @@ export default function FeedPage() {
   const [zipDraft, setZipDraft] = useState("");
   const [delegation, setDelegation] = useState([]);
   const [stories, setStories] = useState([]);
+  const [mixedExtras, setMixedExtras] = useState({ votes: [], news: [], videos: [] });
   const [attributions, setAttributions] = useState({});
   const feedAnchor = useRef(null);
 
@@ -672,6 +677,19 @@ export default function FeedPage() {
 
         const events = (data.events || []).map(fromApiEvent);
         setCards(assembleHomeFeedCards(events, { includeOptionalQuiz: !hasQuiz }));
+        const mixedParams = new URLSearchParams();
+        if (!authLoading && user && profile?.followed_politicians?.length > 0) {
+          mixedParams.set("follows", profile.followed_politicians.join(","));
+        }
+        if (!authLoading && user && followedTopics.length > 0) {
+          mixedParams.set("topics", followedTopics.join(","));
+        }
+        fetch(`/api/feed/mixed?${mixedParams.toString()}`)
+          .then((mixedRes) => mixedRes.json())
+          .then((mixed) => {
+            if (!cancelled) setMixedExtras({ votes: mixed.votes || [], news: mixed.news || [], videos: mixed.videos || [] });
+          })
+          .catch(() => {});
       } catch (e) {
         console.error("Feed load error:", e.message);
         if (!cancelled) setFeedError("Something went wrong loading the feed.");
@@ -731,6 +749,14 @@ export default function FeedPage() {
       })
       .finally(() => {
         if (!cancelled) setFeedLoading(false);
+      });
+    fetch(`/api/feed/mixed?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) setMixedExtras({ votes: data.votes || [], news: data.news || [], videos: data.videos || [] });
+      })
+      .catch(() => {
+        if (!cancelled) setMixedExtras({ votes: [], news: [], videos: [] });
       });
     return () => { cancelled = true; };
   }, [authLoading, user?.id, followsKey, topicsKey, (profile?.followed_donors || []).join("|")]);
@@ -866,18 +892,20 @@ export default function FeedPage() {
           </div>
         ) : user && stories.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {stories.map((story) => (
+            {interleaveFeed(stories, mixedExtras).map((entry) => (
+              entry.kind === "receipt" ? (
               <ThroughlineStoryCard
-                key={story.id}
-                story={withViewerAlignment(withAttribution(story, attributions), quizScores, feedCardAlignment({
-                  how_voted: story.howVoted,
-                  dimension: story.dimension,
-                  issue_tags: story.issues,
-                  politician_id: story.politicianId,
+                key={entry.item.id}
+                story={withViewerAlignment(withAttribution(entry.item, attributions), quizScores, feedCardAlignment({
+                  how_voted: entry.item.howVoted,
+                  dimension: entry.item.dimension,
+                  issue_tags: entry.item.issues,
+                  politician_id: entry.item.politicianId,
                 }, { topics: followedTopics, politicians: profile?.followed_politicians, userScores: quizScores }))}
                 onFollowDonor={followDonor}
                 followingDonor={isFollowingDonor}
               />
+              ) : <MixedFeedCard key={entry.item.id} entry={entry} />
             ))}
           </div>
         ) : user ? null : cards.length === 0 ? (
@@ -906,14 +934,12 @@ export default function FeedPage() {
         ) : (
           // Feed cards
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {cards.map((card, idx) => {
-              if (card.type === "optional_quiz") {
-                return <OptionalQuizCard key="optional-quiz" router={router} />;
-              }
+            {interleaveFeed(cards.filter((card) => card.type === "receipt").map((card) => card.event), mixedExtras).map((entry, idx) => {
+              if (entry.kind !== "receipt") return <MixedFeedCard key={entry.item.id} entry={entry} />;
               return (
                 <ReceiptFeedCard
-                  key={card.event.id || idx}
-                  event={card.event}
+                  key={entry.item.id || idx}
+                  event={entry.item}
                   userDimensions={quizScores}
                   followedTopics={followedTopics}
                   followedPoliticians={profile?.followed_politicians}
