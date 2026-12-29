@@ -111,7 +111,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
     billTitle: story.billTitle || story.billName,
     billId: story.bill_id,
   });
-  const shortTitle = story.billTitle || titles.shortTitle;
+  const shortTitle = titles.shortTitle;
   const step = story.proceduralStep || titles.proceduralStep;
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
   return (
     <div className="tl-timeline" style={{ display: "grid", gap: 12 }}>
       <style>{`
-        .tl-timeline-track { display: grid; grid-template-columns: minmax(0, 1.15fr) 118px minmax(0, 1fr); gap: 10px; align-items: center; }
+        .tl-timeline-track { display: grid; grid-template-columns: minmax(0, 1.15fr) 118px minmax(0, 1fr); gap: 10px; align-items: start; }
         .tl-travel { position: absolute; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: ${kind.color}; box-shadow: 0 0 0 4px ${kind.color}33; animation: tlPauseTravel 2.4s ease-in-out infinite; }
         .tl-travel-static { left: calc(100% - 10px); animation: none; }
         @keyframes tlPauseTravel {
@@ -188,7 +188,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
         <div>
           <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.16em", color: C.gold }}>VOTE</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{formatDate(story.voteDate)}</div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 15 : 17, fontWeight: 800, color: C.parchment, lineHeight: 1.3, marginTop: 8 }}>{shortTitle}</div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 15 : 17, fontWeight: 800, color: C.parchment, lineHeight: 1.3, marginTop: 8, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{shortTitle}</div>
           {step ? (
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{step}</div>
           ) : null}

@@ -53,6 +53,21 @@ const unnamed = splitVoteTitle({
   rawName: "Motion to Invoke Cloture: Motion to Concur in the House Amendments to S. 4668",
 });
 assert.strictEqual(unnamed.shortTitle, "S. 4668");
+const cfpb = splitVoteTitle({
+  billTitle: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Examinations for Risks to Active-Duty Servicemembers and Their Covered Dependents\".",
+  billId: "SJRES 132",
+});
+assert.strictEqual(cfpb.shortTitle, "Disapproval of CFPB rule on servicemember exams");
+assert.ok(cfpb.officialTitle.startsWith("A joint resolution"));
+assert.strictEqual(donorMatchesBill(
+  { industry: "defense", name: "EMPLOYEES OF RTX CORPORATION POLITICAL ACTION COMMITTEE" },
+  {
+    bill_id: "SJRES 132",
+    policy_area: "Finance and Financial Sector",
+    bill_title: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Examinations for Risks to Active-Duty Servicemembers and Their Covered Dependents\".",
+    subjects: ["Consumer Financial Protection Bureau", "Military personnel and dependents"],
+  }
+), false);
 assert.notStrictEqual(unnamed.shortTitle, unnamed.proceduralStep);
 
 const sports = mapBillMetadata({
