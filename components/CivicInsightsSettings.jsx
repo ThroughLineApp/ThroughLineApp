@@ -230,11 +230,9 @@ export default function CivicInsightsSettings({
           {settings.SUPPORT_NOTE}
         </p>
         <SupportThroughline variant="button" />
-        {settings.stripeSupportHref() ? (
-          <p style={{ fontFamily: "var(--tl-sans)", fontSize: 13, lineHeight: 1.5, color: C.parchmentDim, margin: 0 }}>
-            {settings.SUPPORT_DETAIL}
-          </p>
-        ) : null}
+        <p style={{ fontFamily: "var(--tl-sans)", fontSize: 13, lineHeight: 1.5, color: C.parchmentDim, margin: 0 }}>
+          {settings.SUPPORT_DETAIL}
+        </p>
       </div>
     </section>
   );

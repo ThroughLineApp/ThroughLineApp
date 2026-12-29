@@ -34,6 +34,10 @@ export const ROUTE_SEO = {
     title: "My Profile · Throughline",
     description: "Your political thumbprint and followed politicians on Throughline.",
   },
+  "/support": {
+    title: "Support Throughline",
+    description: "What support pays for, and why Throughline does not use ads, sell data, or put records behind a paywall.",
+  },
   "/reset-password": {
     title: "Reset Password — Throughline",
     description: "Set a new password for your Throughline account.",
