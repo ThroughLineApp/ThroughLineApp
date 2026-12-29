@@ -23,9 +23,10 @@ function storyFromEvent(event, politician, attribution) {
     bioguideId: politician?.bioguide_id || null,
     party: politician?.party || null,
     state: politician?.state || null,
-    billName: event.bill_title || event.bill_name_enriched || event.bill_name || "Recorded vote",
+    billName: event.short_title || event.bill_title || event.bill_name_enriched || event.bill_name || "Recorded vote",
     billTitle: event.official_title || event.bill_title || null,
     officialTitle: event.official_title || event.bill_title || null,
+    shortTitle: event.short_title || null,
     proceduralStep: event.procedural_step || null,
     voteQuestion: event.vote_question || event.bill_name || null,
     bill_id: event.bill_id || null,
@@ -112,6 +113,7 @@ export async function getServerSideProps({ params }) {
     billId: event.bill_id,
     voteDate: event.vote_date,
     policyArea: enriched?.policy_area,
+    officialTitle: enriched?.official_title || enriched?.bill_title || event.bill_name_enriched || event.bill_name,
     cacheOnly: true,
   }, billBriefStore());
   return { props: { event: { ...(enriched || event), bill_summary: brief.summary || null }, politician } };
