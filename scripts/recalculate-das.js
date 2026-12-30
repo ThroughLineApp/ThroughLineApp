@@ -61,6 +61,26 @@ function dimensionForVote(vote, tags) {
   return null;
 }
 
+function primaryClassifiedDimension(donations) {
+  const { classifyDonation } = require("../lib/donorIndustries");
+  const money = new Map();
+  for (const row of donations || []) {
+    const dimension = classifyDonation(row);
+    const amount = Number(row.amount ?? row.total_amount) || 0;
+    if (!dimension || amount <= 0) continue;
+    money.set(dimension, (money.get(dimension) || 0) + amount);
+  }
+  let best = null;
+  let bestAmount = 0;
+  for (const [dimension, amount] of money) {
+    if (amount > bestAmount) {
+      best = dimension;
+      bestAmount = amount;
+    }
+  }
+  return best;
+}
+
 function buildMembers(politicians, donors, votes, events) {
   const tags = new Map();
   for (const event of events) {
@@ -86,10 +106,18 @@ function buildMembers(politicians, donors, votes, events) {
     });
   }
 
+  const primaryBy = new Map();
+  for (const [politicianId, donations] of donationsBy) {
+    primaryBy.set(politicianId, primaryClassifiedDimension(donations));
+  }
+
   const ballotsBy = new Map();
   let tagged = 0;
   for (const vote of votes) {
-    const dimension = dimensionForVote(vote, tags);
+    // Feed events only carry a dimension when one of the paired donors
+    // classifies. A member whose paired donors are unclassified still has
+    // roll calls, so fall back to that member's largest classified donor issue.
+    const dimension = dimensionForVote(vote, tags) || primaryBy.get(vote.politician_id) || null;
     if (!dimension) continue;
     tagged += 1;
     if (!ballotsBy.has(vote.politician_id)) ballotsBy.set(vote.politician_id, []);
