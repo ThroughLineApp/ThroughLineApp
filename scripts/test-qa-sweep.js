@@ -33,8 +33,25 @@ assert.strictEqual(
   "Marathon Petroleum Corporation Employees Political Action Committee (MPAC)"
 );
 assert.strictEqual(titleCaseDonorName("THE BOEING COMPANY PAC"), "The Boeing Company PAC");
+assert.strictEqual(titleCaseDonorName("RTX CORPORATION PAC"), "RTX Corporation PAC");
+assert.strictEqual(titleCaseDonorName("AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)"), "American Bankers Association PAC (BANKPAC)");
+assert.strictEqual(titleCaseDonorName("KOCH INDUSTRIES INC POLITICAL ACTION COMMITTEE (KOCHPAC)"), "KOCH Industries INC Political Action Committee (KOCHPAC)");
+assert.strictEqual(titleCaseDonorName("AFSCME PEOPLE"), "AFSCME PEOPLE");
+assert.strictEqual(titleCaseDonorName("SEIU COPE"), "SEIU COPE");
+assert.strictEqual(titleCaseDonorName("NRA POLITICAL VICTORY FUND"), "NRA Political Victory FUND");
+assert.strictEqual(titleCaseDonorName("AIPAC"), "AIPAC");
+assert.strictEqual(titleCaseDonorName("UAW V CAP"), "UAW V CAP");
+assert.strictEqual(titleCaseDonorName("IBEW PAC"), "IBEW PAC");
 assert.strictEqual(partyPlaceLabel("R", "OH"), "Republican · OH");
 assert.strictEqual(partyPlaceLabel("D", "TX"), "Democrat · TX");
+assert.strictEqual(partyPlaceLabel("Independent", "VT"), "Independent · VT");
+assert.strictEqual(partyPlaceLabel("I", "ME"), "Independent · ME");
+assert.strictEqual(partyPlaceLabel("Libertarian", "AK"), "Libertarian · AK");
+assert.strictEqual(partyPlaceLabel("Working Families", "NY"), "Working Families · NY");
+const { officialParty } = require("../lib/officialParty");
+assert.strictEqual(officialParty("S000033", "D"), "Independent");
+assert.strictEqual(officialParty("K000383", "I"), "Independent");
+assert.strictEqual(officialParty("M001242", "R"), "Republican");
 assert.ok(politicianPhotoUrl({ wikipediaPhotoUrl: "https://example.com/a.jpg", bioguideId: "A000001" }).includes("example.com"));
 assert.ok(politicianPhotoUrl({ bioguideId: "A000001" }).includes("bioguide.congress.gov"));
 assert.strictEqual(SITE_URL, "https://throughlinenews.org");

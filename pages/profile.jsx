@@ -14,6 +14,8 @@ import Nav from "../components/Nav";
 import CivicInsightsSettings from "../components/CivicInsightsSettings";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 import { shortFraming, snapshotSummary, clampThumbprintScore } from "../lib/thumbprintFraming";
+import { officialParty } from "../lib/officialParty";
+import { partyPlaceLabel } from "../lib/donorDisplay";
 
 /* ─── Design tokens ─────────────────────────────────────────── */
 const C = {
@@ -226,7 +228,7 @@ export default function ProfilePage() {
   const hasQuiz = scores != null;
   const profileType = deriveProfile(scores);
 
-  const partyColor = p => p === "D" ? C.blue : p === "R" ? C.red : C.purple;
+  const partyColor = p => p === "D" || p === "Democrat" ? C.blue : p === "R" || p === "Republican" ? C.red : C.purple;
   const dasColor   = s => s == null ? C.parchmentDim : C.gold;
 
   const followedTopics = topicsFromProfile(profile);
@@ -348,7 +350,8 @@ export default function ProfilePage() {
 
   /* ── Politician mini-card (shared for reps + following) ── */
   const PolCard = ({ pol, showUnfollow = false }) => {
-    const pc = partyColor(pol.party);
+    const displayParty = officialParty(pol.bioguide_id, pol.party);
+    const pc = partyColor(displayParty);
     const photoUrl = pol.bioguide_id
       ? `https://bioguide.congress.gov/bioguide/photo/${pol.bioguide_id[0].toUpperCase()}/${pol.bioguide_id}.jpg`
       : null;
@@ -373,7 +376,7 @@ export default function ProfilePage() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 15, color: C.parchment, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pol.name}</div>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>
-              <span style={{ color: pc }}>{pol.party === "D" ? "Democrat" : pol.party === "R" ? "Republican" : "Independent"}</span>
+              <span style={{ color: pc }}>{partyPlaceLabel(displayParty, "").replace(/ · $/, "") || displayParty}</span>
               {" · "}{pol.state}{" · "}{chamberShort}
             </div>
           </div>
