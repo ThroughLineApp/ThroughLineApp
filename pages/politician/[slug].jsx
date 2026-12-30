@@ -18,7 +18,8 @@ import {
   readLocalScores,
 } from "../../lib/userScoreStore";
 import { DIMENSION_LABELS, donorIndustryLabel, issueKeyFromEvent, issueKeysFromEvent, presentIssueKeys } from "../../lib/issueLabels";
-import { donorDisplayName } from "../../lib/donorDisplay";
+import { donorDisplayName, partyPlaceLabel } from "../../lib/donorDisplay";
+import { officialParty } from "../../lib/officialParty";
 
 const { dasDisplay, DAS_NOTE } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
@@ -802,8 +803,9 @@ export default function PoliticianPage({ politician, dualTrace }) {
   }
 
   const { name, party, state, chamber, donor_alignment_score, bioguide_id, slug } = politician;
-  const partyColor = party === "D" ? C.blue : party === "R" ? C.red : C.purple;
-  const partyLabel = party === "D" ? "Democrat" : party === "R" ? "Republican" : "Independent";
+  const official = officialParty(bioguide_id, party);
+  const partyColor = official === "Democrat" || official === "D" ? C.blue : official === "Republican" || official === "R" ? C.red : C.purple;
+  const partyLabel = partyPlaceLabel(official, "").replace(/ · $/, "") || official;
   const initials   = name.split(" ").map(w => w[0]).slice(0, 2).join("");
   const photoUrl   = bioguide_id ? `https://bioguide.congress.gov/bioguide/photo/${bioguide_id[0]}/${bioguide_id}.jpg` : null;
   const dasView     = dasDisplay(politician);

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
 import { partyPlaceLabel, titleCaseDonorName } from "../lib/donorDisplay";
+import { officialParty } from "../lib/officialParty";
 import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
@@ -358,7 +359,7 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment, letterSpacing: "-0.02em" }}>{story.politicianName}</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>
-            {partyPlaceLabel(story.party, story.state)}
+            {partyPlaceLabel(officialParty(story.bioguideId, story.party), story.state)}
           </div>
         </div>
       </div>

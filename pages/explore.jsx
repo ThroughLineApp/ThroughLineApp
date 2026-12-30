@@ -7,6 +7,7 @@ import { chamberLabel } from "../lib/chamber";
 import { exploreSearchFromQuery } from "../lib/heroSearch";
 import beliefScoring from "../lib/beliefScoring";
 import dasLib from "../lib/das";
+import { officialParty } from "../lib/officialParty";
 import politicianMatch from "../lib/politicianMatch";
 import pillarScores from "../lib/pillarScores";
 
@@ -77,7 +78,8 @@ function partyLabel(party) {
   const p = party.toUpperCase();
   if (p === "D" || p.startsWith("DEM")) return "DEM";
   if (p === "R" || p.startsWith("REP")) return "REP";
-  return "IND";
+  if (p === "I" || p === "IND" || p === "INDEPENDENT") return "IND";
+  return party;
 }
 
 function partyBg(party) {
@@ -154,7 +156,8 @@ function SkeletonCard() {
 function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollowing, onFollowToggle, router, authLoading }) {
   const [imgError, setImgError] = useState(false);
   const photoUrl = bioguidePhotoUrl(politician.bioguide_id);
-  const pColor   = partyColor(politician.party);
+  const displayParty = officialParty(politician.bioguide_id, politician.party);
+  const pColor   = partyColor(displayParty);
   const dasView  = dasDisplay(politician);
   const das      = dasView.ready ? dasView.score : null;
 
@@ -209,7 +212,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
           {/* Badges */}
           <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
             <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:partyBg(politician.party), color:pColor }}>
-              {partyLabel(politician.party)}
+              {partyLabel(displayParty)}
             </span>
             {isMyRep && (
               <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, letterSpacing:"0.1em", padding:"2px 8px", borderRadius:10, background:"rgba(201,168,76,0.2)", color:C.gold }}>
