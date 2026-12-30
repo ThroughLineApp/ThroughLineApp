@@ -73,14 +73,21 @@ function checks() {
   );
   assert.ok(DAS_NOTE.includes("not proof"));
 
-  const fallback = buildMembers(
+  const unclassified = buildMembers(
     [{ id: "ernst" }],
     [{ politician_id: "ernst", total_amount: 5000, dimension: "healthcare", catcode: "", org_type: null }],
     [{ politician_id: "ernst", govtrack_vote_id: "senate-1", bill_title: "S. 1", vote_position: "Yea", voted_at: "2026-06-01" }],
-    [{ politician_id: "ernst", dimension: null, bill_name: "S. 1", vote_date: "2026-06-01" }],
+    [],
   );
-  assert.strictEqual(fallback.members[0].ballots.length, 1);
-  assert.strictEqual(fallback.members[0].ballots[0].dimension, "healthcare");
+  assert.strictEqual(unclassified.members[0].ballots.length, 0);
+  const classified = buildMembers(
+    [{ id: "ernst" }],
+    [{ politician_id: "ernst", total_amount: 5000, dimension: "economic", catcode: "", org_type: null }],
+    [{ politician_id: "ernst", govtrack_vote_id: "senate-2", bill_title: "S. 2: Medicare drug price negotiation", vote_position: "Yea", voted_at: "2026-06-01" }],
+    [{ bill_key: "119:s:2", bill_title: "Medicare drug price negotiation", policy_area: "Health", subjects: ["Medicare"], issue_tags: ["healthcare"] }],
+  );
+  assert.strictEqual(classified.members[0].ballots.length, 1);
+  assert.strictEqual(classified.members[0].ballots[0].dimension, "healthcare");
   console.log("das tests passed");
 }
 

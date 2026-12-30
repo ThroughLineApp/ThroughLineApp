@@ -13,6 +13,7 @@ require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
 
 const { createClient } = require("@supabase/supabase-js");
 const { scoreAllMembers } = require("../lib/das");
+const { legislationParts, mapBillMetadata } = require("../lib/billTags");
 
 function normBill(value) {
   return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -40,7 +41,7 @@ async function loadDonors(supabase) {
     return await fetchAll(
       supabase,
       "pac_donors",
-      "politician_id, total_amount, dimension, catcode, org_type"
+      "politician_id, pac_name, total_amount, dimension, catcode, org_type"
     );
   } catch (err) {
     if (!/org_type/i.test(err.message)) throw err;
@@ -49,50 +50,60 @@ async function loadDonors(supabase) {
   }
 }
 
-function dimensionForVote(vote, tags) {
-  const bill = normBill(vote.bill_title);
-  const day = dayOf(vote.voted_at);
-  if (bill && day && tags.has(`${vote.politician_id}|${bill}|${day}`)) {
-    return tags.get(`${vote.politician_id}|${bill}|${day}`);
-  }
-  if (bill && tags.has(`${vote.politician_id}|${bill}|`)) {
-    return tags.get(`${vote.politician_id}|${bill}|`);
-  }
-  return null;
+function congressFor(date) {
+  const year = Number(String(date || "").slice(0, 4));
+  if (!Number.isInteger(year) || year < 1789) return null;
+  return Math.floor((year - 1789) / 2) + 1;
 }
 
-function primaryClassifiedDimension(donations) {
-  const { classifyDonation } = require("../lib/donorIndustries");
-  const money = new Map();
-  for (const row of donations || []) {
-    const dimension = classifyDonation(row);
-    const amount = Number(row.amount ?? row.total_amount) || 0;
-    if (!dimension || amount <= 0) continue;
-    money.set(dimension, (money.get(dimension) || 0) + amount);
+function indexBills(bills) {
+  const byKey = new Map();
+  const byTypeNumber = new Map();
+  for (const bill of bills || []) {
+    if (!bill?.bill_key) continue;
+    byKey.set(bill.bill_key, bill);
+    const parts = String(bill.bill_key).split(":");
+    if (parts.length !== 3) continue;
+    const key = `${parts[1]}:${parts[2]}`;
+    const prior = byTypeNumber.get(key);
+    if (!prior || Number(parts[0]) > Number(String(prior.bill_key).split(":")[0])) byTypeNumber.set(key, bill);
   }
-  let best = null;
-  let bestAmount = 0;
-  for (const [dimension, amount] of money) {
-    if (amount > bestAmount) {
-      best = dimension;
-      bestAmount = amount;
-    }
-  }
-  return best;
+  return { byKey, byTypeNumber };
 }
 
-function buildMembers(politicians, donors, votes, events) {
-  const tags = new Map();
-  for (const event of events) {
-    if (!event.politician_id || !event.dimension) continue;
-    const bill = normBill(event.bill_name_enriched || event.bill_name);
-    const day = dayOf(event.vote_date);
-    if (!bill) continue;
-    const key = `${event.politician_id}|${bill}|${day}`;
-    const prior = tags.get(key);
-    if (prior && prior !== event.dimension) tags.set(key, null);
-    else if (!prior) tags.set(key, event.dimension);
+function dimensionFromTags(tags) {
+  const list = (Array.isArray(tags) ? tags : []).map((tag) => String(tag || "").trim().toLowerCase()).filter(Boolean);
+  return list[0] || null;
+}
+
+function dimensionForBill(bill, title) {
+  const stored = dimensionFromTags(bill?.issue_tags);
+  if (stored) return stored;
+  const mapped = mapBillMetadata({
+    policyArea: bill?.policy_area,
+    subjects: bill?.subjects || [],
+    title: bill?.bill_title || bill?.short_title || title || "",
+    committees: bill?.committees || [],
+  });
+  return dimensionFromTags(mapped.issue_tags);
+}
+
+function dimensionForVote(vote, index) {
+  const title = vote.bill_title || vote.bill_name || "";
+  const parts = legislationParts(title);
+  if (parts) {
+    const congress = congressFor(vote.voted_at);
+    const bill = (congress && index.byKey.get(`${congress}:${parts.type}:${parts.number}`))
+      || index.byTypeNumber.get(`${parts.type}:${parts.number}`)
+      || null;
+    const dimension = dimensionForBill(bill, title);
+    if (dimension) return dimension;
   }
+  return dimensionForBill(null, title);
+}
+
+function buildMembers(politicians, donors, votes, bills) {
+  const index = indexBills(bills);
 
   const donationsBy = new Map();
   for (const row of donors) {
@@ -103,21 +114,15 @@ function buildMembers(politicians, donors, votes, events) {
       dimension: row.dimension,
       catcode: row.catcode,
       org_type: row.org_type,
+      pac_name: row.pac_name,
     });
-  }
-
-  const primaryBy = new Map();
-  for (const [politicianId, donations] of donationsBy) {
-    primaryBy.set(politicianId, primaryClassifiedDimension(donations));
   }
 
   const ballotsBy = new Map();
   let tagged = 0;
   for (const vote of votes) {
-    // Feed events only carry a dimension when one of the paired donors
-    // classifies. A member whose paired donors are unclassified still has
-    // roll calls, so fall back to that member's largest classified donor issue.
-    const dimension = dimensionForVote(vote, tags) || primaryBy.get(vote.politician_id) || null;
+    // Score a vote only when the bill itself maps to an issue dimension.
+    const dimension = dimensionForVote(vote, index);
     if (!dimension) continue;
     tagged += 1;
     if (!ballotsBy.has(vote.politician_id)) ballotsBy.set(vote.politician_id, []);
@@ -151,8 +156,8 @@ async function main() {
   const politicians = await fetchAll(supabase, "politicians", "id, name");
   const donors = await loadDonors(supabase);
   const votes = await fetchAll(supabase, "bill_votes", "politician_id, govtrack_vote_id, bill_title, vote_position, voted_at");
-  const events = await fetchAll(supabase, "throughline_events", "politician_id, dimension, bill_name, bill_name_enriched, vote_date");
-  const { members, tagged } = buildMembers(politicians, donors, votes, events);
+  const bills = await fetchAll(supabase, "bill_issue_tags", "bill_key, bill_title, short_title, policy_area, subjects, issue_tags");
+  const { members, tagged } = buildMembers(politicians, donors, votes, bills);
   const scores = scoreAllMembers(members);
 
   let ready = 0;

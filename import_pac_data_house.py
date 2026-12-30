@@ -239,7 +239,42 @@ def load_fec_candidate_ids():
     print(f"  Total FEC House candidates indexed: {len(fec_ids)}")
     return candidates_by_key, fec_ids
 
+def load_fec_crosswalk():
+    path = os.path.join(os.path.dirname(__file__), "data", "fecCandidateIds.json")
+    with open(path) as handle:
+        return json.load(handle)
+
+def verified_fec_id(pol, crosswalk):
+    row = crosswalk.get(pol.get("bioguide_id") or "")
+    if not row:
+        return None
+    for candidate_id in row.get("fec_ids") or []:
+        if str(candidate_id).startswith("H"):
+            return candidate_id
+    fec = row.get("fec")
+    return fec if fec and str(fec).startswith("H") else None
+
 def match_politicians_to_fec(politicians, fec_by_key, fec_by_id):
+    matched = {}
+    unmatched = []
+    crosswalk = load_fec_crosswalk()
+
+    for pol in politicians:
+        if pol["chamber"] != "House":
+            continue
+        fec_cand_id = verified_fec_id(pol, crosswalk)
+        if fec_cand_id:
+            matched[fec_cand_id] = pol
+        else:
+            unmatched.append(f"{pol['name']} (no verified FEC candidate ID)")
+    print(f"  Matched {len(matched)} of {len(politicians)} House politicians to FEC IDs")
+    if unmatched[:10]:
+        print(f"  Sample unmatched:")
+        for u in unmatched[:10]:
+            print(f"    {u}")
+    return matched
+
+def match_politicians_to_fec_by_name(politicians, fec_by_key, fec_by_id):
     matched = {}
     unmatched = []
 

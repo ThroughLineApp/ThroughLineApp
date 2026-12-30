@@ -122,8 +122,8 @@ function enrichDonation(row, attributions) {
 async function loadLegacyScores(supabase, politicians) {
   const donors = await fetchAll(supabase, "pac_donors", "politician_id, total_amount, dimension, catcode, org_type");
   const votes = await fetchAll(supabase, "bill_votes", "politician_id, govtrack_vote_id, bill_title, vote_position, voted_at");
-  const events = await fetchAllById(supabase, "throughline_events", "politician_id, dimension, bill_name, bill_name_enriched, vote_date");
-  const { members } = buildMembers(politicians, donors, votes, events);
+  const bills = await fetchAll(supabase, "bill_issue_tags", "bill_key, bill_title, short_title, policy_area, subjects, issue_tags");
+  const { members } = buildMembers(politicians, donors, votes, bills);
   return scoreAllMembers(members);
 }
 
@@ -131,7 +131,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const politicians = await fetchAll(
     supabase,
     "politicians",
-    "id, name, slug, state, chamber, fec_candidate_id, fec_receipts, small_dollar_amount, fec_cycle, das_scored_votes, donor_alignment_score, das_classified_pct"
+    "id, name, slug, state, chamber, bioguide_id, fec_candidate_id, fec_receipts, small_dollar_amount, fec_cycle, das_scored_votes, donor_alignment_score, das_classified_pct"
   );
   const legacy = await loadLegacyScores(supabase, politicians);
   const selected = onlySlugs
@@ -180,14 +180,18 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
         if (err.rateLimited) fetchFec = false;
       }
     }
-    if (!fec && member.fec_receipts && member.small_dollar_amount != null) {
-      fec = {
-        fec_candidate_id: member.fec_candidate_id,
-        fec_cycle: member.fec_cycle,
-        fec_receipts: member.fec_receipts,
-        small_dollar_amount: member.small_dollar_amount,
-      };
+    if (!fec && !fetchFec && member.fec_candidate_id && member.fec_receipts && member.small_dollar_amount != null) {
+      const { verifiedCandidateIds } = require("../lib/fecTotals");
+      if (verifiedCandidateIds(member).includes(member.fec_candidate_id)) {
+        fec = {
+          fec_candidate_id: member.fec_candidate_id,
+          fec_cycle: member.fec_cycle,
+          fec_receipts: member.fec_receipts,
+          small_dollar_amount: member.small_dollar_amount,
+        };
+      }
     }
+    if (!fec) fec = { no_match: true };
 
     const score = scoreMemberAlignment({
       donations: (donorsBy.get(member.id) || []).map((row) => enrichDonation(row, attributions)),
@@ -198,9 +202,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
     });
 
     const legacyScore = legacy.get(member.id) || {};
-    const storedVotes = Number(member.das_scored_votes) || 0;
-    const recomputedVotes = Number(legacyScore.das_scored_votes) || 0;
-    const scoredVotes = Math.max(storedVotes, recomputedVotes);
+    const scoredVotes = Number(legacyScore.das_scored_votes) || 0;
     const publish = scoredVotes >= MIN_SCORED_VOTES;
     const publishedBig = publish ? score.big_money_alignment : null;
     const patch = {
@@ -214,13 +216,13 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       big_money_scored_votes: publish ? score.big_money_scored_votes : null,
       small_donor_alignment: publish ? score.small_donor_alignment : null,
       small_dollar_share: publish ? score.small_dollar_share : null,
-      small_donor_basis: publish ? score.small_donor_basis : null,
+      small_donor_basis: publish || score.small_dollar_share == null ? score.small_donor_basis : null,
       constituent_alignment: publish ? score.constituent_alignment : null,
       small_donor_percentile: null,
-      fec_candidate_id: fec?.fec_candidate_id || member.fec_candidate_id || null,
-      fec_cycle: fec?.fec_cycle || member.fec_cycle || null,
-      fec_receipts: fec?.fec_receipts ?? member.fec_receipts ?? null,
-      small_dollar_amount: fec?.small_dollar_amount ?? member.small_dollar_amount ?? null,
+      fec_candidate_id: fec?.no_match ? null : (fec?.fec_candidate_id || null),
+      fec_cycle: fec?.no_match ? null : (fec?.fec_cycle || null),
+      fec_receipts: fec?.no_match ? null : (fec?.fec_receipts ?? null),
+      small_dollar_amount: fec?.no_match ? null : (fec?.small_dollar_amount ?? null),
       alignment_scored_at: new Date().toISOString(),
     };
 

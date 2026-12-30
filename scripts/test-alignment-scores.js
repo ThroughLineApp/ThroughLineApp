@@ -76,6 +76,17 @@ assert.strictEqual(view.smallScore, 97);
 assert.strictEqual(view.smallText, "47% of receipts from small donors · higher than 97% of members");
 assert.ok(!/\b(red|yellow|green)\b/i.test(`${view.bigText} ${view.smallText} ${view.bigShareText}`));
 assert.strictEqual(smallDonorPercentile(46.8, [1, 6, 22, 46.8, 51]), 60);
+assert.strictEqual(smallDonorPercentile(null, [1, 6, 22]), null);
+assert.strictEqual(scoreMemberAlignment({ fec: { no_match: true } }).small_donor_basis, "no FEC match");
+assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallText, "Not enough data");
+const { causeFromCommittee } = require("../lib/pacAttribution");
+assert.strictEqual(causeFromCommittee({ committeeName: "BANKS FOR SENATE" }).industry, null);
+assert.strictEqual(causeFromCommittee({ committeeName: "UNION PACIFIC CORP. FUND FOR EFFECTIVE GOVERNMENT" }).industry, null);
+const { verifiedCandidateId } = require("../lib/fecTotals");
+assert.ok(require("../lib/fecTotals").verifiedCandidateIds({ bioguide_id: "I000058", chamber: "House" }).includes("H2MD04232"));
+assert.strictEqual(verifiedCandidateId({ bioguide_id: "P000034", chamber: "House" }), "H8NJ03073");
+assert.strictEqual(verifiedCandidateId({ bioguide_id: "C001123", chamber: "House" }), "H8CA39174");
+assert.strictEqual(verifiedCandidateId({ name: "Frank Pallone, Jr.", chamber: "House", state: "NJ" }), null);
 
 const fs = require("fs");
 const path = require("path");
@@ -120,11 +131,14 @@ async function assertSpread() {
     if (!data || data.length < 1000) break;
   }
   assert.ok(rows.length > 0, "no eligible members");
+  const publishedBig = rows.filter((row) => row.big_money_alignment != null);
+  assert.strictEqual(publishedBig.length, rows.length, `big_money_alignment missing for ${rows.length - publishedBig.length} eligible members`);
+  const missingShare = rows.filter((row) => row.small_dollar_share == null);
+  assert.ok(missingShare.every((row) => row.small_donor_percentile == null), "missing small-dollar share must not get a percentile");
   for (const field of ["big_money_alignment", "small_donor_percentile"]) {
     const published = rows.filter((row) => row[field] != null);
-    assert.strictEqual(published.length, rows.length, `${field} missing for ${rows.length - published.length} eligible members`);
     const stuck = published.filter((row) => row[field] === 0 || row[field] === 100).length;
-    assert.ok(stuck / published.length <= 0.10, `${field} has ${stuck} of ${published.length} members at exactly 0 or 100`);
+    assert.ok(published.length === 0 || stuck / published.length <= 0.10, `${field} has ${stuck} of ${published.length} members at exactly 0 or 100`);
   }
   const stale = rows.filter((row) => row.donor_alignment_score !== row.big_money_alignment);
   assert.strictEqual(stale.length, 0, `${stale.length} legacy scores do not match big-money alignment`);

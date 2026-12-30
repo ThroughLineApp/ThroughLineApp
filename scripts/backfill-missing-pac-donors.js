@@ -131,23 +131,41 @@ function scoreCandidate(member, candidate) {
   return score;
 }
 
-function matchMember(member, candidates) {
+const CROSSWALK = require("../data/fecCandidateIds.json");
+
+function verifiedCandidateId(member) {
+  const row = member?.bioguide_id ? CROSSWALK[member.bioguide_id] : null;
+  if (!row) return null;
   const office = officeFor(member);
-  const ranked = candidates
-    .filter((candidate) => candidate.state === member.state && candidate.office === office)
-    .map((candidate) => ({ candidate, score: scoreCandidate(member, candidate) }))
-    .filter((row) => row.score >= 6)
-    .sort((a, b) => b.score - a.score);
-  if (!ranked.length) return null;
-  const best = ranked[0].score;
-  const ids = [...new Set(ranked.filter((row) => row.score === best).map((row) => row.candidate.id))];
-  if (ids.length !== 1) {
-    if (member.fec_candidate_id && ids.includes(member.fec_candidate_id)) {
-      return ranked.find((row) => row.candidate.id === member.fec_candidate_id).candidate;
-    }
-    return { ambiguous: ids };
-  }
-  return ranked.find((row) => row.candidate.id === ids[0]).candidate;
+  const ids = Array.isArray(row.fec_ids) ? row.fec_ids : [];
+  const match = ids.find((id) => String(id).startsWith(office));
+  return match || row.fec || null;
+}
+
+function matchMember(member, candidates) {
+  const candidateId = verifiedCandidateId(member);
+  if (!candidateId) return null;
+  return candidates.find((candidate) => candidate.id === candidateId) || { id: candidateId, name: member.name };
+}
+
+async function downloadIfMissing(url, dest) {
+  if (fs.existsSync(dest) && fs.statSync(dest).size > 0) return;
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`FEC download failed ${response.status} for ${url}`);
+  fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
+}
+
+async function ensureFecFiles() {
+  const files = [
+    ["https://www.fec.gov/files/bulk-downloads/2024/cn24.zip", "/tmp/fec/cn24.zip"],
+    ["https://www.fec.gov/files/bulk-downloads/2026/cn26.zip", "/tmp/fec/cn26.zip"],
+    ["https://www.fec.gov/files/bulk-downloads/2024/cm24.zip", "/tmp/fec/cm24.zip"],
+    ["https://www.fec.gov/files/bulk-downloads/2026/cm26.zip", "/tmp/fec/cm26.zip"],
+    ["https://www.fec.gov/files/bulk-downloads/2024/pas224.zip", "/tmp/fec/pas224.zip"],
+    ["https://www.fec.gov/files/bulk-downloads/2026/pas226.zip", "/tmp/fec/pas226.zip"],
+  ];
+  for (const [url, dest] of files) await downloadIfMissing(url, dest);
 }
 
 function dimensionFor(committee) {
@@ -217,7 +235,8 @@ function aggregate(gifts, committees) {
   return [...byKey.values()];
 }
 
-function main() {
+async function main() {
+  await ensureFecFiles();
   const members = JSON.parse(fs.readFileSync(process.argv.includes("--members")
     ? process.argv[process.argv.indexOf("--members") + 1]
     : "/tmp/missing-donor-members.json", "utf8"));
@@ -248,6 +267,11 @@ function main() {
   if (unmatched.length) console.log(JSON.stringify(unmatched, null, 2));
 }
 
-if (/backfill-missing-pac-donors/.test(process.argv[1] || "")) main();
+if (/backfill-missing-pac-donors/.test(process.argv[1] || "")) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
 
 module.exports = { matchMember, scoreCandidate, officeFor };
