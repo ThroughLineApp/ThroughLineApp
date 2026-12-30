@@ -8,7 +8,18 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const { issueLabelFromEvent, issueKeysFromEvent, presentIssueKeys, donorIndustryLabel } = require("../lib/issueLabels");
-const { donorDisplayName, titleCaseDonorName, partyPlaceLabel } = require("../lib/donorDisplay");
+const { donorDisplayName, masterTitleCaseDonorName } = require("../lib/donorDisplay");
+const { partyPlaceLabel } = require("../lib/partyPlace");
+const { formatDonorName } = require("../lib/donorDisplayNames");
+const { correctDisplayName } = require("../lib/donorDisplayCheck");
+const displayRows = require("../data/donorDisplayNames.json");
+const displayMap = new Map();
+for (const row of displayRows) {
+  if (row.reviewed) displayMap.set(row.raw_name, row.display_name);
+}
+function titleCaseDonorName(name) {
+  return formatDonorName(name, displayMap);
+}
 const { politicianPhotoUrl } = require("../lib/politicianPhoto");
 const { SITE_URL } = require("../lib/siteUrl");
 
@@ -35,13 +46,76 @@ assert.strictEqual(
 assert.strictEqual(titleCaseDonorName("THE BOEING COMPANY PAC"), "The Boeing Company PAC");
 assert.strictEqual(titleCaseDonorName("RTX CORPORATION PAC"), "RTX Corporation PAC");
 assert.strictEqual(titleCaseDonorName("AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)"), "American Bankers Association PAC (BANKPAC)");
-assert.strictEqual(titleCaseDonorName("KOCH INDUSTRIES INC POLITICAL ACTION COMMITTEE (KOCHPAC)"), "KOCH Industries INC Political Action Committee (KOCHPAC)");
-assert.strictEqual(titleCaseDonorName("AFSCME PEOPLE"), "AFSCME PEOPLE");
-assert.strictEqual(titleCaseDonorName("SEIU COPE"), "SEIU COPE");
-assert.strictEqual(titleCaseDonorName("NRA POLITICAL VICTORY FUND"), "NRA Political Victory FUND");
+assert.strictEqual(titleCaseDonorName("KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)"), "Koch, Inc. Political Action Committee (KOCHPAC)");
+assert.strictEqual(titleCaseDonorName("DEFEND AMERICAN JOBS"), "Defend American Jobs");
+assert.strictEqual(
+  titleCaseDonorName("NATIONAL RIFLE ASSOCIATION OF AMERICA POLITICAL VICTORY FUND"),
+  "National Rifle Association of America Political Victory Fund"
+);
 assert.strictEqual(titleCaseDonorName("AIPAC"), "AIPAC");
 assert.strictEqual(titleCaseDonorName("UAW V CAP"), "UAW V CAP");
-assert.strictEqual(titleCaseDonorName("IBEW PAC"), "IBEW PAC");
+assert.strictEqual(
+  titleCaseDonorName("INDEPENDENT COMMUNITY BANKERS OF AMERICA POLITICAL ACTION COMMITTEE (ICBA PAC)"),
+  "Independent Community Bankers of America Political Action Committee (ICBA PAC)"
+);
+assert.strictEqual(
+  titleCaseDonorName("MORTGAGE BANKERS ASSOCIATION POLITICAL ACTION COMMITTEE (MORPAC)"),
+  "Mortgage Bankers Association Political Action Committee (MORPAC)"
+);
+assert.strictEqual(
+  titleCaseDonorName("AMERICAN AIRLINES INC. POLITICAL ACTION COMMITTEE (AAPAC)"),
+  "American Airlines Inc. Political Action Committee (AAPAC)"
+);
+assert.strictEqual(
+  titleCaseDonorName("AIR METHODS, LLC POLITICAL ACTION COMMITTEE (AMPAC)"),
+  masterTitleCaseDonorName("AIR METHODS, LLC POLITICAL ACTION COMMITTEE (AMPAC)")
+);
+assert.strictEqual(titleCaseDonorName("USW WORKS"), masterTitleCaseDonorName("USW WORKS"));
+assert.strictEqual(
+  titleCaseDonorName("GENERAL DYNAMICS CORPORATION POLITICAL ACTION COMMITTEE (GENERAL DYNAMICS EMPLOYEE PAC)"),
+  "General Dynamics Corporation Political Action Committee (General Dynamics Employee PAC)"
+);
+assert.strictEqual(
+  titleCaseDonorName("FEDEX CORPORATION POLITICAL ACTION COMMITTEE"),
+  masterTitleCaseDonorName("FEDEX CORPORATION POLITICAL ACTION COMMITTEE")
+);
+assert.strictEqual(
+  titleCaseDonorName("JPMORGAN CHASE & CO. FEDERAL POLITICAL ACTION COMMITTEE"),
+  masterTitleCaseDonorName("JPMORGAN CHASE & CO. FEDERAL POLITICAL ACTION COMMITTEE")
+);
+assert.strictEqual(
+  titleCaseDonorName("MCKESSON CORPORATION EMPLOYEES POLITICAL FUND"),
+  masterTitleCaseDonorName("MCKESSON CORPORATION EMPLOYEES POLITICAL FUND")
+);
+assert.strictEqual(titleCaseDonorName("II-VI INCORPORATED PAC"), masterTitleCaseDonorName("II-VI INCORPORATED PAC"));
+assert.strictEqual(
+  titleCaseDonorName("EBAY INC-COMMITTEE FOR RESPONSIBLE INTERNET COMMERCE, (EBAY PAC)"),
+  masterTitleCaseDonorName("EBAY INC-COMMITTEE FOR RESPONSIBLE INTERNET COMMERCE, (EBAY PAC)")
+);
+// Names missing from the map use master's formatter.
+assert.strictEqual(titleCaseDonorName("KOCH, INC."), "KOCH, INC.");
+assert.strictEqual(titleCaseDonorName("SOME UNKNOWN DONOR NAME"), "SOME Unknown Donor NAME");
+assert.strictEqual(titleCaseDonorName("DAVITA INC. POLITICAL ACTION COMMITTEE (DAPAC)"), "DaVita Inc. Political Action Committee (DaPAC)");
+assert.strictEqual(
+  titleCaseDonorName("DOORDASH, INC. POLITICAL ACTION COMMITTEE (DASHPAC)"),
+  masterTitleCaseDonorName("DOORDASH, INC. POLITICAL ACTION COMMITTEE (DASHPAC)")
+);
+assert.strictEqual(
+  titleCaseDonorName("COZEN O'CONNOR POLITICAL ACTION COMMITTEE"),
+  masterTitleCaseDonorName("COZEN O'CONNOR POLITICAL ACTION COMMITTEE")
+);
+assert.strictEqual(
+  titleCaseDonorName("PRICEWATERHOUSECOOPERS POLITICAL ACTION COMMITTEE I"),
+  masterTitleCaseDonorName("PRICEWATERHOUSECOOPERS POLITICAL ACTION COMMITTEE I")
+);
+assert.ok(displayRows.some((row) => !row.reviewed && row.display_name !== masterTitleCaseDonorName(row.raw_name)));
+assert.strictEqual(
+  titleCaseDonorName(displayRows.find((row) => !row.reviewed).raw_name),
+  masterTitleCaseDonorName(displayRows.find((row) => !row.reviewed).raw_name)
+);
+assert.strictEqual(correctDisplayName("Davita Inc."), "DaVita Inc.");
+assert.ok(!read("lib/donorDisplay.js").includes("donorDisplayNames.json"));
+assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("donorDisplayNames"));
 assert.strictEqual(partyPlaceLabel("R", "OH"), "Republican · OH");
 assert.strictEqual(partyPlaceLabel("D", "TX"), "Democrat · TX");
 assert.strictEqual(partyPlaceLabel("Independent", "VT"), "Independent · VT");

@@ -3,6 +3,8 @@ import { ThroughlineTimeline, DonationLegend } from "./ThroughlineStoryCard";
 import { formatAmountFull } from "../lib/feedUtils";
 import { donorSubtitle, shareCaption } from "../lib/committeeLabel";
 import { titleCaseDonorName } from "../lib/donorDisplay";
+import { partyPlaceLabel } from "../lib/partyPlace";
+import { officialParty } from "../lib/officialParty";
 import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
@@ -133,6 +135,7 @@ export default function ThroughlineDetail({ story, profile }) {
             )}
             <div>
               <div style={{ color: C.parchment, fontWeight: 800, fontSize: 22 }}>{story.politicianName}</div>
+              <div style={{ color: C.dim, fontSize: 13, marginTop: 4 }}>{partyPlaceLabel(officialParty(story.bioguideId, story.party), story.state)}</div>
               <div style={{ color: C.dim, fontSize: 13, marginTop: 4 }}>PAC receipts on file</div>
             </div>
           </div>

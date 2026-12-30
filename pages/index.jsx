@@ -9,6 +9,7 @@ import { assembleHomeFeedCards } from "../lib/homeFeed";
 import { readStoredZip, writeStoredZip } from "../lib/heroSearch";
 import { persistZipForUser, repsFromLookup, resolveSavedZip } from "../lib/savedZip";
 import { applyPacAttribution } from "../lib/donorDisplay";
+import { formatDonorNamesClient } from "../lib/formatDonorNamesClient";
 import storyLib from "../lib/throughlineStories";
 
 const { hasAnyFollows } = storyLib;
@@ -616,9 +617,23 @@ export default function FeedPage() {
   const [zipDraft, setZipDraft] = useState("");
   const [delegation, setDelegation] = useState([]);
   const [stories, setStories] = useState([]);
+  const [landingStories, setLandingStories] = useState(landingThroughlines);
   const [mixedExtras, setMixedExtras] = useState({ votes: [], news: [], videos: [] });
   const [attributions, setAttributions] = useState({});
   const feedAnchor = useRef(null);
+
+  useEffect(() => {
+    const names = landingThroughlines.flatMap((story) => (story.donors || []).map((donor) => donor.name));
+    let cancelled = false;
+    formatDonorNamesClient(names).then((formatted) => {
+      if (cancelled) return;
+      setLandingStories(landingThroughlines.map((story) => ({
+        ...story,
+        donors: (story.donors || []).map((donor) => ({ ...donor, name: formatted[donor.name] || donor.name })),
+      })));
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const ids = new Set();
@@ -874,7 +889,7 @@ export default function FeedPage() {
             </div>
             <div style={{ marginBottom: 14 }}><DonationLegend /></div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {landingThroughlines.map((story) => (
+              {landingStories.map((story) => (
                 <ThroughlineStoryCard key={story.id} story={withViewerAlignment(withAttribution(story, attributions), null, null)} />
               ))}
             </div>

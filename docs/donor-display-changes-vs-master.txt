@@ -1,0 +1,457 @@
+Reviewed donor names whose display name differs from master's formatter.
+Compared 300 reviewed names.
+Changed: 151
+
+MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS
+  master:  Machinists NON Partisan Political League of the International Association of Machinists & Aerospace Workers
+  display: Machinists Non Partisan Political League of the International Association of Machinists & Aerospace Workers
+WINRED
+  master:  Winred
+  display: WinRed
+BUILD POLITICAL ACTION COMMITTEE OF THE NATIONAL ASSOCIATION OF HOME BUILDERS (BUILDPAC)
+  master:  Build Political Action Committee of the National Association of HOME Builders (BUILDPAC)
+  display: Build Political Action Committee of the National Association of Home Builders (BUILDPAC)
+INTERNATIONAL ASSOCIATION OF SHEET METAL, AIR, RAIL AND TRANSPORTATION WORKERS POLITICAL ACTION LEAGUE
+  master:  International Association of Sheet Metal, AIR, RAIL and Transportation Workers Political Action League
+  display: International Association of Sheet Metal, Air, Rail and Transportation Workers Political Action League
+AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION
+  master:  Americans for Prosperity Action, INC. (AFP Action) DBA CVA Action and DBA Libre Action
+  display: Americans for Prosperity Action, Inc. (AFP Action) DBA CVA Action and DBA Libre Action
+NEA FUND FOR CHILDREN AND PUBLIC EDUCATION
+  master:  NEA FUND for Children and Public Education
+  display: NEA Fund for Children and Public Education
+UBS AMERICAS INC. POLITICAL ACTION COMMITTEE (UBS PAC)
+  master:  UBS Americas INC. Political Action Committee (UBS PAC)
+  display: UBS Americas Inc. Political Action Committee (UBS PAC)
+THE HOME DEPOT INC. POLITICAL ACTION COMMITTEE
+  master:  The HOME Depot INC. Political Action Committee
+  display: The Home Depot Inc. Political Action Committee
+NATIONAL AIR TRAFFIC CONTROLLERS ASSOCIATION PAC
+  master:  National AIR Traffic Controllers Association PAC
+  display: National Air Traffic Controllers Association PAC
+NATIONAL MULTIFAMILY HOUSING COUNCIL AND REAL ESTATE TECHNOLOGY AND TRANSFORMATION CENTER POLITICAL ACTION COMMITTEE (NMHC PAC)
+  master:  National Multifamily Housing Council and REAL Estate Technology and Transformation Center Political Action Committee (NMHC PAC)
+  display: National Multifamily Housing Council and Real Estate Technology and Transformation Center Political Action Committee (NMHC PAC)
+NORPAC
+  master:  Norpac
+  display: NORPAC
+DEFEND AMERICAN JOBS
+  master:  Defend American JOBS
+  display: Defend American Jobs
+UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB
+  master:  United FOOD and Commercial Workers International Union Active Ballot CLUB
+  display: United Food and Commercial Workers International Union Active Ballot Club
+D.R.I.V.E. - DEM, REP, IND VOTER ED (THE PAC OF THE INT'L BRHD OF TEAMSTERS)
+  master:  D.R.I.V.E. - DEM, REP, IND Voter ED (the PAC of the Int'l BRHD of Teamsters)
+  display: D.R.I.V.E. - Dem, Rep, Ind Voter Ed (the PAC of the Int'l BRHD of Teamsters)
+REPUBLICAN MAJORITY FUND
+  master:  Republican Majority FUND
+  display: Republican Majority Fund
+LCV VICTORY FUND
+  master:  LCV Victory FUND
+  display: LCV Victory Fund
+ASSOCIATED BUILDERS AND CONTRACTORS, INC. POLITICAL ACTION COMMITTEE (ABC PAC)
+  master:  Associated Builders and Contractors, INC. Political Action Committee (ABC PAC)
+  display: Associated Builders and Contractors, Inc. Political Action Committee (ABC PAC)
+FREEDOM CAUCUS FUND
+  master:  Freedom Caucus FUND
+  display: Freedom Caucus Fund
+NATIONAL ASSOCIATION OF LETTER CARRIERS OF U.S.A. POLITICAL FUND (LETTER CARRIER POLITICAL FUND)
+  master:  National Association of Letter Carriers of U.S.a. Political FUND (Letter Carrier Political FUND)
+  display: National Association of Letter Carriers of U.S.A. Political Fund (Letter Carrier Political Fund)
+ASIAN AMERICAN HOTEL OWNERS ASSOCIATION PAC (AAHOA PAC)
+  master:  Asian American Hotel Owners Association PAC (Aahoa PAC)
+  display: Asian American Hotel Owners Association PAC (AAHOA PAC)
+WITH HONOR FUND II, INC.
+  master:  WITH Honor FUND II, INC.
+  display: With Honor Fund II, Inc.
+INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA, INC. POLITICAL ACTION COMMITTEE (INSURPAC)
+  master:  Independent Insurance Agents & Brokers of America, INC. Political Action Committee (INSURPAC)
+  display: Independent Insurance Agents & Brokers of America, Inc. Political Action Committee (INSURPAC)
+DELTA AIR LINES PAC
+  master:  Delta AIR Lines PAC
+  display: Delta Air Lines PAC
+COMCAST CORPORATION & NBCUNIVERSAL POLITICAL ACTION COMMITTEE - FEDERAL
+  master:  Comcast Corporation & Nbcuniversal Political Action Committee - Federal
+  display: Comcast Corporation & NBCUniversal Political Action Committee - Federal
+NATIONAL RIFLE ASSOCIATION OF AMERICA POLITICAL VICTORY FUND
+  master:  National Rifle Association of America Political Victory FUND
+  display: National Rifle Association of America Political Victory Fund
+UNITE HERE TIP CAMPAIGN COMMITTEE
+  master:  Unite HERE TIP Campaign Committee
+  display: Unite Here Tip Campaign Committee
+SENATE CONSERVATIVES FUND
+  master:  Senate Conservatives FUND
+  display: Senate Conservatives Fund
+JSTREETPAC
+  master:  Jstreetpac
+  display: JStreetPAC
+NATIONAL BEER WHOLESALERS ASSOCIATION POLITICAL ACTION COMMITTEE
+  master:  National BEER Wholesalers Association Political Action Committee
+  display: National Beer Wholesalers Association Political Action Committee
+AMERICAN ASSOCIATION OF NURSE ANESTHETISTS SEPARATE SEGREGATED FUND (CRNA-PAC)
+  master:  American Association of Nurse Anesthetists Separate Segregated FUND (CRNA-PAC)
+  display: American Association of Nurse Anesthetists Separate Segregated Fund (CRNA-PAC)
+CLEARPATH ACTION FUND, INC.
+  master:  Clearpath Action FUND, INC.
+  display: Clearpath Action Fund, Inc.
+NATIONAL CATTLEMEN'S BEEF ASSOCIATION POLITICAL ACTION COMMITTEE (NCBA-PAC)
+  master:  National Cattlemen's BEEF Association Political Action Committee (NCBA-PAC)
+  display: National Cattlemen's Beef Association Political Action Committee (NCBA-PAC)
+NEW DEMOCRAT COALITION ACTION FUND
+  master:  NEW Democrat Coalition Action FUND
+  display: New Democrat Coalition Action Fund
+L3HARRIS TECHNOLOGIES, INC. PAC
+  master:  L3harris Technologies, INC. PAC
+  display: L3Harris Technologies, Inc. PAC
+KOCH, INC. POLITICAL ACTION COMMITTEE (KOCHPAC)
+  master:  KOCH, INC. Political Action Committee (KOCHPAC)
+  display: Koch, Inc. Political Action Committee (KOCHPAC)
+DEFENDING MAIN STREET SUPERPAC INC.
+  master:  Defending MAIN Street Superpac INC.
+  display: Defending Main Street SuperPAC Inc.
+CLUB FOR GROWTH PAC
+  master:  CLUB for Growth PAC
+  display: Club for Growth PAC
+THE FARM CREDIT COUNCIL POLITICAL ACTION COMMITTEE
+  master:  The FARM Credit Council Political Action Committee
+  display: The Farm Credit Council Political Action Committee
+AIR LINE PILOTS ASSOCIATION PAC
+  master:  AIR LINE Pilots Association PAC
+  display: Air Line Pilots Association PAC
+NATIONAL VICTORY ACTION FUND
+  master:  National Victory Action FUND
+  display: National Victory Action Fund
+UNION PACIFIC CORP. FUND FOR EFFECTIVE GOVERNMENT
+  master:  Union Pacific CORP. FUND for Effective Government
+  display: Union Pacific Corp. Fund for Effective Government
+NATIONAL ASSOCIATION OF REAL ESTATE INVESTMENT TRUSTS, INC. POLITICAL ACTION COMMITTEE
+  master:  National Association of REAL Estate Investment Trusts, INC. Political Action Committee
+  display: National Association of Real Estate Investment Trusts, Inc. Political Action Committee
+NEW YORK LIFE INSURANCE COMPANY POLITICAL ACTION COMMITTEE
+  master:  NEW YORK LIFE Insurance Company Political Action Committee
+  display: New York Life Insurance Company Political Action Committee
+CLUB FOR GROWTH ACTION
+  master:  CLUB for Growth Action
+  display: Club for Growth Action
+CHS INC. POLITICAL ACTION COMMITTEE
+  master:  CHS INC. Political Action Committee
+  display: CHS Inc. Political Action Committee
+DOMINION ENERGY, INC. POLITICAL ACTION COMMITTEE - DOMINION PAC
+  master:  Dominion Energy, INC. Political Action Committee - Dominion PAC
+  display: Dominion Energy, Inc. Political Action Committee - Dominion PAC
+ELECT PRINCIPLED VETERANS FUND (EPV FUND)
+  master:  Elect Principled Veterans FUND (EPV FUND)
+  display: Elect Principled Veterans Fund (EPV Fund)
+CONSERVATIVES FOR AMERICAN EXCELLENCE INC.
+  master:  Conservatives for American Excellence INC.
+  display: Conservatives for American Excellence Inc.
+CADENCE BANK PAC
+  master:  Cadence BANK PAC
+  display: Cadence Bank PAC
+NATIONAL CONFECTIONERS ASSOCIATION OF THE UNITED STATES, INC. POLITICAL ACTION COMMITTEE (CANDY PAC)
+  master:  National Confectioners Association of the United States, INC. Political Action Committee (Candy PAC)
+  display: National Confectioners Association of the United States, Inc. Political Action Committee (Candy PAC)
+ELEVANCE HEALTH, INC. POLITICAL ACTION COMMITTEE (ELEVANCE HEALTH PAC)
+  master:  Elevance Health, INC. Political Action Committee (Elevance Health PAC)
+  display: Elevance Health, Inc. Political Action Committee (Elevance Health PAC)
+AMERICAN HOTEL AND LODGING ASSOCIATION POLITICAL ACTION COMMITTEE ('HOTELPAC')
+  master:  American Hotel and Lodging Association Political Action Committee ('HOTELPAC')
+  display: American Hotel and Lodging Association Political Action Committee ('HotelPAC')
+CHARTER COMMUNICATIONS INC. POLITICAL ACTION COMMITTEE
+  master:  Charter Communications INC. Political Action Committee
+  display: Charter Communications Inc. Political Action Committee
+SPACE EXPLORATION TECHNOLOGIES CORP. PAC
+  master:  Space Exploration Technologies CORP. PAC
+  display: Space Exploration Technologies Corp. PAC
+BOOZ ALLEN HAMILTON INC. PAC (BOOZ ALLEN PAC)
+  master:  BOOZ Allen Hamilton INC. PAC (BOOZ Allen PAC)
+  display: Booz Allen Hamilton Inc. PAC (Booz Allen PAC)
+CATERPILLAR INC. POLITICAL ACTION COMMITTEE (CATPAC)
+  master:  Caterpillar INC. Political Action Committee (CATPAC)
+  display: Caterpillar Inc. Political Action Committee (CATPAC)
+WINE INSTITUTE PAC
+  master:  WINE Institute PAC
+  display: Wine Institute PAC
+WATERPAC - NATIONAL RURAL WATER ASSOCIATION POLITICAL COMMITTEE
+  master:  Waterpac - National Rural Water Association Political Committee
+  display: WaterPAC - National Rural Water Association Political Committee
+FUND FOR A CONSERVATIVE FUTURE
+  master:  FUND for a Conservative Future
+  display: Fund for a Conservative Future
+CROP INSURANCE PROFESSIONALS ASSOCIATION PAC-CIPA PAC
+  master:  CROP Insurance Professionals Association PAC-CIPA PAC
+  display: Crop Insurance Professionals Association PAC-CIPA PAC
+JOBS, EDUCATION, & FAMILIES FIRST  JEFF PAC
+  master:  JOBS, Education, & Families First  JEFF PAC
+  display: Jobs, Education, & Families First  Jeff PAC
+UA UNION PLUMBERS & PIPEFITTERS VOTE! PAC (UNITED ASSOCIATION OF JOURNEYMEN AND APPRENTICES OF THE PLUMBING & PIPEFITTING INDUSTRY OF THE UNITED STATES AND CANADA)
+  master:  UA Union Plumbers & Pipefitters VOTE! PAC (United Association of Journeymen and Apprentices of the Plumbing & Pipefitting Industry of the United States and Canada)
+  display: UA Union Plumbers & Pipefitters Vote! PAC (United Association of Journeymen and Apprentices of the Plumbing & Pipefitting Industry of the United States and Canada)
+THE EYE OF THE TIGER POLITICAL ACTION COMMITTEE
+  master:  The EYE of the Tiger Political Action Committee
+  display: The Eye of the Tiger Political Action Committee
+BAE SYSTEMS INC. POLITICAL ACTION COMMITTEE (BAE SYSTEMS USA PAC)
+  master:  BAE Systems INC. Political Action Committee (BAE Systems USA PAC)
+  display: BAE Systems Inc. Political Action Committee (BAE Systems USA PAC)
+VOTEVETS
+  master:  Votevets
+  display: VoteVets
+ENTERPRISE HOLDINGS, INC. / ENTERPRISE MOBILITY POLITICAL ACTION COMMITTEE
+  master:  Enterprise Holdings, INC. / Enterprise Mobility Political Action Committee
+  display: Enterprise Holdings, Inc. / Enterprise Mobility Political Action Committee
+TEXAS FARM BUREAU AGFUND
+  master:  Texas FARM Bureau Agfund
+  display: Texas Farm Bureau AGFUND
+PRUDENTIAL FINANCIAL INC. FEDERAL POLITICAL ACTION COMMITTEE (AKA - PRUDENTIAL FEDERAL PAC)
+  master:  Prudential Financial INC. Federal Political Action Committee (AKA - Prudential Federal PAC)
+  display: Prudential Financial Inc. Federal Political Action Committee (AKA - Prudential Federal PAC)
+TOYOTA MOTOR NORTH AMERICA, INC POLITICAL ACTION COMMITTEE (TOYOTA/LEXUS PAC)
+  master:  Toyota Motor North America, INC Political Action Committee (Toyota/Lexus PAC)
+  display: Toyota Motor North America, Inc Political Action Committee (Toyota/Lexus PAC)
+BLACKPAC
+  master:  Blackpac
+  display: BLACKPAC
+AMERICAN SUGAR CANE LEAGUE OF USA, INC PAC
+  master:  American Sugar CANE League of USA, INC PAC
+  display: American Sugar Cane League of USA, Inc PAC
+LEIDOS INC. POLITICAL ACTION COMMITTEE
+  master:  Leidos INC. Political Action Committee
+  display: Leidos Inc. Political Action Committee
+DUKE ENERGY CORPORATION EMPLOYEE POLITICAL ACTION COMMITTEE (DUKEPAC)
+  master:  DUKE Energy Corporation Employee Political Action Committee (DUKEPAC)
+  display: Duke Energy Corporation Employee Political Action Committee (DukePAC)
+WINSENATE
+  master:  Winsenate
+  display: WinSenate
+BATTLEGROUND NEW YORK
+  master:  Battleground NEW YORK
+  display: Battleground New York
+NATIONAL COUNCIL OF FARMER COOPERATIVES CO-OP/PAC
+  master:  National Council of Farmer Cooperatives CO-OP/PAC
+  display: National Council of Farmer Cooperatives Co-Op/PAC
+ALABAMA POWER CO EMPLOYEES FEDERAL POLITICAL ACTION CMTE (APC EMPLOYEES FEDERAL PAC)
+  master:  Alabama Power CO Employees Federal Political Action CMTE (APC Employees Federal PAC)
+  display: Alabama Power Co Employees Federal Political Action CMTE (APC Employees Federal PAC)
+NATIONAL STONE, SAND & GRAVEL ASSOCIATION ROCKPAC
+  master:  National Stone, SAND & Gravel Association Rockpac
+  display: National Stone, Sand & Gravel Association RockPAC
+PLANNED PARENTHOOD OF MINNESOTA POLITICAL ACTION FUND
+  master:  Planned Parenthood of Minnesota Political Action FUND
+  display: Planned Parenthood of Minnesota Political Action Fund
+SAFARI CLUB INTERNATIONAL PAC (SCI-PAC)
+  master:  Safari CLUB International PAC (SCI-PAC)
+  display: Safari Club International PAC (SCI-PAC)
+ORACLE AMERICA, INC. POLITICAL ACTION COMMITTEE (ORACLE PAC)
+  master:  Oracle America, INC. Political Action Committee (Oracle PAC)
+  display: Oracle America, Inc. Political Action Committee (Oracle PAC)
+VISTRA EMPLOYEE POLITICAL ACTION COMMITTEE OF VISTRA CORP.
+  master:  Vistra Employee Political Action Committee of Vistra CORP.
+  display: Vistra Employee Political Action Committee of Vistra Corp.
+GILEAD SCIENCES INC HEALTHCARE POLICY PAC
+  master:  Gilead Sciences INC Healthcare Policy PAC
+  display: Gilead Sciences Inc Healthcare Policy PAC
+DELL TECHNOLOGIES, INC. POLITICAL ACTION COMMITTEE
+  master:  DELL Technologies, INC. Political Action Committee
+  display: Dell Technologies, Inc. Political Action Committee
+PSYCHOLOGY PAC OF AMERICAN PSYCHOLOGICAL ASSOCIATION SERVICES INC.
+  master:  Psychology PAC of American Psychological Association Services INC.
+  display: Psychology PAC of American Psychological Association Services Inc.
+WALMART INC. PAC FOR RESPONSIBLE GOVERNMENT
+  master:  Walmart INC. PAC for Responsible Government
+  display: Walmart Inc. PAC for Responsible Government
+TRUE NORTH PAC
+  master:  TRUE North PAC
+  display: True North PAC
+FEDERAL BIPARTISAN VOLUNTARY PUBLIC AFFAIRS COMMITTEE OF THE PNC FINANCIAL SERVICES GROUP, INC. (PNC
+  master:  Federal Bipartisan Voluntary Public Affairs Committee of the PNC Financial Services Group, INC. (PNC
+  display: Federal Bipartisan Voluntary Public Affairs Committee of the PNC Financial Services Group, Inc. (PNC
+DROPBOX INC PAC
+  master:  Dropbox INC PAC
+  display: Dropbox Inc PAC
+UNITEDHEALTH GROUP INCORPORATED PAC (UNITEDHEALTH GROUP PAC)
+  master:  Unitedhealth Group Incorporated PAC (Unitedhealth Group PAC)
+  display: UnitedHealth Group Incorporated PAC (UnitedHealth Group PAC)
+INTERNATIONAL FRANCHISE ASSOCIATION FRANCHISING POLITICAL ACTION COMMITTEE INC
+  master:  International Franchise Association Franchising Political Action Committee INC
+  display: International Franchise Association Franchising Political Action Committee Inc
+THE SENTINEL ACTION FUND
+  master:  The Sentinel Action FUND
+  display: The Sentinel Action Fund
+THE COCA-COLA COMPANY NONPARTISAN COMMITTEE FOR GOOD GOVERNMENT
+  master:  The COCA-COLA Company Nonpartisan Committee for GOOD Government
+  display: The Coca-Cola Company Nonpartisan Committee for Good Government
+FREEDOM FUND
+  master:  Freedom FUND
+  display: Freedom Fund
+FOR OUR FUTURE
+  master:  For OUR Future
+  display: For Our Future
+THE AMERICAN SOCIETY OF PENSION PROFESSIONALS AND ACTUARIES POLITICAL ACTION COMMITTEE (ASPPA-NAPA PAC) A/K/A AMERICAN RETIREMENT ASSOCIATION POLITICAL ACTION COMMITTEE (ARA PAC)
+  master:  The American Society of Pension Professionals and Actuaries Political Action Committee (Asppa-NAPA PAC) a/K/a American Retirement Association Political Action Committee (ARA PAC)
+  display: The American Society of Pension Professionals and Actuaries Political Action Committee (ASPPA-NAPA PAC) a/k/a American Retirement Association Political Action Committee (ARA PAC)
+MORE JOBS, LESS GOVERNMENT
+  master:  MORE JOBS, LESS Government
+  display: More Jobs, Less Government
+AMERICA LEADS ACTION INC.
+  master:  America Leads Action INC.
+  display: America Leads Action Inc.
+IHEARTMEDIA, INC. PAC
+  master:  Iheartmedia, INC. PAC
+  display: iHeartMedia, Inc. PAC
+AT&T INC. EMPLOYEE FEDERAL POLITICAL ACTION COMMITTEE (AT&T EMPLOYEE FEDERAL PAC)
+  master:  At&T INC. Employee Federal Political Action Committee (at&T Employee Federal PAC)
+  display: AT&T Inc. Employee Federal Political Action Committee (AT&T Employee Federal PAC)
+WORKERS VOTE
+  master:  Workers VOTE
+  display: Workers Vote
+T-MOBILE US, INC.  POLITICAL ACTION COMMITTEE (T-PAC)
+  master:  T-Mobile US, INC.  Political Action Committee (T-PAC)
+  display: T-Mobile US, Inc.  Political Action Committee (T-PAC)
+ALTRIA GROUP,  INC. POLITICAL ACTION COMMITTEE (ALTRIAPAC)
+  master:  Altria Group,  INC. Political Action Committee (ALTRIAPAC)
+  display: Altria Group,  Inc. Political Action Committee (AltriaPAC)
+CENTER FORWARD INITIATIVE INC (CFI)
+  master:  Center Forward Initiative INC (CFI)
+  display: Center Forward Initiative Inc (CFI)
+STATE FARM MUTUAL AUTOMOBILE INSURANCE COMPANY FEDERAL POLITICAL ACTION COMMITTEE (STATE FARM FEDERAL PAC)
+  master:  State FARM Mutual Automobile Insurance Company Federal Political Action Committee (State FARM Federal PAC)
+  display: State Farm Mutual Automobile Insurance Company Federal Political Action Committee (State Farm Federal PAC)
+AMERICAN FEDERATION OF GOVT. EMPL. POLITICAL ACTION COMMITTEE
+  master:  American Federation of GOVT. EMPL. Political Action Committee
+  display: American Federation of Govt. Empl. Political Action Committee
+AFSCME WORKING FAMILIES FUND
+  master:  AFSCME Working Families FUND
+  display: AFSCME Working Families Fund
+FAB FOUR FOR SENATE
+  master:  FAB FOUR for Senate
+  display: Fab Four for Senate
+KRATOS DEFENSE & SECURITY SOLUTIONS, INC. POLITICAL ACTION COMMITTEE (KRATOS PAC)
+  master:  Kratos Defense & Security Solutions, INC. Political Action Committee (Kratos PAC)
+  display: Kratos Defense & Security Solutions, Inc. Political Action Committee (Kratos PAC)
+CHENIERE ENERGY, INC. PAC
+  master:  Cheniere Energy, INC. PAC
+  display: Cheniere Energy, Inc. PAC
+WITH HONOR PAC
+  master:  WITH Honor PAC
+  display: With Honor PAC
+VERIZON COMMUNICATIONS, INC. POLITICAL ACTION COMMITTEE (VERIZON PAC)
+  master:  Verizon Communications, INC. Political Action Committee (Verizon PAC)
+  display: Verizon Communications, Inc. Political Action Committee (Verizon PAC)
+THE NORTHWESTERN MUTUAL LIFE INSURANCE COMPANY POLITICAL ACTION COMMITTEE (NMPAC)
+  master:  The Northwestern Mutual LIFE Insurance Company Political Action Committee (NMPAC)
+  display: The Northwestern Mutual Life Insurance Company Political Action Committee (NMPAC)
+CONSTELLATION ENERGY CORPORATION EMPLOYEE POLITICAL ACTION COMMITTEE (CEPAC)
+  master:  Constellation Energy Corporation Employee Political Action Committee (CEPAC)
+  display: Constellation Energy Corporation Employee Political Action Committee (CePAC)
+AMERICAN AIRLINES INC. POLITICAL ACTION COMMITTEE (AAPAC)
+  master:  American Airlines INC. Political Action Committee (AAPAC)
+  display: American Airlines Inc. Political Action Committee (AAPAC)
+THE WILLIAMS COMPANIES, INC. POLITICAL ACTION COMMITTEE
+  master:  The Williams Companies, INC. Political Action Committee
+  display: The Williams Companies, Inc. Political Action Committee
+BANK OF AMERICA CORPORATION FEDERAL PAC
+  master:  BANK of America Corporation Federal PAC
+  display: Bank of America Corporation Federal PAC
+UAW - V - CAP (UAW VOLUNTARY COMMUNITY ACTION PROGRAM) 'INT'L UNION UNITED AUTOMOBILE AEROSPACE & AGRICULTURAL IMPLEMENT WORKERS OF AMERICA UAW
+  master:  UAW - V - CAP (UAW Voluntary Community Action Program) 'int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW
+  display: UAW - V - CAP (UAW Voluntary Community Action Program) 'Int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW
+SALT RIVER VALLEY WATER USERS' ASSOCIATION POLITICAL INVOLVEMENT COMMITTEE ( SRPPIC)
+  master:  SALT River Valley Water Users' Association Political Involvement Committee ( Srppic)
+  display: Salt River Valley Water Users' Association Political Involvement Committee ( SRPPIC)
+AMENTUM HOLDINGS, INC. PAC (AMENTUM PAC)
+  master:  Amentum Holdings, INC. PAC (Amentum PAC)
+  display: Amentum Holdings, Inc. PAC (Amentum PAC)
+CAPITAL ONE FINANCIAL CORP. ASSOC. POLITICAL FUND
+  master:  Capital ONE Financial CORP. Assoc. Political FUND
+  display: Capital One Financial Corp. Assoc. Political Fund
+THE CARLYLE GROUP INC. PAC (AKA 'CARLYLE PAC')
+  master:  The Carlyle Group INC. PAC (AKA 'carlyle PAC')
+  display: The Carlyle Group Inc. PAC (AKA 'Carlyle PAC')
+INT'L ASSOCIATION OF BRIDGE, STRUCTURAL, ORNAMENTAL AND REINFORCING IRON WORKERS (IPAL)
+  master:  Int'l Association of Bridge, Structural, Ornamental and Reinforcing IRON Workers (IPAL)
+  display: Int'l Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers (IPAL)
+NORFOLK SOUTHERN CORPORATION GOOD GOVERNMENT FUND
+  master:  Norfolk Southern Corporation GOOD Government FUND
+  display: Norfolk Southern Corporation Good Government Fund
+HUNTER ACTION FUND (HAF)
+  master:  Hunter Action FUND (HAF)
+  display: Hunter Action Fund (HAF)
+MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC
+  master:  MR. Southern Missourian in the House PAC
+  display: Mr. Southern Missourian in the House PAC
+TRANSDIGM GROUP INC. EMPLOYEE POLITICAL ACTION COMMITTEE
+  master:  Transdigm Group INC. Employee Political Action Committee
+  display: Transdigm Group Inc. Employee Political Action Committee
+ACPAC ACA INTERNATIONAL POLITICAL ACTION COMMITTEE
+  master:  Acpac ACA International Political Action Committee
+  display: ACPAC ACA International Political Action Committee
+LAW ENFORCEMENT FOR A SAFER AMERICA PAC
+  master:  LAW Enforcement for a Safer America PAC
+  display: Law Enforcement for a Safer America PAC
+BLACKROCK FUNDS SERVICES GROUP LLC POLITICAL ACTION COMMITTEE (BLACKROCK PAC)
+  master:  Blackrock Funds Services Group LLC Political Action Committee (Blackrock PAC)
+  display: BlackRock Funds Services Group LLC Political Action Committee (BlackRock PAC)
+SUPPORT OUR FIREFIGHTERS AND PARAMEDICS PAC
+  master:  Support OUR Firefighters and Paramedics PAC
+  display: Support Our Firefighters and Paramedics PAC
+HONEYWELL INTERNATIONAL INC. TECHNOLOGIES PUBLIC AFFAIRS COUNCIL (HONPAC)
+  master:  Honeywell International INC. Technologies Public Affairs Council (HONPAC)
+  display: Honeywell International Inc. Technologies Public Affairs Council (HonPAC)
+GOPAC ELECTION FUND
+  master:  Gopac Election FUND
+  display: GoPAC Election Fund
+NATIONAL ASSOCIATION OF CHAIN DRUG STORES, INC. POLITICAL ACTION COMMITTEE
+  master:  National Association of Chain DRUG Stores, INC. Political Action Committee
+  display: National Association of Chain Drug Stores, Inc. Political Action Committee
+WE ACT 4 CHANGE
+  master:  WE ACT 4 Change
+  display: We Act 4 Change
+END CITIZENS UNITED
+  master:  END Citizens United
+  display: End Citizens United
+ILLINOIS AGRICULTURAL ASSOCIATION ACTIVATOR POLITICAL INVOLVEMENT FUND (FED) 'ACTIVATOR'/'ILLINOIS FARM BUREAU ACTIVATOR'
+  master:  Illinois Agricultural Association Activator Political Involvement FUND (FED) 'activator'/'illinois FARM Bureau Activator'
+  display: Illinois Agricultural Association Activator Political Involvement Fund (Fed) 'Activator'/'Illinois Farm Bureau Activator'
+ALLIANCE FOR PHARMACY COMPOUNDING PAC (COMP PAC)
+  master:  Alliance for Pharmacy Compounding PAC (COMP PAC)
+  display: Alliance for Pharmacy Compounding PAC (Comp PAC)
+NEW AMERICAN JOBS FUND
+  master:  NEW American JOBS FUND
+  display: New American Jobs Fund
+DAVITA INC. POLITICAL ACTION COMMITTEE (DAPAC)
+  master:  Davita INC. Political Action Committee (DAPAC)
+  display: DaVita Inc. Political Action Committee (DaPAC)
+AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION POLITICAL ACTION COMMITTEE (SKINPAC)
+  master:  American Academy of Dermatology Association Political Action Committee (SKINPAC)
+  display: American Academy of Dermatology Association Political Action Committee (SkinPAC)
+AMERICAN MARITIME OFFICERS VOLUNTARY POLITICAL ACTION FUND
+  master:  American Maritime Officers Voluntary Political Action FUND
+  display: American Maritime Officers Voluntary Political Action Fund
+NEXTERA ENERGY, INC. POLITICAL ACTION COMMITTEE
+  master:  Nextera Energy, INC. Political Action Committee
+  display: NextEra Energy, Inc. Political Action Committee
+FIDELITY NATIONAL FINANCIAL INC PAC 2001
+  master:  Fidelity National Financial INC PAC 2001
+  display: Fidelity National Financial Inc PAC 2001
+AMERICAN GAS ASSOCIATION POLITICAL ACTION COMMITTEE
+  master:  American GAS Association Political Action Committee
+  display: American Gas Association Political Action Committee
+GREENBERG TRAURIG, P.A. PAC
+  master:  Greenberg Traurig, P.a. PAC
+  display: Greenberg Traurig, P.A. PAC
+WALGREEN CO PAC (WALGREENSPAC)
+  master:  Walgreen CO PAC (WALGREENSPAC)
+  display: Walgreen Co PAC (WalgreensPAC)
+INVESCO HOLDING COMPANY (US), INC. EMPLOYEE POLITICAL ACTION COMMITTEE
+  master:  Invesco Holding Company (US), INC. Employee Political Action Committee
+  display: Invesco Holding Company (US), Inc. Employee Political Action Committee
+EDWARDS LIFESCIENCES POLITICAL ACTION COMMITTEE (A.K.A. EDWARDS PAC)
+  master:  Edwards Lifesciences Political Action Committee (a.K.a. Edwards PAC)
+  display: Edwards Lifesciences Political Action Committee (a.k.a. Edwards PAC)
+NOVO NORDISK INC. PAC (NOVO NORDISK PAC)
+  master:  NOVO Nordisk INC. PAC (NOVO Nordisk PAC)
+  display: Novo Nordisk Inc. PAC (Novo Nordisk PAC)
+SOUTHWEST AIRLINES CO. POLITICAL ACTION COMMITTEE (SWAPAC)
+  master:  Southwest Airlines CO. Political Action Committee (SWAPAC)
+  display: Southwest Airlines Co. Political Action Committee (SwaPAC)

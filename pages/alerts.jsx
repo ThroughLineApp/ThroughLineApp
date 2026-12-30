@@ -20,6 +20,7 @@ import dasLib from "../lib/das";
 const { fecCommitteeUrl, DAS_NOTE } = dasLib;
 import { topicsFromProfile } from "../lib/feedUtils";
 import { donorDisplayName } from "../lib/donorDisplay";
+import { formatDonorNamesClient } from "../lib/formatDonorNamesClient";
 import { politicianPhotoUrl } from "../lib/politicianPhoto";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
 import voteTitle from "../lib/voteTitle";
@@ -258,6 +259,7 @@ export default function AlertsPage() {
 
       const { data: cardRows, error: cardsError } = await cardsQuery;
       if (cardsError) throw cardsError;
+      const formatted = await formatDonorNamesClient((cardRows || []).map((row) => row.payload?.donor_name));
 
       const flat = (cardRows || []).map((row) => {
         const payload = row.payload || {};
@@ -265,7 +267,7 @@ export default function AlertsPage() {
           id: payload.id || row.event_id,
           politician_id: row.politician_id || payload.politician_id,
           donor_name: payload.donor_pac_id || payload.donor_name,
-          donor_pac_name: payload.donor_name,
+          donor_pac_name: formatted[payload.donor_name] || payload.donor_name,
           donor_industry: payload.cause_label || payload.industry || payload.donor_industry,
           donation_amount: payload.donation_amount,
           donation_date: payload.donation_date,

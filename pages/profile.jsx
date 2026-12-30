@@ -15,7 +15,7 @@ import CivicInsightsSettings from "../components/CivicInsightsSettings";
 import { PRIMARY, SECONDARY } from "../lib/buttons";
 import { shortFraming, snapshotSummary, clampThumbprintScore } from "../lib/thumbprintFraming";
 import { officialParty } from "../lib/officialParty";
-import { partyPlaceLabel } from "../lib/donorDisplay";
+import { partyPlaceLabel } from "../lib/partyPlace";
 
 /* ─── Design tokens ─────────────────────────────────────────── */
 const C = {

@@ -4,6 +4,9 @@ import storyLib from "../../../lib/throughlineStories";
 import { enrichStories } from "../../../lib/enrichFeed";
 import { donorMatchesBill } from "../../../lib/donorBillMatch";
 import { attachAlignment } from "../../../lib/attachAlignment";
+import displayNames from "../../../lib/donorDisplayNames";
+
+const { loadDisplayNameMap, formatDonorName } = displayNames;
 
 const { groupThroughlineStories, hasAnyFollows, rankThroughlineStories } = storyLib;
 
@@ -44,7 +47,11 @@ export default async function handler(req, res) {
       p_topics: follows.topics.length ? follows.topics : null,
     });
     if (error) throw error;
-    let events = await attachAlignment(supabase, data?.events || []);
+    const displayMap = await loadDisplayNameMap(supabase);
+    let events = (await attachAlignment(supabase, data?.events || [])).map((event) => ({
+      ...event,
+      donor_name: formatDonorName(event.donor_name, displayMap),
+    }));
     if (follows.donors.length) {
       const donors = new Set(follows.donors);
       events = events.filter((event) => donors.has(String(event.donor_pac_id || "").toUpperCase()));

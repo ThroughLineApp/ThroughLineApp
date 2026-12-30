@@ -18,7 +18,9 @@ import {
   readLocalScores,
 } from "../../lib/userScoreStore";
 import { DIMENSION_LABELS, donorIndustryLabel, issueKeyFromEvent, issueKeysFromEvent, presentIssueKeys } from "../../lib/issueLabels";
-import { donorDisplayName, partyPlaceLabel } from "../../lib/donorDisplay";
+import { donorDisplayName } from "../../lib/donorDisplay";
+import { partyPlaceLabel } from "../../lib/partyPlace";
+import { formatDonorNamesClient } from "../../lib/formatDonorNamesClient";
 import AlignmentScores from "../../components/AlignmentScores";
 import { officialParty } from "../../lib/officialParty";
 
@@ -203,12 +205,18 @@ function TabReceipt({ politicianId }) {
       .from("throughline_events")
       .select("donor_pac_name, donor_industry, donation_amount, donation_date, dimension, donor_name")
       .eq("politician_id", politicianId)
-      .then(({ data, error }) => {
+      .then(async ({ data, error }) => {
         if (error || !data || data.length === 0) {
           setDonors([]);
           setLoading(false);
           return;
         }
+        const formatted = await formatDonorNamesClient(data.flatMap((row) => [row.donor_pac_name, row.donor_name]));
+        data = data.map((row) => ({
+          ...row,
+          donor_pac_name: formatted[row.donor_pac_name] || row.donor_pac_name,
+          donor_name: formatted[row.donor_name] || row.donor_name,
+        }));
 
         // The same gift is copied onto every matched vote. Count each dated amount once.
         const grouped = {};
@@ -356,9 +364,14 @@ function TabThroughline({ politicianId }) {
       .eq("politician_id", politicianId)
       .order("corruption_contribution", { ascending: false })
       .limit(50)
-      .then(({ data, error }) => {
+      .then(async ({ data, error }) => {
         if (error || !data || data.length === 0) { setEvents([]); setLoading(false); return; }
-        setEvents(data);
+        const formatted = await formatDonorNamesClient(data.flatMap((row) => [row.donor_pac_name, row.donor_name]));
+        setEvents(data.map((row) => ({
+          ...row,
+          donor_pac_name: formatted[row.donor_pac_name] || row.donor_pac_name,
+          donor_name: formatted[row.donor_name] || row.donor_name,
+        })));
         setLoading(false);
         setActiveIdx(0);
       });
