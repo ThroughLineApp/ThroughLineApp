@@ -15,6 +15,7 @@ import http.client
 import ssl
 import os
 from collections import defaultdict
+from pac_donor_totals import add_gift, election_cycle, finalized_bucket, include_pas2_row, signed_amount
 
 def load_env(path=".env.local"):
     """Minimal .env.local parser — reads KEY=VALUE lines, ignores comments."""
@@ -387,12 +388,11 @@ def load_pac_contributions(matched_politicians):
                 date_raw    = row[13].strip()   # MMDDYYYY
                 amount_raw  = row[14].strip()   # TRANSACTION_AMT
 
-                # Only direct contributions / coordinated / in-kind
-                if trans_type not in ("24K", "24C", "24E", "24Z"):
-                    skipped_type += 1
-                    continue
-                memo = row[19].strip().upper() if len(row) > 19 else ""
-                if memo == "X":
+                # Direct, coordinated, in-kind, and refunds. Memo X is skipped.
+                # Negative amounts and 22Z reversals stay in so they can net.
+                if not include_pas2_row(row):
+                    if trans_type not in ("24K", "24C", "24E", "24Z", "22Z"):
+                        skipped_type += 1
                     continue
 
                 # Extra guard: only House candidate IDs
@@ -403,17 +403,12 @@ def load_pac_contributions(matched_politicians):
                 if not pol:
                     continue
 
-                try:
-                    amount = float(amount_raw)
-                except (ValueError, TypeError):
-                    amount = 0
-                if amount <= 0:
+                amount = signed_amount(trans_type, amount_raw)
+                if amount is None or amount == 0:
                     continue
 
-                # Normalize "P2024", "G2024", "R2022" → just the 4-digit year
-                cycle = cycle_raw[-4:] if len(cycle_raw) >= 4 and cycle_raw[-4:].isdigit() else cycle_raw
-                if cycle.isdigit() and int(cycle) % 2 == 1:
-                    cycle = str(int(cycle) + 1)
+                # G2024 and P2024 are the 2024 cycle. Missing codes use the file cycle.
+                cycle = election_cycle(cycle_raw, "2024")
                 date_iso = parse_date(date_raw)
                 # Undated non-memo independent expenditures count as Outside.
                 # Cycle comes from the report period, or from the receipt date
@@ -458,39 +453,34 @@ def save_to_supabase(contributions):
     })
     for c in contributions:
         key = f"{c['politician_id']}_{c['pac_id']}_{c['cycle']}_{c['recipient_fec_candidate_id']}"
-        by_key[key]["total"]         += c["amount"]
-        by_key[key]["count"]         += 1
+        add_gift(by_key[key], c["kind"], c["amount"])
         by_key[key]["politician_id"]  = c["politician_id"]
         by_key[key]["pac_id"]         = c["pac_id"]
         by_key[key]["catcode"]        = c["catcode"]
         by_key[key]["dimension"]      = c["dimension"]
         by_key[key]["cycle"]          = c["cycle"]
         by_key[key]["recipient_fec_candidate_id"] = c["recipient_fec_candidate_id"]
-        if c["kind"] == "24E":
-            by_key[key]["outside"] += c["amount"]
-        elif c["kind"] == "24C":
-            by_key[key]["party"] += c["amount"]
-        else:
-            by_key[key]["direct"] += c["amount"]
         # Keep the most recent date
         if c["date_raw"] > by_key[key]["date"]:
             by_key[key]["date"] = c["date_raw"]
 
     rows = []
     for d in by_key.values():
+        # Floor a negative net at 0 and keep the row.
+        net = finalized_bucket(d)
         rows.append({
             "politician_id":      d["politician_id"],
             "pac_id":             d["pac_id"],
             "catcode":            d["catcode"],
             "dimension":          d["dimension"],
-            "total_amount":       round(d["total"], 2),
-            "contribution_count": d["count"],
+            "total_amount":       net["total"],
+            "contribution_count": net["count"],
             "cycle":              d["cycle"],
             "latest_date":        d["date"],
             "recipient_fec_candidate_id": d["recipient_fec_candidate_id"],
-            "outside_amount":     round(d["outside"], 2),
-            "direct_amount":      round(d["direct"], 2),
-            "party_amount":       round(d["party"], 2),
+            "outside_amount":     net["outside"],
+            "direct_amount":      net["direct"],
+            "party_amount":       net["party"],
         })
 
     print(f"  Saving {len(rows)} aggregated House PAC donor records to Supabase...")

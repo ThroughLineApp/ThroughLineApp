@@ -28,6 +28,10 @@ const {
   legislationCodeOnly,
   chooseHouseVoteTitle,
   senatorMatch,
+  congressFromVoteDate,
+  TAG_RESERVE_MS,
+  billSamplesFromRolls,
+  fillMissingRollBills,
   servedOn,
 } = require("../lib/refreshVotes");
 
@@ -214,6 +218,10 @@ function identityChecks() {
   assert.strictEqual(clerkMeta.question, "On Passage");
   assert.strictEqual(legislationCodeOnly("HR 6504"), true);
   assert.strictEqual(legislationCodeOnly("To amend the Internal Revenue Code"), false);
+  assert.strictEqual(congressFromVoteDate("2026-12-21"), 119);
+  assert.strictEqual(TAG_RESERVE_MS, 15000);
+  const { canonicalBillKey } = require("../lib/billTags");
+  assert.strictEqual(canonicalBillKey({ congress: 119, legislation: "H R 6504" }), "119:hr:6504");
   const roll383 = chooseHouseVoteTitle({
     clerkDescription: "Haiti Economic Lift Program Extension Act",
     voteDate: "2026-12-21",
@@ -331,10 +339,73 @@ function lookbackChecks() {
   assert.deepStrictEqual(houseListPageState(250, 15), { hitPageCap: true, done: true });
 }
 
+async function billCatchupChecks() {
+  // 230 rolls, each one vote. A fixed window of the latest 200 event rows, or
+  // the 14-day refresh lookback, would never reach the oldest rolls.
+  const rolls = [];
+  for (let i = 0; i < 230; i += 1) {
+    const day = new Date(Date.UTC(2026, 4, 1 + i));
+    rolls.push({
+      govtrack_vote_id: `congressgov-house-119-2-${i + 1}`,
+      vote_date: day.toISOString().slice(0, 10),
+      source_url: `https://www.congress.gov/votes/house/119/2/${i + 1}`,
+      bill_id: i === 0 ? "HRES 1300" : i === 229 ? "HR 6504" : `HR ${1000 + i}`,
+      bill_link: null,
+      bill_name: "Vote",
+    });
+  }
+  rolls.push({ govtrack_vote_id: "senate-lis-119-2-1", vote_date: "2026-06-01", source_url: "x", bill_id: "PN100", bill_link: null, bill_name: "Confirmation" });
+  rolls.push({ govtrack_vote_id: "dup", vote_date: "2026-12-21", source_url: "y", bill_id: "HR 6504", bill_link: null, bill_name: "Haiti" });
+  const samples = billSamplesFromRolls(rolls);
+  const ids = samples.map((sample) => sample.bill_id);
+  assert.strictEqual(samples.length, 230);
+  assert.ok(ids.includes("HRES 1300"), "oldest roll is included");
+  assert.ok(ids.includes("HR 6504"), "newest roll is included");
+  assert.ok(!ids.includes("PN100"), "nominations are not bills");
+  assert.strictEqual(ids.filter((id) => id === "HR 6504").length, 1);
+
+  // A roll without a stored bill is resolved from that vote date's events and saved on the roll.
+  const updates = [];
+  const fake = {
+    from(table) {
+      const state = { table, filters: {} };
+      const chain = {
+        select() { return chain; },
+        eq(column, value) { state.filters[column] = value; return chain; },
+        order() { return chain; },
+        range() { return chain; },
+        update(values) { state.values = values; return chain; },
+        then(resolve) {
+          if (state.values) {
+            updates.push({ id: state.filters.govtrack_vote_id, ...state.values });
+            return Promise.resolve({ error: null }).then(resolve);
+          }
+          const rows = state.filters.vote_date === "2026-05-20"
+            ? [{ source_url: "https://www.congress.gov/votes/house/119/2/290", bill_id: "HRES 1300", bill_link: null, bill_name: "On Agreeing to the Resolution" }]
+            : [];
+          return Promise.resolve({ data: rows, error: null }).then(resolve);
+        },
+      };
+      return chain;
+    },
+  };
+  const pending = [{ govtrack_vote_id: "congressgov-house-119-2-290", vote_date: "2026-05-20", source_url: "https://www.congress.gov/votes/house/119/2/290", bill_id: null }];
+  const filled = await fillMissingRollBills(fake, pending, () => {});
+  assert.strictEqual(filled, 1);
+  assert.strictEqual(pending[0].bill_id, "HRES 1300");
+  assert.deepStrictEqual(updates.map((row) => row.id), ["congressgov-house-119-2-290"]);
+  assert.deepStrictEqual(billSamplesFromRolls(pending).map((sample) => sample.bill_id), ["HRES 1300"]);
+}
+
 floorChecks();
 pairingChecks();
 queueChecks();
 identityChecks();
 calendarChecks();
 lookbackChecks();
-console.log("refresh vote tests passed");
+billCatchupChecks().then(() => {
+  console.log("refresh vote tests passed");
+}).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
