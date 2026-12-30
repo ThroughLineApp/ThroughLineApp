@@ -1,13 +1,44 @@
 // node scripts/test-fec-download.js
-// A failed FEC summary download must not look like a missing candidate match.
+// A failed FEC summary download must not look like a missing candidate match,
+// and a fresh bulk download must not reuse a stale per-member cache.
 
 const assert = require("assert");
+const fs = require("fs");
 const {
   loadBulkSummaries,
   loadSmallDollarTotals,
   resetBulkSummaries,
   setBulkFetch,
 } = require("../lib/fecTotals");
+const { recalculateAlignment } = require("./recalculate-alignment");
+
+const CACHE_PATH = "/tmp/fec-small-dollar-cache.json";
+
+function summaryCsv(receipts, small) {
+  return `Cand_Id,Cand_Name,Total_Receipt,Individual_Unitemized_Contribution\nH8NJ03073,PALLONE,${receipts},${small}\n`;
+}
+
+function stubSupabase(politician, extras = {}) {
+  const empty = { data: [], error: null };
+  return {
+    from(table) {
+      const result = table === "politicians"
+        ? { data: [politician], error: null }
+        : { data: extras[table] || [], error: null };
+      const query = {
+        select() { return query; },
+        range() { return Promise.resolve(result); },
+        order() { return query; },
+        limit() { return query; },
+        gt() { return query; },
+        eq() { return query; },
+        in() { return Promise.resolve(result); },
+        then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); },
+      };
+      return query;
+    },
+  };
+}
 
 async function run() {
   resetBulkSummaries();
@@ -32,11 +63,7 @@ async function run() {
     if (String(url).includes("candidate_summary_2026")) {
       return { ok: false, status: 500, text: async () => "" };
     }
-    return {
-      ok: true,
-      status: 200,
-      text: async () => "Cand_Id,Cand_Name,Total_Receipt,Individual_Unitemized_Contribution\nH8NJ03073,PALLONE,100,10\n",
-    };
+    return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
   });
   let partial = null;
   try {
@@ -48,6 +75,74 @@ async function run() {
     partial = err;
   }
   assert.ok(partial?.fecDownloadFailed, "a missing cycle must not fall back to another cycle");
+
+  const stored = {
+    id: "pallone",
+    name: "Frank Pallone, Jr.",
+    slug: "frank-pallone-jr",
+    state: "NJ",
+    chamber: "House",
+    bioguide_id: "P000034",
+    fec_candidate_id: "H8NJ03073",
+    fec_cycle: 2026,
+    fec_receipts: 6407861.5,
+    small_dollar_amount: 300560.04,
+    das_scored_votes: 141,
+    donor_alignment_score: 40,
+    das_classified_pct: 11.5,
+  };
+  resetBulkSummaries();
+  setBulkFetch(async () => ({ ok: false, status: 503, text: async () => "" }));
+  const votes = Array.from({ length: 10 }, (_, index) => ({
+    politician_id: stored.id,
+    govtrack_vote_id: `house-${index}`,
+    bill_title: "H.R. 1: Medicare drug price negotiation",
+    vote_position: "Yea",
+    voted_at: "2026-06-01",
+  }));
+  const bills = [{
+    bill_key: "119:hr:1",
+    bill_title: "Medicare drug price negotiation",
+    policy_area: "Health",
+    subjects: ["Medicare"],
+    issue_tags: ["healthcare"],
+  }];
+  const collected = [];
+  const result = await recalculateAlignment(stubSupabase(stored, { bill_votes: votes, bill_issue_tags: bills }), {
+    fetchFec: true,
+    write: false,
+    collected,
+  });
+  assert.strictEqual(result.fecDownloadFailed, true);
+  assert.strictEqual(collected.length, 1);
+  assert.strictEqual(Number(collected[0].fec_receipts), stored.fec_receipts);
+  assert.strictEqual(Number(collected[0].small_dollar_amount), stored.small_dollar_amount);
+  assert.strictEqual(collected[0].fec_candidate_id, stored.fec_candidate_id);
+  assert.strictEqual(collected[0].fec_cycle, stored.fec_cycle);
+  assert.notStrictEqual(collected[0].small_donor_basis, "no FEC match");
+  assert.strictEqual(Number(collected[0].fec_receipts), 6407861.5);
+  assert.strictEqual(Number(collected[0].small_dollar_amount), 300560.04);
+  assert.strictEqual(collected[0].fec_candidate_id, "H8NJ03073");
+
+  resetBulkSummaries();
+  fs.writeFileSync(CACHE_PATH, JSON.stringify({
+    P000034: {
+      fec_candidate_id: "H8NJ03073",
+      fec_cycle: 2024,
+      fec_receipts: 1,
+      small_dollar_amount: 1,
+    },
+  }));
+  setBulkFetch(async () => ({ ok: true, status: 200, text: async () => summaryCsv(5000, 250) }));
+  await loadBulkSummaries({ refresh: true });
+  const fresh = await loadSmallDollarTotals(
+    { bioguide_id: "P000034", chamber: "House", name: "Frank Pallone, Jr." },
+    { refresh: false },
+  );
+  assert.strictEqual(fresh.fec_receipts, 5000);
+  assert.strictEqual(fresh.small_dollar_amount, 250);
+  assert.strictEqual(fresh.fec_cycle, 2026);
+
   resetBulkSummaries();
   setBulkFetch(null);
   console.log("fec download tests passed");
