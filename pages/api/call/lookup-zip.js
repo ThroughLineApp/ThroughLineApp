@@ -4,16 +4,17 @@
 
 import fs from "fs";
 import path from "path";
+import { createRequire } from "module";
+import supabase from "../../../lib/supabase";
+
+const require = createRequire(import.meta.url);
+const { loadLegislators } = require("../../../lib/legislatorRoster");
 
 // ── Lazy-loaded data (parsed once per cold start) ─────────────────────────────
-let _legislators = null;
 let _zipIndex = null;  // Map: "52001" → [{ state: "IA", district: 2 }, ...]
 
-function getLegislators() {
-  if (_legislators) return _legislators;
-  const filePath = path.join(process.cwd(), "public", "legislators-current.json");
-  _legislators = JSON.parse(fs.readFileSync(filePath, "utf8"));
-  return _legislators;
+async function getLegislators() {
+  return loadLegislators(supabase);
 }
 
 function getZipIndex() {
@@ -153,8 +154,7 @@ export function zipToState(zip) {
 
 // ── Core lookup ───────────────────────────────────────────────────────────────
 
-export function lookupRepsForZip(zip) {
-  const legislators = getLegislators();
+export function lookupRepsForZip(zip, legislators) {
   const zipIndex    = getZipIndex();
 
   const getMostRecentTerm = (terms) => terms[terms.length - 1];
@@ -213,17 +213,14 @@ export function lookupRepsForZip(zip) {
     }
   }
 
-  if (!rep) {
-    // Fallback: first House rep for state
+  const houseDistrict = districts.length > 0 ? districts[0].district : null;
+  const houseVacant = Boolean(houseDistrict != null && !rep);
+  if (!rep && houseDistrict == null) {
+    // District unknown: do not guess a House member.
     districtFallback = true;
-    const fallback = legislators.find(l => {
-      const t = getMostRecentTerm(l.terms);
-      return t.type === "rep" && t.state === state;
-    });
-    if (fallback) rep = formatLeg(fallback, getMostRecentTerm(fallback.terms));
   }
 
-  return { senators, rep, districtFallback };
+  return { senators, rep, districtFallback, houseVacant, houseDistrict };
 }
 
 // ── Shared format helper (used by both primary and fallback paths) ────────────
@@ -247,6 +244,61 @@ function _fmt(l) {
 
 // ── API handler ───────────────────────────────────────────────────────────────
 
+export async function lookupZip(zip) {
+  try {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), 3000);
+    const distRes = await fetch(
+      `https://unitedstates.io/districts/zips/current/${zip}.json`,
+      { signal: controller.signal }
+    );
+    clearTimeout(tid);
+    if (distRes.ok) {
+      const distData = await distRes.json();
+      const raw = Array.isArray(distData) ? distData[0] : null;
+      let state;
+      let districtNum;
+      if (typeof raw === "string" && raw.includes("-")) {
+        const [s, d] = raw.split("-");
+        state = s;
+        districtNum = parseInt(d, 10);
+      }
+      if (state && !isNaN(districtNum)) {
+        const legislators = await getLegislators();
+        const senators = legislators
+          .filter((l) => { const t = l.terms[l.terms.length - 1]; return t.type === "sen" && t.state === state; })
+          .slice(0, 2)
+          .map(_fmt);
+        const repMatch = legislators.find((l) => {
+          const t = l.terms[l.terms.length - 1];
+          return t.type === "rep" && t.state === state && t.district === districtNum;
+        });
+        const rep = repMatch ? _fmt(repMatch) : null;
+        return {
+          senators,
+          rep,
+          reps: [...senators, rep].filter(Boolean),
+          state,
+          districtFallback: false,
+          houseVacant: !rep,
+          houseDistrict: districtNum,
+          houseMessage: !rep ? "This House seat is currently vacant" : null,
+        };
+      }
+    }
+  } catch (_) {
+    // Fall through to the local ZIP table.
+  }
+  const legislators = await getLegislators();
+  const found = lookupRepsForZip(zip, legislators);
+  return {
+    ...found,
+    reps: [...(found.senators || []), found.rep].filter(Boolean),
+    state: zipToState(zip),
+    houseMessage: found.houseVacant ? "This House seat is currently vacant" : null,
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -258,66 +310,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "A 5-digit ZIP code is required" });
   }
 
-  // Primary: unitedstates.io for district-level precision
   try {
-    const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 3000);
-    const distRes = await fetch(
-      `https://unitedstates.io/districts/zips/current/${zip}.json`,
-      { signal: controller.signal }
-    );
-    clearTimeout(tid);
-
-    if (distRes.ok) {
-      const distData = await distRes.json();
-      // Response is an array of district strings: ["IA-1"] or ["IA-0"] for at-large
-      const raw = Array.isArray(distData) ? distData[0] : null;
-      let state, districtNum;
-
-      if (typeof raw === "string" && raw.includes("-")) {
-        const [s, d] = raw.split("-");
-        state = s;
-        districtNum = parseInt(d, 10);
-      } else if (raw && typeof raw === "object") {
-        // Alternate shape: { state: "IA", district: "1" } or { district: "IA-1" }
-        if (raw.state && raw.district !== undefined) {
-          state = raw.state;
-          districtNum = parseInt(raw.district, 10);
-        } else if (typeof raw.district === "string" && raw.district.includes("-")) {
-          const [s, d] = raw.district.split("-");
-          state = s;
-          districtNum = parseInt(d, 10);
-        }
-      }
-
-      if (state && !isNaN(districtNum)) {
-        const legislators = getLegislators();
-        const senators = legislators
-          .filter(l => { const t = l.terms[l.terms.length - 1]; return t.type === "sen" && t.state === state; })
-          .slice(0, 2)
-          .map(_fmt);
-        const repMatch = legislators.find(l => {
-          const t = l.terms[l.terms.length - 1];
-          return t.type === "rep" && t.state === state && t.district === districtNum;
-        });
-        const rep = repMatch ? _fmt(repMatch) : null;
-        return res.status(200).json({ senators, rep, reps: [...senators, rep].filter(Boolean), state, districtFallback: false });
-      }
-    }
-  } catch (_) {
-    // fall through to CSV/prefix fallback
-  }
-
-  // Fallback: local CSV + ZIP prefix table
-  try {
-    const { senators, rep, districtFallback } = lookupRepsForZip(zip);
-    return res.status(200).json({
-      senators,
-      rep,
-      reps: [...(senators || []), rep].filter(Boolean),
-      state: zipToState(zip),
-      districtFallback,
-    });
+    const result = await lookupZip(String(zip));
+    return res.status(200).json(result);
   } catch (err) {
     console.error("[lookup-zip] error:", err.message);
     return res.status(500).json({ error: "Could not look up representatives for that ZIP" });

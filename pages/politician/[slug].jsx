@@ -23,6 +23,9 @@ import { partyPlaceLabel } from "../../lib/partyPlace";
 import { formatDonorNamesClient } from "../../lib/formatDonorNamesClient";
 import AlignmentScores from "../../components/AlignmentScores";
 import { officialParty } from "../../lib/officialParty";
+import serviceLabel from "../../lib/serviceLabel";
+
+const { formerMemberLabel } = serviceLabel;
 
 const { dasDisplay, DAS_NOTE } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
@@ -265,7 +268,7 @@ function TabReceipt({ politicianId }) {
       <EmptyState
         icon={<svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>}
         title="No Receipts Yet"
-        body="We haven't matched donor contributions to votes for this politician yet. FEC data is being processed — check back soon."
+        body="No matched donor votes are on file for this member yet."
       />
     );
   }
@@ -390,7 +393,7 @@ function TabThroughline({ politicianId }) {
       <EmptyState
         icon={<svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>}
         title="No Throughlines Drawn Yet"
-        body="We draw a throughline when we can match a PAC donation to a specific vote. Data for this politician is still being processed."
+        body="No matched votes are on file for this member yet."
       />
     );
   }
@@ -574,15 +577,33 @@ function TabVoting({ politicianId }) {
     if (!politicianId) return;
     setLoading(true);
 
-    supabase
-      .from("throughline_events")
-      .select("bill_name, bill_id, bill_link, source_url, vote_date, how_voted, dimension, vote_impact")
-      .eq("politician_id", politicianId)
-      .not("bill_name", "is", null)
-      .not("how_voted", "is", null)
-      .order("vote_date", { ascending: false })
-      .then(({ data, error }) => {
-        if (error || !data || data.length === 0) { setVotes([]); setLoading(false); return; }
+    Promise.all([
+      supabase
+        .from("throughline_events")
+        .select("bill_name, bill_id, bill_link, source_url, vote_date, how_voted, dimension, vote_impact")
+        .eq("politician_id", politicianId)
+        .not("bill_name", "is", null)
+        .not("how_voted", "is", null)
+        .order("vote_date", { ascending: false }),
+      supabase
+        .from("bill_votes")
+        .select("bill_title, bill_id, source_url, vote_date, voted_at, how_voted, vote_position")
+        .eq("politician_id", politicianId)
+        .order("voted_at", { ascending: false }),
+    ]).then(([events, stored]) => {
+        const data = (events.data && events.data.length)
+          ? events.data
+          : (stored.data || []).map((row) => ({
+            bill_name: row.bill_title || "Recorded vote",
+            bill_id: row.bill_id,
+            bill_link: null,
+            source_url: row.source_url,
+            vote_date: row.vote_date || String(row.voted_at || "").slice(0, 10),
+            how_voted: row.how_voted || row.vote_position,
+            dimension: null,
+            vote_impact: null,
+          })).filter((row) => row.how_voted);
+        if (!data.length) { setVotes([]); setLoading(false); return; }
 
         // Deduplicate: one row per unique bill + vote combo
         const seen = new Set();
@@ -613,7 +634,7 @@ function TabVoting({ politicianId }) {
       <EmptyState
         icon={<svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>}
         title="No Votes on Record Yet"
-        body="Voting data for this politician hasn't been matched to donor contributions yet. We're working through the FEC data — check back soon."
+        body="No stored votes are on file for this member yet."
       />
     );
   }
@@ -689,10 +710,11 @@ function MemberMoneySplit({ split }) {
   const rows = [
     ["Small-dollar gifts", split?.smallDollar, "Committee gifts averaging under $200. Individual contributions are not in these records."],
     ["PAC money", split?.pac, "Committee contributions recorded as PAC gifts of $200 or more on average."],
-    ["Outside money", split?.outside, "Super PAC spending recorded for this member."],
+    ["Party money", split?.party, "Party committee spending, including coordinated spending, recorded for this member."],
+    ["Outside money", split?.outside, "Independent expenditures and Super PAC spending recorded for this member."],
     ["Undisclosed committees", split?.undisclosed, "Committee money whose donor source is not disclosed in these records."],
     ["Unclassified committees", split?.unclassified, "Committee gifts whose type is not classified in these records."],
-  ].filter(([label, amount]) => label !== "Unclassified committees" || Number(amount) > 0);
+  ].filter(([label, amount]) => (label !== "Unclassified committees" && label !== "Party money") || Number(amount) > 0);
   return (
     <div style={{ padding: "0 20px 16px" }}>
       <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 16 }}>
@@ -748,6 +770,15 @@ export default function PoliticianPage({ politician, dualTrace }) {
         }
         const dates = data.map(r => r.donation_date).filter(Boolean).sort();
         if (dates.length) setLatestDonation(dates[dates.length - 1]);
+      });
+    supabase
+      .from("pac_donors")
+      .select("latest_date")
+      .eq("politician_id", politician.id)
+      .order("latest_date", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        if (data?.[0]?.latest_date) setLatestDonation((current) => current || data[0].latest_date);
       });
   }, [politician?.id]);
 
@@ -865,6 +896,9 @@ export default function PoliticianPage({ politician, dualTrace }) {
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", padding: "3px 10px", borderRadius: 2, background: partyColor + "22", color: partyColor, border: `1px solid ${partyColor}44` }}>{partyLabel.toUpperCase()}</div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>{state} · {chamber}</div>
+              {formerMemberLabel(politician) ? (
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment }}>{formerMemberLabel(politician)}</div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -931,7 +965,7 @@ export default function PoliticianPage({ politician, dualTrace }) {
             <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Small-donor alignment</div>
             {politician.small_donor_percentile != null
               ? <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: "#3ecf8e" }}>{politician.small_donor_percentile}</div>
-              : <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>Not enough data yet</div>
+              : <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>Not yet assessed</div>
             }
           </div>
         </div>

@@ -17,7 +17,7 @@ export default async function handler(req, res) {
 
   const [{ data: attribution }, { data: donors }, { data: gifts }, { data: cards }] = await Promise.all([
     supabase.from("pac_attributions").select("committee_id, committee_name, connected_organization, industry, cause_label, donation_kind, logo_url").eq("committee_id", pacId).maybeSingle(),
-    supabase.from("pac_donors").select("politician_id, total_amount, latest_date, pac_name, politicians(name, slug, state, party)").eq("pac_id", pacId).order("total_amount", { ascending: false }).limit(40),
+    supabase.from("pac_donors").select("politician_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id, politicians(name, slug, state, party, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids)").eq("pac_id", pacId).order("total_amount", { ascending: false }).limit(80),
     supabase.from("throughline_events").select("politician_id, donation_date, donation_amount").eq("donor_name", pacId).not("donation_date", "is", null).limit(1000),
     supabase.from("matched_feed_cards").select("payload").eq("payload->>donor_pac_id", pacId).limit(200),
   ]);
@@ -32,7 +32,8 @@ export default async function handler(req, res) {
     months.set(month, (months.get(month) || 0) + (Number(row.donation_amount) || 0));
   }
 
-  const recipients = (donors || []).map((row) => ({
+  const { donorVerifiedForMember } = require("../../../lib/donorAttribution");
+  const recipients = (donors || []).filter((row) => donorVerifiedForMember(row, row.politicians)).slice(0, 40).map((row) => ({
     politicianId: row.politician_id,
     name: row.politicians?.name || "Member of Congress",
     slug: row.politicians?.slug || null,

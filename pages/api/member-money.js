@@ -8,7 +8,7 @@ async function loadRows(politicianId) {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("pac_donors")
-      .select("pac_id, total_amount, contribution_count")
+      .select("pac_id, total_amount, contribution_count, outside_amount, party_amount, direct_amount, recipient_fec_candidate_id")
       .eq("politician_id", politicianId)
       .range(from, from + 999);
     if (error) throw error;
@@ -37,7 +37,14 @@ export default async function handler(req, res) {
   const politicianId = String(req.query.politician_id || "");
   if (!/^[0-9a-f-]{36}$/i.test(politicianId)) return res.status(400).json({ error: "politician_id required" });
   try {
-    const rows = await loadRows(politicianId);
+    const { data: member, error: memberError } = await supabase
+      .from("politicians")
+      .select("id, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids")
+      .eq("id", politicianId)
+      .maybeSingle();
+    if (memberError) throw memberError;
+    const { donorVerifiedForMember } = require("../../lib/donorAttribution");
+    const rows = (await loadRows(politicianId)).filter((row) => donorVerifiedForMember(row, member));
     const kinds = await loadKinds(rows);
     return res.status(200).json({ split: splitMemberMoney(rows, kinds) });
   } catch (err) {

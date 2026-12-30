@@ -134,13 +134,8 @@ function scoreCandidate(member, candidate) {
 const CROSSWALK = require("../data/fecCandidateIds.json");
 
 function verifiedCandidateIds(member) {
-  const row = member?.bioguide_id ? CROSSWALK[member.bioguide_id] : null;
-  if (!row) return [];
-  const office = officeFor(member);
-  const ids = Array.isArray(row.fec_ids) ? row.fec_ids.map(String) : [];
-  const scoped = ids.filter((id) => id.startsWith(office));
-  if (scoped.length) return scoped;
-  return row.fec ? [String(row.fec)] : [];
+  const { allVerifiedCandidateIds } = require("../lib/fecTotals");
+  return allVerifiedCandidateIds(member);
 }
 
 function matchMember(member, candidates) {
@@ -187,21 +182,30 @@ function loadGifts(zipPath, cycle, wanted) {
     const row = line.split("|");
     if (row.length < 17) continue;
     if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
-    const candidateId = row[16].trim();
-    const politicianId = wanted.get(candidateId);
-    if (!politicianId) continue;
-    const amount = Number(row[14]);
-    if (!Number.isFinite(amount) || amount <= 0) continue;
     const rawDate = row[13].trim();
     const latest = rawDate.length === 8
       ? `${rawDate.slice(4, 8)}-${rawDate.slice(0, 2)}-${rawDate.slice(2, 4)}`
       : null;
+    let candidateId = row[16].trim().toUpperCase();
+    if (!candidateId) {
+      const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[15], latest);
+      if (!owner) continue;
+      candidateId = owner.candidate_id;
+    }
+    const politicianId = wanted.get(candidateId);
+    if (!politicianId) continue;
+    const amount = Number(row[14]);
+    if (!Number.isFinite(amount) || amount === 0) continue;
     gifts.push({
       politician_id: politicianId,
       pac_id: row[0].trim().toUpperCase(),
       amount,
       latest_date: latest,
       cycle,
+      kind: row[5].trim(),
+      recipient_fec_candidate_id: candidateId,
+      fec_transaction_id: row[17] ? row[17].trim() : null,
+      fec_sub_id: row[21] ? row[21].trim() : null,
     });
   }
   return gifts;
@@ -210,7 +214,7 @@ function loadGifts(zipPath, cycle, wanted) {
 function aggregate(gifts, committees) {
   const byKey = new Map();
   for (const gift of gifts) {
-    const key = `${gift.politician_id}|${gift.pac_id}|${gift.cycle}`;
+    const key = `${gift.politician_id}|${gift.pac_id}|${gift.cycle}|${gift.recipient_fec_candidate_id}`;
     const committee = committees.get(gift.pac_id) || {};
     const existing = byKey.get(key);
     if (!existing) {
@@ -220,20 +224,29 @@ function aggregate(gifts, committees) {
         pac_name: committee.name || null,
         org_type: committee.orgType || null,
         total_amount: gift.amount,
-        contribution_count: 1,
+        contribution_count: gift.amount > 0 ? 1 : 0,
         latest_date: gift.latest_date,
         cycle: gift.cycle,
         dimension: dimensionFor(committee),
+        outside_amount: gift.kind === "24E" ? gift.amount : 0,
+        party_amount: gift.kind === "24C" ? gift.amount : 0,
+        direct_amount: gift.kind === "24K" || gift.kind === "24Z" ? gift.amount : 0,
+        recipient_fec_candidate_id: gift.recipient_fec_candidate_id,
+        fec_transaction_id: gift.fec_transaction_id,
+        fec_sub_id: gift.fec_sub_id,
       });
       continue;
     }
     existing.total_amount += gift.amount;
-    existing.contribution_count += 1;
+    if (gift.kind === "24E") existing.outside_amount += gift.amount;
+    else if (gift.kind === "24C") existing.party_amount += gift.amount;
+    else existing.direct_amount += gift.amount;
+    if (gift.amount > 0) existing.contribution_count += 1;
     if (gift.latest_date && (!existing.latest_date || gift.latest_date > existing.latest_date)) {
       existing.latest_date = gift.latest_date;
     }
   }
-  return [...byKey.values()];
+  return [...byKey.values()].filter((row) => row.total_amount > 0);
 }
 
 async function main() {
@@ -277,4 +290,4 @@ if (/backfill-missing-pac-donors/.test(process.argv[1] || "")) {
   });
 }
 
-module.exports = { matchMember, scoreCandidate, officeFor };
+module.exports = { matchMember, scoreCandidate, officeFor, aggregate };

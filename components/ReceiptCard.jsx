@@ -214,6 +214,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
     politician_bioguide_id,
     politician_party,
     politician_state,
+    politician_is_current,
     donor_alignment_score,
     das_scored_votes,
     donation_amount,
@@ -437,6 +438,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
       >
         {/* ── Hero ── */}
         <HeroSection
+          politician_is_current={politician_is_current}
           photoUrl={bioguideUrl(politician_bioguide_id)}
           politician_name={politician_name}
           party={politician_party}
@@ -656,7 +658,7 @@ export default function ReceiptCard({ event, isMyRep = false }) {
 }
 
 // ── HeroSection ───────────────────────────────────────────────────────────────
-function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_score, das_scored_votes, isMyRep, onDasClick }) {
+function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_score, das_scored_votes, isMyRep, onDasClick, politician_is_current }) {
   const [imgError, setImgError] = useState(false);
   const ini = getInitials(politician_name);
   const pColor = partyColor(party);
@@ -704,6 +706,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: T.text2, marginTop: 2 }}>
           <span style={{ color: pColor }}>{party}</span>
           {state ? ` · ${state}` : ""}
+          {politician_is_current === false ? " · Former member" : ""}
         </div>
         {isMyRep && (
           <div style={{

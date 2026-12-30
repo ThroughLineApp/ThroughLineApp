@@ -72,7 +72,10 @@ async function main() {
 
   console.log(`Loading pac_donors for the backfill from ${since.toISOString().slice(0, 10)}...`);
   const donorRows = await loadPacDonors(supabase);
-  const donorsByPolitician = topDonorsByPolitician(donorRows, donorLimit);
+  const { data: members } = await supabase.from("politicians").select("id, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids");
+  const byId = new Map((members || []).map((member) => [member.id, member]));
+  const { donorVerifiedForMember } = require("../lib/donorAttribution");
+  const donorsByPolitician = topDonorsByPolitician(donorRows.filter((row) => donorVerifiedForMember(row, byId.get(row.politician_id))), donorLimit);
   console.log(`Indexed donors for ${donorsByPolitician.size} politicians.`);
 
   const seenIds = new Set();

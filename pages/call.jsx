@@ -345,6 +345,13 @@ export default function CallPage() {
         <>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 24 }}>
             {reps.map(rep => {
+              if (rep.vacant) {
+                return (
+                  <div key="house-vacant" style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.text2, padding: "8px 4px" }}>
+                    {rep.name}
+                  </div>
+                );
+              }
               const isSelected  = selectedRep?.bioguide_id === rep.bioguide_id;
               const isMyRep     = profile?.my_reps?.includes(rep.bioguide_id);
               const photoUrl    = rep.bioguide_id

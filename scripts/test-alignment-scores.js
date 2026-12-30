@@ -61,6 +61,20 @@ const strong = scoreMemberAlignment({
 });
 assert.ok(strong.big_money_alignment >= 70, `defense member scored ${strong.big_money_alignment}`);
 assert.ok(strong.big_money_scored_votes >= 10);
+const thin = scoreMemberAlignment({
+  donations: [
+    { pac_name: "OUTSIDE GROUP", donation_kind: "super_pac", total_amount: 900000, contribution_count: 1 },
+    { pac_name: "THE BOEING COMPANY PAC", organization_type: "C", industry: "defense", total_amount: 2000, contribution_count: 1 },
+  ],
+  votes: defenseVotes,
+  fec: { receipts: 1000, individual_unitemized_contributions: 100 },
+});
+assert.strictEqual(thin.big_money_basis, "funding_mix_limited");
+assert.ok(thin.big_money_alignment < 90, `thin evidence scored ${thin.big_money_alignment}`);
+assert.ok(thin.big_money_confidence < 0.5);
+assert.strictEqual(thin.big_money_basis, "funding_mix_limited");
+assert.ok(alignmentView(thin).bigText.includes("limited scored votes"));
+assert.ok(strong.big_money_confidence == null || strong.big_money_scored_votes >= 10);
 
 const view = alignmentView({
   big_money_alignment: 12,
@@ -78,7 +92,7 @@ assert.ok(!/\b(red|yellow|green)\b/i.test(`${view.bigText} ${view.smallText} ${v
 assert.strictEqual(smallDonorPercentile(46.8, [1, 6, 22, 46.8, 51]), 60);
 assert.strictEqual(smallDonorPercentile(null, [1, 6, 22]), null);
 assert.strictEqual(scoreMemberAlignment({ fec: { no_match: true } }).small_donor_basis, "no FEC match");
-assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallText, "Not enough data");
+assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallText, "Not yet assessed");
 const { causeFromCommittee } = require("../lib/pacAttribution");
 assert.strictEqual(causeFromCommittee({ committeeName: "BANKS FOR SENATE" }).industry, null);
 assert.strictEqual(causeFromCommittee({ committeeName: "UNION PACIFIC CORP. FUND FOR EFFECTIVE GOVERNMENT" }).industry, null);
@@ -130,7 +144,7 @@ async function assertSpread() {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("politicians")
-      .select("das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile, small_dollar_share, donor_alignment_score")
+      .select("das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile, small_dollar_share, donor_alignment_score, small_donor_basis")
       .gte("das_scored_votes", 10)
       .range(from, from + 999);
     if (error) throw new Error(error.message);
@@ -139,7 +153,9 @@ async function assertSpread() {
   }
   assert.ok(rows.length > 0, "no eligible members");
   const publishedBig = rows.filter((row) => row.big_money_alignment != null);
-  assert.strictEqual(publishedBig.length, rows.length, `big_money_alignment missing for ${rows.length - publishedBig.length} eligible members`);
+  const unpublished = rows.filter((row) => row.big_money_alignment == null);
+  assert.ok(unpublished.every((row) => row.small_donor_basis === "no FEC match" || row.small_donor_basis === "unavailable"), `big_money_alignment missing for ${unpublished.length} eligible members`);
+  assert.ok(publishedBig.length > 0, "no published alignment scores");
   const missingShare = rows.filter((row) => row.small_dollar_share == null);
   assert.ok(missingShare.every((row) => row.small_donor_percentile == null), "missing small-dollar share must not get a percentile");
   for (const field of ["big_money_alignment", "small_donor_percentile"]) {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../lib/auth";
+import { repsFromLookup } from "../lib/savedZip";
 
 const C = {
   surface:  "#111318",
@@ -98,7 +99,7 @@ export default function ZipPrompt({ context = "feed", onComplete, onDismiss }) {
         return;
       }
 
-      setReps(data.reps || []);
+      setReps(repsFromLookup(data));
       setLoading(false);
 
       // Show success briefly, then call onComplete
