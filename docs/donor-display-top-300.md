@@ -35,7 +35,7 @@
 | 31 | 2060 | NATIONAL ASSOCIATION OF INSURANCE AND FINANCIAL ADVISORS POLITICAL ACTION COMM | National Association of Insurance and Financial Advisors Political Action COMM | National Association of Insurance and Financial Advisors Political Action COMM |
 | 32 | 2044 | UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB | United FOOD and Commercial Workers International Union Active Ballot CLUB | United Food and Commercial Workers International Union Active Ballot Club |
 | 33 | 2022 | LABORERS' INTERNATIONAL UNION OF NORTH AMERICA (LIUNA) PAC | Laborers' International Union of North America (LIUNA) PAC | Laborers' International Union of North America (LIUNA) PAC |
-| 34 | 2010 | D.R.I.V.E. - DEM, REP, IND VOTER ED (THE PAC OF THE INT'L BRHD OF TEAMSTERS) | D.R.I.V.E. - DEM, REP, IND Voter ED (the PAC of the Int'l BRHD of Teamsters) | D.R.I.V.E. - Dem, Rep, Ind Voter Ed (the PAC of the INT'l BRHD of Teamsters) |
+| 34 | 2010 | D.R.I.V.E. - DEM, REP, IND VOTER ED (THE PAC OF THE INT'L BRHD OF TEAMSTERS) | D.R.I.V.E. - DEM, REP, IND Voter ED (the PAC of the Int'l BRHD of Teamsters) | D.R.I.V.E. - Dem, Rep, Ind Voter Ed (the PAC of the Int'l BRHD of Teamsters) |
 | 35 | 1991 | REPUBLICAN MAJORITY FUND | Republican Majority FUND | Republican Majority Fund |
 | 36 | 1966 | DIRIGO PAC | Dirigo PAC | Dirigo PAC |
 | 37 | 1858 | LCV VICTORY FUND | LCV Victory FUND | LCV Victory Fund |
@@ -58,7 +58,7 @@
 | 54 | 1465 | GENERAL DYNAMICS CORPORATION POLITICAL ACTION COMMITTEE (GENERAL DYNAMICS EMPLOYEE PAC) | General Dynamics Corporation Political Action Committee (General Dynamics Employee PAC) | General Dynamics Corporation Political Action Committee (General Dynamics Employee PAC) |
 | 55 | 1396 | NATIONAL RIFLE ASSOCIATION OF AMERICA POLITICAL VICTORY FUND | National Rifle Association of America Political Victory FUND | National Rifle Association of America Political Victory Fund |
 | 56 | 1395 | DEMOCRACY SUMMER 2024 | Democracy Summer 2024 | Democracy Summer 2024 |
-| 57 | 1390 | INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC | International Association of Firefighters Interested in Registration and Education PAC | International Association of Firefighters Interested IN Registration and Education PAC |
+| 57 | 1390 | INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC | International Association of Firefighters Interested in Registration and Education PAC | International Association of Firefighters Interested in Registration and Education PAC |
 | 58 | 1383 | AMERICAN HOSPITAL ASSOCIATION PAC | American Hospital Association PAC | American Hospital Association PAC |
 | 59 | 1379 | DELOITTE POLITICAL ACTION COMMITTEE | Deloitte Political Action Committee | Deloitte Political Action Committee |
 | 60 | 1354 | UNITE HERE TIP CAMPAIGN COMMITTEE | Unite HERE TIP Campaign Committee | Unite Here Tip Campaign Committee |
@@ -131,7 +131,7 @@
 | 127 | 681 | FUND FOR A CONSERVATIVE FUTURE | FUND for a Conservative Future | Fund for a Conservative Future |
 | 128 | 672 | NRSC | NRSC | NRSC |
 | 129 | 671 | R SENATE PAC | R Senate PAC | R Senate PAC |
-| 130 | 665 | INT'L UNION OF BRICKLAYERS AND ALLIED CRAFTWORKERS | Int'l Union of Bricklayers and Allied Craftworkers | INT'l Union of Bricklayers and Allied Craftworkers |
+| 130 | 665 | INT'L UNION OF BRICKLAYERS AND ALLIED CRAFTWORKERS | Int'l Union of Bricklayers and Allied Craftworkers | Int'l Union of Bricklayers and Allied Craftworkers |
 | 131 | 662 | CROP INSURANCE PROFESSIONALS ASSOCIATION PAC-CIPA PAC | CROP Insurance Professionals Association PAC-CIPA PAC | Crop Insurance Professionals Association PAC-CIPA PAC |
 | 132 | 662 | INDIVISIBLE ACTION | Indivisible Action | Indivisible Action |
 | 133 | 658 | HEARTLAND VALUES PAC | Heartland Values PAC | Heartland Values PAC |
@@ -164,9 +164,9 @@
 | 160 | 545 | WINSENATE | Winsenate | WinSenate |
 | 161 | 543 | PROJECT 218 | Project 218 | Project 218 |
 | 162 | 542 | BATTLEGROUND NEW YORK | Battleground NEW YORK | Battleground New York |
-| 163 | 539 | NATIONAL COUNCIL OF FARMER COOPERATIVES CO-OP/PAC | National Council of Farmer Cooperatives CO-OP/PAC | National Council of Farmer Cooperatives CO-Op/PAC |
+| 163 | 539 | NATIONAL COUNCIL OF FARMER COOPERATIVES CO-OP/PAC | National Council of Farmer Cooperatives CO-OP/PAC | National Council of Farmer Cooperatives Co-Op/PAC |
 | 164 | 539 | NATIONAL STRUCTURED SETTLEMENTS TRADE ASSOCIATION PAC | National Structured Settlements Trade Association PAC | National Structured Settlements Trade Association PAC |
-| 165 | 535 | ALABAMA POWER CO EMPLOYEES FEDERAL POLITICAL ACTION CMTE (APC EMPLOYEES FEDERAL PAC) | Alabama Power CO Employees Federal Political Action CMTE (APC Employees Federal PAC) | Alabama Power CO Employees Federal Political Action CMTE (APC Employees Federal PAC) |
+| 165 | 535 | ALABAMA POWER CO EMPLOYEES FEDERAL POLITICAL ACTION CMTE (APC EMPLOYEES FEDERAL PAC) | Alabama Power CO Employees Federal Political Action CMTE (APC Employees Federal PAC) | Alabama Power Co Employees Federal Political Action CMTE (APC Employees Federal PAC) |
 | 166 | 535 | SOMOS PAC | Somos PAC | Somos PAC |
 | 167 | 532 | EDF ACTION VOTES | EDF Action Votes | EDF Action Votes |
 | 168 | 528 | HISPANIC LEADERSHIP TRUST PARTNERSHIP | Hispanic Leadership Trust Partnership | Hispanic Leadership Trust Partnership |
@@ -241,7 +241,7 @@
 | 237 | 389 | AMERICAN PHYSICAL THERAPY ASSOCIATION PHYSICAL THERAPY POLITICAL ACTION COMMITTEE (PT-PAC) | American Physical Therapy Association Physical Therapy Political Action Committee (PT-PAC) | American Physical Therapy Association Physical Therapy Political Action Committee (PT-PAC) |
 | 238 | 389 | KPMG PARTNERS/PRINCIPALS AND EMPLOYEES PAC | KPMG Partners/Principals and Employees PAC | KPMG Partners/Principals and Employees PAC |
 | 239 | 388 | AMERICAN FEDERATION OF TEACHERS, AFL-CIO COMMITTEE ON POLITICAL EDUCATION | American Federation of Teachers, AFL-CIO Committee on Political Education | American Federation of Teachers, AFL-CIO Committee on Political Education |
-| 240 | 386 | UAW - V - CAP (UAW VOLUNTARY COMMUNITY ACTION PROGRAM) 'INT'L UNION UNITED AUTOMOBILE AEROSPACE & AGRICULTURAL IMPLEMENT WORKERS OF AMERICA UAW | UAW - V - CAP (UAW Voluntary Community Action Program) 'int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW | UAW - V - CAP (UAW Voluntary Community Action Program) 'INT'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW |
+| 240 | 386 | UAW - V - CAP (UAW VOLUNTARY COMMUNITY ACTION PROGRAM) 'INT'L UNION UNITED AUTOMOBILE AEROSPACE & AGRICULTURAL IMPLEMENT WORKERS OF AMERICA UAW | UAW - V - CAP (UAW Voluntary Community Action Program) 'int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW | UAW - V - CAP (UAW Voluntary Community Action Program) 'Int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW |
 | 241 | 385 | SALT RIVER VALLEY WATER USERS' ASSOCIATION POLITICAL INVOLVEMENT COMMITTEE ( SRPPIC) | SALT River Valley Water Users' Association Political Involvement Committee ( Srppic) | Salt River Valley Water Users' Association Political Involvement Committee ( SRPPIC) |
 | 242 | 384 | AMENTUM HOLDINGS, INC. PAC (AMENTUM PAC) | Amentum Holdings, INC. PAC (Amentum PAC) | Amentum Holdings, Inc. PAC (Amentum PAC) |
 | 243 | 381 | LPL FINANCIAL LLC POLITICAL ACTION COMMITTEE (LPL PAC) | LPL Financial LLC Political Action Committee (LPL PAC) | LPL Financial LLC Political Action Committee (LPL PAC) |
@@ -250,11 +250,11 @@
 | 246 | 357 | THE CARLYLE GROUP INC. PAC (AKA 'CARLYLE PAC') | The Carlyle Group INC. PAC (AKA 'carlyle PAC') | The Carlyle Group Inc. PAC (AKA 'Carlyle PAC') |
 | 247 | 357 | TZEDEK PAC | Tzedek PAC | Tzedek PAC |
 | 248 | 356 | QUALCOMM INCORPORATED POLITICAL ACTION COMMITTEE (QPAC) | Qualcomm Incorporated Political Action Committee (QPAC) | Qualcomm Incorporated Political Action Committee (QPAC) |
-| 249 | 353 | INT'L ASSOCIATION OF BRIDGE, STRUCTURAL, ORNAMENTAL AND REINFORCING IRON WORKERS (IPAL) | Int'l Association of Bridge, Structural, Ornamental and Reinforcing IRON Workers (IPAL) | INT'l Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers (IPAL) |
+| 249 | 353 | INT'L ASSOCIATION OF BRIDGE, STRUCTURAL, ORNAMENTAL AND REINFORCING IRON WORKERS (IPAL) | Int'l Association of Bridge, Structural, Ornamental and Reinforcing IRON Workers (IPAL) | Int'l Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers (IPAL) |
 | 250 | 349 | AMERICAN FINANCIAL SERVICES ASSOCIATION PAC | American Financial Services Association PAC | American Financial Services Association PAC |
 | 251 | 349 | NORFOLK SOUTHERN CORPORATION GOOD GOVERNMENT FUND | Norfolk Southern Corporation GOOD Government FUND | Norfolk Southern Corporation Good Government Fund |
 | 252 | 344 | HUNTER ACTION FUND (HAF) | Hunter Action FUND (HAF) | Hunter Action Fund (HAF) |
-| 253 | 342 | MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC | MR. Southern Missourian in the House PAC | MR. Southern Missourian IN the House PAC |
+| 253 | 342 | MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC | MR. Southern Missourian in the House PAC | MR. Southern Missourian in the House PAC |
 | 254 | 342 | TRANSDIGM GROUP INC. EMPLOYEE POLITICAL ACTION COMMITTEE | Transdigm Group INC. Employee Political Action Committee | Transdigm Group Inc. Employee Political Action Committee |
 | 255 | 341 | ACPAC ACA INTERNATIONAL POLITICAL ACTION COMMITTEE | Acpac ACA International Political Action Committee | ACPAC Aca International Political Action Committee |
 | 256 | 341 | NATIONAL RESTAURANT ASSOCIATION PAC (RESTAURANT PAC) | National Restaurant Association PAC (Restaurant PAC) | National Restaurant Association PAC (Restaurant PAC) |
@@ -263,7 +263,7 @@
 | 259 | 335 | SUPPORT OUR FIREFIGHTERS AND PARAMEDICS PAC | Support OUR Firefighters and Paramedics PAC | Support Our Firefighters and Paramedics PAC |
 | 260 | 334 | AMERICAN VETERANS SUPPORT GROUP PAC | American Veterans Support Group PAC | American Veterans Support Group PAC |
 | 261 | 334 | CFFE PAC | CFFE PAC | CFFE PAC |
-| 262 | 332 | CASA IN ACTION PAC | CASA in Action PAC | CASA IN Action PAC |
+| 262 | 332 | CASA IN ACTION PAC | CASA in Action PAC | CASA in Action PAC |
 | 263 | 331 | AMERICAN NURSES ASSOCIATION PAC | American Nurses Association PAC | American Nurses Association PAC |
 | 264 | 331 | HONEYWELL INTERNATIONAL INC. TECHNOLOGIES PUBLIC AFFAIRS COUNCIL (HONPAC) | Honeywell International INC. Technologies Public Affairs Council (HONPAC) | Honeywell International Inc. Technologies Public Affairs Council (HonPAC) |
 | 265 | 330 | GOPAC ELECTION FUND | Gopac Election FUND | GoPAC Election Fund |
@@ -293,7 +293,7 @@
 | 289 | 300 | MORGAN STANLEY POLITICAL ACTION COMMITTEE | Morgan Stanley Political Action Committee | Morgan Stanley Political Action Committee |
 | 290 | 298 | AMERICAN GAS ASSOCIATION POLITICAL ACTION COMMITTEE | American GAS Association Political Action Committee | American Gas Association Political Action Committee |
 | 291 | 298 | GREENBERG TRAURIG, P.A. PAC | Greenberg Traurig, P.a. PAC | Greenberg Traurig, P.A. PAC |
-| 292 | 298 | WALGREEN CO PAC (WALGREENSPAC) | Walgreen CO PAC (WALGREENSPAC) | Walgreen CO PAC (WalgreensPAC) |
+| 292 | 298 | WALGREEN CO PAC (WALGREENSPAC) | Walgreen CO PAC (WALGREENSPAC) | Walgreen Co PAC (WalgreensPAC) |
 | 293 | 295 | INVESCO HOLDING COMPANY (US), INC. EMPLOYEE POLITICAL ACTION COMMITTEE | Invesco Holding Company (US), INC. Employee Political Action Committee | Invesco Holding Company (US), Inc. Employee Political Action Committee |
 | 294 | 292 | NATIONWIDE MUTUAL INSURANCE COMPANY FINANCIAL & INVESTMENTS POLITICAL ACTION COMMITTEE | Nationwide Mutual Insurance Company Financial & Investments Political Action Committee | Nationwide Mutual Insurance Company Financial & Investments Political Action Committee |
 | 295 | 292 | REPUBLICAN JEWISH COALITION POLITICAL ACTION COMMITTEE (RJC-PAC) | Republican Jewish Coalition Political Action Committee (RJC-PAC) | Republican Jewish Coalition Political Action Committee (RJC-PAC) |

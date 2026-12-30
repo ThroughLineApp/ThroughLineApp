@@ -1,6 +1,6 @@
 Donor names whose display-name map differs from master's formatter.
 Compared 4435 distinct donor names.
-Changed: 2568
+Changed: 2546
 
 MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS
   master:  Machinists NON Partisan Political League of the International Association of Machinists & Aerospace Workers
@@ -43,7 +43,7 @@ UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB
   display: United Food and Commercial Workers International Union Active Ballot Club
 D.R.I.V.E. - DEM, REP, IND VOTER ED (THE PAC OF THE INT'L BRHD OF TEAMSTERS)
   master:  D.R.I.V.E. - DEM, REP, IND Voter ED (the PAC of the Int'l BRHD of Teamsters)
-  display: D.R.I.V.E. - Dem, Rep, Ind Voter Ed (the PAC of the INT'l BRHD of Teamsters)
+  display: D.R.I.V.E. - Dem, Rep, Ind Voter Ed (the PAC of the Int'l BRHD of Teamsters)
 REPUBLICAN MAJORITY FUND
   master:  Republican Majority FUND
   display: Republican Majority Fund
@@ -77,9 +77,6 @@ COMCAST CORPORATION & NBCUNIVERSAL POLITICAL ACTION COMMITTEE - FEDERAL
 NATIONAL RIFLE ASSOCIATION OF AMERICA POLITICAL VICTORY FUND
   master:  National Rifle Association of America Political Victory FUND
   display: National Rifle Association of America Political Victory Fund
-INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC
-  master:  International Association of Firefighters Interested in Registration and Education PAC
-  display: International Association of Firefighters Interested IN Registration and Education PAC
 UNITE HERE TIP CAMPAIGN COMMITTEE
   master:  Unite HERE TIP Campaign Committee
   display: Unite Here Tip Campaign Committee
@@ -182,9 +179,6 @@ WATERPAC - NATIONAL RURAL WATER ASSOCIATION POLITICAL COMMITTEE
 FUND FOR A CONSERVATIVE FUTURE
   master:  FUND for a Conservative Future
   display: Fund for a Conservative Future
-INT'L UNION OF BRICKLAYERS AND ALLIED CRAFTWORKERS
-  master:  Int'l Union of Bricklayers and Allied Craftworkers
-  display: INT'l Union of Bricklayers and Allied Craftworkers
 CROP INSURANCE PROFESSIONALS ASSOCIATION PAC-CIPA PAC
   master:  CROP Insurance Professionals Association PAC-CIPA PAC
   display: Crop Insurance Professionals Association PAC-CIPA PAC
@@ -235,7 +229,10 @@ BATTLEGROUND NEW YORK
   display: Battleground New York
 NATIONAL COUNCIL OF FARMER COOPERATIVES CO-OP/PAC
   master:  National Council of Farmer Cooperatives CO-OP/PAC
-  display: National Council of Farmer Cooperatives CO-Op/PAC
+  display: National Council of Farmer Cooperatives Co-Op/PAC
+ALABAMA POWER CO EMPLOYEES FEDERAL POLITICAL ACTION CMTE (APC EMPLOYEES FEDERAL PAC)
+  master:  Alabama Power CO Employees Federal Political Action CMTE (APC Employees Federal PAC)
+  display: Alabama Power Co Employees Federal Political Action CMTE (APC Employees Federal PAC)
 NATIONAL STONE, SAND & GRAVEL ASSOCIATION ROCKPAC
   master:  National Stone, SAND & Gravel Association Rockpac
   display: National Stone, Sand & Gravel Association RockPAC
@@ -358,7 +355,7 @@ BANK OF AMERICA CORPORATION FEDERAL PAC
   display: Bank of America Corporation Federal PAC
 UAW - V - CAP (UAW VOLUNTARY COMMUNITY ACTION PROGRAM) 'INT'L UNION UNITED AUTOMOBILE AEROSPACE & AGRICULTURAL IMPLEMENT WORKERS OF AMERICA UAW
   master:  UAW - V - CAP (UAW Voluntary Community Action Program) 'int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW
-  display: UAW - V - CAP (UAW Voluntary Community Action Program) 'INT'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW
+  display: UAW - V - CAP (UAW Voluntary Community Action Program) 'Int'l Union United Automobile Aerospace & Agricultural Implement Workers of America UAW
 SALT RIVER VALLEY WATER USERS' ASSOCIATION POLITICAL INVOLVEMENT COMMITTEE ( SRPPIC)
   master:  SALT River Valley Water Users' Association Political Involvement Committee ( Srppic)
   display: Salt River Valley Water Users' Association Political Involvement Committee ( SRPPIC)
@@ -373,16 +370,13 @@ THE CARLYLE GROUP INC. PAC (AKA 'CARLYLE PAC')
   display: The Carlyle Group Inc. PAC (AKA 'Carlyle PAC')
 INT'L ASSOCIATION OF BRIDGE, STRUCTURAL, ORNAMENTAL AND REINFORCING IRON WORKERS (IPAL)
   master:  Int'l Association of Bridge, Structural, Ornamental and Reinforcing IRON Workers (IPAL)
-  display: INT'l Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers (IPAL)
+  display: Int'l Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers (IPAL)
 NORFOLK SOUTHERN CORPORATION GOOD GOVERNMENT FUND
   master:  Norfolk Southern Corporation GOOD Government FUND
   display: Norfolk Southern Corporation Good Government Fund
 HUNTER ACTION FUND (HAF)
   master:  Hunter Action FUND (HAF)
   display: Hunter Action Fund (HAF)
-MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC
-  master:  MR. Southern Missourian in the House PAC
-  display: MR. Southern Missourian IN the House PAC
 TRANSDIGM GROUP INC. EMPLOYEE POLITICAL ACTION COMMITTEE
   master:  Transdigm Group INC. Employee Political Action Committee
   display: Transdigm Group Inc. Employee Political Action Committee
@@ -398,9 +392,6 @@ BLACKROCK FUNDS SERVICES GROUP LLC POLITICAL ACTION COMMITTEE (BLACKROCK PAC)
 SUPPORT OUR FIREFIGHTERS AND PARAMEDICS PAC
   master:  Support OUR Firefighters and Paramedics PAC
   display: Support Our Firefighters and Paramedics PAC
-CASA IN ACTION PAC
-  master:  CASA in Action PAC
-  display: CASA IN Action PAC
 HONEYWELL INTERNATIONAL INC. TECHNOLOGIES PUBLIC AFFAIRS COUNCIL (HONPAC)
   master:  Honeywell International INC. Technologies Public Affairs Council (HONPAC)
   display: Honeywell International Inc. Technologies Public Affairs Council (HonPAC)
@@ -448,7 +439,7 @@ GREENBERG TRAURIG, P.A. PAC
   display: Greenberg Traurig, P.A. PAC
 WALGREEN CO PAC (WALGREENSPAC)
   master:  Walgreen CO PAC (WALGREENSPAC)
-  display: Walgreen CO PAC (WalgreensPAC)
+  display: Walgreen Co PAC (WalgreensPAC)
 INVESCO HOLDING COMPANY (US), INC. EMPLOYEE POLITICAL ACTION COMMITTEE
   master:  Invesco Holding Company (US), INC. Employee Political Action Committee
   display: Invesco Holding Company (US), Inc. Employee Political Action Committee
@@ -596,9 +587,6 @@ IMMIGRANTS' LIST
 SANTANDER HOLDINGS USA INC. PAC (SANTANDER US PAC)
   master:  Santander Holdings USA INC. PAC (Santander US PAC)
   display: Santander Holdings USA Inc. PAC (Santander US PAC)
-VALUE IN ELECTING WOMEN POLITICAL ACTION COMMITTEE
-  master:  Value in Electing Women Political Action Committee
-  display: Value IN Electing Women Political Action Committee
 UNIVERSAL HEALTH SERVICES, INC. GOOD GOVERNMENT FUND (UHS GOOD GOVERNMENT FUND)
   master:  Universal Health Services, INC. GOOD Government FUND (UHS GOOD Government FUND)
   display: Universal Health Services, Inc. Good Government Fund (Uhs Good Government Fund)
@@ -839,9 +827,6 @@ BROTHERHOOD OF LOCOMOTIVE ENGINEERS & TRAINMEN PAC FUND
 FEDEX CORPORATION POLITICAL ACTION COMMITTEE
   master:  Fedex Corporation Political Action Committee
   display: FedEx Corporation Political Action Committee
-FIRST IN FREEDOM PAC
-  master:  First in Freedom PAC
-  display: First IN Freedom PAC
 MOTOROLA SOLUTIONS, INC. POLITICAL ACTION COMMITTEE
   master:  Motorola Solutions, INC. Political Action Committee
   display: Motorola Solutions, Inc. Political Action Committee
@@ -1027,7 +1012,7 @@ CME GROUP INC. PAC
   display: Cme Group Inc. PAC
 NATIONAL POSTAL MAIL HANDLERS UNION - DIVISION OF LABORERS' INT'L UNION OF NORTH AMERICA
   master:  National Postal MAIL Handlers Union - Division of Laborers' Int'l Union of North America
-  display: National Postal Mail Handlers Union - Division of Laborers' INT'l Union of North America
+  display: National Postal Mail Handlers Union - Division of Laborers' Int'l Union of North America
 NEBRASKA FARM BUREAU FEDERATION
   master:  Nebraska FARM Bureau Federation
   display: Nebraska Farm Bureau Federation
@@ -1069,7 +1054,7 @@ WFW ACTION FUND INC
   display: WFW Action Fund Inc
 ALL IN FOR UTAH
   master:  ALL in for UTAH
-  display: All IN for Utah
+  display: All in for Utah
 HONORING AMERICAN LAW ENFORCEMENT PAC
   master:  Honoring American LAW Enforcement PAC
   display: Honoring American Law Enforcement PAC
@@ -1339,7 +1324,7 @@ FAIR SHOT PAC
   display: Fair Shot PAC
 IN THE ARENA PAC
   master:  In the Arena PAC
-  display: IN the Arena PAC
+  display: in the Arena PAC
 NATIONAL ELEVATOR CONSTRUCTORS PAC/ INTN'L  UNION OF ELEVATOR CONSTRUCTORS (NEC PAC)
   master:  National Elevator Constructors PAC/ Intn'l  Union of Elevator Constructors (NEC PAC)
   display: National Elevator Constructors PAC/ Intn'l  Union of Elevator Constructors (Nec PAC)
@@ -1420,7 +1405,7 @@ TED LIEU FOR CONGRESS
   display: Ted Lieu for Congress
 MASTERCARD INTERNATIONAL INC. EMPLOYEE PAC (MASTERCARD PAC) OR (MASTERCARD EMPLOYEE PAC)
   master:  Mastercard International INC. Employee PAC (Mastercard PAC) or (Mastercard Employee PAC)
-  display: Mastercard International Inc. Employee PAC (Mastercard PAC) OR (Mastercard Employee PAC)
+  display: Mastercard International Inc. Employee PAC (Mastercard PAC) or (Mastercard Employee PAC)
 RGA REINSURANCE COMPANY FEDERAL PAC
   master:  RGA Reinsurance Company Federal PAC
   display: Rga Reinsurance Company Federal PAC
@@ -1474,7 +1459,7 @@ STRUCTURED FINANCE COALITION, INC. POLITICAL ACTION COMMITTEE (STRUCTURED FINANC
   display: Structured Finance Coalition, Inc. Political Action Committee (Structured Finance PAC)
 TWDC ENTERPRISES 18 CORP. EMPLOYEES PAC AKA 'THE WALT DISNEY COMPANY EMPLOYEES PAC' OR 'DISNEY PAC'
   master:  TWDC Enterprises 18 CORP. Employees PAC AKA 'THE WALT Disney Company Employees PAC' or 'disney PAC'
-  display: TWDC Enterprises 18 Corp. Employees PAC AKA 'the Walt Disney Company Employees PAC' OR 'Disney PAC'
+  display: TWDC Enterprises 18 Corp. Employees PAC AKA 'the Walt Disney Company Employees PAC' or 'Disney PAC'
 FOOD MARKETPLACE INC. POLITICAL ACTION COMMITTEE FMI FOODPAC
   master:  FOOD Marketplace INC. Political Action Committee FMI Foodpac
   display: Food Marketplace Inc. Political Action Committee Fmi FoodPAC
@@ -1700,9 +1685,6 @@ UPPER HAND FUND
 AMERICAN FUELS AND PETROCHEMICAL MANUFACTURERS ASSOCIATION POLITICAL ACTION COMMITTEE (AFPMPAC)
   master:  American Fuels and Petrochemical Manufacturers Association Political Action Committee (AFPMPAC)
   display: American Fuels and Petrochemical Manufacturers Association Political Action Committee (AfpmPAC)
-BUILDING RELATIONSHIPS IN DIVERSE GEOGRAPHIC ENVIRONMENTS PAC (BRIDGE PAC)
-  master:  Building Relationships in Diverse Geographic Environments PAC (Bridge PAC)
-  display: Building Relationships IN Diverse Geographic Environments PAC (Bridge PAC)
 JACKSON HOLDINGS LLC AND JACKSON NATIONAL LIFE INSURANCE COMPANY SEPARATE SEGREGATED FUND (JACKSON N
   master:  Jackson Holdings LLC and Jackson National LIFE Insurance Company Separate Segregated FUND (Jackson N
   display: Jackson Holdings LLC and Jackson National Life Insurance Company Separate Segregated Fund (Jackson N
@@ -1925,9 +1907,6 @@ NATIONAL ASSOCIATION OF FARM SERVICE AGENCY COUNTY OFFICE EMPLOYEES INC PPC AKA 
 NATIONAL NURSES UNITED PAC - A FUND FOR A HEALTHY AMERICA
   master:  National Nurses United PAC - a FUND for a Healthy America
   display: National Nurses United PAC - a Fund for a Healthy America
-PATRIOTS IN ACTION
-  master:  Patriots in Action
-  display: Patriots IN Action
 PILLSBURY WINTHROP SHAW PITTMAN LLP POLITICAL ACTION COMMITTEE
   master:  Pillsbury Winthrop SHAW Pittman LLP Political Action Committee
   display: Pillsbury Winthrop Shaw Pittman LLP Political Action Committee
@@ -2132,9 +2111,6 @@ SALEM MEDIA GROUP POLITICAL ACTION COMMITTEE, INC.
 VANTOR PARENT INC. PAC (VANTOR PAC)
   master:  Vantor Parent INC. PAC (Vantor PAC)
   display: Vantor Parent Inc. PAC (Vantor PAC)
-VICTORY IN NOVEMBER ELECTION PAC
-  master:  Victory in November Election PAC
-  display: Victory IN November Election PAC
 BLUE LINE PAC
   master:  BLUE LINE PAC
   display: Blue Line PAC
@@ -2185,7 +2161,7 @@ EMERGENT BIOSOLUTIONS INC. EMPLOYEES PAC
   display: Emergent Biosolutions Inc. Employees PAC
 MAINTAINING ALL REPUBLICANS IN OFFICE PAC
   master:  Maintaining ALL Republicans in Office PAC
-  display: Maintaining All Republicans IN Office PAC
+  display: Maintaining All Republicans in Office PAC
 NOT SO OLD FASHIONED PAC
   master:  NOT SO OLD Fashioned PAC
   display: Not So Old Fashioned PAC
@@ -2540,9 +2516,6 @@ CALIFORNIA RICE INDUSTRY ASSOCIATION FUND (CALIFORNIA RICE FUND)
 CONAGRA BRANDS, INC. GOOD GOVERNMENT ASSOCIATION
   master:  Conagra Brands, INC. GOOD Government Association
   display: Conagra Brands, Inc. Good Government Association
-CREATING OPPORTUNITIES, MARKETS AND ENTHUSIASM IN RURAL KENTUCKY PAC
-  master:  Creating Opportunities, Markets and Enthusiasm in Rural Kentucky PAC
-  display: Creating Opportunities, Markets and Enthusiasm IN Rural Kentucky PAC
 JOBS, FREEDOM, AND SECURITY PAC
   master:  JOBS, Freedom, and Security PAC
   display: Jobs, Freedom, and Security PAC
@@ -2696,9 +2669,6 @@ CONCERNED AMERICANS FOR FREEDOM & OPPORTUNITY PAC (CAFO PAC)
 DALLAS SAFARI CLUB PAC
   master:  Dallas Safari CLUB PAC
   display: Dallas Safari Club PAC
-DELIVERING AMERICAN VALUES IN DC PAC
-  master:  Delivering American Values in DC PAC
-  display: Delivering American Values IN DC PAC
 EMPLOYEES OF QUANTA SERVICES, INC.
   master:  Employees of Quanta Services, INC.
   display: Employees of Quanta Services, Inc.
@@ -2716,7 +2686,7 @@ NBT PAC FEDERAL FUND
   display: NBT PAC Federal Fund
 OPPORTUNITY AND RESPONSIBILITY RESTORED IN OUR NATION PAC
   master:  Opportunity and Responsibility Restored in OUR Nation PAC
-  display: Opportunity and Responsibility Restored IN Our Nation PAC
+  display: Opportunity and Responsibility Restored in Our Nation PAC
 OVINTIV USA INC. PAC
   master:  Ovintiv USA INC. PAC
   display: Ovintiv USA Inc. PAC
@@ -2803,7 +2773,7 @@ MOVEON.ORG POLITICAL ACTION
   display: Moveon.Org Political Action
 NEW ENERGY IN WASHINGTON HOUSE PAC (N.E.W. HOUSE PAC)
   master:  NEW Energy in Washington House PAC (N.E.W. House PAC)
-  display: New Energy IN Washington House PAC (N.E.W. House PAC)
+  display: New Energy in Washington House PAC (N.E.W. House PAC)
 NEW VOICE PAC
   master:  NEW Voice PAC
   display: New Voice PAC
@@ -2812,7 +2782,7 @@ PRIME THERAPEUTICS LLC EMPLOYEE PAC (PRIMEPAC)
   display: Prime Therapeutics LLC Employee PAC (PrimePAC)
 PROFESSIONAL ENGINEERS IN CALIFORNIA GOVERNMENT FEDERAL PAC (PECG FED-PAC)
   master:  Professional Engineers in California Government Federal PAC (PECG FED-PAC)
-  display: Professional Engineers IN California Government Federal PAC (Pecg Fed-PAC)
+  display: Professional Engineers in California Government Federal PAC (Pecg Fed-PAC)
 ROBINHOOD MARKETS, INC. PAC
   master:  Robinhood Markets, INC. PAC
   display: Robinhood Markets, Inc. PAC
@@ -3002,9 +2972,6 @@ HEINEKEN USA INC GOOD GOVERNMENT FUND
 HELPING EXCEPTIONAL LEADERS ORGANIZE PAC (HELO PAC)
   master:  Helping Exceptional Leaders Organize PAC (HELO PAC)
   display: Helping Exceptional Leaders Organize PAC (Helo PAC)
-INVEST IN A STRONG AND SECURE AMERICA
-  master:  Invest in a Strong and Secure America
-  display: Invest IN a Strong and Secure America
 JOBY AERO PAC
   master:  JOBY AERO PAC
   display: Joby Aero PAC
@@ -3055,7 +3022,7 @@ SOUTHERN CALIFORNIA FUND
   display: Southern California Fund
 STOP COLLECTIVISM OR TOTALITARIANISM TRIUMPHS PAC
   master:  STOP Collectivism or Totalitarianism Triumphs PAC
-  display: Stop Collectivism OR Totalitarianism Triumphs PAC
+  display: Stop Collectivism or Totalitarianism Triumphs PAC
 THALES USA, INC. POLITICAL ACTION COMMITTEE (THALES USA PAC)
   master:  Thales USA, INC. Political Action Committee (Thales USA PAC)
   display: Thales USA, Inc. Political Action Committee (Thales USA PAC)
@@ -3430,7 +3397,7 @@ ILLINOIS CORN GROWERS ASSOCIATION POLITICAL INVOLVEMENT FUND-FEDERAL
   display: Illinois Corn Growers Association Political Involvement Fund-Federal
 IN OUR HANDS
   master:  In OUR Hands
-  display: IN Our Hands
+  display: in Our Hands
 INTERNATIONAL UNION OF OPERATING ENGINEERS LOCAL NO. 12 FEDERAL PAC
   master:  International Union of Operating Engineers Local NO. 12 Federal PAC
   display: International Union of Operating Engineers Local No. 12 Federal PAC
@@ -3452,6 +3419,9 @@ LISA MCCLAIN FOR CONGRESS
 MARCHANT GOOD GOVERNMENT FUND
   master:  Marchant GOOD Government FUND
   display: Marchant Good Government Fund
+MESSER CONSTRUCTION CO PAC
+  master:  Messer Construction CO PAC
+  display: Messer Construction Co PAC
 MODA, INC. PAC
   master:  MODA, INC. PAC
   display: Moda, Inc. PAC
@@ -3530,9 +3500,6 @@ BY FARMERS, FOR FARMERS PAC LAND O'LAKES, INC. PAC (BY FARMERS, FOR FARMERS PAC)
 CALIFORNIA DAIRIES, INC. FEDERAL POLITICAL ACTION COMMITTEE
   master:  California Dairies, INC. Federal Political Action Committee
   display: California Dairies, Inc. Federal Political Action Committee
-CONSERVATIVE LEADERSHIP IN ELECTIONS PAC
-  master:  Conservative Leadership in Elections PAC
-  display: Conservative Leadership IN Elections PAC
 DEFEND & UPHOLD OUR NATION NOW
   master:  Defend & Uphold OUR Nation NOW
   display: Defend & Uphold Our Nation Now
@@ -3694,7 +3661,7 @@ BRAD KNOTT FOR CONGRESS
   display: Brad Knott for Congress
 BUILDING RENEWAL IN AMERICA NOW PAC
   master:  Building Renewal in America NOW PAC
-  display: Building Renewal IN America Now PAC
+  display: Building Renewal in America Now PAC
 CMHA BLOCK & PAVER PAC CONCRETE MASONRY AND HARDSCAPES VALLEY DRIVE
   master:  CMHA Block & Paver PAC Concrete Masonry and Hardscapes Valley Drive
   display: Cmha Block & Paver PAC Concrete Masonry and Hardscapes Valley Drive
@@ -3710,9 +3677,6 @@ EB4C PAC
 FIGHT LIKE HELL PAC
   master:  Fight LIKE HELL PAC
   display: Fight Like Hell PAC
-FIRST IN TEXAS PAC
-  master:  First in Texas PAC
-  display: First IN Texas PAC
 FREEPORT-MCMORAN INC. CITIZENSHIP COMMITTEE
   master:  Freeport-Mcmoran INC. Citizenship Committee
   display: Freeport-McMoran Inc. Citizenship Committee
@@ -3721,16 +3685,16 @@ GARY PALMER FOR CONGRESS
   display: Gary Palmer for Congress
 GET AMERICA RIGHT: COMMUNITY IN ACTION
   master:  GET America Right: Community in Action
-  display: Get America Right: Community IN Action
+  display: Get America Right: Community in Action
 GREATER OPPORTUNITIES FOR LEADERSHIP DEVELOPMENT (GOLD PAC)
   master:  Greater Opportunities for Leadership Development (GOLD PAC)
   display: Greater Opportunities for Leadership Development (Gold PAC)
 IMMIGRANT INVESTORS ASSOCIATION, INC./INVEST IN THE USA PAC (IIUSA PAC)
   master:  Immigrant Investors Association, INC./Invest in the USA PAC (Iiusa PAC)
-  display: Immigrant Investors Association, Inc./Invest IN the USA PAC (Iiusa PAC)
+  display: Immigrant Investors Association, Inc./Invest in the USA PAC (Iiusa PAC)
 INVEST IN EDUCATION COALITION INC. PAC
   master:  Invest in Education Coalition INC. PAC
-  display: Invest IN Education Coalition Inc. PAC
+  display: Invest in Education Coalition Inc. PAC
 INVESTMENT ADVISER ASSOCIATION POLITICAL ACTION COMMITTEE (IAA-PAC)
   master:  Investment Adviser Association Political Action Committee (IAA-PAC)
   display: Investment Adviser Association Political Action Committee (Iaa-PAC)
@@ -3743,9 +3707,6 @@ LIVE OAK BANK POLITICAL ACTION COMMITTEE
 LONE STAR LEADERSHIP PAC
   master:  LONE STAR Leadership PAC
   display: Lone Star Leadership PAC
-MAKING A RESPONSIBLE STAND FOR HOUSEHOLDS IN AMERICA PAC
-  master:  Making a Responsible Stand for Households in America PAC
-  display: Making a Responsible Stand for Households IN America PAC
 MARRIOTT INTERNATIONAL, INC. POLITICAL ACTION COMMITTEE
   master:  Marriott International, INC. Political Action Committee
   display: Marriott International, Inc. Political Action Committee
@@ -3764,9 +3725,6 @@ OPTION CARE HEALTH, INC. PAC
 PACIFIC PALISADES DEMOCRATIC CLUB CAMPAIGN ACCOUNT
   master:  Pacific Palisades Democratic CLUB Campaign Account
   display: Pacific Palisades Democratic Club Campaign Account
-PLANNED PARENTHOOD ALLIANCE PAC , SERVING WA, AK, ID, HI, IN, KY
-  master:  Planned Parenthood Alliance PAC , Serving WA, AK, ID, HI, in, KY
-  display: Planned Parenthood Alliance PAC , Serving WA, AK, ID, HI, IN, KY
 POINT ACTION PAC, INC.
   master:  Point Action PAC, INC.
   display: Point Action PAC, Inc.
@@ -3970,7 +3928,7 @@ CALIFORNIA FARM BUREAU FEDERATION FUND TO PROTECT THE FAMILY FARM (FARM PAC )
   display: California Farm Bureau Federation Fund to Protect the Family Farm (Farm PAC )
 CASE NEW HOLLAND INDUSTRIAL INC. EXCELLENCE IN GOVERNMENT FUND (CNH INDUSTRIAL EXCELLENCE IN GOVERNMENT FUND)
   master:  CASE NEW Holland Industrial INC. Excellence in Government FUND (CNH Industrial Excellence in Government FUND)
-  display: Case New Holland Industrial Inc. Excellence IN Government Fund (CNH Industrial Excellence IN Government Fund)
+  display: Case New Holland Industrial Inc. Excellence in Government Fund (CNH Industrial Excellence in Government Fund)
 CATALENT, INC. PAC
   master:  Catalent, INC. PAC
   display: Catalent, Inc. PAC
@@ -4039,7 +3997,7 @@ LIVERAMP INC.'S COMMITTEE PROMOTING ETHICAL DATA USAGE (RAMPAC)
   display: Liveramp Inc.'s Committee Promoting Ethical Data Usage (RAMPAC)
 MAKE IT IN AMERICA PAC
   master:  MAKE IT in America PAC
-  display: Make It IN America PAC
+  display: Make It in America PAC
 MARK DESAULNIER FOR CONGRESS
   master:  MARK Desaulnier for Congress
   display: Mark Desaulnier for Congress
@@ -4120,7 +4078,7 @@ ALASKA WILDERNESS LEAGUE ACTION FUND
   display: Alaska Wilderness League Action Fund
 ALL IN PAC
   master:  ALL in PAC
-  display: All IN PAC
+  display: All in PAC
 AMERICAN SOCIETY FOR CLINICAL LABORATORY SCIENCE POLITICAL ACTION COMMITTEE (FKA ASMT/PAC)
   master:  American Society for Clinical Laboratory Science Political Action Committee (FKA ASMT/PAC)
   display: American Society for Clinical Laboratory Science Political Action Committee (FKA Asmt/PAC)
@@ -4306,7 +4264,7 @@ DAVID VOLKERT & ASSOCIATES, INC. POLITICAL ACTION COMMITTEE ('DVA/HC PAC')
   display: David Volkert & Associates, Inc. Political Action Committee ('Dva/HC PAC')
 DEMOCRATS TIME IN NEVADA
   master:  Democrats TIME in Nevada
-  display: Democrats Time IN Nevada
+  display: Democrats Time in Nevada
 DEXTER APACHE HOLDINGS INC PAC ('DEXTER APACHE PAC')
   master:  Dexter Apache Holdings INC PAC ('dexter Apache PAC')
   display: Dexter Apache Holdings Inc PAC ('Dexter Apache PAC')
@@ -4363,7 +4321,7 @@ KIDNEY CARE PARTNERS POLITICAL ACTION COMMITTEE
   display: Kidney Care Partners Political Action Committee
 LEADERS IN LIFE ACTING COOPERATIVELY (LILAC) PAC
   master:  Leaders in LIFE Acting Cooperatively (LILAC) PAC
-  display: Leaders IN Life Acting Cooperatively (Lilac) PAC
+  display: Leaders in Life Acting Cooperatively (Lilac) PAC
 LGBTQ VICTORY FUND FEDERAL PAC
   master:  LGBTQ Victory FUND Federal PAC
   display: LGBTQ Victory Fund Federal PAC
@@ -4462,7 +4420,7 @@ WARREN FOR SENATE, INC.
   display: Warren for Senate, Inc.
 WE INVEST IN LIVES AND DREAMS PAC
   master:  WE Invest in Lives and Dreams PAC
-  display: We Invest IN Lives and Dreams PAC
+  display: We Invest in Lives and Dreams PAC
 1199 SEIU NEW YORK STATE POLITICAL ACTION FUND
   master:  1199 SEIU NEW YORK State Political Action FUND
   display: 1199 SEIU New York State Political Action Fund
@@ -4486,7 +4444,7 @@ BAKEPAC - THE POLITICAL ACTION COMMITTEE OF THE INDEPENDENT BAKERS ASSOCIATION
   display: BakePAC - the Political Action Committee of the Independent Bakers Association
 BELIEF IN LIFE AND LIBERTY POLITICAL ACTION COMMITTEE (BILL'S PAC)
   master:  Belief in LIFE and Liberty Political Action Committee (Bill's PAC)
-  display: Belief IN Life and Liberty Political Action Committee (Bill's PAC)
+  display: Belief in Life and Liberty Political Action Committee (Bill's PAC)
 BLUE AND GOLD FUND
   master:  BLUE and GOLD FUND
   display: Blue and Gold Fund
@@ -4585,7 +4543,7 @@ JUMP INTO ACTION FOR CONSERVATIVES TO KEEP OUR IDEAS ELEVATED PAC
   display: Jump Into Action for Conservatives to Keep Our Ideas Elevated PAC
 KEEP STARTUPS IN AMERICA
   master:  KEEP Startups in America
-  display: Keep Startups IN America
+  display: Keep Startups in America
 KMPAC
   master:  Kmpac
   display: KMPAC
@@ -4723,7 +4681,7 @@ WARNER MUSIC INC. POLITICAL ACTION COMMITTEE
   display: Warner Music Inc. Political Action Committee
 WESTERN AND SOUTHERN LIFE INSURANCE CO POLITICAL ACTION COMMITTEE (WESTERN-SOUTHERN PAC)
   master:  Western and Southern LIFE Insurance CO Political Action Committee (Western-Southern PAC)
-  display: Western and Southern Life Insurance CO Political Action Committee (Western-Southern PAC)
+  display: Western and Southern Life Insurance Co Political Action Committee (Western-Southern PAC)
 WORLDPAY, LLC GOOD GOVERNMENT FUND (WORLDPAY/GLOBAL PAYMENTS, INC. GOOD GOVERNMENT FUND)
   master:  Worldpay, LLC GOOD Government FUND (Worldpay/Global Payments, INC. GOOD Government FUND)
   display: Worldpay, LLC Good Government Fund (Worldpay/Global Payments, Inc. Good Government Fund)
@@ -4783,7 +4741,7 @@ ERIC LYNN FOR CONGRESS
   display: Eric Lynn for Congress
 FARMERS MUTUAL HAIL INS CO OF IOWA POLITICAL ACTION COMMITTEE (FMH PAC)
   master:  Farmers Mutual HAIL INS CO of IOWA Political Action Committee (FMH PAC)
-  display: Farmers Mutual Hail Ins CO of Iowa Political Action Committee (FMH PAC)
+  display: Farmers Mutual Hail Ins Co of Iowa Political Action Committee (FMH PAC)
 FOUNDATIONS BASED ON INTEGRITY POLITICAL ACTION COMMITTEE (FBIPAC)
   master:  Foundations Based on Integrity Political Action Committee (FBIPAC)
   display: Foundations Based on Integrity Political Action Committee (FbiPAC)
@@ -4900,7 +4858,7 @@ TELAPEX INC PAC
   display: Telapex Inc PAC
 THE SCOTTS MIRACLE-GRO CO STEWARDSHIP PAC
   master:  The Scotts Miracle-GRO CO Stewardship PAC
-  display: The Scotts Miracle-Gro CO Stewardship PAC
+  display: The Scotts Miracle-Gro Co Stewardship PAC
 THIN BLUE LINE PAC
   master:  THIN BLUE LINE PAC
   display: Thin Blue Line PAC
@@ -4966,7 +4924,7 @@ BUILDING FOUNDATIONS & LANDMARK OPPORTUNITIES PAC (BFLO PAC)
   display: Building Foundations & Landmark Opportunities PAC (Bflo PAC)
 CARE IN ACTION PAC
   master:  CARE in Action PAC
-  display: Care IN Action PAC
+  display: Care in Action PAC
 COMMITTEE ON PIPE AND TUBE IMPORTS FEDERAL PAC
   master:  Committee on PIPE and TUBE Imports Federal PAC
   display: Committee on Pipe and Tube Imports Federal PAC
@@ -5116,7 +5074,7 @@ REVENUE BASED FINANCE COALITION, INC. POLITICAL ACTION COMMITTEE
   display: Revenue Based Finance Coalition, Inc. Political Action Committee
 SEND IN THE SEAL PAC
   master:  SEND in the SEAL PAC
-  display: Send IN the Seal PAC
+  display: Send in the Seal PAC
 SIDLEY AUSTIN LLP GOOD GOVERNMENT FUND
   master:  Sidley Austin LLP GOOD Government FUND
   display: Sidley Austin LLP Good Government Fund
@@ -5272,7 +5230,7 @@ ENVIRONMENTAL JUSTICE FOR ALL PAC
   display: Environmental Justice for All PAC
 EVER RELENTLESS IN CONSERVATISM
   master:  EVER Relentless in Conservatism
-  display: Ever Relentless IN Conservatism
+  display: Ever Relentless in Conservatism
 FAIR FIGHT
   master:  FAIR Fight
   display: Fair Fight
@@ -5333,9 +5291,6 @@ LET AMERICA VOTE PAC
 MAKE EVERY DAY COUNT
   master:  MAKE Every DAY Count
   display: Make Every Day Count
-MAKING A SENSIBLE SHIFT IN ELECTIONS PAC
-  master:  Making a Sensible Shift in Elections PAC
-  display: Making a Sensible Shift IN Elections PAC
 MASSACHUSETTS BIOTECHNOLOGY COUNCIL INC. FEDERAL POLITICAL ACTION COMMITTEE
   master:  Massachusetts Biotechnology Council INC. Federal Political Action Committee
   display: Massachusetts Biotechnology Council Inc. Federal Political Action Committee
@@ -5404,7 +5359,7 @@ OVER THE TARGET PAC
   display: Over the Target PAC
 PEOPLE IN RURAL AREAS TRANSFORM ELECTIONS (PIRATE) PAC
   master:  PEOPLE in Rural Areas Transform Elections (PIRATE) PAC
-  display: People IN Rural Areas Transform Elections (Pirate) PAC
+  display: People in Rural Areas Transform Elections (Pirate) PAC
 PET FOOD INSTITUTE PAC (PET PAC)
   master:  PET FOOD Institute PAC (PET PAC)
   display: Pet Food Institute PAC (Pet PAC)
@@ -5431,10 +5386,7 @@ RITE AID CORPORATION PAC
   display: Rite Aid Corporation PAC
 ROETZEL & ANDRESS CO, LPA FSL PAC
   master:  Roetzel & Andress CO, LPA FSL PAC
-  display: Roetzel & Andress CO, Lpa FSL PAC
-ROOTED IN COMMUNITY LEADERSHIP PAC
-  master:  Rooted in Community Leadership PAC
-  display: Rooted IN Community Leadership PAC
+  display: Roetzel & Andress Co, Lpa FSL PAC
 RYDER SYSTEM INC. EMPLOYEES POLITICAL ACTION COMMITTEE
   master:  Ryder System INC. Employees Political Action Committee
   display: Ryder System Inc. Employees Political Action Committee
@@ -5459,9 +5411,6 @@ SSA MARINE INC. GOOD GOVERNMENT FUND
 STAND UP FOR OHIO (OHIO ORGANIZING CAMPAIGN)
   master:  Stand UP for OHIO (OHIO Organizing Campaign)
   display: Stand Up for Ohio (Ohio Organizing Campaign)
-STRENGTH IN SEVEN
-  master:  Strength in Seven
-  display: Strength IN Seven
 STRENGTHENING THE AMERICAN REPUBLIC (STAR) PAC
   master:  Strengthening the American Republic (STAR) PAC
   display: Strengthening the American Republic (Star) PAC
@@ -5561,9 +5510,6 @@ ARAMARK SERVICES, INC. PAC (ARAMARK PAC)
 AXXESS CONSULT INC POLITICAL ACTION COMMITTEE (AXXESS PAC)
   master:  Axxess Consult INC Political Action Committee (Axxess PAC)
   display: Axxess Consult Inc Political Action Committee (Axxess PAC)
-BELIEVE IN AMERICA PAC
-  master:  Believe in America PAC
-  display: Believe IN America PAC
 BEST 4 AMERICA
   master:  BEST 4 America
   display: Best 4 America
@@ -5633,9 +5579,6 @@ DULLES AREA DEMOCRATS
 END THE OCCUPATION
   master:  END the Occupation
   display: End the Occupation
-EXCELLENCE IN HEALTHCARE EDUCATION PAC
-  master:  Excellence in Healthcare Education PAC
-  display: Excellence IN Healthcare Education PAC
 FLAGSTAR BANK N.A. PAC
   master:  Flagstar BANK N.a. PAC
   display: Flagstar Bank N.A. PAC
@@ -5645,9 +5588,6 @@ FLORIDA EAST COAST RAILWAY LLC PAC AKA FECR PAC
 FOOD AND WATER ACTION PAC
   master:  FOOD and Water Action PAC
   display: Food and Water Action PAC
-FREEDOM 21: FIGHTING FOR FREEDOM IN THE 21ST CENTURY
-  master:  Freedom 21: Fighting for Freedom in the 21ST Century
-  display: Freedom 21: Fighting for Freedom IN the 21ST Century
 FREEDOM FOR AMERICA (FFA PAC)
   master:  Freedom for America (FFA PAC)
   display: Freedom for America (Ffa PAC)
@@ -5692,7 +5632,7 @@ IGNITE FUELING INNOVATION, INC. FEDERAL POLITICAL ACTION COMMITTEE (IGNITE PAC)
   display: Ignite Fueling Innovation, Inc. Federal Political Action Committee (Ignite PAC)
 IN UNION USA
   master:  In Union USA
-  display: IN Union USA
+  display: in Union USA
 INMAN MILLS GOOD GOVERNMENT FUND
   master:  Inman Mills GOOD Government FUND
   display: Inman Mills Good Government Fund
@@ -5725,7 +5665,7 @@ ITSERVE ALLIANCE, INC. PAC (ITSERVE PAC)
   display: Itserve Alliance, Inc. PAC (Itserve PAC)
 JOBS UNITE LABOR AND INDUSTRY IN AMERICA PAC (JULIA PAC)
   master:  JOBS Unite Labor and Industry in America PAC (Julia PAC)
-  display: Jobs Unite Labor and Industry IN America PAC (Julia PAC)
+  display: Jobs Unite Labor and Industry in America PAC (Julia PAC)
 JOE MORELLE FOR CONGRESS
   master:  JOE Morelle for Congress
   display: Joe Morelle for Congress
@@ -5797,7 +5737,7 @@ NATIONAL ASSOCIATION OF LETTER CARRIERS OF UNITED STATES OF AMERICA BRANCH 9 P.A
   display: National Association of Letter Carriers of United States of America Branch 9 P.A.L.
 NATIONAL GRAPE CO-OPERATIVE ASSOCIATION INC/WELCH FOODS INC, A COOPERATIVE PAC
   master:  National Grape CO-Operative Association INC/Welch Foods INC, a Cooperative PAC
-  display: National Grape CO-Operative Association Inc/Welch Foods Inc, a Cooperative PAC
+  display: National Grape Co-Operative Association Inc/Welch Foods Inc, a Cooperative PAC
 NATIONAL WOMEN''S LAW CENTER ACTION FUND
   master:  National Women''s LAW Center Action FUND
   display: National Women''s Law Center Action Fund
@@ -5819,6 +5759,9 @@ ONE GENERATION
 OUTPATIENT ENDOVASCULAR AND INTERVENTIONAL SOCIETY PAC (OEIS PAC)
   master:  Outpatient Endovascular and Interventional Society PAC (OEIS PAC)
   display: Outpatient Endovascular and Interventional Society PAC (Oeis PAC)
+PENSKE TRUCK LEASING CO LP POLITICAL ACTION COMMITTEE
+  master:  Penske Truck Leasing CO LP Political Action Committee
+  display: Penske Truck Leasing Co LP Political Action Committee
 PROGRESSIVE WOMEN'S ALLIANCE OF WEST MICHIGAN
   master:  Progressive Women's Alliance of WEST Michigan
   display: Progressive Women's Alliance of West Michigan
@@ -6037,7 +5980,7 @@ BERKELEY ELECTRIC COOPERATIVE, INC. EMPLOYEE PAC
   display: Berkeley Electric Cooperative, Inc. Employee PAC
 BEST AT BRINGING ENTREPRENEURIAL RESULTS NEVER IMAGINED OR ENVISIONED PAC
   master:  BEST at Bringing Entrepreneurial Results Never Imagined or Envisioned PAC
-  display: Best at Bringing Entrepreneurial Results Never Imagined OR Envisioned PAC
+  display: Best at Bringing Entrepreneurial Results Never Imagined or Envisioned PAC
 BILL DODD FOR LT. GOVERNOR 2026
   master:  BILL DODD for LT. Governor 2026
   display: Bill Dodd for LT. Governor 2026
@@ -6065,9 +6008,6 @@ CHINESE PROGRESSIVE POLITICAL ACTION INC.
 CHROMALLOY CORPORATION/CHROMALLOY GAS TURBINE LLC PAC (CHROMALLOY PAC)
   master:  Chromalloy Corporation/Chromalloy GAS Turbine LLC PAC (Chromalloy PAC)
   display: Chromalloy Corporation/Chromalloy Gas Turbine LLC PAC (Chromalloy PAC)
-CITIZENS FOR PROSPERITY IN AMERICA TODAY PAC
-  master:  Citizens for Prosperity in America Today PAC
-  display: Citizens for Prosperity IN America Today PAC
 CITY OF ALAMEDA DEMOCRATIC CLUB FEDERAL PAC
   master:  CITY of Alameda Democratic CLUB Federal PAC
   display: City of Alameda Democratic Club Federal PAC
@@ -6193,7 +6133,7 @@ GOOD DAY PAC
   display: Good Day PAC
 GRAND TRUNK WESTERN RAILROAD CO- ILLINOIS CENTRAL RAILROAD CO GTW-IC PAC (CN PAC)
   master:  Grand Trunk Western Railroad CO- Illinois Central Railroad CO GTW-IC PAC (CN PAC)
-  display: Grand Trunk Western Railroad CO- Illinois Central Railroad CO GTW-Ic PAC (CN PAC)
+  display: Grand Trunk Western Railroad Co- Illinois Central Railroad Co GTW-Ic PAC (CN PAC)
 GUARANTY BANK & TRUST  POLITICAL ACTION COMMITTEE
   master:  Guaranty BANK & Trust  Political Action Committee
   display: Guaranty Bank & Trust  Political Action Committee
@@ -6220,7 +6160,7 @@ IAP WORLDWIDE SERVICES INC. POLITICAL ACTION COMMITTEE
   display: Iap Worldwide Services Inc. Political Action Committee
 IN UNION USA ACTION
   master:  In Union USA Action
-  display: IN Union USA Action
+  display: in Union USA Action
 INLANDBOATMEN'S UNION POLITICAL ACTION COMMITTEE-(IBU-PAC)
   master:  Inlandboatmen's Union Political Action Committee-(IBU-PAC)
   display: Inlandboatmen's Union Political Action Committee-(Ibu-PAC)
@@ -6323,9 +6263,6 @@ NATIONAL CLUB ASSOCIATION POLITICAL ACTION COMMITTEE (CLUBPAC)
 NATIONAL MOBILITY EQUIPMENT DEALERS ASSOCIATION POLITICAL ACTION COMMITTEE, INC.
   master:  National Mobility Equipment Dealers Association Political Action Committee, INC.
   display: National Mobility Equipment Dealers Association Political Action Committee, Inc.
-NCAAT IN ACTION
-  master:  Ncaat in Action
-  display: Ncaat IN Action
 NEW PIONEERS PAC
   master:  NEW Pioneers PAC
   display: New Pioneers PAC
@@ -6527,6 +6464,9 @@ WHEN DEMOCRATS TURN OUT PAC
 WINNING FOR WOMEN, INC. PAC
   master:  Winning for Women, INC. PAC
   display: Winning for Women, Inc. PAC
+WK KELLOGG CO PAC
+  master:  WK Kellogg CO PAC
+  display: WK Kellogg Co PAC
 WORLD WIDE TECHNOLOGY HOLDING CO., LLC POLITICAL ACTION COMMITTEE (WWT PAC)
   master:  World WIDE Technology Holding CO., LLC Political Action Committee (WWT PAC)
   display: World Wide Technology Holding Co., LLC Political Action Committee (WWT PAC)
@@ -6688,7 +6628,7 @@ BOSS UP PAC
   display: Boss Up PAC
 BRISTOW GROUP INC. POLITICAL ACTION COMMITTEE (BRISTOW PAC OR BG PAC)
   master:  Bristow Group INC. Political Action Committee (Bristow PAC or BG PAC)
-  display: Bristow Group Inc. Political Action Committee (Bristow PAC OR BG PAC)
+  display: Bristow Group Inc. Political Action Committee (Bristow PAC or BG PAC)
 BRITT FOR ALABAMA INC
   master:  Britt for Alabama INC
   display: Britt for Alabama Inc
@@ -6778,7 +6718,7 @@ CORY BOOKER FOR SENATE
   display: Cory Booker for Senate
 COUNCIL OR AFFORDABLE AND RURAL HOUSING PAC (CARH PAC)
   master:  Council or Affordable and Rural Housing PAC (CARH PAC)
-  display: Council OR Affordable and Rural Housing PAC (Carh PAC)
+  display: Council or Affordable and Rural Housing PAC (Carh PAC)
 COURAGE TO ACT
   master:  Courage to ACT
   display: Courage to Act
@@ -6875,15 +6815,9 @@ ENPRO INC. POLITICAL ACTION COMMITTEE
 EV BATTERY PAC
   master:  EV Battery PAC
   display: Ev Battery PAC
-EXIGER LLC POLITICAL ACTION COMMITTEE (EXIGER PAC OR E-PAC)
-  master:  Exiger LLC Political Action Committee (Exiger PAC or E-PAC)
-  display: Exiger LLC Political Action Committee (Exiger PAC OR E-PAC)
 FAIR WISCONSIN FEDERAL PAC
   master:  FAIR Wisconsin Federal PAC
   display: Fair Wisconsin Federal PAC
-FAITH IN AMERICA PAC
-  master:  Faith in America PAC
-  display: Faith IN America PAC
 FEDERAL OHIO CHAMBER OF COMMERCE POLITICAL ACTION COMMITTEE
   master:  Federal OHIO Chamber of Commerce Political Action Committee
   display: Federal Ohio Chamber of Commerce Political Action Committee
@@ -6983,6 +6917,9 @@ HARLEY-DAVIDSON INC POLITICAL ACTION COMMITTEE (HARLEYPAC)
 HEALTH ALLIANCE PLAN PAC
   master:  Health Alliance PLAN PAC
   display: Health Alliance Plan PAC
+HEIGHTS FINANCE HOLDING CO PAC
+  master:  Heights Finance Holding CO PAC
+  display: Heights Finance Holding Co PAC
 HERO COALITION PAC
   master:  HERO Coalition PAC
   display: Hero Coalition PAC
@@ -7021,7 +6958,7 @@ ILLINOIS SOYBEAN GROWERS (ISG PAC)
   display: Illinois Soybean Growers (Isg PAC)
 IN THIS TOGETHER PAC
   master:  In THIS Together PAC
-  display: IN This Together PAC
+  display: in This Together PAC
 INSPIRING LEADERSHIP HAS A NAME PAC
   master:  Inspiring Leadership HAS a NAME PAC
   display: Inspiring Leadership Has a Name PAC
@@ -7070,9 +7007,6 @@ KINGS COUNTY REPUBLICAN CENTRAL COMMITTEE (FEDERAL)
 LABORERS INTERNATIONAL UNION OF NORTH AMERICA - LOCAL NO. 91 POLITICAL ACTION FUND
   master:  Laborers International Union of North America - Local NO. 91 Political Action FUND
   display: Laborers International Union of North America - Local No. 91 Political Action Fund
-LEADERSHIP IN ACTION
-  master:  Leadership in Action
-  display: Leadership IN Action
 LEADERSHIP NOW PAC
   master:  Leadership NOW PAC
   display: Leadership Now PAC
@@ -7441,7 +7375,7 @@ RON JOHNSON FOR SENATE, INC.
   display: Ron Johnson for Senate, Inc.
 RPM INTERNATIONAL INC. MANUFACTURING IN AMERICA PAC, DBA RPM MANUFACTURING IN AMERICA PAC
   master:  RPM International INC. Manufacturing in America PAC, DBA RPM Manufacturing in America PAC
-  display: RPM International Inc. Manufacturing IN America PAC, DBA RPM Manufacturing IN America PAC
+  display: RPM International Inc. Manufacturing in America PAC, DBA RPM Manufacturing in America PAC
 RUDY SALAS FOR CONGRESS
   master:  RUDY Salas for Congress
   display: Rudy Salas for Congress
