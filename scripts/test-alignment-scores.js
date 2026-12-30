@@ -115,8 +115,21 @@ async function assertSpread() {
     const stuck = published.filter((row) => row[field] === 0 || row[field] === 100).length;
     assert.ok(stuck / published.length <= 0.10, `${field} has ${stuck} of ${published.length} members at exactly 0 or 100`);
   }
-  const stale = rows.filter((row) => row.donor_alignment_score !== 100 - row.big_money_alignment);
-  assert.strictEqual(stale.length, 0, `${stale.length} legacy scores are not 100 minus big-money alignment`);
+  const stale = rows.filter((row) => row.donor_alignment_score !== row.big_money_alignment);
+  assert.strictEqual(stale.length, 0, `${stale.length} legacy scores do not match big-money alignment`);
+
+  const { data: named, error: namedError } = await supabase
+    .from("politicians")
+    .select("slug, big_money_alignment, donor_alignment_score")
+    .in("slug", ["lindsey-graham", "bernie-sanders"]);
+  if (namedError) throw new Error(namedError.message);
+  const bySlug = new Map((named || []).map((row) => [row.slug, row]));
+  for (const slug of ["lindsey-graham", "bernie-sanders"]) {
+    const row = bySlug.get(slug);
+    assert.ok(row, `${slug} is missing`);
+    assert.strictEqual(row.donor_alignment_score, row.big_money_alignment, `${slug} legacy score must match big-money alignment`);
+  }
+  assert.ok(bySlug.get("lindsey-graham").donor_alignment_score > bySlug.get("bernie-sanders").donor_alignment_score, "legacy score must stay higher when a member lines up more with big donors");
 }
 
 assertSpread().then(() => {

@@ -1,4 +1,6 @@
 // Recompute big-money alignment and small-donor alignment, then store both.
+// donor_alignment_score keeps its original meaning: the same value as
+// big-money alignment, where higher means the member lines up more with big donors.
 // Run: node scripts/recalculate-alignment.js
 // The admin matched-feed refresh calls the same job.
 
@@ -200,9 +202,8 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
     const scoredVotes = Math.max(storedVotes, recomputedVotes);
     const publish = scoredVotes >= MIN_SCORED_VOTES;
     const publishedBig = publish ? score.big_money_alignment : null;
-    const legacyScoreValue = publishedBig == null ? null : 100 - publishedBig;
     const patch = {
-      donor_alignment_score: legacyScoreValue,
+      donor_alignment_score: publishedBig,
       das_scored_votes: scoredVotes,
       das_classified_pct: member.das_classified_pct ?? legacyScore.das_classified_pct ?? null,
       big_money_alignment: publish ? score.big_money_alignment : null,
