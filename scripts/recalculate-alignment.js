@@ -139,7 +139,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const selected = onlySlugs
     ? politicians.filter((row) => onlySlugs.includes(row.slug))
     : politicians;
-  const donors = await fetchAll(
+  let donors = await fetchAll(
     supabase,
     "pac_donors",
     "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type, outside_amount, party_amount, direct_amount, recipient_fec_candidate_id"
@@ -147,7 +147,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const verified = donors.filter((row) => donorVerifiedForMember(row, politicians.find((member) => member.id === row.politician_id)));
   const excluded = donors.length - verified.length;
   if (excluded) console.error(`Excluded ${excluded} donor rows whose recipient candidate ID is missing or not verified for the member.`);
-  donors.splice(0, donors.length, ...verified);
+  donors = verified;
   const votes = await fetchAll(
     supabase,
     "bill_votes",
@@ -240,7 +240,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       big_money_alignment: publish ? score.big_money_alignment : null,
       big_money_share: publish ? score.big_money_share : null,
       big_money_amount: publish ? score.big_money_amount : null,
-      recorded_money_total: publish ? score.recorded_money_total : null,
+      recorded_money_total: score.recorded_money_total,
       big_money_scored_votes: publish ? score.big_money_scored_votes : null,
       big_money_basis: publish ? score.big_money_basis : null,
       small_donor_alignment: publish ? score.small_donor_alignment : null,

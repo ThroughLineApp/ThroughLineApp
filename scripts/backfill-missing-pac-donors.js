@@ -188,7 +188,7 @@ function loadGifts(zipPath, cycle, wanted) {
       : null;
     let candidateId = row[16].trim().toUpperCase();
     if (!candidateId) {
-      const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[0], latest);
+      const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[15], latest);
       if (!owner) continue;
       candidateId = owner.candidate_id;
     }
@@ -214,7 +214,7 @@ function loadGifts(zipPath, cycle, wanted) {
 function aggregate(gifts, committees) {
   const byKey = new Map();
   for (const gift of gifts) {
-    const key = `${gift.politician_id}|${gift.pac_id}|${gift.cycle}`;
+    const key = `${gift.politician_id}|${gift.pac_id}|${gift.cycle}|${gift.recipient_fec_candidate_id}`;
     const committee = committees.get(gift.pac_id) || {};
     const existing = byKey.get(key);
     if (!existing) {
@@ -290,4 +290,4 @@ if (/backfill-missing-pac-donors/.test(process.argv[1] || "")) {
   });
 }
 
-module.exports = { matchMember, scoreCandidate, officeFor };
+module.exports = { matchMember, scoreCandidate, officeFor, aggregate };

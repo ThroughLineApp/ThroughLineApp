@@ -8,14 +8,18 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "politician_id and pac_id are required" });
   }
 
-  const [{ data: donor }, { data: allDonors }, { data: events }, { data: attribution }] = await Promise.all([
-    supabase.from("pac_donors").select("total_amount, latest_date, pac_name").eq("politician_id", politicianId).eq("pac_id", pacId).maybeSingle(),
-    supabase.from("pac_donors").select("total_amount").eq("politician_id", politicianId),
+  const { data: member } = await supabase.from("politicians").select("id, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids").eq("id", politicianId).maybeSingle();
+  const { donorVerifiedForMember } = require("../../lib/donorAttribution");
+  const [{ data: donorRows }, { data: allDonorRows }, { data: events }, { data: attribution }] = await Promise.all([
+    supabase.from("pac_donors").select("total_amount, latest_date, pac_name, recipient_fec_candidate_id").eq("politician_id", politicianId).eq("pac_id", pacId),
+    supabase.from("pac_donors").select("total_amount, recipient_fec_candidate_id").eq("politician_id", politicianId),
     supabase.from("throughline_events").select("donation_date, donation_amount").eq("politician_id", politicianId).eq("donor_name", pacId).not("donation_date", "is", null).limit(40),
     supabase.from("pac_attributions").select("*").eq("committee_id", pacId).maybeSingle(),
   ]);
 
-  const totalAll = (allDonors || []).reduce((sum, row) => sum + (Number(row.total_amount) || 0), 0);
+  const donor = (donorRows || []).find((row) => donorVerifiedForMember(row, member)) || null;
+  const allDonors = (allDonorRows || []).filter((row) => donorVerifiedForMember(row, member));
+  const totalAll = allDonors.reduce((sum, row) => sum + (Number(row.total_amount) || 0), 0);
   const byDate = new Map();
   for (const row of events || []) {
     const date = String(row.donation_date || "").slice(0, 10);

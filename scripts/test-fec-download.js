@@ -98,6 +98,22 @@ async function run() {
   assert.strictEqual(cachedCycle.fec_receipts, 7000);
   assert.strictEqual(cachedCycle.fec_cycle, 2026);
 
+  resetBulkSummaries();
+  fs.writeFileSync("/tmp/fec/candidate_summary_2026.csv", summaryCsv(7100, 310));
+  setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2026")) {
+      const err = new Error("The operation was aborted due to timeout");
+      err.name = "TimeoutError";
+      throw err;
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
+  });
+  const timedOut = await loadSmallDollarTotals(
+    { bioguide_id: "P000034", chamber: "House", name: "Frank Pallone, Jr." },
+    { refresh: true },
+  );
+  assert.strictEqual(timedOut.fec_receipts, 7100);
+
   const stored = {
     id: "pallone",
     name: "Frank Pallone, Jr.",
