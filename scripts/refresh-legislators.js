@@ -42,14 +42,47 @@ function writeParties(rows) {
   fs.writeFileSync(PARTIES_PATH, `// Current official party from the congressional legislators file.\n// Generated from public/legislators-current.json. Do not edit by hand.\nmodule.exports = {\n${body}\n};\n`);
 }
 
-function writeFecCrosswalk(rows) {
+async function loadCandidateMaster() {
+  const { downloadJson } = require("../lib/legislatorRoster");
+  void downloadJson;
+  const dest = "/tmp/fec/cn26.zip";
+  if (!fs.existsSync(dest) || fs.statSync(dest).size === 0) {
+    fs.mkdirSync("/tmp/fec", { recursive: true });
+    const response = await fetch("https://www.fec.gov/files/bulk-downloads/2026/cn26.zip");
+    if (!response.ok) throw new Error(`FEC candidate file download failed: HTTP ${response.status}`);
+    fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
+  }
+  const { execFileSync } = require("child_process");
+  const text = execFileSync("unzip", ["-p", dest], { encoding: "latin1", maxBuffer: 20 * 1024 * 1024 });
+  return require("../lib/fecCandidateMatch").parseCandidateMaster(text);
+}
+
+async function writeFecCrosswalk(rows) {
   const existing = fs.existsSync(FEC_PATH) ? JSON.parse(fs.readFileSync(FEC_PATH, "utf8")) : {};
+  let candidates = [];
+  try {
+    candidates = await loadCandidateMaster();
+  } catch (err) {
+    console.error(`FEC candidate supplement skipped: ${err.message}`);
+  }
+  const { matchCandidate } = require("../lib/fecCandidateMatch");
   for (const row of rows) {
     const bioguide = row?.id?.bioguide;
-    const fec = row?.id?.fec || [];
-    if (!bioguide || !fec.length) continue;
+    if (!bioguide) continue;
     const chamber = seatOf(row).chamber;
     const prefix = chamber === "Senate" ? "S" : "H";
+    const fec = [...(row?.id?.fec || [])];
+    if (!fec.some((id) => String(id).startsWith(prefix)) && candidates.length) {
+      const seat = seatOf(row);
+      const matched = matchCandidate({
+        name: row?.name?.official_full || `${row?.name?.first || ""} ${row?.name?.last || ""}`,
+        chamber,
+        state: seat.state,
+        district: seat.district,
+      }, candidates);
+      if (matched) fec.push(matched);
+    }
+    if (!fec.length) continue;
     const chosen = fec.find((id) => String(id).startsWith(prefix)) || fec[0];
     existing[bioguide] = { fec: chosen, fec_ids: fec, chamber };
   }
@@ -67,7 +100,7 @@ async function refreshLegislators({ write = true } = {}) {
   if (write) {
     fs.writeFileSync(LEGISLATORS_PATH, `${JSON.stringify(rows, null, 2)}\n`);
     writeParties(rows);
-    writeFecCrosswalk(rows);
+    await writeFecCrosswalk(rows);
     try {
       const historical = await downloadJson(HISTORICAL, 30000);
       if (Array.isArray(historical) && historical.length > 1000) {
@@ -84,9 +117,12 @@ async function refreshLegislatorsCache(supabase) {
   const rows = await downloadLegislators();
   if (supabase) {
     const { storeRoster } = require("../lib/legislatorRoster");
+    const { syncPoliticiansFromRoster } = require("../lib/syncLegislators");
     await storeRoster(supabase, rows);
+    const sync = await syncPoliticiansFromRoster(supabase, rows);
+    return { members: rows.length, stored: true, sync };
   }
-  return { members: rows.length, stored: Boolean(supabase) };
+  return { members: rows.length, stored: false };
 }
 
 if (require.main === module) {

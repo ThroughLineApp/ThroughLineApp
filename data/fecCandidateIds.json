@@ -10934,5 +10934,12 @@
       "H4MT01041"
     ],
     "chamber": "House"
+  },
+  "G000608": {
+    "fec": "S6SC04437",
+    "fec_ids": [
+      "S6SC04437"
+    ],
+    "chamber": "Senate"
   }
 }

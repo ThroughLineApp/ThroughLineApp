@@ -213,7 +213,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
         keep_stored: true,
       };
     }
-    if (!fec) fec = { no_match: true };
+    if (!fec) fec = verifiedCandidateIds(member).length ? { fec_candidate_id: verifiedCandidateIds(member)[0] } : { no_match: true };
 
     const score = scoreMemberAlignment({
       donations: (donorsBy.get(member.id) || []).map((row) => enrichDonation(row, attributions)),

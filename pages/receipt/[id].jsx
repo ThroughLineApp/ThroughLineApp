@@ -98,7 +98,7 @@ export default function ReceiptPage({ event, politician }) {
 export async function getServerSideProps({ params }) {
   const { id } = params;
   const { data: event, error } = await supabase.from("throughline_events").select("*").eq("id", id).single();
-  if (error || !event) return { props: { event: null, politician: null } };
+  if (error || !event) return { notFound: true };
   let politician = null;
   if (event.politician_id) {
     const { data } = await supabase

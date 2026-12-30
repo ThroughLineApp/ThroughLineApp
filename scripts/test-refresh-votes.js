@@ -204,6 +204,7 @@ function identityChecks() {
   assert.strictEqual(matched.bioguide_id, "G000608");
   assert.strictEqual(senatorMatch(indexes, { lastName: "Graham", state: "SC" }, "2026-12-20"), null);
   assert.strictEqual(servedOn({ served_from: "2026-07-14", served_until: "2027-01-03" }, "2026-07-01", "senate"), false);
+  assert.strictEqual(servedOn({ is_current: true, served_from: "2026-07-14", served_until: "2027-01-03" }, "2027-01-04", "senate"), true);
   const sessions = sessionsToScan(new Date("2027-01-04T00:00:00Z"), new Date("2027-01-10T00:00:00Z"));
   assert.deepStrictEqual(sessions, [{ congress: 120, session: 1 }]);
 }

@@ -7,4 +7,5 @@ assert.strictEqual(
   "Former senator. Served until July 2026",
 );
 assert.strictEqual(formerMemberLabel({ is_current: true, chamber: "House" }), null);
+assert.strictEqual(isFormerMember({ is_current: true, served_until: "2027-01-03" }), false);
 console.log("service label tests passed");

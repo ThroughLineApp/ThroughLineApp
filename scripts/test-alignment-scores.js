@@ -78,7 +78,7 @@ assert.ok(!/\b(red|yellow|green)\b/i.test(`${view.bigText} ${view.smallText} ${v
 assert.strictEqual(smallDonorPercentile(46.8, [1, 6, 22, 46.8, 51]), 60);
 assert.strictEqual(smallDonorPercentile(null, [1, 6, 22]), null);
 assert.strictEqual(scoreMemberAlignment({ fec: { no_match: true } }).small_donor_basis, "no FEC match");
-assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallText, "Not enough data");
+assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallText, "Not yet assessed");
 const { causeFromCommittee } = require("../lib/pacAttribution");
 assert.strictEqual(causeFromCommittee({ committeeName: "BANKS FOR SENATE" }).industry, null);
 assert.strictEqual(causeFromCommittee({ committeeName: "UNION PACIFIC CORP. FUND FOR EFFECTIVE GOVERNMENT" }).industry, null);
@@ -140,7 +140,7 @@ async function assertSpread() {
   assert.ok(rows.length > 0, "no eligible members");
   const publishedBig = rows.filter((row) => row.big_money_alignment != null);
   const unpublished = rows.filter((row) => row.big_money_alignment == null);
-  assert.ok(unpublished.every((row) => row.small_donor_basis === "no FEC match"), `big_money_alignment missing for ${unpublished.length} eligible members`);
+  assert.ok(unpublished.every((row) => row.small_donor_basis === "no FEC match" || row.small_donor_basis === "unavailable"), `big_money_alignment missing for ${unpublished.length} eligible members`);
   assert.ok(publishedBig.length > 0, "no published alignment scores");
   const missingShare = rows.filter((row) => row.small_dollar_share == null);
   assert.ok(missingShare.every((row) => row.small_donor_percentile == null), "missing small-dollar share must not get a percentile");
