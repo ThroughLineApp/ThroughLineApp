@@ -134,13 +134,8 @@ function scoreCandidate(member, candidate) {
 const CROSSWALK = require("../data/fecCandidateIds.json");
 
 function verifiedCandidateIds(member) {
-  const row = member?.bioguide_id ? CROSSWALK[member.bioguide_id] : null;
-  if (!row) return [];
-  const office = officeFor(member);
-  const ids = Array.isArray(row.fec_ids) ? row.fec_ids.map(String) : [];
-  const scoped = ids.filter((id) => id.startsWith(office));
-  if (scoped.length) return scoped;
-  return row.fec ? [String(row.fec)] : [];
+  const { allVerifiedCandidateIds } = require("../lib/fecTotals");
+  return allVerifiedCandidateIds(member);
 }
 
 function matchMember(member, candidates) {

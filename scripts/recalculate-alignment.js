@@ -131,7 +131,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const politicians = await fetchAll(
     supabase,
     "politicians",
-    "id, name, slug, state, chamber, bioguide_id, fec_candidate_id, fec_receipts, small_dollar_amount, fec_cycle, das_scored_votes, donor_alignment_score, das_classified_pct"
+    "id, name, slug, state, chamber, bioguide_id, fec_candidate_id, fec_candidate_ids, fec_receipts, small_dollar_amount, fec_cycle, das_scored_votes, donor_alignment_score, das_classified_pct"
   );
   const legacy = await loadLegacyScores(supabase, politicians);
   const selected = onlySlugs

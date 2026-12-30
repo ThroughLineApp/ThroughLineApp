@@ -45,18 +45,31 @@ function writeParties(rows) {
 async function loadCandidateMaster() {
   const { downloadJson } = require("../lib/legislatorRoster");
   void downloadJson;
-  const cycle = require("../lib/fecTotals").fecCycles()[0];
-  const dest = `/tmp/fec/cn${String(cycle).slice(2)}.zip`;
-  const stale = fs.existsSync(dest) && Date.now() - fs.statSync(dest).mtimeMs > 24 * 60 * 60 * 1000;
-  if (!fs.existsSync(dest) || fs.statSync(dest).size === 0 || stale) {
-    fs.mkdirSync("/tmp/fec", { recursive: true });
-    const response = await fetch(`https://www.fec.gov/files/bulk-downloads/${cycle}/cn${String(cycle).slice(2)}.zip`);
-    if (!response.ok) throw new Error(`FEC candidate file download failed: HTTP ${response.status}`);
-    fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
-  }
+  const cycles = require("../lib/fecTotals").fecCycles().slice(0, 2);
   const { execFileSync } = require("child_process");
-  const text = execFileSync("unzip", ["-p", dest], { encoding: "latin1", maxBuffer: 20 * 1024 * 1024 });
-  return require("../lib/fecCandidateMatch").parseCandidateMaster(text);
+  const rows = [];
+  const errors = [];
+  for (const cycle of cycles) {
+    const dest = `/tmp/fec/cn${String(cycle).slice(2)}.zip`;
+    try {
+      const stale = fs.existsSync(dest) && Date.now() - fs.statSync(dest).mtimeMs > 24 * 60 * 60 * 1000;
+      if (!fs.existsSync(dest) || fs.statSync(dest).size === 0 || stale) {
+        fs.mkdirSync("/tmp/fec", { recursive: true });
+        const response = await fetch(`https://www.fec.gov/files/bulk-downloads/${cycle}/cn${String(cycle).slice(2)}.zip`, {
+          signal: AbortSignal.timeout(30000),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
+      }
+      const text = execFileSync("unzip", ["-p", dest], { encoding: "latin1", maxBuffer: 20 * 1024 * 1024 });
+      rows.push(...require("../lib/fecCandidateMatch").parseCandidateMaster(text));
+    } catch (err) {
+      errors.push(`${cycle}: ${err.message}`);
+    }
+  }
+  if (errors.length) console.error(`FEC candidate supplement failed: ${errors.join("; ")}`);
+  if (!rows.length) throw new Error("FEC candidate supplement found no candidate rows");
+  return rows;
 }
 
 async function writeFecCrosswalk(rows) {
@@ -65,7 +78,7 @@ async function writeFecCrosswalk(rows) {
   try {
     candidates = await loadCandidateMaster();
   } catch (err) {
-    console.error(`FEC candidate supplement skipped: ${err.message}`);
+    console.error(`FEC candidate supplement failed: ${err.message}`);
   }
   const { matchCandidate } = require("../lib/fecCandidateMatch");
   for (const row of rows) {
