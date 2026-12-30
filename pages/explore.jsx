@@ -29,6 +29,12 @@ const GLOBAL_STYLES = `
   @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
   .pol-card { transition: border-color 0.2s; }
   .pol-card:hover { border-color: rgba(201,168,76,0.4) !important; }
+  .pol-card-scores-phone { display: none; }
+  @media (max-width: 640px) {
+    .pol-card-stats { flex-wrap: wrap; }
+    .pol-card-scores-phone { display: block; width: 100%; margin-top: 14px; }
+    .pol-card-scores-desktop { display: none; }
+  }
 `;
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -239,8 +245,12 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         </button>
       </div>
 
+      <div className="pol-card-scores-phone" style={{ background:C.bg, borderRadius:8, padding:"10px 14px" }}>
+        <AlignmentScores politician={politician} compact />
+      </div>
+
       {/* ── ROW 2: STAT CHIPS ── */}
-      <div style={{ display:"flex", gap:10, marginTop:14 }}>
+      <div className="pol-card-stats" style={{ display:"flex", gap:10, marginTop:14 }}>
         {/* Match % */}
         <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
           {authLoading ? (
@@ -261,7 +271,7 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         </div>
 
         {/* Alignment */}
-        <div style={{ flex:2, background:C.bg, borderRadius:8, padding:"10px 14px" }}>
+        <div className="pol-card-scores-desktop" style={{ flex:2, background:C.bg, borderRadius:8, padding:"10px 14px" }}>
           <AlignmentScores politician={politician} compact />
         </div>
 
@@ -444,7 +454,7 @@ export default function ExplorePage() {
     try {
       let query = supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, big_money_share, big_money_amount, recorded_money_total, big_money_scored_votes, small_donor_alignment, small_donor_basis, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, big_money_share, big_money_amount, recorded_money_total, big_money_scored_votes, small_donor_alignment, small_donor_basis, small_dollar_share, small_donor_percentile, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
         .order("prominence_score", { ascending: false })
         .limit(100);
 

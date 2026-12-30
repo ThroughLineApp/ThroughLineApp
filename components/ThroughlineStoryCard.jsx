@@ -7,6 +7,10 @@ import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
 import AlignmentScores from "./AlignmentScores";
+import { loadAlignmentScores } from "../lib/loadAlignmentScoresClient";
+import scoreFields from "../lib/alignmentScoreFields";
+
+const { hasAlignmentScores, scorePatch } = scoreFields;
 
 const C = {
   card: "#12141c",
@@ -336,7 +340,17 @@ export function ThroughlineTimeline({ story, compact = false }) {
 
 export default function ThroughlineStoryCard({ story, onFollowDonor, followingDonor, detailHref }) {
   const [imgError, setImgError] = useState(false);
+  const [loadedScores, setLoadedScores] = useState(null);
+  useEffect(() => {
+    if (!story || hasAlignmentScores(story)) return undefined;
+    let cancelled = false;
+    loadAlignmentScores(story).then((scores) => {
+      if (!cancelled) setLoadedScores(scores);
+    });
+    return () => { cancelled = true; };
+  }, [story]);
   if (!story) return null;
+  const scoredStory = loadedScores ? { ...story, ...scorePatch(loadedScores) } : story;
   const donor = story.donors?.[0] || {};
   const kind = KIND[donor.donationKind] || KIND.pac;
   const photo = photoUrl(story.bioguideId);
@@ -392,7 +406,7 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
         </div>
       </div>
 
-      <AlignmentScores politician={story} compact />
+      <AlignmentScores politician={scoredStory} compact />
 
       {story.kind === "contrast" && story.contrastText ? (
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchment, lineHeight: 1.5 }}>{story.contrastText}</div>

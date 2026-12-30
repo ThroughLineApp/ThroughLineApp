@@ -1,6 +1,7 @@
 import supabase from "../../../lib/supabase";
 import issueLabels from "../../../lib/issueLabels";
 import billTitleView from "../../../lib/billTitleView";
+import { attachAlignment } from "../../../lib/attachAlignment";
 
 const { DIMENSION_LABELS } = issueLabels;
 const { disambiguateShortTitles } = billTitleView;
@@ -10,6 +11,7 @@ function storyFromPayload(payload) {
   return {
     id: payload.id,
     kind: "throughline",
+    politicianId: payload.politician_id || null,
     politicianName: payload.politician_name,
     politicianSlug: payload.politician_slug,
     bioguideId: payload.politician_bioguide_id || payload.bioguide_id || null,
@@ -55,11 +57,12 @@ export default async function handler(req, res) {
     .limit(30);
   if (error) return res.status(500).json({ error: error.message });
 
-  const receipts = disambiguateShortTitles((data || []).map((row) => {
+  const shaped = (data || []).map((row) => {
     const payload = row.payload || {};
     const story = storyFromPayload(payload);
     return {
       ...story,
+      politician_id: story.politicianId,
       shortTitle: story.shortTitle,
       billId: story.bill_id,
       politicianName: story.politicianName,
@@ -71,7 +74,8 @@ export default async function handler(req, res) {
       receiptHref: story.detailHref,
       fecUrl: story.donors[0].fecUrl,
     };
-  }));
+  });
+  const receipts = disambiguateShortTitles(await attachAlignment(supabase, shaped));
 
   return res.status(200).json({
     slug,

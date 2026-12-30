@@ -260,6 +260,8 @@ function fromApiEvent(event) {
     big_money_scored_votes: event.big_money_scored_votes ?? null,
     small_donor_alignment: event.small_donor_alignment ?? null,
     small_donor_basis: event.small_donor_basis ?? null,
+    small_dollar_share: event.small_dollar_share ?? null,
+    small_donor_percentile: event.small_donor_percentile ?? null,
     politicians: {
       name: event.politician_name,
       party: event.politician_party,
@@ -276,6 +278,8 @@ function fromApiEvent(event) {
       big_money_scored_votes: event.big_money_scored_votes ?? null,
       small_donor_alignment: event.small_donor_alignment ?? null,
       small_donor_basis: event.small_donor_basis ?? null,
+      small_dollar_share: event.small_dollar_share ?? null,
+      small_donor_percentile: event.small_donor_percentile ?? null,
     },
   };
 }
@@ -317,6 +321,7 @@ function eventToStory(event, alignment) {
   return {
     id: event.id,
     kind: "throughline",
+    politicianId: event.politician_id || pol.id || null,
     politicianName: pol.name || event.politician_name,
     politicianSlug: pol.slug,
     bioguideId: pol.bioguide_id,
@@ -327,6 +332,8 @@ function eventToStory(event, alignment) {
     big_money_scored_votes: event.big_money_scored_votes ?? pol.big_money_scored_votes ?? null,
     small_donor_alignment: event.small_donor_alignment ?? pol.small_donor_alignment ?? null,
     small_donor_basis: event.small_donor_basis ?? pol.small_donor_basis ?? null,
+    small_dollar_share: event.small_dollar_share ?? pol.small_dollar_share ?? null,
+    small_donor_percentile: event.small_donor_percentile ?? pol.small_donor_percentile ?? null,
     party: pol.party,
     state: pol.state,
     billName: event.short_title || event.bill_title || event.bill_name_enriched || event.bill_name,

@@ -30,7 +30,7 @@ function Bar({ label, score, tone, explanation, extra }) {
         <div style={{ width: `${width}%`, height: "100%", background: color }} />
       </div>
       {extra ? <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#f3ead4", marginTop: 6 }}>{extra}</div> : null}
-      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: "#cbbfa6", marginTop: 4, lineHeight: 1.45 }}>{explanation}</div>
+      {explanation ? <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: "#cbbfa6", marginTop: 4, lineHeight: 1.45 }}>{explanation}</div> : null}
     </div>
   );
 }
@@ -50,7 +50,7 @@ export default function AlignmentScores({ politician, compact = false }) {
           label="Small-donor & constituent alignment"
           score={view.smallReady ? view.smallScore : null}
           tone="good"
-          explanation=""
+          explanation={view.smallReady ? view.smallText : ""}
         />
       </div>
     );

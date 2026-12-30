@@ -66,6 +66,8 @@ export default async function handler(req, res) {
       big_money_scored_votes: event.big_money_scored_votes ?? null,
       small_donor_alignment: event.small_donor_alignment ?? null,
       small_donor_basis: event.small_donor_basis ?? null,
+      small_dollar_share: event.small_dollar_share ?? null,
+      small_donor_percentile: event.small_donor_percentile ?? null,
       billName: event.short_title || event.bill_title || event.bill_name,
       billTitle: event.bill_title || event.bill_name,
       shortTitle: event.short_title || null,

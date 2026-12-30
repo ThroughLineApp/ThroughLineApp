@@ -5,6 +5,7 @@ const {
   isBigMoneyDonor,
   scoreMemberAlignment,
   alignmentView,
+  smallDonorPercentile,
 } = require("../lib/alignmentScores");
 
 assert.strictEqual(isBigMoneyDonor({ organization_type: "L", total_amount: 10000, contribution_count: 2 }), false);
@@ -19,8 +20,10 @@ const sanders = scoreMemberAlignment({
   votes: [],
   fec: { receipts: 1000, individual_unitemized_contributions: 660 },
 });
-assert.ok(sanders.big_money_alignment != null && sanders.big_money_alignment <= 20);
+assert.strictEqual(sanders.big_money_share, 10);
+assert.strictEqual(sanders.big_money_alignment, 8);
 assert.strictEqual(sanders.big_money_basis, "funding_mix");
+assert.ok(sanders.big_money_alignment <= 20);
 assert.ok(sanders.small_donor_alignment >= 60);
 assert.strictEqual(sanders.small_donor_basis, "small_dollar_only");
 assert.ok(alignmentView(sanders).bigText.includes("Based on funding mix; no scored votes on these donors' interests yet"));
@@ -64,11 +67,15 @@ const view = alignmentView({
   big_money_share: 13,
   big_money_amount: 15000,
   recorded_money_total: 117612,
-  small_donor_alignment: 66,
+  small_donor_alignment: 47,
+  small_dollar_share: 46.8,
+  small_donor_percentile: 97,
   small_donor_basis: "small_dollar_only",
 });
-assert.ok(view.smallText.includes("Constituent preference data is not on file"));
+assert.strictEqual(view.smallScore, 97);
+assert.strictEqual(view.smallText, "47% of receipts from small donors · higher than 97% of members");
 assert.ok(!/\b(red|yellow|green)\b/i.test(`${view.bigText} ${view.smallText} ${view.bigShareText}`));
+assert.strictEqual(smallDonorPercentile(46.8, [1, 6, 22, 46.8, 51]), 60);
 
 const fs = require("fs");
 const path = require("path");
@@ -85,6 +92,10 @@ assert.ok(ui.includes("compact"));
 const feedCard = fs.readFileSync(path.join(__dirname, "..", "components/ThroughlineStoryCard.jsx"), "utf8");
 assert.ok(feedCard.includes("AlignmentScores"));
 assert.ok(feedCard.includes("compact"));
+assert.ok(feedCard.includes("loadAlignmentScores"));
+const exploreSrc = fs.readFileSync(path.join(__dirname, "..", "pages/explore.jsx"), "utf8");
+assert.ok(exploreSrc.includes("pol-card-scores-phone"));
+assert.ok(exploreSrc.includes("small_donor_percentile"));
 assert.ok(ui.includes("Voted with donor's interest"));
 assert.ok(ui.includes("Lines up with your answers"));
 assert.ok(!/\b(Red|Yellow|Green)\b/.test(ui));
@@ -101,7 +112,7 @@ async function assertSpread() {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("politicians")
-      .select("das_scored_votes, big_money_alignment, small_donor_alignment, donor_alignment_score")
+      .select("das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile, small_dollar_share, donor_alignment_score")
       .gte("das_scored_votes", 10)
       .range(from, from + 999);
     if (error) throw new Error(error.message);
@@ -109,7 +120,7 @@ async function assertSpread() {
     if (!data || data.length < 1000) break;
   }
   assert.ok(rows.length > 0, "no eligible members");
-  for (const field of ["big_money_alignment", "small_donor_alignment"]) {
+  for (const field of ["big_money_alignment", "small_donor_percentile"]) {
     const published = rows.filter((row) => row[field] != null);
     assert.strictEqual(published.length, rows.length, `${field} missing for ${rows.length - published.length} eligible members`);
     const stuck = published.filter((row) => row[field] === 0 || row[field] === 100).length;
@@ -120,7 +131,7 @@ async function assertSpread() {
 
   const { data: named, error: namedError } = await supabase
     .from("politicians")
-    .select("slug, big_money_alignment, donor_alignment_score")
+    .select("slug, big_money_alignment, donor_alignment_score, small_donor_percentile, small_dollar_share")
     .in("slug", ["lindsey-graham", "bernie-sanders"]);
   if (namedError) throw new Error(namedError.message);
   const bySlug = new Map((named || []).map((row) => [row.slug, row]));
@@ -130,6 +141,8 @@ async function assertSpread() {
     assert.strictEqual(row.donor_alignment_score, row.big_money_alignment, `${slug} legacy score must match big-money alignment`);
   }
   assert.ok(bySlug.get("lindsey-graham").donor_alignment_score > bySlug.get("bernie-sanders").donor_alignment_score, "legacy score must stay higher when a member lines up more with big donors");
+  assert.ok(bySlug.get("bernie-sanders").small_donor_percentile >= 95, "Sanders small-donor percentile should be near the top");
+  assert.ok(bySlug.get("lindsey-graham").small_donor_percentile <= 20, "Graham small-donor percentile should stay low");
 }
 
 assertSpread().then(() => {

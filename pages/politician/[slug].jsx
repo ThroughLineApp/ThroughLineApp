@@ -916,8 +916,8 @@ export default function PoliticianPage({ politician, dualTrace }) {
           </div>
           <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 12, textAlign: "center" }}>
             <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Small-donor alignment</div>
-            {politician.small_donor_alignment != null
-              ? <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: "#3ecf8e" }}>{politician.small_donor_alignment}</div>
+            {politician.small_donor_percentile != null
+              ? <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: "#3ecf8e" }}>{politician.small_donor_percentile}</div>
               : <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>Not enough data yet</div>
             }
           </div>

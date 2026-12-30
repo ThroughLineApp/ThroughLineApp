@@ -10,7 +10,7 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
 
 const { createClient } = require("@supabase/supabase-js");
-const { scoreMemberAlignment } = require("../lib/alignmentScores");
+const { scoreMemberAlignment, assignSmallDonorPercentiles } = require("../lib/alignmentScores");
 const { scoreAllMembers, MIN_SCORED_VOTES } = require("../lib/das");
 const { buildMembers } = require("./recalculate-das");
 const { loadSmallDollarTotals } = require("../lib/fecTotals");
@@ -162,8 +162,9 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   let fecLoaded = 0;
   let fecSkipped = 0;
   const samples = [];
+  const pending = [];
 
-  for (const member of selected) {
+  for (const member of politicians) {
     let fec = null;
     if (fetchFec) {
       try {
@@ -215,6 +216,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       small_dollar_share: publish ? score.small_dollar_share : null,
       small_donor_basis: publish ? score.small_donor_basis : null,
       constituent_alignment: publish ? score.constituent_alignment : null,
+      small_donor_percentile: null,
       fec_candidate_id: fec?.fec_candidate_id || member.fec_candidate_id || null,
       fec_cycle: fec?.fec_cycle || member.fec_cycle || null,
       fec_receipts: fec?.fec_receipts ?? member.fec_receipts ?? null,
@@ -222,8 +224,24 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       alignment_scored_at: new Date().toISOString(),
     };
 
+    pending.push({ member, score, publish, scoredVotes, patch });
+  }
+
+  const ranked = assignSmallDonorPercentiles(pending.map((row) => ({
+    publish: row.publish,
+    small_dollar_share: row.patch.small_dollar_share,
+  })));
+  const selectedIds = new Set(selected.map((row) => row.id));
+
+  for (let i = 0; i < pending.length; i += 1) {
+    const row = pending[i];
+    if (!selectedIds.has(row.member.id)) continue;
+    const patch = {
+      ...row.patch,
+      small_donor_percentile: ranked[i].small_donor_percentile,
+    };
     if (write) {
-      const { error } = await supabase.from("politicians").update(patch).eq("id", member.id);
+      const { error } = await supabase.from("politicians").update(patch).eq("id", row.member.id);
       if (error) {
         failed += 1;
         if (failed === 1) console.error(error.message);
@@ -231,15 +249,16 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       }
     }
     updated += 1;
-    if (collected) collected.push({ id: member.id, name: member.name, slug: member.slug, publish, scoredVotes, ...patch });
-    if (samples.length < 12 || ["bernie-sanders", "elizabeth-warren", "lindsey-graham", "katie-boyd-britt"].includes(member.slug)) {
+    if (collected) collected.push({ id: row.member.id, name: row.member.name, slug: row.member.slug, publish: row.publish, scoredVotes: row.scoredVotes, ...patch });
+    if (samples.length < 12 || ["bernie-sanders", "elizabeth-warren", "lindsey-graham", "katie-boyd-britt"].includes(row.member.slug)) {
       samples.push({
-        name: member.name,
-        slug: member.slug,
-        big_money_alignment: score.big_money_alignment,
-        big_money_share: score.big_money_share,
-        small_donor_alignment: score.small_donor_alignment,
-        small_donor_basis: score.small_donor_basis,
+        name: row.member.name,
+        slug: row.member.slug,
+        big_money_alignment: row.score.big_money_alignment,
+        big_money_share: row.score.big_money_share,
+        small_donor_alignment: row.score.small_donor_alignment,
+        small_donor_percentile: patch.small_donor_percentile,
+        small_donor_basis: row.score.small_donor_basis,
       });
     }
   }
@@ -263,7 +282,12 @@ async function main() {
     : null;
   if (jsonOut) {
     const collected = [];
-    const result = await recalculateAlignment(supabase, { write: false, collected, onlySlugs: only });
+    const result = await recalculateAlignment(supabase, {
+      write: false,
+      collected,
+      onlySlugs: only,
+      fetchFec: !process.argv.includes("--stored-fec"),
+    });
     require("fs").writeFileSync(jsonOut, JSON.stringify({ result, rows: collected }, null, 2));
     console.log(JSON.stringify({ ...result, rows: collected.length, out: jsonOut }, null, 2));
     return;
@@ -294,7 +318,10 @@ async function main() {
     console.log(JSON.stringify(rows, null, 2));
     return;
   }
-  const result = await recalculateAlignment(supabase, { onlySlugs: only });
+  const result = await recalculateAlignment(supabase, {
+    onlySlugs: only,
+    fetchFec: !process.argv.includes("--stored-fec"),
+  });
   console.log(JSON.stringify(result, null, 2));
 }
 

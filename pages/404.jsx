@@ -41,7 +41,7 @@ export default function Custom404() {
 
     const { data } = await supabase
       .from("politicians")
-      .select("name, party, state, chamber, slug, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment")
+      .select("name, party, state, chamber, slug, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile")
       .ilike("name", `%${query.trim()}%`)
       .limit(6);
 
@@ -219,7 +219,7 @@ export default function Custom404() {
                       <div style={{
                         fontFamily: "var(--tl-sans)",
                         fontSize: 11, color: C.parchmentDim, maxWidth: 140, textAlign: "right",
-                      }}>{p.big_money_alignment ?? "—"} / {p.small_donor_alignment ?? "—"}</div>
+                      }}>{p.big_money_alignment ?? "—"} / {p.small_donor_percentile ?? "—"}</div>
                     </div>
                   ))}
                 </div>
