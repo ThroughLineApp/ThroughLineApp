@@ -1,6 +1,6 @@
 Donor names whose titleCaseDonorName output differs from master.
 Compared 4435 distinct names from pac_donors, throughline_events, pac_attributions, and feed_events_deduped.
-Changed: 2410
+Changed: 2406
 
 1-800 CONTACTS, INC. PAC
   master: 1-800 Contacts, INC. PAC
@@ -13,7 +13,7 @@ Changed: 2410
   now:    1199 SEIU United Healthcare Workers East Federal Political Action Fund
 150PAC.ORG
   master: 150pac.ORG
-  now:    150PAC.Org
+  now:    150PAC.ORG
 31 DAYS PAC
   master: 31 DAYS PAC
   now:    31 Days PAC
@@ -28,7 +28,7 @@ Changed: 2410
   now:    340B Health Political Action Committee (340B HEALTH PAC)
 A BRTHD AIMED TOWARD EDUC OF IL FED ELEC DEVICE FOR POLITICALLY ACTIVE MOTORCYCLISTS...
   master: A BRTHD Aimed Toward EDUC of IL FED ELEC Device for Politically Active Motorcyclists...
-  now:    A BRTHD Aimed Toward EDUC of IL Fed Elec Device for Politically Active Motorcyclists...
+  now:    A BRTHD Aimed Toward EDUC of IL Fed ELEC Device for Politically Active Motorcyclists...
 A DUDA & SONS, INC POLITICAL ACTION COMMITTEE
   master: A DUDA & SONS, INC Political Action Committee
   now:    A Duda & Sons, Inc Political Action Committee
@@ -298,7 +298,7 @@ AMALGAMATED BANK PAC
   now:    Amalgamated Bank PAC
 AMAZON.COM SERVICES LLC SEPARATE SEGREGATED FUND (AMAZON PAC)
   master: Amazon.COM Services LLC Separate Segregated FUND (Amazon PAC)
-  now:    Amazon.Com Services LLC Separate Segregated Fund (AMAZON PAC)
+  now:    Amazon.COM Services LLC Separate Segregated Fund (AMAZON PAC)
 AMEDISYS, INC. POLITICAL ACTION COMMITTEE
   master: Amedisys, INC. Political Action Committee
   now:    Amedisys, Inc. Political Action Committee
@@ -340,7 +340,7 @@ AMERICAN ACADEMY OF OPHTHALMOLOGY INC POLITICAL COMMITTEE (OPHTHPAC)
   now:    American Academy of Ophthalmology Inc Political Committee (OPHTHPAC)
 AMERICAN ACADEMY OF OTOLARYNGOLOGY-HEAD AND NECK SURGERY ENT PAC
   master: American Academy of Otolaryngology-HEAD and NECK Surgery ENT PAC
-  now:    American Academy of Otolaryngology-Head and Neck Surgery Ent PAC
+  now:    American Academy of Otolaryngology-Head and Neck Surgery ENT PAC
 AMERICAN AIR LIQUIDE HOLDINGS INC PAC
   master: American AIR Liquide Holdings INC PAC
   now:    American Air Liquide Holdings Inc PAC
@@ -391,7 +391,7 @@ AMERICAN COLLEGE OF EDUCATION, INC. POLITICAL ACTION COMMITTEE
   now:    American College of Education, Inc. Political Action Committee
 AMERICAN COLLEGE OF OB-GYNS PAC (OB-GYN PAC)
   master: American College of OB-GYNS PAC (OB-GYN PAC)
-  now:    American College of Ob-Gyns PAC (OB-GYN PAC)
+  now:    American College of OB-Gyns PAC (OB-GYN PAC)
 AMERICAN COLLEGE OF PHYSICIAN SERVICES INC PAC; AKA ACP SERVICES PAC
   master: American College of Physician Services INC PAC; AKA ACP Services PAC
   now:    American College of Physician Services Inc PAC; AKA ACP Services PAC
@@ -413,9 +413,6 @@ AMERICAN COUNCIL OF LIFE INSURERS POLITICAL ACTION COMMITTEE
 AMERICAN FAMILY MUTUAL INSURANCE COMPANY, S.I. FEDERAL PAC (AMFAM PAC)
   master: American Family Mutual Insurance Company, S.I. Federal PAC (Amfam PAC)
   now:    American Family Mutual Insurance Company, S.I. Federal PAC (AMFAM PAC)
-AMERICAN FEDERATION OF GOVT. EMPL. POLITICAL ACTION COMMITTEE
-  master: American Federation of GOVT. EMPL. Political Action Committee
-  now:    American Federation of GOVT. Empl. Political Action Committee
 AMERICAN FROZEN FOOD INSTITUTE POLITICAL ACTION COMMITTEE (FROZEN FOOD PAC)
   master: American Frozen FOOD Institute Political Action Committee (Frozen FOOD PAC)
   now:    American Frozen Food Institute Political Action Committee (FROZEN FOOD PAC)
@@ -2099,9 +2096,6 @@ ELECT MORE DEMOCRATS PAC
 ELECT PRINCIPLED VETERANS FUND (EPV FUND)
   master: Elect Principled Veterans FUND (EPV FUND)
   now:    Elect Principled Veterans Fund (EPV FUND)
-ELECTGABEEVANS.COM
-  master: Electgabeevans.COM
-  now:    Electgabeevans.Com
 ELECTING WOMEN BAY AREA PAC
   master: Electing Women BAY AREA PAC
   now:    Electing Women Bay Area PAC
@@ -3442,7 +3436,7 @@ KANSANS FOR LIFE FEDERAL POLITICAL ACTION COMMITTEE
   now:    Kansans for Life Federal Political Action Committee
 KANSAS FARM BUREAU VOTERS ORG/ELECT FARM BUREAU FRIENDS FUND (KS FARM BUR VOTE FBF FUND)
   master: Kansas FARM Bureau Voters ORG/Elect FARM Bureau Friends FUND (KS FARM BUR VOTE FBF FUND)
-  now:    Kansas Farm Bureau Voters Org/Elect Farm Bureau Friends Fund (KS FARM BUR VOTE FBF FUND)
+  now:    Kansas Farm Bureau Voters ORG/Elect Farm Bureau Friends Fund (KS FARM BUR VOTE FBF FUND)
 KAREM AIRCRAFT INC. FEDERAL PAC
   master: Karem Aircraft INC. Federal PAC
   now:    Karem Aircraft Inc. Federal PAC
@@ -4157,9 +4151,6 @@ MOTORSPORTS ACCEPTANCE CORPORATION POLITICAL ACTION COMMITTEE (SPEED PAC)
 MOVE US FORWARD PAC
   master: MOVE US Forward PAC
   now:    Move US Forward PAC
-MOVEON.ORG POLITICAL ACTION
-  master: Moveon.ORG Political Action
-  now:    Moveon.Org Political Action
 MR FOR OHIO STATE SENATE
   master: MR for OHIO State Senate
   now:    MR for Ohio State Senate
@@ -4198,7 +4189,7 @@ NATIONAL ACADEMY OF RECORDING ARTS & SCIENCES, INC. POLITICAL ACTION COMMITTEE (
   now:    National Academy of Recording Arts & Sciences, Inc. Political Action Committee (A.K.A. GRAMMY FUND FOR MUSIC CREATORS)
 NATIONAL ACTIVE AND RETIRED FEDERAL EMPLOYEES ASSOCIATION POLITICAL ACTION COM (NARFE-PAC)
   master: National Active and Retired Federal Employees Association Political Action COM (Narfe-PAC)
-  now:    National Active and Retired Federal Employees Association Political Action Com (NARFE-PAC)
+  now:    National Active and Retired Federal Employees Association Political Action COM (NARFE-PAC)
 NATIONAL AGRICULTURAL AVIATION ASSOCIATION AG-AV PAC
   master: National Agricultural Aviation Association AG-AV PAC
   now:    National Agricultural Aviation Association Ag-Av PAC
@@ -6218,9 +6209,6 @@ TEAM RICK SCOTT
 TEAM WEST VIRGINIA
   master: TEAM WEST Virginia
   now:    Team West Virginia
-TEAPARTYEXPRESS.ORG
-  master: Teapartyexpress.ORG
-  now:    Teapartyexpress.Org
 TECO ENERGY INC EMPLOYEES' PAC
   master: TECO Energy INC Employees' PAC
   now:    Teco Energy Inc Employees' PAC
