@@ -158,6 +158,7 @@ async function main() {
   assert.ok(indexSrc.includes("ThroughlineStoryCard"));
   assert.ok(read("components/ThroughlineStoryCard.jsx").includes("officialParty(story.bioguideId, story.party)"));
   assert.ok(read("components/ThroughlineDetail.jsx").includes("formatAmountFull(profile?.total ?? donor.amount)"));
+  assert.ok(read("components/ThroughlineDetail.jsx").includes("partyPlaceLabel(officialParty(story.bioguideId, story.party), story.state)"));
   assert.ok(read("components/ThroughlineStoryCard.jsx").includes("WebkitLineClamp: 2"));
   assert.ok(read("components/ThroughlineStoryCard.jsx").includes("display: \"-webkit-box\""));
   assert.ok(read("pages/throughline/[id].jsx").includes("applyPacAttribution"));
