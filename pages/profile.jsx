@@ -546,12 +546,12 @@ export default function ProfilePage() {
             {!followedTopics.length ? (
               <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
                 <div style={{ fontFamily: "var(--tl-sans)", fontSize: 15, color: C.parchmentDim, lineHeight: 1.7, marginBottom: 16 }}>
-                  You're not following any issues yet.<br/>Follow issues from the feed to track votes that matter to you.
+                  You're not following any issues yet.<br/>Open an issue page to follow it and get alerts.
                 </div>
                 <button
-                    onClick={() => router.push("/")}
+                    onClick={() => router.push("/issues")}
                   style={{ ...PRIMARY, fontSize: 13, padding: "10px 24px" }}
-                >GO TO FEED →</button>
+                >BROWSE ISSUES →</button>
               </div>
             ) : (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -559,7 +559,7 @@ export default function ProfilePage() {
                   const s = ISSUE_COLORS[issue] || { color: C.gold, border: C.goldBorder, bg: "rgba(201,168,76,0.08)" };
                   return (
                     <div key={issue} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 12px 8px 16px", borderRadius: 4, border: `1.5px solid ${s.border}`, background: s.bg }}>
-                      <span style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 13, color: s.color }}>{ISSUE_LABELS[issue] || issue}</span>
+                      <a href={`/issue/${issue}`} style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 13, color: s.color, textDecoration: "none" }}>{ISSUE_LABELS[issue] || issue}</a>
                       <button
                         onClick={() => handleUnfollowIssue(issue)}
                         style={{ fontFamily: "var(--tl-sans)", fontWeight: 600, fontSize: 11, color: C.parchmentDim, background: "rgba(0,0,0,0.2)", border: "none", borderRadius: 3, padding: "3px 8px", cursor: "pointer", transition: "all 0.15s" }}
