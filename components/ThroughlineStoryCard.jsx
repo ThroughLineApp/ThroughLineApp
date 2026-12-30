@@ -216,13 +216,30 @@ export function ThroughlineTimeline({ story, compact = false }) {
                   fontWeight: 700,
                   color: C.parchment,
                   lineHeight: 1.3,
-                  display: "-webkit-box",
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
                 }}
               >
-                {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment, textDecoration: "none" }}>{titleCaseDonorName(donor.name) || "Donor not recorded"}</a> : (titleCaseDonorName(donor.name) || "Donor not recorded")}
+                {donor.pacId ? (
+                  <a
+                    href={`/pac/${donor.pacId}`}
+                    style={{
+                      color: C.parchment,
+                      textDecoration: "none",
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >{titleCaseDonorName(donor.name) || "Donor not recorded"}</a>
+                ) : (
+                  <span
+                    style={{
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >{titleCaseDonorName(donor.name) || "Donor not recorded"}</span>
+                )}
               </div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>{donorSubtitle(donor)}</div>
             </div>
