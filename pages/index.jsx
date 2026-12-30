@@ -26,6 +26,9 @@ import HeroLanding from "../components/HeroLanding";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
 import FeedDashboard from "../components/FeedDashboard";
 import RepDelegationCards from "../components/RepDelegationCards";
+import billTitleView from "../lib/billTitleView";
+
+const { disambiguateShortTitles } = billTitleView;
 
 // ── Global styles ────────────────────────────────────────────────────────────
 const GLOBAL_STYLES = `
@@ -230,11 +233,16 @@ function fromApiEvent(event) {
     bill_name: event.bill_name,
     bill_name_enriched: event.bill_name_enriched,
     bill_title: event.bill_title || null,
+    short_title: event.short_title || null,
+    displayTitle: event.displayTitle || event.display_title || null,
     procedural_step: event.procedural_step || null,
     vote_question: event.vote_question || null,
     policy_area: event.policy_area || null,
     donor_share: event.donor_share ?? null,
     bill_id: event.bill_id,
+    donor_interest_vote: event.donor_interest_vote || null,
+    donor_interest_rule: event.donor_interest_rule || null,
+    donor_interest_side: event.donor_interest_side || null,
     throughline_summary: event.throughline_summary,
     relevant_excerpt: event.relevant_excerpt,
     dimension: event.dimension,
@@ -311,6 +319,7 @@ function eventToStory(event, alignment) {
     billTitle: event.bill_title || null,
     officialTitle: event.bill_title || event.bill_name_enriched || null,
     shortTitle: event.short_title || null,
+    displayTitle: event.displayTitle || event.display_title || null,
     proceduralStep: event.procedural_step || null,
     voteQuestion: event.vote_question || event.bill_name,
     bill_id: event.bill_id || null,
@@ -318,6 +327,8 @@ function eventToStory(event, alignment) {
     voteDate: event.vote_date,
     howVoted: event.how_voted,
     donorInterestVote: event.donor_interest_vote || null,
+    donorInterestSide: event.donor_interest_side || null,
+    donorInterestRule: event.donor_interest_rule || null,
     issues: event.issue_tags?.length ? event.issue_tags : [],
     alignmentLabel: alignment?.tone && alignment.tone !== "neutral" ? alignment.label : null,
     dimension: event.dimension || null,
@@ -674,7 +685,7 @@ export default function FeedPage() {
         if (cancelled) return;
         if (data.fallback) throw new Error("Feed unavailable");
 
-        const events = (data.events || []).map(fromApiEvent);
+        const events = disambiguateShortTitles((data.events || []).map(fromApiEvent));
         setCards(assembleHomeFeedCards(events, { includeOptionalQuiz: !hasQuiz }));
       } catch (e) {
         console.error("Feed load error:", e.message);
@@ -728,7 +739,7 @@ export default function FeedPage() {
     fetch(`/api/feed/personalized?${params.toString()}`)
       .then((res) => res.json())
       .then((data) => {
-        if (!cancelled) setStories(data.stories || []);
+        if (!cancelled) setStories(disambiguateShortTitles(data.stories || []));
       })
       .catch(() => {
         if (!cancelled) setFeedError("Something went wrong loading the feed.");

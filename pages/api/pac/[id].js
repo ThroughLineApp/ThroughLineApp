@@ -1,9 +1,11 @@
 import supabase from "../../../lib/supabase";
 import donorBillMatch from "../../../lib/donorBillMatch";
 import voteTitle from "../../../lib/voteTitle";
+import billTitleView from "../../../lib/billTitleView";
 
 const { donorMatchesBill } = donorBillMatch;
-const { splitVoteTitle } = voteTitle;
+const { splitVoteTitle, billCitation } = voteTitle;
+const { disambiguateShortTitles } = billTitleView;
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -59,13 +61,17 @@ export default async function handler(req, res) {
     votes.push({
       politicianName: payload.politician_name,
       billTitle: title,
+      shortTitle: title,
+      billId: payload.bill_id || null,
+      billNumber: billCitation(payload.bill_id),
       voteDate: payload.vote_date,
       howVoted: payload.how_voted,
       voteUrl: payload.source_url || null,
       receiptHref: payload.id ? `/receipt/${payload.id}` : null,
     });
   }
-  votes.sort((a, b) => String(b.voteDate || "").localeCompare(String(a.voteDate || "")));
+  const labeled = disambiguateShortTitles(votes).map((row) => ({ ...row, billTitle: row.displayTitle }));
+  labeled.sort((a, b) => String(b.voteDate || "").localeCompare(String(a.voteDate || "")));
 
   const name = attribution?.committee_name || donors?.[0]?.pac_name || pacId;
   return res.status(200).json({
@@ -79,6 +85,6 @@ export default async function handler(req, res) {
     total: recipients.reduce((sum, row) => sum + (Number(row.amount) || 0), 0),
     recipients,
     months: [...months.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([month, amount]) => ({ month, amount })),
-    votes,
+    votes: labeled,
   });
 }
