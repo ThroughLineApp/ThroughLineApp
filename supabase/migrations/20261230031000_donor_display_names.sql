@@ -1,5 +1,7 @@
 -- Official donor display names. Public read. Writes stay with the service role.
 -- The browser does not download this table; server loaders format names.
+-- A fresh database gets the rows from scripts/seed-donor-display-names.js.
+-- Only rows with reviewed = true are applied. Every other name uses master's formatter.
 
 BEGIN;
 
@@ -11,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.donor_display_names (
 );
 
 COMMENT ON TABLE public.donor_display_names IS
-  'Raw FEC donor name mapped to the display name. Reviewed rows and rows that pass the display check are used; other names fall back to the master formatter.';
+  'Raw FEC donor name mapped to the display name. Only reviewed rows are applied; every other name falls back to the master formatter.';
 
 ALTER TABLE public.donor_display_names ENABLE ROW LEVEL SECURITY;
 
