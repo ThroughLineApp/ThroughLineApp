@@ -2,6 +2,7 @@
 // Netting, memo exclusion, and many small reversals. No database.
 
 const assert = require("assert");
+const { mergeBucket } = require("./recompute-pac-donor-totals");
 const {
   signedAmount,
   includePas2Row,
@@ -126,6 +127,15 @@ function main() {
   assert.strictEqual(floored.direct_amount, 0);
   assert.strictEqual(floored.total_amount, 100);
   assert.strictEqual(floored.total_amount, floored.direct_amount + floored.outside_amount + floored.party_amount);
+
+  const earlier = emptyBucket();
+  addGift(earlier, "24E", 6831950, "2024-11-03");
+  const later = emptyBucket();
+  addGift(later, "24K", 3300, "2025-04-09");
+  const combined = mergeBucket(earlier, later);
+  assert.strictEqual(finalizedBucket(combined).outside_amount, 6831950);
+  assert.strictEqual(finalizedBucket(combined).direct_amount, 3300);
+  assert.strictEqual(finalizedBucket(combined).total_amount, 6835250);
 
   console.log("pac donor total tests passed");
 }

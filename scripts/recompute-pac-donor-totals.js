@@ -83,6 +83,16 @@ function ingestPas2(lines, fileCycle, totals = new Map(), present = new Set()) {
   return { totals, present };
 }
 
+function mergeBucket(target, source) {
+  target.total += source.total || 0;
+  target.count += source.count || 0;
+  target.outside += source.outside || 0;
+  target.direct += source.direct || 0;
+  target.party += source.party || 0;
+  if (source.latest && source.latest > target.latest) target.latest = source.latest;
+  return target;
+}
+
 function loadCycle(zipPath, cycle) {
   const totals = new Map();
   const present = new Set();
@@ -215,7 +225,13 @@ async function main() {
   const present = new Set();
   for (const file of FILES) {
     const loaded = loadCycle(file.dest, file.cycle);
-    for (const [gift, bucket] of loaded.totals) fec.set(gift, bucket);
+    // The same donor, recipient, and cycle can appear in both bulk files,
+    // for example a 2025 refund coded G2024 in the 2026 file. Add those
+    // buckets together instead of letting the later file replace the earlier one.
+    for (const [gift, bucket] of loaded.totals) {
+      if (!fec.has(gift)) fec.set(gift, emptyBucket());
+      mergeBucket(fec.get(gift), bucket);
+    }
     for (const gift of loaded.present) present.add(gift);
   }
 
@@ -252,4 +268,4 @@ if (/recompute-pac-donor-totals/.test(process.argv[1] || "")) {
   });
 }
 
-module.exports = { diffRows, loadCycle, ingestPas2, sameMoney };
+module.exports = { diffRows, loadCycle, ingestPas2, mergeBucket, sameMoney };
