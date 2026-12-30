@@ -15,6 +15,10 @@ const {
   billFields,
   yearForSession,
   sessionsToScan,
+  parseSenateMembers,
+  parseHouseClerkMembers,
+  senatorMatch,
+  servedOn,
 } = require("../lib/refreshVotes");
 
 function donors() {
@@ -185,6 +189,25 @@ function queueChecks() {
   assert.strictEqual(second.moreRemaining, false);
 }
 
+function identityChecks() {
+  const xml = `<member><last_name>Graham</last_name><state>SC</state><vote_cast>Yea</vote_cast><lis_member_id>S441</lis_member_id></member>`;
+  const parsed = parseSenateMembers(xml);
+  assert.strictEqual(parsed.members[0].lis, "S441");
+  assert.ok(!parsed.members[0].lastName);
+  const clerk = parseHouseClerkMembers('<recorded-vote><legislator name-id="T000493" state="OK">Tedford</legislator><vote>Yea</vote></recorded-vote>');
+  assert.strictEqual(clerk[0].bioguide, "T000493");
+  const indexes = {
+    byLis: new Map([["S441", { id: "darline", bioguide_id: "G000608", lis_id: "S441", served_from: "2026-07-14", service_terms: [{ chamber: "Senate", start: "2026-07-14", end: "2027-01-03" }] }]]),
+    byBioguide: new Map(),
+  };
+  const matched = senatorMatch(indexes, { lis: "S441", lastName: "Graham", state: "SC" }, "2026-12-20");
+  assert.strictEqual(matched.bioguide_id, "G000608");
+  assert.strictEqual(senatorMatch(indexes, { lastName: "Graham", state: "SC" }, "2026-12-20"), null);
+  assert.strictEqual(servedOn({ served_from: "2026-07-14", served_until: "2027-01-03" }, "2026-07-01", "senate"), false);
+  const sessions = sessionsToScan(new Date("2027-01-04T00:00:00Z"), new Date("2027-01-10T00:00:00Z"));
+  assert.deepStrictEqual(sessions, [{ congress: 120, session: 1 }]);
+}
+
 function calendarChecks() {
   assert.strictEqual(yearForSession(119, 1), 2025);
   assert.strictEqual(yearForSession(119, 2), 2026);
@@ -225,5 +248,6 @@ function calendarChecks() {
 floorChecks();
 pairingChecks();
 queueChecks();
+identityChecks();
 calendarChecks();
 console.log("refresh vote tests passed");

@@ -74,7 +74,7 @@ const POLITICIAN_SCORE_COLUMNS = [
   "score_immigration", "score_foreign", "score_education", "score_freedom",
   "score_guns", "score_housing", "score_tech", "score_voting",
 ];
-const POLITICIAN_COLUMNS = `politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score, ${POLITICIAN_SCORE_COLUMNS.join(", ")})`;
+const POLITICIAN_COLUMNS = `politicians!inner(name, party, state, chamber, bioguide_id, slug, donor_alignment_score, das_scored_votes, prominence_score, is_current, served_until, ${POLITICIAN_SCORE_COLUMNS.join(", ")})`;
 
 const NARRATIVE_COLUMNS = [
   "bill_id",
@@ -258,6 +258,8 @@ function shapeRow(row) {
     politician_party:        row.politicians.party,
     politician_state:        row.politicians.state,
     politician_chamber:      row.politicians.chamber,
+    politician_is_current:   row.politicians.is_current,
+    politician_served_until: row.politicians.served_until,
     politician_slug:         row.politicians.slug,
     politician_bioguide_id:  row.politicians.bioguide_id,
     prominence_score:        row.politicians.prominence_score ?? null,

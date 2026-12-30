@@ -2,7 +2,7 @@
 // POST { zip_code, user_id } — resolves reps and saves to profiles via service role
 
 import { createClient } from "@supabase/supabase-js";
-import { lookupRepsForZip } from "./lookup-zip";
+import { lookupZip } from "./lookup-zip";
 
 // Admin client — service role only, never exposed to the browser
 const supabaseAdmin = createClient(
@@ -37,8 +37,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { senators, rep } = lookupRepsForZip(String(zip_code));
-    const bioguide_ids = [...(senators || []), rep]
+    const lookup = await lookupZip(String(zip_code));
+    const senators = lookup.senators || [];
+    const rep = lookup.districtFallback || lookup.houseVacant ? null : lookup.rep;
+    const bioguide_ids = [...senators, rep]
       .filter(Boolean)
       .map((r) => r.bioguide_id)
       .filter(Boolean);
@@ -63,7 +65,15 @@ export default async function handler(req, res) {
       }
     }
 
-    return res.status(200).json({ success: true, senators, rep });
+    return res.status(200).json({
+      success: true,
+      senators,
+      rep,
+      reps: [...senators, rep].filter(Boolean),
+      houseVacant: Boolean(lookup.houseVacant),
+      houseMessage: lookup.houseMessage || null,
+      districtFallback: Boolean(lookup.districtFallback),
+    });
   } catch (err) {
     console.error("[save-zip] error:", err.message);
     return res.status(500).json({ error: "Could not save ZIP code" });

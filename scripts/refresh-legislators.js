@@ -6,10 +6,11 @@
 
 const fs = require("fs");
 const path = require("path");
+const { SOURCE, HISTORICAL, assertRoster, downloadJson } = require("../lib/legislatorRoster");
 
-const SOURCE = "https://unitedstates.github.io/congress-legislators/legislators-current.json";
 const ROOT = path.join(__dirname, "..");
 const LEGISLATORS_PATH = path.join(ROOT, "public", "legislators-current.json");
+const HISTORICAL_PATH = path.join("/tmp", "legislators-historical.json");
 const PARTIES_PATH = path.join(ROOT, "data", "officialParties.js");
 const FEC_PATH = path.join(ROOT, "data", "fecCandidateIds.json");
 
@@ -28,42 +29,6 @@ function seatOf(row) {
     party: term.party || null,
     url: term.url || null,
   };
-}
-
-const VERIFIED_URLS = {
-  H001082: "https://www.hern.senate.gov",
-  T000493: "https://tedford.house.gov",
-  B000944: "https://www.brown.senate.gov",
-};
-
-function fillVerifiedUrls(rows) {
-  for (const row of rows) {
-    const url = VERIFIED_URLS[row?.id?.bioguide];
-    if (!url) continue;
-    const term = currentTerm(row);
-    if (!term.url) term.url = url;
-    if (row.id.bioguide === "H001082") term.url = url;
-  }
-  return rows;
-}
-
-function assertOfficialSeats(rows) {
-  const byId = new Map(rows.map((row) => [row?.id?.bioguide, seatOf(row)]));
-  const hern = byId.get("H001082");
-  const tedford = byId.get("T000493");
-  const brown = byId.get("B000944");
-  if (!hern || hern.chamber !== "Senate" || hern.state !== "OK") {
-    throw new Error("Cross-check failed: Kevin Hern is not listed as a Senate member from Oklahoma");
-  }
-  if (!tedford || tedford.chamber !== "House" || tedford.state !== "OK" || tedford.district !== 1) {
-    throw new Error("Cross-check failed: Mark Tedford is not listed as the House member for OK-1");
-  }
-  if (!brown || brown.chamber !== "Senate" || brown.state !== "OH") {
-    throw new Error("Cross-check failed: Sherrod Brown is not listed as a Senate member from Ohio");
-  }
-  if (byId.has("A000383") || byId.has("H001104") || byId.has("G000359")) {
-    throw new Error("Cross-check failed: a departed senator is still in the current roster");
-  }
 }
 
 function writeParties(rows) {
@@ -91,13 +56,9 @@ function writeFecCrosswalk(rows) {
   fs.writeFileSync(FEC_PATH, `${JSON.stringify(existing, null, 2)}\n`);
 }
 
-async function downloadLegislators(fetchImpl = fetch) {
-  const response = await fetchImpl(SOURCE);
-  if (!response.ok) throw new Error(`Legislator download failed: HTTP ${response.status}`);
-  const rows = await response.json();
-  if (!Array.isArray(rows) || rows.length < 500) throw new Error("Legislator download did not return the current roster");
-  fillVerifiedUrls(rows);
-  assertOfficialSeats(rows);
+async function downloadLegislators() {
+  const rows = await downloadJson(SOURCE, 15000);
+  assertRoster(rows);
   return rows;
 }
 
@@ -107,15 +68,25 @@ async function refreshLegislators({ write = true } = {}) {
     fs.writeFileSync(LEGISLATORS_PATH, `${JSON.stringify(rows, null, 2)}\n`);
     writeParties(rows);
     writeFecCrosswalk(rows);
+    try {
+      const historical = await downloadJson(HISTORICAL, 30000);
+      if (Array.isArray(historical) && historical.length > 1000) {
+        fs.writeFileSync(HISTORICAL_PATH, JSON.stringify(historical));
+      }
+    } catch (err) {
+      console.error(`Historical roster skipped: ${err.message}`);
+    }
   }
   return rows;
 }
 
-async function refreshLegislatorsCache() {
+async function refreshLegislatorsCache(supabase) {
   const rows = await downloadLegislators();
-  const cachePath = "/tmp/legislators-current.json";
-  fs.writeFileSync(cachePath, JSON.stringify(rows));
-  return { path: cachePath, members: rows.length };
+  if (supabase) {
+    const { storeRoster } = require("../lib/legislatorRoster");
+    await storeRoster(supabase, rows);
+  }
+  return { members: rows.length, stored: Boolean(supabase) };
 }
 
 if (require.main === module) {
@@ -127,4 +98,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { refreshLegislators, refreshLegislatorsCache, assertOfficialSeats, seatOf };
+module.exports = { refreshLegislators, refreshLegislatorsCache, assertRoster, seatOf };

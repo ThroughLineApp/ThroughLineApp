@@ -43,7 +43,7 @@ export default async function handler(req, res) {
 
   try {
     try {
-      const legislators = await refreshLegislatorsCache();
+      const legislators = await refreshLegislatorsCache(supabase);
       console.log("[refresh-votes] legislators", JSON.stringify(legislators));
     } catch (err) {
       console.error("[refresh-votes] legislator refresh skipped:", err.message);

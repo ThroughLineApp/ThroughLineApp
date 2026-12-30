@@ -5,8 +5,9 @@ const fs = require("fs");
 const path = require("path");
 
 const rows = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "legislators-current.json"), "utf8"));
-const { assertOfficialSeats, seatOf } = require("./refresh-legislators");
-assertOfficialSeats(rows);
+const { assertRoster } = require("../lib/legislatorRoster");
+const { seatOf } = require("./refresh-legislators");
+assertRoster(rows);
 
 const byId = new Map(rows.map((row) => [row.id.bioguide, seatOf(row)]));
 assert.strictEqual(byId.get("H001082").url, "https://www.hern.senate.gov");

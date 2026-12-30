@@ -23,6 +23,9 @@ import { partyPlaceLabel } from "../../lib/partyPlace";
 import { formatDonorNamesClient } from "../../lib/formatDonorNamesClient";
 import AlignmentScores from "../../components/AlignmentScores";
 import { officialParty } from "../../lib/officialParty";
+import serviceLabel from "../../lib/serviceLabel";
+
+const { formerMemberLabel } = serviceLabel;
 
 const { dasDisplay, DAS_NOTE } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
@@ -265,7 +268,7 @@ function TabReceipt({ politicianId }) {
       <EmptyState
         icon={<svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>}
         title="No Receipts Yet"
-        body="We haven't matched donor contributions to votes for this politician yet. FEC data is being processed — check back soon."
+        body="No matched donor votes are on file for this member yet."
       />
     );
   }
@@ -390,7 +393,7 @@ function TabThroughline({ politicianId }) {
       <EmptyState
         icon={<svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>}
         title="No Throughlines Drawn Yet"
-        body="We draw a throughline when we can match a PAC donation to a specific vote. Data for this politician is still being processed."
+        body="No matched votes are on file for this member yet."
       />
     );
   }
@@ -865,6 +868,9 @@ export default function PoliticianPage({ politician, dualTrace }) {
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", padding: "3px 10px", borderRadius: 2, background: partyColor + "22", color: partyColor, border: `1px solid ${partyColor}44` }}>{partyLabel.toUpperCase()}</div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchmentDim }}>{state} · {chamber}</div>
+              {formerMemberLabel(politician) ? (
+                <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment }}>{formerMemberLabel(politician)}</div>
+              ) : null}
             </div>
           </div>
         </div>
