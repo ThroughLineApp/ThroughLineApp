@@ -19,9 +19,28 @@ const sanders = scoreMemberAlignment({
   votes: [],
   fec: { receipts: 1000, individual_unitemized_contributions: 660 },
 });
-assert.ok(sanders.big_money_alignment == null || sanders.big_money_alignment <= 20);
+assert.ok(sanders.big_money_alignment != null && sanders.big_money_alignment <= 20);
+assert.strictEqual(sanders.big_money_basis, "funding_mix");
 assert.ok(sanders.small_donor_alignment >= 60);
 assert.strictEqual(sanders.small_donor_basis, "small_dollar_only");
+assert.ok(alignmentView(sanders).bigText.includes("Based on funding mix; no scored votes on these donors' interests yet"));
+
+const alignedVotes = Array.from({ length: 10 }, (_, i) => ({
+  govtrack_vote_id: `health-${i}`,
+  bill_title: "Lower Costs, More Transparency Act",
+  vote_question: "On Passage",
+  vote_position: "Yea",
+}));
+const lowShare = scoreMemberAlignment({
+  donations: [
+    { pac_name: "NEA FUND", organization_type: "L", industry: "labor", total_amount: 87200, contribution_count: 10 },
+    { pac_name: "AKSM UROLOGY PAC", organization_type: "C", industry: "healthcare", total_amount: 12800, contribution_count: 1 },
+  ],
+  votes: alignedVotes,
+  fec: { receipts: 1000, individual_unitemized_contributions: 660 },
+});
+assert.ok(lowShare.big_money_share <= 13);
+assert.ok(lowShare.big_money_alignment == null || lowShare.big_money_alignment <= 20, `low big-money share scored ${lowShare.big_money_alignment}`);
 
 const defenseVotes = Array.from({ length: 10 }, (_, i) => ({
   govtrack_vote_id: `ndaa-${i}`,
@@ -49,7 +68,7 @@ const view = alignmentView({
   small_donor_basis: "small_dollar_only",
 });
 assert.ok(view.smallText.includes("Constituent preference data is not on file"));
-assert.ok(!/red|yellow|green/i.test(`${view.bigText} ${view.smallText} ${view.bigShareText}`));
+assert.ok(!/\b(red|yellow|green)\b/i.test(`${view.bigText} ${view.smallText} ${view.bigShareText}`));
 
 const fs = require("fs");
 const path = require("path");
@@ -62,8 +81,47 @@ const ui = [
 assert.ok(ui.includes("How this is calculated"));
 assert.ok(ui.includes("Big-money alignment"));
 assert.ok(ui.includes("Small-donor & constituent alignment"));
+assert.ok(ui.includes("compact"));
+const feedCard = fs.readFileSync(path.join(__dirname, "..", "components/ThroughlineStoryCard.jsx"), "utf8");
+assert.ok(feedCard.includes("AlignmentScores"));
+assert.ok(feedCard.includes("compact"));
 assert.ok(ui.includes("Voted with donor's interest"));
 assert.ok(ui.includes("Lines up with your answers"));
 assert.ok(!/\b(Red|Yellow|Green)\b/.test(ui));
 
-console.log("alignment score tests passed");
+async function assertSpread() {
+  const path = require("path");
+  require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  assert.ok(url && key, "Supabase URL and key are required for the score spread test");
+  const { createClient } = require("@supabase/supabase-js");
+  const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("politicians")
+      .select("das_scored_votes, big_money_alignment, small_donor_alignment, donor_alignment_score")
+      .gte("das_scored_votes", 10)
+      .range(from, from + 999);
+    if (error) throw new Error(error.message);
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  assert.ok(rows.length > 0, "no eligible members");
+  for (const field of ["big_money_alignment", "small_donor_alignment"]) {
+    const published = rows.filter((row) => row[field] != null);
+    assert.strictEqual(published.length, rows.length, `${field} missing for ${rows.length - published.length} eligible members`);
+    const stuck = published.filter((row) => row[field] === 0 || row[field] === 100).length;
+    assert.ok(stuck / published.length <= 0.10, `${field} has ${stuck} of ${published.length} members at exactly 0 or 100`);
+  }
+  const stale = rows.filter((row) => row.donor_alignment_score !== 100 - row.big_money_alignment);
+  assert.strictEqual(stale.length, 0, `${stale.length} legacy scores are not 100 minus big-money alignment`);
+}
+
+assertSpread().then(() => {
+  console.log("alignment score tests passed");
+}).catch((err) => {
+  console.error(err.message);
+  process.exit(1);
+});

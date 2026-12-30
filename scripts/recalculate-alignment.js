@@ -163,17 +163,9 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
 
   for (const member of selected) {
     let fec = null;
-    if (member.fec_receipts && member.small_dollar_amount != null) {
-      fec = {
-        fec_candidate_id: member.fec_candidate_id,
-        fec_cycle: member.fec_cycle,
-        fec_receipts: member.fec_receipts,
-        small_dollar_amount: member.small_dollar_amount,
-      };
-    }
-    if (fetchFec && !fec) {
+    if (fetchFec) {
       try {
-        const fresh = await loadSmallDollarTotals(member);
+        const fresh = await loadSmallDollarTotals(member, { refresh: true });
         if (fresh) {
           fec = fresh;
           fecLoaded += 1;
@@ -184,8 +176,14 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
         fecSkipped += 1;
         if (err.rateLimited) fetchFec = false;
       }
-    } else if (fec) {
-      fecLoaded += 1;
+    }
+    if (!fec && member.fec_receipts && member.small_dollar_amount != null) {
+      fec = {
+        fec_candidate_id: member.fec_candidate_id,
+        fec_cycle: member.fec_cycle,
+        fec_receipts: member.fec_receipts,
+        small_dollar_amount: member.small_dollar_amount,
+      };
     }
 
     const score = scoreMemberAlignment({
@@ -201,9 +199,8 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
     const recomputedVotes = Number(legacyScore.das_scored_votes) || 0;
     const scoredVotes = Math.max(storedVotes, recomputedVotes);
     const publish = scoredVotes >= MIN_SCORED_VOTES;
-    const legacyScoreValue = member.donor_alignment_score != null
-      ? member.donor_alignment_score
-      : (recomputedVotes >= MIN_SCORED_VOTES ? legacyScore.donor_alignment_score : null);
+    const publishedBig = publish ? score.big_money_alignment : null;
+    const legacyScoreValue = publishedBig == null ? null : 100 - publishedBig;
     const patch = {
       donor_alignment_score: legacyScoreValue,
       das_scored_votes: scoredVotes,
@@ -284,7 +281,7 @@ async function main() {
     const rows = [];
     for (const member of politicians.filter((row) => want.has(row.slug))) {
       let fec = null;
-      try { fec = await loadSmallDollarTotals(member); } catch (err) { fec = { error: err.message }; }
+      try { fec = await loadSmallDollarTotals(member, { refresh: true }); } catch (err) { fec = { error: err.message }; }
       const score = scoreMemberAlignment({
         donations: (donorsBy.get(member.id) || []).map((row) => enrichDonation(row, attributions)),
         votes: votesBy.get(member.id) || [],

@@ -16,6 +16,7 @@ const { dasDisplay } = dasLib;
 const { politicianMatchPercent } = politicianMatch;
 const { matchingVoteScores } = pillarScores;
 import Nav from "../components/Nav";
+import AlignmentScores from "../components/AlignmentScores";
 import MediaExplore from "../components/media/MediaExplore";
 import { bioguidePhotoUrl } from "../lib/politicianPhoto";
 
@@ -260,15 +261,8 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
         </div>
 
         {/* Alignment */}
-        <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
-          <div style={{ fontFamily:"var(--tl-sans)", fontSize:18, fontWeight:700, color:"#f07167", lineHeight:1 }}>
-            {politician.big_money_alignment ?? "—"}
-          </div>
-          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>Big-money</div>
-          <div style={{ fontFamily:"var(--tl-sans)", fontSize:18, fontWeight:700, color:"#3ecf8e", lineHeight:1, marginTop:6 }}>
-            {politician.small_donor_alignment ?? "—"}
-          </div>
-          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>Small-donor</div>
+        <div style={{ flex:2, background:C.bg, borderRadius:8, padding:"10px 14px" }}>
+          <AlignmentScores politician={politician} compact />
         </div>
 
         {/* Donation source */}
@@ -450,7 +444,7 @@ export default function ExplorePage() {
     try {
       let query = supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, big_money_share, big_money_amount, recorded_money_total, big_money_scored_votes, small_donor_alignment, small_donor_basis, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
         .order("prominence_score", { ascending: false })
         .limit(100);
 

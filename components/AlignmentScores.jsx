@@ -35,8 +35,26 @@ function Bar({ label, score, tone, explanation, extra }) {
   );
 }
 
-export default function AlignmentScores({ politician }) {
+export default function AlignmentScores({ politician, compact = false }) {
   const view = alignmentView(politician || {});
+  if (compact) {
+    return (
+      <div>
+        <Bar
+          label="Big-money alignment"
+          score={view.bigReady ? view.bigScore : null}
+          tone="warning"
+          explanation={view.bigReady && view.bigBasis === "funding_mix" ? view.bigText : ""}
+        />
+        <Bar
+          label="Small-donor & constituent alignment"
+          score={view.smallReady ? view.smallScore : null}
+          tone="good"
+          explanation=""
+        />
+      </div>
+    );
+  }
   return (
     <div style={{ background: "#11131a", border: "1px solid rgba(201,168,76,0.12)", borderRadius: 2, padding: 16 }}>
       <Bar
@@ -44,7 +62,7 @@ export default function AlignmentScores({ politician }) {
         score={view.bigReady ? view.bigScore : null}
         tone="warning"
         extra={view.bigShareText}
-        explanation={view.bigReady ? "How often votes matched super PACs, corporate and trade PACs, undisclosed committees, and other large donors." : view.bigText}
+        explanation={view.bigText}
       />
       <Bar
         label="Small-donor & constituent alignment"

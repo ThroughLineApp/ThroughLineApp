@@ -6,6 +6,7 @@ import { officialParty } from "../lib/officialParty";
 import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
+import AlignmentScores from "./AlignmentScores";
 
 const C = {
   card: "#12141c",
@@ -390,6 +391,8 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
           </div>
         </div>
       </div>
+
+      <AlignmentScores politician={story} compact />
 
       {story.kind === "contrast" && story.contrastText ? (
         <div style={{ fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchment, lineHeight: 1.5 }}>{story.contrastText}</div>
