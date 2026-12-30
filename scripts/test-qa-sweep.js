@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const { issueLabelFromEvent, issueKeysFromEvent, presentIssueKeys, donorIndustryLabel } = require("../lib/issueLabels");
-const { donorDisplayName } = require("../lib/donorDisplay");
+const { donorDisplayName, titleCaseDonorName, partyPlaceLabel } = require("../lib/donorDisplay");
 const { politicianPhotoUrl } = require("../lib/politicianPhoto");
 const { SITE_URL } = require("../lib/siteUrl");
 
@@ -28,6 +28,13 @@ assert.deepStrictEqual(
 assert.strictEqual(donorIndustryLabel("Unknown"), null);
 assert.strictEqual(donorIndustryLabel("economic"), "Economic Policy");
 assert.strictEqual(donorDisplayName({ donor_name: "C00042366", donor_pac_name: "DSCC" }), "DSCC");
+assert.strictEqual(
+  titleCaseDonorName("MARATHON PETROLEUM CORPORATION EMPLOYEES POLITICAL ACTION COMMITTEE (MPAC)"),
+  "Marathon Petroleum Corporation Employees Political Action Committee (MPAC)"
+);
+assert.strictEqual(titleCaseDonorName("THE BOEING COMPANY PAC"), "The Boeing Company PAC");
+assert.strictEqual(partyPlaceLabel("R", "OH"), "Republican · OH");
+assert.strictEqual(partyPlaceLabel("D", "TX"), "Democrat · TX");
 assert.ok(politicianPhotoUrl({ wikipediaPhotoUrl: "https://example.com/a.jpg", bioguideId: "A000001" }).includes("example.com"));
 assert.ok(politicianPhotoUrl({ bioguideId: "A000001" }).includes("bioguide.congress.gov"));
 assert.strictEqual(SITE_URL, "https://throughlinenews.org");

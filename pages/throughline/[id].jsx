@@ -7,6 +7,7 @@ import landingThroughlineData from "../../data/landingThroughlines";
 import { useAuth } from "../../lib/auth";
 import beliefScoring from "../../lib/beliefScoring";
 import { viewerVoteAlignment } from "../../lib/feedAlignment";
+import { applyPacAttribution } from "../../lib/donorDisplay";
 
 const { userDimensionScores } = beliefScoring;
 
@@ -50,17 +51,7 @@ export default function ThroughlineDetailPage() {
     caresIssue: scores && (base.issues || []).find((issue) => scores[issue] != null) || null,
     billSummary: billSummary || base.billSummary || null,
     policyArea: policyArea || base.policyArea || null,
-    donors: (base.donors || []).map((donor, index) => index === 0 && attribution ? {
-      ...donor,
-      causeLabel: attribution.cause_label,
-      connectedOrganization: attribution.connected_organization,
-      whoTheyAre: attribution.who_they_are,
-      donationKind: attribution.donation_kind,
-      logoUrl: attribution.logo_url,
-      committeeType: attribution.committee_type,
-      designation: attribution.designation,
-      organizationType: attribution.organization_type,
-    } : donor),
+    donors: (base.donors || []).map((donor, index) => index === 0 ? applyPacAttribution(donor, attribution) : donor),
   } : null;
 
   return (

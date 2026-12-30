@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
+import { partyPlaceLabel, titleCaseDonorName } from "../lib/donorDisplay";
 import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";
 import { splitVoteTitle } from "../lib/voteTitle";
@@ -203,11 +204,24 @@ export function ThroughlineTimeline({ story, compact = false }) {
           <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.16em", color: kind.color }}>DONATION</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{formatDate(donor.date)}</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: compact ? 20 : 24, color: C.parchment, letterSpacing: "-0.02em", marginTop: 8, overflowWrap: "anywhere" }}>{formatAmountFull(donor.amount)}</div>
-          <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, marginTop: 8, width: "100%" }}>
             <DonorMark donor={donor} kind={kind} compact={compact} />
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "var(--tl-sans)", fontSize: compact ? 13 : 15, fontWeight: 700, color: C.parchment, lineHeight: 1.3 }}>
-                {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment, textDecoration: "none" }}>{donor.name || "Donor not recorded"}</a> : (donor.name || "Donor not recorded")}
+            <div style={{ width: "100%", minWidth: 0 }}>
+              <div
+                title={titleCaseDonorName(donor.name) || "Donor not recorded"}
+                style={{
+                  fontFamily: "var(--tl-sans)",
+                  fontSize: compact ? 13 : 15,
+                  fontWeight: 700,
+                  color: C.parchment,
+                  lineHeight: 1.3,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                }}
+              >
+                {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment, textDecoration: "none" }}>{titleCaseDonorName(donor.name) || "Donor not recorded"}</a> : (titleCaseDonorName(donor.name) || "Donor not recorded")}
               </div>
               <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>{donorSubtitle(donor)}</div>
             </div>
@@ -344,7 +358,7 @@ export default function ThroughlineStoryCard({ story, onFollowDonor, followingDo
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment, letterSpacing: "-0.02em" }}>{story.politicianName}</div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 3 }}>
-            {[story.party ? `Party ${story.party}` : null, story.state].filter(Boolean).join(" · ")}
+            {partyPlaceLabel(story.party, story.state)}
           </div>
         </div>
       </div>
