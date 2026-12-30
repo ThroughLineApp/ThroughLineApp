@@ -39,6 +39,7 @@ function alertStory(event) {
   return {
     id: event.id,
     kind: "throughline",
+    politicianId: event.politician_id || null,
     politicianName: event.name || "Member of Congress",
     politicianSlug: event.slug,
     bioguideId: event.bioguide_id,

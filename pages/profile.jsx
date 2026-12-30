@@ -182,7 +182,7 @@ export default function ProfilePage() {
     setLoadingPols(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile")
       .in("id", profile.followed_politicians)
       .then(({ data }) => { setFollowedPols(data || []); setLoadingPols(false); });
   }, [JSON.stringify(profile?.followed_politicians)]);
@@ -193,7 +193,7 @@ export default function ProfilePage() {
     setLoadingReps(true);
     supabase
       .from("politicians")
-      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes")
+      .select("name, slug, party, state, chamber, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment, small_donor_percentile")
       .in("bioguide_id", profile.my_reps)
       .then(({ data }) => { setMyReps(data || []); setLoadingReps(false); });
   }, [JSON.stringify(profile?.my_reps)]);
@@ -381,8 +381,8 @@ export default function ProfilePage() {
             </div>
           </div>
           <div style={{ textAlign: "center", flexShrink: 0, maxWidth: 120 }}>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>DAS</div>
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: dasView.ready ? C.gold : C.parchmentDim, lineHeight: 1.3 }}>{dasView.text}</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, letterSpacing: "0.08em", color: C.parchmentDim, marginBottom: 2 }}>Big-money / small-donor</div>
+            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchment, lineHeight: 1.3 }}>{pol.big_money_alignment ?? "—"} / {pol.small_donor_percentile ?? "—"}</div>
           </div>
         </div>
         {showUnfollow && (

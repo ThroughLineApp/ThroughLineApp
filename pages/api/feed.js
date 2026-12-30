@@ -4,6 +4,7 @@ import { feedFollowQueries, politicianId, prepareFeed, selectFeedByFollows } fro
 import { enrichFeedEvents } from "../../lib/enrichFeed";
 import { matchedReceipts, donorInterestRecord, storedDonorInterest } from "../../lib/donorBillMatch";
 import { DONOR_BILL_MATCH } from "../../data/donorBillMatch";
+import { attachAlignment } from "../../lib/attachAlignment";
 import displayNames from "../../lib/donorDisplayNames";
 
 const { loadDisplayNameMap, formatDonorName } = displayNames;
@@ -329,8 +330,9 @@ export default async function handler(req, res) {
       p_topics: topicIds.length ? topicIds : null,
     });
     if (error) throw error;
+    const scored = await attachAlignment(supabase, data?.events || []);
     const displayMap = await loadDisplayNameMap(supabase);
-    const events = (data?.events || []).map((event) => {
+    const events = scored.map((event) => {
       const named = {
         ...event,
         donor_name: formatDonorName(event.donor_name, displayMap),

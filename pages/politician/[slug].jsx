@@ -21,6 +21,7 @@ import { DIMENSION_LABELS, donorIndustryLabel, issueKeyFromEvent, issueKeysFromE
 import { donorDisplayName } from "../../lib/donorDisplay";
 import { partyPlaceLabel } from "../../lib/partyPlace";
 import { formatDonorNamesClient } from "../../lib/formatDonorNamesClient";
+import AlignmentScores from "../../components/AlignmentScores";
 import { officialParty } from "../../lib/officialParty";
 
 const { dasDisplay, DAS_NOTE } = dasLib;
@@ -683,7 +684,7 @@ function moneyLabel(amount) {
   return `$${Math.round(n)}`;
 }
 
-function MemberMoneySplit({ split, dasView }) {
+function MemberMoneySplit({ split }) {
   const total = Number(split?.total) || 0;
   const rows = [
     ["Small-dollar gifts", split?.smallDollar, "Committee gifts averaging under $200. Individual contributions are not in these records."],
@@ -715,15 +716,6 @@ function MemberMoneySplit({ split, dasView }) {
             </div>
           );
         })}
-        <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.goldBorderDim}` }}>
-          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: C.gold, marginBottom: 6 }}>Donor alignment score</div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment }}>
-            {dasView?.ready ? `${dasView.score}%` : "Not enough data yet"}
-          </div>
-          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginTop: 6, lineHeight: 1.45 }}>
-            {dasView?.ready ? dasView.text : "A score needs at least 10 scored votes and classified donor money on file."} {DAS_NOTE}
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -835,7 +827,7 @@ export default function PoliticianPage({ politician, dualTrace }) {
     <>
       <Head>
         <title>{name} · Throughline</title>
-        <meta name="description" content={`Track ${name}'s donor relationships and voting record. Donor Alignment Score: ${das ?? "pending"}.`} />
+        <meta name="description" content={`Track ${name}'s donor relationships and voting record.`} />
       </Head>
       <style>{GLOBAL_STYLES}</style>
       <div style={{ background: C.bg, color: C.parchment, fontFamily: "var(--tl-sans)", minHeight: "100vh" }}>
@@ -851,10 +843,10 @@ export default function PoliticianPage({ politician, dualTrace }) {
             <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 16, color: C.parchment, lineHeight: 1, marginBottom: 2 }}>{name}</div>
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.parchmentDim }}>{partyLabel} · {state} · {chamber}</div>
           </div>
-          {das !== null && das !== undefined && (
+          {politician.big_money_alignment != null && (
             <div className="tl-sticky-das" style={{ textAlign: "center", flexShrink: 0 }}>
-              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim }}>DAS</div>
-              <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 20, color: dasColor(das), lineHeight: 1 }}>{das}</div>
+              <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim }}>Big-money</div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 20, color: "#f07167", lineHeight: 1 }}>{politician.big_money_alignment}</div>
             </div>
           )}
           {isSticky ? followButton : null}
@@ -909,7 +901,10 @@ export default function PoliticianPage({ politician, dualTrace }) {
           <GroundlineCta />
         </div>
 
-        {moneySplit ? <MemberMoneySplit split={moneySplit} dasView={dasView} /> : null}
+        <div style={{ padding: "16px 20px 0" }}>
+          <AlignmentScores politician={politician} />
+        </div>
+        {moneySplit ? <MemberMoneySplit split={moneySplit} /> : null}
 
         {/* STAT CARDS */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, padding: "16px 20px" }}>
@@ -933,12 +928,11 @@ export default function PoliticianPage({ politician, dualTrace }) {
             }
           </div>
           <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 12, textAlign: "center" }}>
-            <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Donor Alignment Score</div>
-            {dasView.ready
-              ? <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: dasColor(das) }}>{das}%</div>
+            <div style={{ fontFamily: "var(--tl-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: C.parchmentDim, marginBottom: 6 }}>Small-donor alignment</div>
+            {politician.small_donor_percentile != null
+              ? <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: "#3ecf8e" }}>{politician.small_donor_percentile}</div>
               : <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 13, color: C.parchmentDim }}>Not enough data yet</div>
             }
-            <div style={{ fontFamily: "var(--tl-sans)", fontSize: 10, color: C.parchmentDim, marginTop: 6, lineHeight: 1.4 }}>{dasView.ready ? dasView.text : DAS_NOTE}</div>
           </div>
         </div>
 

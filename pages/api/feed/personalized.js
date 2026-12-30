@@ -3,6 +3,7 @@ import { topicsFromProfile } from "../../../lib/feedUtils";
 import storyLib from "../../../lib/throughlineStories";
 import { enrichStories } from "../../../lib/enrichFeed";
 import { donorMatchesBill } from "../../../lib/donorBillMatch";
+import { attachAlignment } from "../../../lib/attachAlignment";
 import displayNames from "../../../lib/donorDisplayNames";
 
 const { loadDisplayNameMap, formatDonorName } = displayNames;
@@ -47,7 +48,7 @@ export default async function handler(req, res) {
     });
     if (error) throw error;
     const displayMap = await loadDisplayNameMap(supabase);
-    let events = (data?.events || []).map((event) => ({
+    let events = (await attachAlignment(supabase, data?.events || [])).map((event) => ({
       ...event,
       donor_name: formatDonorName(event.donor_name, displayMap),
     }));
@@ -65,6 +66,15 @@ export default async function handler(req, res) {
       state: event.politician_state,
       chamber: event.politician_chamber,
       bioguideId: event.politician_bioguide_id,
+      big_money_alignment: event.big_money_alignment ?? null,
+      big_money_share: event.big_money_share ?? null,
+      big_money_amount: event.big_money_amount ?? null,
+      recorded_money_total: event.recorded_money_total ?? null,
+      big_money_scored_votes: event.big_money_scored_votes ?? null,
+      small_donor_alignment: event.small_donor_alignment ?? null,
+      small_donor_basis: event.small_donor_basis ?? null,
+      small_dollar_share: event.small_dollar_share ?? null,
+      small_donor_percentile: event.small_donor_percentile ?? null,
       billName: event.short_title || event.bill_title || event.bill_name,
       billTitle: event.bill_title || event.bill_name,
       shortTitle: event.short_title || null,
