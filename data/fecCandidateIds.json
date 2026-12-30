@@ -1,0 +1,10938 @@
+{
+  "A000014": {
+    "chamber": "House",
+    "fec": "H6HI01121",
+    "fec_ids": [
+      "H6HI01121"
+    ]
+  },
+  "A000022": {
+    "chamber": "House",
+    "fec": "H4NY07011",
+    "fec_ids": [
+      "H4NY07011"
+    ]
+  },
+  "A000055": {
+    "chamber": "House",
+    "fec": "H6AL04098",
+    "fec_ids": [
+      "H6AL04098"
+    ]
+  },
+  "A000069": {
+    "chamber": "Senate",
+    "fec": "S0HI00084",
+    "fec_ids": [
+      "S0HI00084"
+    ]
+  },
+  "A000109": {
+    "chamber": "Senate",
+    "fec": "S6CO00168",
+    "fec_ids": [
+      "S6CO00168"
+    ]
+  },
+  "A000148": {
+    "chamber": "House",
+    "fec": "H0MA04192",
+    "fec_ids": [
+      "H0MA04192"
+    ]
+  },
+  "A000210": {
+    "chamber": "House",
+    "fec": "H0NJ01066",
+    "fec_ids": [
+      "H0NJ01066",
+      "S8NJ00392"
+    ]
+  },
+  "A000215": {
+    "chamber": "House",
+    "fec": "H6TX07029",
+    "fec_ids": [
+      "H6TX07029"
+    ]
+  },
+  "A000217": {
+    "chamber": "House",
+    "fec": "H4TX26016",
+    "fec_ids": [
+      "H4TX26016"
+    ]
+  },
+  "A000355": {
+    "chamber": "Senate",
+    "fec": "S4MI00165",
+    "fec_ids": [
+      "S4MI00165"
+    ]
+  },
+  "A000356": {
+    "chamber": "Senate",
+    "fec": "S4MO00037",
+    "fec_ids": [
+      "S4MO00037"
+    ]
+  },
+  "A000357": {
+    "chamber": "House",
+    "fec": "H6ME01157",
+    "fec_ids": [
+      "H6ME01157"
+    ]
+  },
+  "A000358": {
+    "chamber": "House",
+    "fec": "H0MO02148",
+    "fec_ids": [
+      "H0MO02148"
+    ]
+  },
+  "A000360": {
+    "chamber": "Senate",
+    "fec": "S2TN00058",
+    "fec_ids": [
+      "S2TN00058",
+      "P60003225"
+    ]
+  },
+  "A000361": {
+    "chamber": "House",
+    "fec": "H2LA05084",
+    "fec_ids": [
+      "H2LA05084"
+    ]
+  },
+  "A000362": {
+    "chamber": "House",
+    "fec": "H6PA04110",
+    "fec_ids": [
+      "H6PA04110"
+    ]
+  },
+  "A000363": {
+    "chamber": "House",
+    "fec": "H6NY24128",
+    "fec_ids": [
+      "H6NY24128"
+    ]
+  },
+  "A000364": {
+    "chamber": "House",
+    "fec": "H8NJ03156",
+    "fec_ids": [
+      "H8NJ03156"
+    ]
+  },
+  "A000365": {
+    "chamber": "House",
+    "fec": "H8OH07065",
+    "fec_ids": [
+      "H8OH07065"
+    ]
+  },
+  "A000366": {
+    "chamber": "House",
+    "fec": "H0FL24049",
+    "fec_ids": [
+      "H0FL24049"
+    ]
+  },
+  "A000367": {
+    "chamber": "House",
+    "fec": "H0MI03126",
+    "fec_ids": [
+      "H0MI03126"
+    ]
+  },
+  "A000368": {
+    "chamber": "Senate",
+    "fec": "S0NH00235",
+    "fec_ids": [
+      "S0NH00235"
+    ]
+  },
+  "A000369": {
+    "chamber": "House",
+    "fec": "H2NV02395",
+    "fec_ids": [
+      "H2NV02395",
+      "H1NV02017",
+      "S0NV00237"
+    ]
+  },
+  "A000370": {
+    "chamber": "House",
+    "fec": "H4NC12100",
+    "fec_ids": [
+      "H4NC12100"
+    ]
+  },
+  "A000371": {
+    "chamber": "House",
+    "fec": "H2CA31125",
+    "fec_ids": [
+      "H2CA31125"
+    ]
+  },
+  "A000372": {
+    "chamber": "House",
+    "fec": "H2GA12121",
+    "fec_ids": [
+      "H2GA12121"
+    ]
+  },
+  "A000373": {
+    "chamber": "House",
+    "fec": "H4NE02054",
+    "fec_ids": [
+      "H4NE02054"
+    ]
+  },
+  "A000374": {
+    "chamber": "House",
+    "fec": "H4LA05221",
+    "fec_ids": [
+      "H4LA05221"
+    ]
+  },
+  "A000375": {
+    "chamber": "House",
+    "fec": "H6TX19099",
+    "fec_ids": [
+      "H6TX19099"
+    ]
+  },
+  "A000376": {
+    "chamber": "House",
+    "fec": "H8TX32098",
+    "fec_ids": [
+      "H8TX32098"
+    ]
+  },
+  "A000377": {
+    "chamber": "House",
+    "fec": "H8ND00096",
+    "fec_ids": [
+      "H8ND00096"
+    ]
+  },
+  "A000378": {
+    "chamber": "House",
+    "fec": "H8IA03124",
+    "fec_ids": [
+      "H8IA03124"
+    ]
+  },
+  "A000379": {
+    "chamber": "House",
+    "fec": "H2MO04207",
+    "fec_ids": [
+      "H2MO04207"
+    ]
+  },
+  "A000380": {
+    "chamber": "House",
+    "fec": "H4RI01265",
+    "fec_ids": [
+      "H4RI01265"
+    ]
+  },
+  "A000381": {
+    "chamber": "House",
+    "fec": "H4AZ03109",
+    "fec_ids": [
+      "H4AZ03109"
+    ]
+  },
+  "A000382": {
+    "chamber": "Senate",
+    "fec": "S4MD00327",
+    "fec_ids": [
+      "S4MD00327"
+    ]
+  },
+  "B000013": {
+    "chamber": "House",
+    "fec": "H2AL06035",
+    "fec_ids": [
+      "H2AL06035"
+    ]
+  },
+  "B000072": {
+    "chamber": "House",
+    "fec": "H6LA06083",
+    "fec_ids": [
+      "H6LA06083"
+    ]
+  },
+  "B000081": {
+    "chamber": "House",
+    "fec": "H4ME02093",
+    "fec_ids": [
+      "H4ME02093"
+    ]
+  },
+  "B000104": {
+    "chamber": "House",
+    "fec": "H6NC10117",
+    "fec_ids": [
+      "H6NC10117"
+    ]
+  },
+  "B000134": {
+    "chamber": "House",
+    "fec": "H2MI05051",
+    "fec_ids": [
+      "H2MI05051"
+    ]
+  },
+  "B000169": {
+    "chamber": "House",
+    "fec": "H4GA11053",
+    "fec_ids": [
+      "H4GA11053"
+    ]
+  },
+  "B000177": {
+    "chamber": "House",
+    "fec": "H2WI05150",
+    "fec_ids": [
+      "H2WI05150"
+    ]
+  },
+  "B000179": {
+    "chamber": "House",
+    "fec": "H0NE03035",
+    "fec_ids": [
+      "H0NE03035"
+    ]
+  },
+  "B000208": {
+    "chamber": "House",
+    "fec": "H2MD06054",
+    "fec_ids": [
+      "H2MD06054"
+    ]
+  },
+  "B000213": {
+    "chamber": "House",
+    "fec": "H4TX06117",
+    "fec_ids": [
+      "H4TX06117",
+      "S4TX00094"
+    ]
+  },
+  "B000220": {
+    "chamber": "House",
+    "fec": "H0NH02017",
+    "fec_ids": [
+      "H0NH02017"
+    ]
+  },
+  "B000229": {
+    "chamber": "House",
+    "fec": "H2VA01017",
+    "fec_ids": [
+      "H2VA01017"
+    ]
+  },
+  "B000243": {
+    "chamber": "Senate",
+    "fec": "S8MT00010",
+    "fec_ids": [
+      "S8MT00010"
+    ]
+  },
+  "B000287": {
+    "chamber": "House",
+    "fec": "H2CA30143",
+    "fec_ids": [
+      "H2CA30143"
+    ]
+  },
+  "B000382": {
+    "chamber": "Senate",
+    "fec": "S2UT00104",
+    "fec_ids": [
+      "S2UT00104"
+    ]
+  },
+  "B000400": {
+    "chamber": "House",
+    "fec": "H4TX25042",
+    "fec_ids": [
+      "H4TX25042",
+      "S2TX00122"
+    ]
+  },
+  "B000403": {
+    "chamber": "House",
+    "fec": "H8NE01016",
+    "fec_ids": [
+      "H8NE01016"
+    ]
+  },
+  "B000410": {
+    "chamber": "House",
+    "fec": "H2CA26026",
+    "fec_ids": [
+      "H2CA26026"
+    ]
+  },
+  "B000420": {
+    "chamber": "House",
+    "fec": "H6AR01072",
+    "fec_ids": [
+      "H6AR01072"
+    ]
+  },
+  "B000444": {
+    "chamber": "Senate",
+    "fec": "S8DE00012",
+    "fec_ids": [
+      "S8DE00012"
+    ]
+  },
+  "B000461": {
+    "chamber": "House",
+    "fec": "H4CA49032",
+    "fec_ids": [
+      "H4CA49032"
+    ]
+  },
+  "B000463": {
+    "chamber": "House",
+    "fec": "H2FL09012",
+    "fec_ids": [
+      "H2FL09012"
+    ]
+  },
+  "B000468": {
+    "chamber": "Senate",
+    "fec": "S2NM00021",
+    "fec_ids": [
+      "S2NM00021"
+    ]
+  },
+  "B000490": {
+    "chamber": "House",
+    "fec": "H2GA02031",
+    "fec_ids": [
+      "H2GA02031"
+    ]
+  },
+  "B000518": {
+    "chamber": "House",
+    "fec": "H4IL05031",
+    "fec_ids": [
+      "H4IL05031"
+    ]
+  },
+  "B000556": {
+    "chamber": "House",
+    "fec": "H0VA03025",
+    "fec_ids": [
+      "H0VA03025"
+    ]
+  },
+  "B000574": {
+    "chamber": "House",
+    "fec": "H6OR03064",
+    "fec_ids": [
+      "H6OR03064"
+    ]
+  },
+  "B000575": {
+    "chamber": "Senate",
+    "fec": "S0MO00183",
+    "fec_ids": [
+      "H6MO07128",
+      "S0MO00183"
+    ]
+  },
+  "B000586": {
+    "chamber": "House",
+    "fec": "H2NY25017",
+    "fec_ids": [
+      "H2NY25017"
+    ]
+  },
+  "B000589": {
+    "chamber": "House",
+    "fec": "H0OH08029",
+    "fec_ids": [
+      "H0OH08029"
+    ]
+  },
+  "B000611": {
+    "chamber": "Senate",
+    "fec": "S6MO00289",
+    "fec_ids": [
+      "S6MO00289"
+    ]
+  },
+  "B000617": {
+    "chamber": "House",
+    "fec": "H2TX23058",
+    "fec_ids": [
+      "H2TX23058"
+    ]
+  },
+  "B000619": {
+    "chamber": "House",
+    "fec": "H6MI12017",
+    "fec_ids": [
+      "H6MI12017"
+    ]
+  },
+  "B000644": {
+    "chamber": "House",
+    "fec": "H2PA04010",
+    "fec_ids": [
+      "H2PA04010"
+    ]
+  },
+  "B000652": {
+    "chamber": "House",
+    "fec": "H6IA03144",
+    "fec_ids": [
+      "H6IA03144"
+    ]
+  },
+  "B000657": {
+    "chamber": "House",
+    "fec": "H2VA09010",
+    "fec_ids": [
+      "H2VA09010"
+    ]
+  },
+  "B000668": {
+    "chamber": "House",
+    "fec": "H0OR02127",
+    "fec_ids": [
+      "H0OR02127"
+    ]
+  },
+  "B000711": {
+    "chamber": "Senate",
+    "fec": "S2CA00286",
+    "fec_ids": [
+      "S2CA00286",
+      "H2CA06028",
+      "P80003247"
+    ]
+  },
+  "B000716": {
+    "chamber": "House",
+    "fec": "H6FL00046",
+    "fec_ids": [
+      "H6FL00046"
+    ]
+  },
+  "B000740": {
+    "chamber": "House",
+    "fec": "H0OK05205",
+    "fec_ids": [
+      "H0OK05205"
+    ]
+  },
+  "B000755": {
+    "chamber": "House",
+    "fec": "H6TX08100",
+    "fec_ids": [
+      "H6TX08100"
+    ]
+  },
+  "B000780": {
+    "chamber": "Senate",
+    "fec": "S6LA00037",
+    "fec_ids": [
+      "H6LA07024",
+      "S6LA00037"
+    ]
+  },
+  "B000825": {
+    "chamber": "House",
+    "fec": "H0CO03165",
+    "fec_ids": [
+      "H0CO03165"
+    ]
+  },
+  "B000911": {
+    "chamber": "House",
+    "fec": "H2FL03056",
+    "fec_ids": [
+      "H2FL03056",
+      "S0FL00403"
+    ]
+  },
+  "B000944": {
+    "chamber": "Senate",
+    "fec": "S6OH00163",
+    "fec_ids": [
+      "H2OH13033",
+      "S6OH00163"
+    ]
+  },
+  "B000953": {
+    "chamber": "Senate",
+    "fec": "S6KS00122",
+    "fec_ids": [
+      "S6KS00122"
+    ]
+  },
+  "B000993": {
+    "chamber": "Senate",
+    "fec": "S8NV00016",
+    "fec_ids": [
+      "S8NV00016"
+    ]
+  },
+  "B000996": {
+    "chamber": "House",
+    "fec": "H8TN00022",
+    "fec_ids": [
+      "H8TN00022",
+      "S2TN00041"
+    ]
+  },
+  "B001066": {
+    "chamber": "Senate",
+    "fec": "S8KY00118",
+    "fec_ids": [
+      "S8KY00118"
+    ]
+  },
+  "B001126": {
+    "chamber": "Senate",
+    "fec": "S8MT00119",
+    "fec_ids": [
+      "S8MT00119"
+    ]
+  },
+  "B001135": {
+    "chamber": "Senate",
+    "fec": "S4NC00089",
+    "fec_ids": [
+      "S4NC00089",
+      "H2NC05074"
+    ]
+  },
+  "B001149": {
+    "chamber": "House",
+    "fec": "H2IN06023",
+    "fec_ids": [
+      "H2IN06023"
+    ]
+  },
+  "B001203": {
+    "chamber": "House",
+    "fec": "H2IN05025",
+    "fec_ids": [
+      "H2IN05025"
+    ]
+  },
+  "B001210": {
+    "chamber": "Senate",
+    "fec": "S6WV00014",
+    "fec_ids": [
+      "S6WV00014"
+    ]
+  },
+  "B001223": {
+    "chamber": "House",
+    "fec": "H0NY16143",
+    "fec_ids": [
+      "H0NY16143"
+    ]
+  },
+  "B001224": {
+    "chamber": "House",
+    "fec": "H8MO01143",
+    "fec_ids": [
+      "H8MO01143"
+    ]
+  },
+  "B001227": {
+    "chamber": "House",
+    "fec": "H8PA01153",
+    "fec_ids": [
+      "H8PA01153"
+    ]
+  },
+  "B001228": {
+    "chamber": "House",
+    "fec": "H8CA44034",
+    "fec_ids": [
+      "H8CA44034"
+    ]
+  },
+  "B001229": {
+    "chamber": "House",
+    "fec": "H6WA03135",
+    "fec_ids": [
+      "H6WA03135"
+    ]
+  },
+  "B001230": {
+    "chamber": "Senate",
+    "fec": "S2WI00219",
+    "fec_ids": [
+      "H8WI00018",
+      "S2WI00219"
+    ]
+  },
+  "B001231": {
+    "chamber": "House",
+    "fec": "H8NV01071",
+    "fec_ids": [
+      "H8NV01071"
+    ]
+  },
+  "B001232": {
+    "chamber": "House",
+    "fec": "H8IL13069",
+    "fec_ids": [
+      "H8IL13069"
+    ]
+  },
+  "B001233": {
+    "chamber": "Senate",
+    "fec": "S8IN00049",
+    "fec_ids": [
+      "S8IN00049"
+    ]
+  },
+  "B001234": {
+    "chamber": "House",
+    "fec": "H6CA42099",
+    "fec_ids": [
+      "H6CA42099"
+    ]
+  },
+  "B001235": {
+    "chamber": "House",
+    "fec": "H0SC01071",
+    "fec_ids": [
+      "H0SC01071"
+    ]
+  },
+  "B001236": {
+    "chamber": "Senate",
+    "fec": "S0AR00150",
+    "fec_ids": [
+      "H2AR03176",
+      "S0AR00150"
+    ]
+  },
+  "B001239": {
+    "chamber": "House",
+    "fec": "H2SC03057",
+    "fec_ids": [
+      "H2SC03057"
+    ]
+  },
+  "B001242": {
+    "chamber": "House",
+    "fec": "H2NY01067",
+    "fec_ids": [
+      "H2NY01067"
+    ]
+  },
+  "B001243": {
+    "chamber": "Senate",
+    "fec": "S8TN00337",
+    "fec_ids": [
+      "H2TN06030",
+      "S8TN00337"
+    ]
+  },
+  "B001244": {
+    "chamber": "House",
+    "fec": "H2AL01077",
+    "fec_ids": [
+      "H2AL01077"
+    ]
+  },
+  "B001245": {
+    "chamber": "House",
+    "fec": "H2GU00033",
+    "fec_ids": [
+      "H2GU00033"
+    ]
+  },
+  "B001247": {
+    "chamber": "House",
+    "fec": "H2FL05127",
+    "fec_ids": [
+      "H2FL05127"
+    ]
+  },
+  "B001248": {
+    "chamber": "House",
+    "fec": "H2TX26093",
+    "fec_ids": [
+      "H2TX26093"
+    ]
+  },
+  "B001250": {
+    "chamber": "House",
+    "fec": "H2UT01094",
+    "fec_ids": [
+      "H2UT01094"
+    ]
+  },
+  "B001251": {
+    "chamber": "House",
+    "fec": "H4NC01046",
+    "fec_ids": [
+      "H4NC01046"
+    ]
+  },
+  "B001252": {
+    "chamber": "House",
+    "fec": "H4GA12010",
+    "fec_ids": [
+      "H4GA12010"
+    ]
+  },
+  "B001253": {
+    "chamber": "House",
+    "fec": "H2IL08088",
+    "fec_ids": [
+      "H2IL08088"
+    ]
+  },
+  "B001254": {
+    "chamber": "House",
+    "fec": "H4OK02089",
+    "fec_ids": [
+      "H4OK02089"
+    ]
+  },
+  "B001255": {
+    "chamber": "House",
+    "fec": "H4LA07029",
+    "fec_ids": [
+      "H4LA07029"
+    ]
+  },
+  "B001256": {
+    "chamber": "House",
+    "fec": "H6MN06074",
+    "fec_ids": [
+      "H6MN06074",
+      "P20002978"
+    ]
+  },
+  "B001257": {
+    "chamber": "House",
+    "fec": "H6FL09070",
+    "fec_ids": [
+      "H6FL09070"
+    ]
+  },
+  "B001258": {
+    "chamber": "House",
+    "fec": "H4KS02107",
+    "fec_ids": [
+      "H4KS02107"
+    ]
+  },
+  "B001259": {
+    "chamber": "House",
+    "fec": "H6IA01098",
+    "fec_ids": [
+      "H6IA01098",
+      "S4IA00087"
+    ]
+  },
+  "B001260": {
+    "chamber": "House",
+    "fec": "H6FL13148",
+    "fec_ids": [
+      "H6FL13148"
+    ]
+  },
+  "B001261": {
+    "chamber": "Senate",
+    "fec": "S6WY00068",
+    "fec_ids": [
+      "S6WY00068"
+    ]
+  },
+  "B001262": {
+    "chamber": "House",
+    "fec": "H8GA10049",
+    "fec_ids": [
+      "H8GA10049",
+      "S6GA00101",
+      "H0GA03017"
+    ]
+  },
+  "B001263": {
+    "chamber": "House",
+    "fec": "H8OH16058",
+    "fec_ids": [
+      "H8OH16058"
+    ]
+  },
+  "B001264": {
+    "chamber": "House",
+    "fec": "H8AL02130",
+    "fec_ids": [
+      "H8AL02130"
+    ]
+  },
+  "B001265": {
+    "chamber": "Senate",
+    "fec": "S8AK00090",
+    "fec_ids": [
+      "S8AK00090"
+    ]
+  },
+  "B001266": {
+    "chamber": "Senate",
+    "fec": "S4IL00057",
+    "fec_ids": [
+      "S4IL00057"
+    ]
+  },
+  "B001267": {
+    "chamber": "Senate",
+    "fec": "S0CO00211",
+    "fec_ids": [
+      "S0CO00211"
+    ]
+  },
+  "B001268": {
+    "chamber": "Senate",
+    "fec": "S0MA00109",
+    "fec_ids": [
+      "S0MA00109"
+    ]
+  },
+  "B001269": {
+    "chamber": "House",
+    "fec": "H2PA11098",
+    "fec_ids": [
+      "H2PA11098"
+    ]
+  },
+  "B001270": {
+    "chamber": "House",
+    "fec": "H0CA33117",
+    "fec_ids": [
+      "H0CA33117"
+    ]
+  },
+  "B001271": {
+    "chamber": "House",
+    "fec": "H0MI01088",
+    "fec_ids": [
+      "H0MI01088"
+    ]
+  },
+  "B001272": {
+    "chamber": "House",
+    "fec": "H0ND00135",
+    "fec_ids": [
+      "H0ND00135"
+    ]
+  },
+  "B001273": {
+    "chamber": "House",
+    "fec": "H0TN06257",
+    "fec_ids": [
+      "H0TN06257"
+    ]
+  },
+  "B001274": {
+    "chamber": "House",
+    "fec": "H0AL05163",
+    "fec_ids": [
+      "H0AL05163"
+    ]
+  },
+  "B001275": {
+    "chamber": "House",
+    "fec": "H0IN08114",
+    "fec_ids": [
+      "H0IN08114"
+    ]
+  },
+  "B001276": {
+    "chamber": "House",
+    "fec": "H0NY25078",
+    "fec_ids": [
+      "H0NY25078"
+    ]
+  },
+  "B001277": {
+    "chamber": "Senate",
+    "fec": "S0CT00177",
+    "fec_ids": [
+      "S0CT00177"
+    ]
+  },
+  "B001278": {
+    "chamber": "House",
+    "fec": "H2OR01133",
+    "fec_ids": [
+      "H2OR01133"
+    ]
+  },
+  "B001279": {
+    "chamber": "House",
+    "fec": "H2AZ08094",
+    "fec_ids": [
+      "H2AZ08094"
+    ]
+  },
+  "B001280": {
+    "chamber": "House",
+    "fec": "H2MI11133",
+    "fec_ids": [
+      "H2MI11133"
+    ]
+  },
+  "B001281": {
+    "chamber": "House",
+    "fec": "H2OH03125",
+    "fec_ids": [
+      "H2OH03125"
+    ]
+  },
+  "B001282": {
+    "chamber": "House",
+    "fec": "H0KY06104",
+    "fec_ids": [
+      "H0KY06104",
+      "S6KY00286"
+    ]
+  },
+  "B001283": {
+    "chamber": "House",
+    "fec": "H2OK01143",
+    "fec_ids": [
+      "H2OK01143"
+    ]
+  },
+  "B001284": {
+    "chamber": "House",
+    "fec": "H2IN05082",
+    "fec_ids": [
+      "H2IN05082"
+    ]
+  },
+  "B001285": {
+    "chamber": "House",
+    "fec": "H2CA00120",
+    "fec_ids": [
+      "H2CA00120"
+    ]
+  },
+  "B001286": {
+    "chamber": "House",
+    "fec": "H2IL17071",
+    "fec_ids": [
+      "H2IL17071"
+    ]
+  },
+  "B001287": {
+    "chamber": "House",
+    "fec": "H0CA03078",
+    "fec_ids": [
+      "H0CA03078"
+    ]
+  },
+  "B001288": {
+    "chamber": "Senate",
+    "fec": "S4NJ00185",
+    "fec_ids": [
+      "S4NJ00185"
+    ]
+  },
+  "B001289": {
+    "chamber": "House",
+    "fec": "H4AL01123",
+    "fec_ids": [
+      "H4AL01123"
+    ]
+  },
+  "B001290": {
+    "chamber": "House",
+    "fec": "H4VA07143",
+    "fec_ids": [
+      "H4VA07143"
+    ]
+  },
+  "B001291": {
+    "chamber": "House",
+    "fec": "H6TX02079",
+    "fec_ids": [
+      "H6TX02079"
+    ]
+  },
+  "B001292": {
+    "chamber": "House",
+    "fec": "H4VA08224",
+    "fec_ids": [
+      "H4VA08224"
+    ]
+  },
+  "B001293": {
+    "chamber": "House",
+    "fec": "H4MI08135",
+    "fec_ids": [
+      "H4MI08135"
+    ]
+  },
+  "B001294": {
+    "chamber": "House",
+    "fec": "H2IA01055",
+    "fec_ids": [
+      "H2IA01055"
+    ]
+  },
+  "B001295": {
+    "chamber": "House",
+    "fec": "H4IL12060",
+    "fec_ids": [
+      "H4IL12060"
+    ]
+  },
+  "B001296": {
+    "chamber": "House",
+    "fec": "H4PA13199",
+    "fec_ids": [
+      "H4PA13199"
+    ]
+  },
+  "B001297": {
+    "chamber": "House",
+    "fec": "H4CO04090",
+    "fec_ids": [
+      "S0CO00237",
+      "H4CO04090"
+    ]
+  },
+  "B001298": {
+    "chamber": "House",
+    "fec": "H6NE02125",
+    "fec_ids": [
+      "H6NE02125"
+    ]
+  },
+  "B001299": {
+    "chamber": "Senate",
+    "fec": "S4IN00196",
+    "fec_ids": [
+      "H6IN03229",
+      "S4IN00196"
+    ]
+  },
+  "B001300": {
+    "chamber": "House",
+    "fec": "H6CA44103",
+    "fec_ids": [
+      "H6CA44103"
+    ]
+  },
+  "B001301": {
+    "chamber": "House",
+    "fec": "H6MI01226",
+    "fec_ids": [
+      "H6MI01226"
+    ]
+  },
+  "B001302": {
+    "chamber": "House",
+    "fec": "H6AZ05083",
+    "fec_ids": [
+      "H6AZ05083"
+    ]
+  },
+  "B001303": {
+    "chamber": "Senate",
+    "fec": "S4DE00060",
+    "fec_ids": [
+      "H6DE00206",
+      "S4DE00060"
+    ]
+  },
+  "B001304": {
+    "chamber": "House",
+    "fec": "H6MD04209",
+    "fec_ids": [
+      "H6MD04209"
+    ]
+  },
+  "B001305": {
+    "chamber": "Senate",
+    "fec": "S2NC00505",
+    "fec_ids": [
+      "H6NC13129",
+      "S2NC00505"
+    ]
+  },
+  "B001306": {
+    "chamber": "House",
+    "fec": "H8OH12180",
+    "fec_ids": [
+      "H8OH12180"
+    ]
+  },
+  "B001307": {
+    "chamber": "House",
+    "fec": "H8IN04199",
+    "fec_ids": [
+      "H8IN04199"
+    ]
+  },
+  "B001308": {
+    "chamber": "House",
+    "fec": "H8NY22151",
+    "fec_ids": [
+      "H8NY22151"
+    ]
+  },
+  "B001309": {
+    "chamber": "House",
+    "fec": "H8TN02119",
+    "fec_ids": [
+      "H8TN02119"
+    ]
+  },
+  "B001310": {
+    "chamber": "Senate",
+    "fec": "S8IN00171",
+    "fec_ids": [
+      "S8IN00171"
+    ]
+  },
+  "B001311": {
+    "chamber": "House",
+    "fec": "H0NC09187",
+    "fec_ids": [
+      "H0NC09187"
+    ]
+  },
+  "B001312": {
+    "chamber": "House",
+    "fec": "H8GA07201",
+    "fec_ids": [
+      "H8GA07201"
+    ]
+  },
+  "B001313": {
+    "chamber": "House",
+    "fec": "H2OH11169",
+    "fec_ids": [
+      "H2OH11169"
+    ]
+  },
+  "B001314": {
+    "chamber": "House",
+    "fec": "H2FL04211",
+    "fec_ids": [
+      "H2FL04211"
+    ]
+  },
+  "B001315": {
+    "chamber": "House",
+    "fec": "H2IL13153",
+    "fec_ids": [
+      "H2IL13153"
+    ]
+  },
+  "B001316": {
+    "chamber": "House",
+    "fec": "H2MO07143",
+    "fec_ids": [
+      "H2MO07143"
+    ]
+  },
+  "B001317": {
+    "chamber": "House",
+    "fec": "H2OK02315",
+    "fec_ids": [
+      "H2OK02315"
+    ]
+  },
+  "B001318": {
+    "chamber": "House",
+    "fec": "H2VT01076",
+    "fec_ids": [
+      "H2VT01076"
+    ]
+  },
+  "B001319": {
+    "chamber": "Senate",
+    "fec": "S2AL00145",
+    "fec_ids": [
+      "S2AL00145"
+    ]
+  },
+  "B001321": {
+    "chamber": "House",
+    "fec": "H2MI07123",
+    "fec_ids": [
+      "H2MI07123"
+    ]
+  },
+  "B001322": {
+    "chamber": "House",
+    "fec": "H4WA05234",
+    "fec_ids": [
+      "H4WA05234"
+    ]
+  },
+  "B001323": {
+    "chamber": "House",
+    "fec": "H2AK01083",
+    "fec_ids": [
+      "H2AK01083"
+    ]
+  },
+  "B001324": {
+    "chamber": "House",
+    "fec": "H4MO01134",
+    "fec_ids": [
+      "H4MO01134",
+      "S4MO00250"
+    ]
+  },
+  "B001325": {
+    "chamber": "House",
+    "fec": "H4SC01313",
+    "fec_ids": [
+      "H4SC01313"
+    ]
+  },
+  "B001326": {
+    "chamber": "House",
+    "fec": "H4OR05304",
+    "fec_ids": [
+      "H4OR05304"
+    ]
+  },
+  "B001327": {
+    "chamber": "House",
+    "fec": "H4PA08124",
+    "fec_ids": [
+      "H4PA08124"
+    ]
+  },
+  "B001328": {
+    "chamber": "House",
+    "fec": "H6GA13062",
+    "fec_ids": [
+      "H6GA13062"
+    ]
+  },
+  "C000052": {
+    "chamber": "House",
+    "fec": "H4AL01032",
+    "fec_ids": [
+      "H4AL01032"
+    ]
+  },
+  "C000059": {
+    "chamber": "House",
+    "fec": "H2CA37023",
+    "fec_ids": [
+      "H2CA37023"
+    ]
+  },
+  "C000071": {
+    "chamber": "House",
+    "fec": "H0MI10071",
+    "fec_ids": [
+      "H0MI10071"
+    ]
+  },
+  "C000077": {
+    "chamber": "Senate",
+    "fec": "S0CO00120",
+    "fec_ids": [
+      "H6CO03097",
+      "S0CO00120"
+    ]
+  },
+  "C000100": {
+    "chamber": "House",
+    "fec": "S2CA00351",
+    "fec_ids": [
+      "S2CA00351"
+    ]
+  },
+  "C000107": {
+    "chamber": "House",
+    "fec": "H2FL00045",
+    "fec_ids": [
+      "H2FL00045"
+    ]
+  },
+  "C000116": {
+    "chamber": "House",
+    "fec": "H6UT03042",
+    "fec_ids": [
+      "H6UT03042"
+    ]
+  },
+  "C000127": {
+    "chamber": "Senate",
+    "fec": "S8WA00194",
+    "fec_ids": [
+      "S8WA00194",
+      "H2WA01054"
+    ]
+  },
+  "C000141": {
+    "chamber": "Senate",
+    "fec": "S6MD03177",
+    "fec_ids": [
+      "H6MD03177",
+      "S6MD03177"
+    ]
+  },
+  "C000174": {
+    "chamber": "Senate",
+    "fec": "S8DE00079",
+    "fec_ids": [
+      "S8DE00079"
+    ]
+  },
+  "C000191": {
+    "chamber": "House",
+    "fec": "H6IN10141",
+    "fec_ids": [
+      "H6IN10141"
+    ]
+  },
+  "C000243": {
+    "chamber": "House",
+    "fec": "H2DE00072",
+    "fec_ids": [
+      "H2DE00072"
+    ]
+  },
+  "C000266": {
+    "chamber": "House",
+    "fec": "H8OH01043",
+    "fec_ids": [
+      "H8OH01043"
+    ]
+  },
+  "C000286": {
+    "chamber": "Senate",
+    "fec": "S2GA00118",
+    "fec_ids": [
+      "S2GA00118",
+      "H2GA08038"
+    ]
+  },
+  "C000345": {
+    "chamber": "House",
+    "fec": "H4ID01032",
+    "fec_ids": [
+      "H4ID01032"
+    ]
+  },
+  "C000380": {
+    "chamber": "House",
+    "fec": "H4VI00054",
+    "fec_ids": [
+      "H4VI00054"
+    ]
+  },
+  "C000488": {
+    "chamber": "House",
+    "fec": "H6MO01022",
+    "fec_ids": [
+      "H6MO01022"
+    ]
+  },
+  "C000494": {
+    "chamber": "House",
+    "fec": "H2NC01065",
+    "fec_ids": [
+      "H2NC01065"
+    ]
+  },
+  "C000503": {
+    "chamber": "House",
+    "fec": "H2TN07038",
+    "fec_ids": [
+      "H2TN07038",
+      "S2TN00066"
+    ]
+  },
+  "C000537": {
+    "chamber": "House",
+    "fec": "H2SC02042",
+    "fec_ids": [
+      "H2SC02042"
+    ]
+  },
+  "C000542": {
+    "chamber": "Senate",
+    "fec": "S0IN00053",
+    "fec_ids": [
+      "S0IN00053"
+    ]
+  },
+  "C000556": {
+    "chamber": "House",
+    "fec": "H4NC06011",
+    "fec_ids": [
+      "H4NC06011"
+    ]
+  },
+  "C000560": {
+    "chamber": "Senate",
+    "fec": "S4OK00174",
+    "fec_ids": [
+      "S4OK00174",
+      "H4OK02048"
+    ]
+  },
+  "C000567": {
+    "chamber": "Senate",
+    "fec": "S8MS00055",
+    "fec_ids": [
+      "S8MS00055"
+    ]
+  },
+  "C000640": {
+    "chamber": "House",
+    "fec": "H2GA03070",
+    "fec_ids": [
+      "H2GA03070",
+      "S4GA11053"
+    ]
+  },
+  "C000653": {
+    "chamber": "House",
+    "fec": "H4TX19011",
+    "fec_ids": [
+      "H4TX19011"
+    ]
+  },
+  "C000670": {
+    "chamber": "House",
+    "fec": "H0CA15031",
+    "fec_ids": [
+      "H0CA15031"
+    ]
+  },
+  "C000705": {
+    "chamber": "Senate",
+    "fec": "S6ND00058",
+    "fec_ids": [
+      "S6ND00058"
+    ]
+  },
+  "C000714": {
+    "chamber": "House",
+    "fec": "H6MI01028",
+    "fec_ids": [
+      "H6MI01028"
+    ]
+  },
+  "C000722": {
+    "chamber": "House",
+    "fec": "H4UT02106",
+    "fec_ids": [
+      "H4UT02106",
+      "S0UT00199"
+    ]
+  },
+  "C000735": {
+    "chamber": "House",
+    "fec": "H6LA05093",
+    "fec_ids": [
+      "H6LA05093",
+      "S2LA00044"
+    ]
+  },
+  "C000754": {
+    "chamber": "House",
+    "fec": "H2TN05131",
+    "fec_ids": [
+      "H2TN05131",
+      "H2TN04027",
+      "S4TN00096"
+    ]
+  },
+  "C000794": {
+    "chamber": "House",
+    "fec": "H8IL21021",
+    "fec_ids": [
+      "H8IL21021"
+    ]
+  },
+  "C000813": {
+    "chamber": "Senate",
+    "fec": "S2GA00035",
+    "fec_ids": [
+      "H6GA05035",
+      "S2GA00035"
+    ]
+  },
+  "C000830": {
+    "chamber": "House",
+    "fec": "H8CA40057",
+    "fec_ids": [
+      "H8CA40057"
+    ]
+  },
+  "C000846": {
+    "chamber": "House",
+    "fec": "H0PA14039",
+    "fec_ids": [
+      "H0PA14039"
+    ]
+  },
+  "C000858": {
+    "chamber": "Senate",
+    "fec": "S0ID00057",
+    "fec_ids": [
+      "S0ID00057"
+    ]
+  },
+  "C000868": {
+    "chamber": "House",
+    "fec": "H0AL05049",
+    "fec_ids": [
+      "H0AL05049"
+    ]
+  },
+  "C000873": {
+    "chamber": "House",
+    "fec": "H6IL12016",
+    "fec_ids": [
+      "H6IL12016",
+      "S6IL00110"
+    ]
+  },
+  "C000880": {
+    "chamber": "Senate",
+    "fec": "S8ID00027",
+    "fec_ids": [
+      "S8ID00027",
+      "H2ID02034"
+    ]
+  },
+  "C000962": {
+    "chamber": "House",
+    "fec": "H4WY00055",
+    "fec_ids": [
+      "H4WY00055"
+    ]
+  },
+  "C000984": {
+    "chamber": "House",
+    "fec": "H6MD07160",
+    "fec_ids": [
+      "H6MD07160"
+    ]
+  },
+  "C000994": {
+    "chamber": "House",
+    "fec": "H0CA45012",
+    "fec_ids": [
+      "H0CA45012"
+    ]
+  },
+  "C001034": {
+    "chamber": "Senate",
+    "fec": "S6GA00127",
+    "fec_ids": [
+      "S6GA00127"
+    ]
+  },
+  "C001035": {
+    "chamber": "Senate",
+    "fec": "S6ME00159",
+    "fec_ids": [
+      "S6ME00159"
+    ]
+  },
+  "C001036": {
+    "chamber": "House",
+    "fec": "H8CA22089",
+    "fec_ids": [
+      "H8CA22089"
+    ]
+  },
+  "C001037": {
+    "chamber": "House",
+    "fec": "H8MA08071",
+    "fec_ids": [
+      "H8MA08071",
+      "S0MA00117"
+    ]
+  },
+  "C001038": {
+    "chamber": "House",
+    "fec": "H8NY07046",
+    "fec_ids": [
+      "H8NY07046"
+    ]
+  },
+  "C001039": {
+    "chamber": "House",
+    "fec": "H0FL03175",
+    "fec_ids": [
+      "H0FL03175"
+    ]
+  },
+  "C001040": {
+    "chamber": "Senate",
+    "fec": "S8RI00102",
+    "fec_ids": [
+      "S8RI00102"
+    ]
+  },
+  "C001041": {
+    "chamber": "Senate",
+    "fec": "S0NY00188",
+    "fec_ids": [
+      "S0NY00188"
+    ]
+  },
+  "C001045": {
+    "chamber": "House",
+    "fec": "H0FL04066",
+    "fec_ids": [
+      "H0FL04066"
+    ]
+  },
+  "C001046": {
+    "chamber": "House",
+    "fec": "H0VA07042",
+    "fec_ids": [
+      "H0VA07042"
+    ]
+  },
+  "C001047": {
+    "chamber": "Senate",
+    "fec": "S4WV00159",
+    "fec_ids": [
+      "H0WV02138",
+      "S4WV00159"
+    ]
+  },
+  "C001048": {
+    "chamber": "House",
+    "fec": "H0TX07055",
+    "fec_ids": [
+      "H0TX07055"
+    ]
+  },
+  "C001049": {
+    "chamber": "House",
+    "fec": "H0MO01066",
+    "fec_ids": [
+      "H0MO01066"
+    ]
+  },
+  "C001050": {
+    "chamber": "House",
+    "fec": "H2CA18056",
+    "fec_ids": [
+      "H2CA18056"
+    ]
+  },
+  "C001051": {
+    "chamber": "House",
+    "fec": "H2TX31044",
+    "fec_ids": [
+      "H2TX31044"
+    ]
+  },
+  "C001053": {
+    "chamber": "House",
+    "fec": "H2OK04055",
+    "fec_ids": [
+      "H2OK04055"
+    ]
+  },
+  "C001054": {
+    "chamber": "House",
+    "fec": "H0AL01055",
+    "fec_ids": [
+      "H0AL01055"
+    ]
+  },
+  "C001055": {
+    "chamber": "House",
+    "fec": "H2HI02128",
+    "fec_ids": [
+      "H2HI02128"
+    ]
+  },
+  "C001056": {
+    "chamber": "Senate",
+    "fec": "S2TX00106",
+    "fec_ids": [
+      "S2TX00106"
+    ]
+  },
+  "C001057": {
+    "chamber": "Senate",
+    "fec": "S2MN00126",
+    "fec_ids": [
+      "S2MN00126"
+    ]
+  },
+  "C001058": {
+    "chamber": "House",
+    "fec": "H4KY06072",
+    "fec_ids": [
+      "H4KY06072"
+    ]
+  },
+  "C001059": {
+    "chamber": "House",
+    "fec": "H4CA20082",
+    "fec_ids": [
+      "H4CA20082"
+    ]
+  },
+  "C001060": {
+    "chamber": "House",
+    "fec": "H0MO00019",
+    "fec_ids": [
+      "H0MO00019"
+    ]
+  },
+  "C001061": {
+    "chamber": "House",
+    "fec": "H4MO05234",
+    "fec_ids": [
+      "H4MO05234"
+    ]
+  },
+  "C001062": {
+    "chamber": "House",
+    "fec": "H4TX19136",
+    "fec_ids": [
+      "H4TX19136",
+      "H3TX19021"
+    ]
+  },
+  "C001063": {
+    "chamber": "House",
+    "fec": "H2TX23082",
+    "fec_ids": [
+      "H2TX23082"
+    ]
+  },
+  "C001064": {
+    "chamber": "House",
+    "fec": "H6CA48039",
+    "fec_ids": [
+      "H6CA48039"
+    ]
+  },
+  "C001065": {
+    "chamber": "House",
+    "fec": "H6PA10109",
+    "fec_ids": [
+      "H6PA10109"
+    ]
+  },
+  "C001066": {
+    "chamber": "House",
+    "fec": "H6FL11126",
+    "fec_ids": [
+      "H6FL11126",
+      "H6FL11134"
+    ]
+  },
+  "C001067": {
+    "chamber": "House",
+    "fec": "H4NY11138",
+    "fec_ids": [
+      "H4NY11138"
+    ]
+  },
+  "C001068": {
+    "chamber": "House",
+    "fec": "H6TN09068",
+    "fec_ids": [
+      "H6TN09068"
+    ]
+  },
+  "C001069": {
+    "chamber": "House",
+    "fec": "H2CT02112",
+    "fec_ids": [
+      "H2CT02112"
+    ]
+  },
+  "C001070": {
+    "chamber": "Senate",
+    "fec": "S6PA00217",
+    "fec_ids": [
+      "S6PA00217"
+    ]
+  },
+  "C001071": {
+    "chamber": "Senate",
+    "fec": "S6TN00216",
+    "fec_ids": [
+      "S6TN00216",
+      "S4TN00187"
+    ]
+  },
+  "C001072": {
+    "chamber": "House",
+    "fec": "H8IN07184",
+    "fec_ids": [
+      "H8IN07184"
+    ]
+  },
+  "C001073": {
+    "chamber": "House",
+    "fec": "H8LA06022",
+    "fec_ids": [
+      "H8LA06022"
+    ]
+  },
+  "C001074": {
+    "chamber": "House",
+    "fec": "H8MS01061",
+    "fec_ids": [
+      "H8MS01061"
+    ]
+  },
+  "C001075": {
+    "chamber": "Senate",
+    "fec": "S4LA00107",
+    "fec_ids": [
+      "H8LA00017",
+      "S4LA00107"
+    ]
+  },
+  "C001076": {
+    "chamber": "House",
+    "fec": "H8UT03089",
+    "fec_ids": [
+      "H8UT03089"
+    ]
+  },
+  "C001077": {
+    "chamber": "House",
+    "fec": "H8CO06138",
+    "fec_ids": [
+      "H8CO06138",
+      "H2CO00019"
+    ]
+  },
+  "C001078": {
+    "chamber": "House",
+    "fec": "H8VA11062",
+    "fec_ids": [
+      "H8VA11062"
+    ]
+  },
+  "C001079": {
+    "chamber": "House",
+    "fec": "H8LA02112",
+    "fec_ids": [
+      "H8LA02112"
+    ]
+  },
+  "C001080": {
+    "chamber": "House",
+    "fec": "H0CA32101",
+    "fec_ids": [
+      "H0CA32101"
+    ]
+  },
+  "C001081": {
+    "chamber": "House",
+    "fec": "H0PA12132",
+    "fec_ids": [
+      "H0PA12132"
+    ]
+  },
+  "C001082": {
+    "chamber": "House",
+    "fec": "H4TX28046",
+    "fec_ids": [
+      "H4TX28046"
+    ]
+  },
+  "C001083": {
+    "chamber": "House",
+    "fec": "H0DE01017",
+    "fec_ids": [
+      "H0DE01017"
+    ]
+  },
+  "C001084": {
+    "chamber": "House",
+    "fec": "H0RI01073",
+    "fec_ids": [
+      "H0RI01073"
+    ]
+  },
+  "C001085": {
+    "chamber": "House",
+    "fec": "H0MI13398",
+    "fec_ids": [
+      "H0MI13398"
+    ]
+  },
+  "C001086": {
+    "chamber": "House",
+    "fec": "H0MN08115",
+    "fec_ids": [
+      "H0MN08115"
+    ]
+  },
+  "C001087": {
+    "chamber": "House",
+    "fec": "H0AR01083",
+    "fec_ids": [
+      "H0AR01083"
+    ]
+  },
+  "C001088": {
+    "chamber": "Senate",
+    "fec": "S0DE00092",
+    "fec_ids": [
+      "S0DE00092"
+    ]
+  },
+  "C001089": {
+    "chamber": "House",
+    "fec": "H2MI11190",
+    "fec_ids": [
+      "H2MI11190"
+    ]
+  },
+  "C001090": {
+    "chamber": "House",
+    "fec": "H2PA17079",
+    "fec_ids": [
+      "H2PA17079"
+    ]
+  },
+  "C001091": {
+    "chamber": "House",
+    "fec": "H2TX35011",
+    "fec_ids": [
+      "H2TX35011"
+    ]
+  },
+  "C001092": {
+    "chamber": "House",
+    "fec": "H8NY29032",
+    "fec_ids": [
+      "H8NY29032"
+    ]
+  },
+  "C001093": {
+    "chamber": "House",
+    "fec": "H2GA09150",
+    "fec_ids": [
+      "H2GA09150"
+    ]
+  },
+  "C001094": {
+    "chamber": "House",
+    "fec": "H2CA08164",
+    "fec_ids": [
+      "H2CA08164"
+    ]
+  },
+  "C001095": {
+    "chamber": "Senate",
+    "fec": "S4AR00103",
+    "fec_ids": [
+      "H2AR04083",
+      "S4AR00103"
+    ]
+  },
+  "C001096": {
+    "chamber": "Senate",
+    "fec": "S8ND00120",
+    "fec_ids": [
+      "H0ND01026",
+      "H6ND00074",
+      "S8ND00120"
+    ]
+  },
+  "C001097": {
+    "chamber": "House",
+    "fec": "H2CA28113",
+    "fec_ids": [
+      "H2CA28113"
+    ]
+  },
+  "C001098": {
+    "chamber": "Senate",
+    "fec": "S2TX00312",
+    "fec_ids": [
+      "S2TX00312"
+    ]
+  },
+  "C001101": {
+    "chamber": "House",
+    "fec": "H4MA05084",
+    "fec_ids": [
+      "H4MA05084"
+    ]
+  },
+  "C001102": {
+    "chamber": "House",
+    "fec": "H4FL19074",
+    "fec_ids": [
+      "H4FL19074"
+    ]
+  },
+  "C001103": {
+    "chamber": "House",
+    "fec": "H4GA01039",
+    "fec_ids": [
+      "H4GA01039",
+      "S6GA00374"
+    ]
+  },
+  "C001104": {
+    "chamber": "House",
+    "fec": "H0NC11233",
+    "fec_ids": [
+      "H0NC11233"
+    ]
+  },
+  "C001105": {
+    "chamber": "House",
+    "fec": "H4VA10089",
+    "fec_ids": [
+      "H4VA10089"
+    ]
+  },
+  "C001106": {
+    "chamber": "House",
+    "fec": "H0PA06076",
+    "fec_ids": [
+      "H0PA06076"
+    ]
+  },
+  "C001107": {
+    "chamber": "House",
+    "fec": "H4FL26038",
+    "fec_ids": [
+      "H4FL26038"
+    ]
+  },
+  "C001108": {
+    "chamber": "House",
+    "fec": "H6KY01110",
+    "fec_ids": [
+      "H6KY01110"
+    ]
+  },
+  "C001109": {
+    "chamber": "House",
+    "fec": "H6WY00159",
+    "fec_ids": [
+      "H6WY00159"
+    ]
+  },
+  "C001110": {
+    "chamber": "House",
+    "fec": "H6CA46116",
+    "fec_ids": [
+      "H6CA46116"
+    ]
+  },
+  "C001111": {
+    "chamber": "House",
+    "fec": "H6FL13205",
+    "fec_ids": [
+      "H6FL13205"
+    ]
+  },
+  "C001112": {
+    "chamber": "House",
+    "fec": "H6CA24303",
+    "fec_ids": [
+      "H6CA24303"
+    ]
+  },
+  "C001113": {
+    "chamber": "Senate",
+    "fec": "S6NV00200",
+    "fec_ids": [
+      "S6NV00200"
+    ]
+  },
+  "C001114": {
+    "chamber": "Senate",
+    "fec": "S4UT00282",
+    "fec_ids": [
+      "H8UT03238",
+      "S4UT00282"
+    ]
+  },
+  "C001115": {
+    "chamber": "House",
+    "fec": "H8TX27049",
+    "fec_ids": [
+      "H8TX27049"
+    ]
+  },
+  "C001116": {
+    "chamber": "House",
+    "fec": "H0GA09246",
+    "fec_ids": [
+      "H0GA09246"
+    ]
+  },
+  "C001117": {
+    "chamber": "House",
+    "fec": "H8IL06139",
+    "fec_ids": [
+      "H8IL06139"
+    ]
+  },
+  "C001118": {
+    "chamber": "House",
+    "fec": "H8VA06104",
+    "fec_ids": [
+      "H8VA06104"
+    ]
+  },
+  "C001119": {
+    "chamber": "House",
+    "fec": "H6MN02131",
+    "fec_ids": [
+      "H6MN02131",
+      "S6MN00499"
+    ]
+  },
+  "C001120": {
+    "chamber": "House",
+    "fec": "H8TX02166",
+    "fec_ids": [
+      "H8TX02166"
+    ]
+  },
+  "C001121": {
+    "chamber": "House",
+    "fec": "H8CO06229",
+    "fec_ids": [
+      "H8CO06229"
+    ]
+  },
+  "C001122": {
+    "chamber": "House",
+    "fec": "H8SC01116",
+    "fec_ids": [
+      "H8SC01116"
+    ]
+  },
+  "C001123": {
+    "chamber": "House",
+    "fec": "H8CA39174",
+    "fec_ids": [
+      "H8CA39174",
+      "H4CA31170"
+    ]
+  },
+  "C001124": {
+    "chamber": "House",
+    "fec": "H8CA10167",
+    "fec_ids": [
+      "H8CA10167"
+    ]
+  },
+  "C001125": {
+    "chamber": "House",
+    "fec": "H2LA02149",
+    "fec_ids": [
+      "H2LA02149"
+    ]
+  },
+  "C001126": {
+    "chamber": "House",
+    "fec": "H2OH15228",
+    "fec_ids": [
+      "H2OH15228"
+    ]
+  },
+  "C001127": {
+    "chamber": "House",
+    "fec": "H8FL20032",
+    "fec_ids": [
+      "H8FL20032"
+    ]
+  },
+  "C001128": {
+    "chamber": "House",
+    "fec": "H2CA22231",
+    "fec_ids": [
+      "H2CA22231"
+    ]
+  },
+  "C001129": {
+    "chamber": "House",
+    "fec": "H4GA10071",
+    "fec_ids": [
+      "H4GA10071",
+      "S6GA00390"
+    ]
+  },
+  "C001130": {
+    "chamber": "House",
+    "fec": "H2TX30178",
+    "fec_ids": [
+      "H2TX30178",
+      "S6TX00552"
+    ]
+  },
+  "C001131": {
+    "chamber": "House",
+    "fec": "H2TX35144",
+    "fec_ids": [
+      "H2TX35144"
+    ]
+  },
+  "C001132": {
+    "chamber": "House",
+    "fec": "H2AZ01354",
+    "fec_ids": [
+      "H2AZ01354"
+    ]
+  },
+  "C001133": {
+    "chamber": "House",
+    "fec": "H2AZ02360",
+    "fec_ids": [
+      "H2AZ02360"
+    ]
+  },
+  "C001134": {
+    "chamber": "House",
+    "fec": "H2CO08020",
+    "fec_ids": [
+      "H2CO08020"
+    ]
+  },
+  "C001135": {
+    "chamber": "House",
+    "fec": "H2OR05209",
+    "fec_ids": [
+      "H2OR05209"
+    ]
+  },
+  "C001136": {
+    "chamber": "House",
+    "fec": "H4NJ03080",
+    "fec_ids": [
+      "H4NJ03080"
+    ]
+  },
+  "C001137": {
+    "chamber": "House",
+    "fec": "H6CO05142",
+    "fec_ids": [
+      "H6CO05142"
+    ]
+  },
+  "D000032": {
+    "chamber": "House",
+    "fec": "H2FL14186",
+    "fec_ids": [
+      "H2FL14186"
+    ]
+  },
+  "D000046": {
+    "chamber": "House",
+    "fec": "H6MO06039",
+    "fec_ids": [
+      "H6MO06039"
+    ]
+  },
+  "D000064": {
+    "chamber": "Senate",
+    "fec": "S6SD00028",
+    "fec_ids": [
+      "H8SD01014",
+      "S6SD00028"
+    ]
+  },
+  "D000096": {
+    "chamber": "House",
+    "fec": "H4IL07037",
+    "fec_ids": [
+      "H4IL07037"
+    ]
+  },
+  "D000114": {
+    "chamber": "House",
+    "fec": "H6FL00087",
+    "fec_ids": [
+      "H6FL00087"
+    ]
+  },
+  "D000136": {
+    "chamber": "House",
+    "fec": "H4VA11020",
+    "fec_ids": [
+      "H4VA11020"
+    ]
+  },
+  "D000168": {
+    "chamber": "House",
+    "fec": "H2GA09036",
+    "fec_ids": [
+      "H2GA09036"
+    ]
+  },
+  "D000191": {
+    "chamber": "House",
+    "fec": "H6OR04047",
+    "fec_ids": [
+      "H6OR04047",
+      "S6OR00151"
+    ]
+  },
+  "D000197": {
+    "chamber": "House",
+    "fec": "H6CO01141",
+    "fec_ids": [
+      "H6CO01141"
+    ]
+  },
+  "D000210": {
+    "chamber": "House",
+    "fec": "H2MA11060",
+    "fec_ids": [
+      "H2MA11060"
+    ]
+  },
+  "D000216": {
+    "chamber": "House",
+    "fec": "H0CT03072",
+    "fec_ids": [
+      "H0CT03072"
+    ]
+  },
+  "D000217": {
+    "chamber": "House",
+    "fec": "H4TX22023",
+    "fec_ids": [
+      "H4TX22023"
+    ]
+  },
+  "D000230": {
+    "chamber": "House",
+    "fec": "H2NC02287",
+    "fec_ids": [
+      "H2NC02287"
+    ]
+  },
+  "D000275": {
+    "chamber": "House",
+    "fec": "H2FL16041",
+    "fec_ids": [
+      "H2FL16041",
+      "S4FL00207"
+    ]
+  },
+  "D000294": {
+    "chamber": "Senate",
+    "fec": "S2OH00113",
+    "fec_ids": [
+      "H2OH07027",
+      "S2OH00113"
+    ]
+  },
+  "D000299": {
+    "chamber": "House",
+    "fec": "H2FL19037",
+    "fec_ids": [
+      "H2FL19037"
+    ]
+  },
+  "D000312": {
+    "chamber": "House",
+    "fec": "H2AR04067",
+    "fec_ids": [
+      "H2AR04067",
+      "S6AR00116"
+    ]
+  },
+  "D000327": {
+    "chamber": "House",
+    "fec": "H6WA06021",
+    "fec_ids": [
+      "H6WA06021"
+    ]
+  },
+  "D000355": {
+    "chamber": "House",
+    "fec": "H6MI16034",
+    "fec_ids": [
+      "H6MI16034"
+    ]
+  },
+  "D000373": {
+    "chamber": "House",
+    "fec": "H8CA28029",
+    "fec_ids": [
+      "H8CA28029"
+    ]
+  },
+  "D000388": {
+    "chamber": "Senate",
+    "fec": "S0CT00037",
+    "fec_ids": [
+      "S0CT00037"
+    ]
+  },
+  "D000399": {
+    "chamber": "House",
+    "fec": "H4TX10028",
+    "fec_ids": [
+      "H4TX10028"
+    ]
+  },
+  "D000407": {
+    "chamber": "Senate",
+    "fec": "S8NM00010",
+    "fec_ids": [
+      "S8NM00010"
+    ]
+  },
+  "D000424": {
+    "chamber": "House",
+    "fec": "H0CA17045",
+    "fec_ids": [
+      "H0CA17045"
+    ]
+  },
+  "D000429": {
+    "chamber": "House",
+    "fec": "H0CA14042",
+    "fec_ids": [
+      "H0CA14042"
+    ]
+  },
+  "D000432": {
+    "chamber": "Senate",
+    "fec": "S2ND00040",
+    "fec_ids": [
+      "S2ND00040"
+    ]
+  },
+  "D000482": {
+    "chamber": "House",
+    "fec": "H4PA18131",
+    "fec_ids": [
+      "H4PA18131"
+    ]
+  },
+  "D000492": {
+    "chamber": "House",
+    "fec": "H8CA35032",
+    "fec_ids": [
+      "H8CA35032"
+    ]
+  },
+  "D000530": {
+    "chamber": "House",
+    "fec": "H2PA17103",
+    "fec_ids": [
+      "H2PA17103"
+    ]
+  },
+  "D000533": {
+    "chamber": "House",
+    "fec": "H8TN02069",
+    "fec_ids": [
+      "H8TN02069"
+    ]
+  },
+  "D000549": {
+    "chamber": "House",
+    "fec": "H2WA08075",
+    "fec_ids": [
+      "H2WA08075"
+    ]
+  },
+  "D000563": {
+    "chamber": "Senate",
+    "fec": "S6IL00151",
+    "fec_ids": [
+      "S6IL00151",
+      "H2IL20026"
+    ]
+  },
+  "D000594": {
+    "chamber": "House",
+    "fec": "H0TX15124",
+    "fec_ids": [
+      "H0TX15124"
+    ]
+  },
+  "D000595": {
+    "chamber": "Senate",
+    "fec": "S4SC00083",
+    "fec_ids": [
+      "S4SC00083"
+    ]
+  },
+  "D000597": {
+    "chamber": "House",
+    "fec": "H0VA01052",
+    "fec_ids": [
+      "H0VA01052"
+    ]
+  },
+  "D000598": {
+    "chamber": "House",
+    "fec": "H0CA49055",
+    "fec_ids": [
+      "H0CA49055"
+    ]
+  },
+  "D000599": {
+    "chamber": "House",
+    "fec": "H4TN06051",
+    "fec_ids": [
+      "H4TN06051"
+    ]
+  },
+  "D000600": {
+    "chamber": "House",
+    "fec": "H2FL25018",
+    "fec_ids": [
+      "H2FL25018"
+    ]
+  },
+  "D000601": {
+    "chamber": "Senate",
+    "fec": "S2NC00083",
+    "fec_ids": [
+      "S2NC00083"
+    ]
+  },
+  "D000602": {
+    "chamber": "House",
+    "fec": "H0AL07060",
+    "fec_ids": [
+      "H0AL07060"
+    ]
+  },
+  "D000603": {
+    "chamber": "House",
+    "fec": "H2KY04071",
+    "fec_ids": [
+      "H2KY04071"
+    ]
+  },
+  "D000604": {
+    "chamber": "House",
+    "fec": "H4PA15087",
+    "fec_ids": [
+      "H4PA15087"
+    ]
+  },
+  "D000605": {
+    "chamber": "House",
+    "fec": "H4VA02037",
+    "fec_ids": [
+      "H4VA02037"
+    ]
+  },
+  "D000606": {
+    "chamber": "House",
+    "fec": "H6TN01313",
+    "fec_ids": [
+      "H6TN01313"
+    ]
+  },
+  "D000607": {
+    "chamber": "Senate",
+    "fec": "S2IN00091",
+    "fec_ids": [
+      "H4IN02101",
+      "S2IN00091"
+    ]
+  },
+  "D000608": {
+    "chamber": "House",
+    "fec": "H8PA03084",
+    "fec_ids": [
+      "H8PA03084"
+    ]
+  },
+  "D000609": {
+    "chamber": "House",
+    "fec": "H8OH01068",
+    "fec_ids": [
+      "H8OH01068"
+    ]
+  },
+  "D000610": {
+    "chamber": "House",
+    "fec": "H0FL19080",
+    "fec_ids": [
+      "H0FL19080"
+    ]
+  },
+  "D000611": {
+    "chamber": "House",
+    "fec": "H0HI01157",
+    "fec_ids": [
+      "H0HI01157"
+    ]
+  },
+  "D000612": {
+    "chamber": "House",
+    "fec": "H0CA19173",
+    "fec_ids": [
+      "H0CA19173"
+    ]
+  },
+  "D000613": {
+    "chamber": "House",
+    "fec": "H0IL10302",
+    "fec_ids": [
+      "H0IL10302"
+    ]
+  },
+  "D000614": {
+    "chamber": "House",
+    "fec": "H0WI07051",
+    "fec_ids": [
+      "H0WI07051"
+    ]
+  },
+  "D000615": {
+    "chamber": "House",
+    "fec": "H0SC03077",
+    "fec_ids": [
+      "H0SC03077"
+    ]
+  },
+  "D000616": {
+    "chamber": "House",
+    "fec": "H0TN04195",
+    "fec_ids": [
+      "H0TN04195"
+    ]
+  },
+  "D000617": {
+    "chamber": "House",
+    "fec": "H0WA08046",
+    "fec_ids": [
+      "H0WA08046"
+    ]
+  },
+  "D000618": {
+    "chamber": "Senate",
+    "fec": "S2MT00096",
+    "fec_ids": [
+      "H2MT01060",
+      "S2MT00096"
+    ]
+  },
+  "D000619": {
+    "chamber": "House",
+    "fec": "H2IL13120",
+    "fec_ids": [
+      "H2IL13120"
+    ]
+  },
+  "D000620": {
+    "chamber": "House",
+    "fec": "H2MD06195",
+    "fec_ids": [
+      "H2MD06195"
+    ]
+  },
+  "D000621": {
+    "chamber": "House",
+    "fec": "H2FL00292",
+    "fec_ids": [
+      "H2FL00292"
+    ]
+  },
+  "D000622": {
+    "chamber": "Senate",
+    "fec": "S6IL00292",
+    "fec_ids": [
+      "H6IL06141",
+      "S6IL00292"
+    ]
+  },
+  "D000623": {
+    "chamber": "House",
+    "fec": "H0CA10073",
+    "fec_ids": [
+      "H0CA10073"
+    ]
+  },
+  "D000624": {
+    "chamber": "House",
+    "fec": "H4MI12079",
+    "fec_ids": [
+      "H4MI12079"
+    ]
+  },
+  "D000625": {
+    "chamber": "House",
+    "fec": "H6NY11174",
+    "fec_ids": [
+      "H6NY11174"
+    ]
+  },
+  "D000626": {
+    "chamber": "House",
+    "fec": "H6OH08315",
+    "fec_ids": [
+      "H6OH08315"
+    ]
+  },
+  "D000627": {
+    "chamber": "House",
+    "fec": "H2FL08063",
+    "fec_ids": [
+      "H2FL08063"
+    ]
+  },
+  "D000628": {
+    "chamber": "House",
+    "fec": "H6FL02208",
+    "fec_ids": [
+      "H6FL02208"
+    ]
+  },
+  "D000629": {
+    "chamber": "House",
+    "fec": "H8KS03155",
+    "fec_ids": [
+      "H8KS03155"
+    ]
+  },
+  "D000630": {
+    "chamber": "House",
+    "fec": "H8NY19181",
+    "fec_ids": [
+      "H8NY19181"
+    ]
+  },
+  "D000631": {
+    "chamber": "House",
+    "fec": "H8PA04116",
+    "fec_ids": [
+      "H8PA04116"
+    ]
+  },
+  "D000632": {
+    "chamber": "House",
+    "fec": "H2NY04277",
+    "fec_ids": [
+      "H2NY04277"
+    ]
+  },
+  "D000633": {
+    "chamber": "House",
+    "fec": "H2CA13131",
+    "fec_ids": [
+      "H2CA13131"
+    ]
+  },
+  "D000634": {
+    "chamber": "House",
+    "fec": "H4MT02098",
+    "fec_ids": [
+      "H4MT02098"
+    ]
+  },
+  "D000635": {
+    "chamber": "House",
+    "fec": "H4OR03192",
+    "fec_ids": [
+      "H4OR03192"
+    ]
+  },
+  "E000063": {
+    "chamber": "House",
+    "fec": "H8TX06035",
+    "fec_ids": [
+      "H8TX06035"
+    ]
+  },
+  "E000071": {
+    "chamber": "House",
+    "fec": "H8TX06266",
+    "fec_ids": [
+      "H8TX06266"
+    ]
+  },
+  "E000092": {
+    "chamber": "House",
+    "fec": "H4MI03045",
+    "fec_ids": [
+      "H4MI03045"
+    ]
+  },
+  "E000093": {
+    "chamber": "House",
+    "fec": "H4MD02059",
+    "fec_ids": [
+      "H4MD02059"
+    ]
+  },
+  "E000172": {
+    "chamber": "House",
+    "fec": "H6MO08084",
+    "fec_ids": [
+      "H6MO08084"
+    ]
+  },
+  "E000179": {
+    "chamber": "House",
+    "fec": "H8NY19058",
+    "fec_ids": [
+      "H8NY19058"
+    ]
+  },
+  "E000187": {
+    "chamber": "House",
+    "fec": "H4PA21051",
+    "fec_ids": [
+      "H4PA21051"
+    ]
+  },
+  "E000194": {
+    "chamber": "Senate",
+    "fec": "S8NV00073",
+    "fec_ids": [
+      "S8NV00073"
+    ]
+  },
+  "E000215": {
+    "chamber": "House",
+    "fec": "H8CA12098",
+    "fec_ids": [
+      "H8CA12098"
+    ]
+  },
+  "E000226": {
+    "chamber": "House",
+    "fec": "H6NC02080",
+    "fec_ids": [
+      "H6NC02080"
+    ]
+  },
+  "E000235": {
+    "chamber": "House",
+    "fec": "H2MS04258",
+    "fec_ids": [
+      "H2MS04258"
+    ]
+  },
+  "E000246": {
+    "chamber": "House",
+    "fec": "H2NC14050",
+    "fec_ids": [
+      "H2NC14050"
+    ]
+  },
+  "E000250": {
+    "chamber": "House",
+    "fec": "H2IL19010",
+    "fec_ids": [
+      "H2IL19010"
+    ]
+  },
+  "E000268": {
+    "chamber": "House",
+    "fec": "H2AL02067",
+    "fec_ids": [
+      "H2AL02067"
+    ]
+  },
+  "E000282": {
+    "chamber": "House",
+    "fec": "H2IL15034",
+    "fec_ids": [
+      "H2IL15034"
+    ]
+  },
+  "E000285": {
+    "chamber": "Senate",
+    "fec": "S6WY00126",
+    "fec_ids": [
+      "S6WY00126"
+    ]
+  },
+  "E000286": {
+    "chamber": "Senate",
+    "fec": "S8NC00122",
+    "fec_ids": [
+      "S8NC00122"
+    ]
+  },
+  "E000287": {
+    "chamber": "House",
+    "fec": "H2IL05092",
+    "fec_ids": [
+      "H2IL05092"
+    ]
+  },
+  "E000288": {
+    "chamber": "House",
+    "fec": "H6MN05183",
+    "fec_ids": [
+      "H6MN05183"
+    ]
+  },
+  "E000289": {
+    "chamber": "House",
+    "fec": "H6IN08210",
+    "fec_ids": [
+      "H6IN08210"
+    ]
+  },
+  "E000290": {
+    "chamber": "House",
+    "fec": "H6MD04183",
+    "fec_ids": [
+      "H6MD04183"
+    ]
+  },
+  "E000291": {
+    "chamber": "House",
+    "fec": "H0NC02059",
+    "fec_ids": [
+      "H0NC02059"
+    ]
+  },
+  "E000292": {
+    "chamber": "House",
+    "fec": "H2IL12122",
+    "fec_ids": [
+      "H2IL12122"
+    ]
+  },
+  "E000293": {
+    "chamber": "House",
+    "fec": "H2CT05131",
+    "fec_ids": [
+      "H2CT05131"
+    ]
+  },
+  "E000294": {
+    "chamber": "House",
+    "fec": "H4MN06087",
+    "fec_ids": [
+      "H4MN06087"
+    ]
+  },
+  "E000295": {
+    "chamber": "Senate",
+    "fec": "S4IA00129",
+    "fec_ids": [
+      "S4IA00129"
+    ]
+  },
+  "E000296": {
+    "chamber": "House",
+    "fec": "H6PA02171",
+    "fec_ids": [
+      "H6PA02171"
+    ]
+  },
+  "E000297": {
+    "chamber": "House",
+    "fec": "H2NY13096",
+    "fec_ids": [
+      "H2NY13096"
+    ]
+  },
+  "E000298": {
+    "chamber": "House",
+    "fec": "H8KS04112",
+    "fec_ids": [
+      "H8KS04112"
+    ]
+  },
+  "E000299": {
+    "chamber": "House",
+    "fec": "H8TX16109",
+    "fec_ids": [
+      "H8TX16109"
+    ]
+  },
+  "E000300": {
+    "chamber": "House",
+    "fec": "H4CO08034",
+    "fec_ids": [
+      "H4CO08034"
+    ]
+  },
+  "E000301": {
+    "chamber": "House",
+    "fec": "H4MD03156",
+    "fec_ids": [
+      "H4MD03156"
+    ]
+  },
+  "F000010": {
+    "chamber": "House",
+    "fec": "H0AS00018",
+    "fec_ids": [
+      "H0AS00018"
+    ]
+  },
+  "F000030": {
+    "chamber": "House",
+    "fec": "H4CA17021",
+    "fec_ids": [
+      "H4CA17021"
+    ]
+  },
+  "F000043": {
+    "chamber": "House",
+    "fec": "H2PA02055",
+    "fec_ids": [
+      "H2PA02055"
+    ]
+  },
+  "F000061": {
+    "chamber": "Senate",
+    "fec": "S8WI00026",
+    "fec_ids": [
+      "S8WI00026"
+    ]
+  },
+  "F000062": {
+    "chamber": "Senate",
+    "fec": "S0CA00199",
+    "fec_ids": [
+      "S0CA00199"
+    ]
+  },
+  "F000110": {
+    "chamber": "House",
+    "fec": "H4LA06211",
+    "fec_ids": [
+      "H4LA06211"
+    ]
+  },
+  "F000116": {
+    "chamber": "House",
+    "fec": "H2CA50034",
+    "fec_ids": [
+      "H2CA50034"
+    ]
+  },
+  "F000238": {
+    "chamber": "House",
+    "fec": "H4FL16021",
+    "fec_ids": [
+      "H4FL16021",
+      "S4FL00231"
+    ]
+  },
+  "F000246": {
+    "chamber": "House",
+    "fec": "H0TX04219",
+    "fec_ids": [
+      "H0TX04219"
+    ]
+  },
+  "F000257": {
+    "chamber": "House",
+    "fec": "H4NY01055",
+    "fec_ids": [
+      "H4NY01055"
+    ]
+  },
+  "F000262": {
+    "chamber": "House",
+    "fec": "H6TN09043",
+    "fec_ids": [
+      "H6TN09043",
+      "S6TN00240"
+    ]
+  },
+  "F000328": {
+    "chamber": "House",
+    "fec": "H2FL04070",
+    "fec_ids": [
+      "H2FL04070"
+    ]
+  },
+  "F000339": {
+    "chamber": "House",
+    "fec": "H0MA04036",
+    "fec_ids": [
+      "H0MA04036"
+    ]
+  },
+  "F000349": {
+    "chamber": "House",
+    "fec": "H2NJ07119",
+    "fec_ids": [
+      "S8NJ00335",
+      "H2NJ07119"
+    ]
+  },
+  "F000372": {
+    "chamber": "House",
+    "fec": "H2NJ05014",
+    "fec_ids": [
+      "H2NJ05014"
+    ]
+  },
+  "F000392": {
+    "chamber": "House",
+    "fec": "H6TX24057",
+    "fec_ids": [
+      "H6TX24057"
+    ]
+  },
+  "F000439": {
+    "chamber": "Senate",
+    "fec": "S4TN00153",
+    "fec_ids": [
+      "S4TN00153"
+    ]
+  },
+  "F000440": {
+    "chamber": "House",
+    "fec": "H8NY13028",
+    "fec_ids": [
+      "H8NY13028"
+    ]
+  },
+  "F000441": {
+    "chamber": "House",
+    "fec": "H6KY06085",
+    "fec_ids": [
+      "H6KY06085"
+    ]
+  },
+  "F000442": {
+    "chamber": "Senate",
+    "fec": "S8IL00082",
+    "fec_ids": [
+      "H4IL08043",
+      "S8IL00082"
+    ]
+  },
+  "F000443": {
+    "chamber": "House",
+    "fec": "H8NJ06118",
+    "fec_ids": [
+      "H8NJ06118"
+    ]
+  },
+  "F000444": {
+    "chamber": "Senate",
+    "fec": "S2AZ00141",
+    "fec_ids": [
+      "H0AZ01184",
+      "S2AZ00141"
+    ]
+  },
+  "F000445": {
+    "chamber": "House",
+    "fec": "H2VA04052",
+    "fec_ids": [
+      "H2VA04052"
+    ]
+  },
+  "F000446": {
+    "chamber": "House",
+    "fec": "H0IA04145",
+    "fec_ids": [
+      "H0IA04145"
+    ]
+  },
+  "F000447": {
+    "chamber": "House",
+    "fec": "H2FL00250",
+    "fec_ids": [
+      "H2FL00250"
+    ]
+  },
+  "F000448": {
+    "chamber": "House",
+    "fec": "H4AZ04024",
+    "fec_ids": [
+      "H4AZ04024"
+    ]
+  },
+  "F000449": {
+    "chamber": "House",
+    "fec": "H4NE01064",
+    "fec_ids": [
+      "H4NE01064"
+    ]
+  },
+  "F000450": {
+    "chamber": "House",
+    "fec": "H4NC05146",
+    "fec_ids": [
+      "H4NC05146"
+    ]
+  },
+  "F000451": {
+    "chamber": "House",
+    "fec": "H4PA08074",
+    "fec_ids": [
+      "H4PA08074"
+    ]
+  },
+  "F000452": {
+    "chamber": "House",
+    "fec": "H4PR00079",
+    "fec_ids": [
+      "H4PR00079"
+    ]
+  },
+  "F000453": {
+    "chamber": "House",
+    "fec": "H6OK05160",
+    "fec_ids": [
+      "H6OK05160"
+    ]
+  },
+  "F000454": {
+    "chamber": "House",
+    "fec": "H8IL14067",
+    "fec_ids": [
+      "H8IL14067",
+      "H2IL11124"
+    ]
+  },
+  "F000455": {
+    "chamber": "House",
+    "fec": "H8OH11141",
+    "fec_ids": [
+      "H8OH11141"
+    ]
+  },
+  "F000456": {
+    "chamber": "House",
+    "fec": "H8LA04225",
+    "fec_ids": [
+      "H8LA04225"
+    ]
+  },
+  "F000457": {
+    "chamber": "Senate",
+    "fec": "S8MN00438",
+    "fec_ids": [
+      "S8MN00438"
+    ]
+  },
+  "F000458": {
+    "chamber": "House",
+    "fec": "H0TN08246",
+    "fec_ids": [
+      "H0TN08246"
+    ]
+  },
+  "F000459": {
+    "chamber": "House",
+    "fec": "H0TN03254",
+    "fec_ids": [
+      "H0TN03254"
+    ]
+  },
+  "F000460": {
+    "chamber": "House",
+    "fec": "H0TX27061",
+    "fec_ids": [
+      "H0TX27061"
+    ]
+  },
+  "F000461": {
+    "chamber": "House",
+    "fec": "H0TX17104",
+    "fec_ids": [
+      "H0TX17104"
+    ]
+  },
+  "F000462": {
+    "chamber": "House",
+    "fec": "H2FL14053",
+    "fec_ids": [
+      "H2FL14053",
+      "H2FL22080"
+    ]
+  },
+  "F000463": {
+    "chamber": "Senate",
+    "fec": "S2NE00094",
+    "fec_ids": [
+      "S2NE00094"
+    ]
+  },
+  "F000464": {
+    "chamber": "House",
+    "fec": "H6NY19169",
+    "fec_ids": [
+      "H6NY19169"
+    ]
+  },
+  "F000465": {
+    "chamber": "House",
+    "fec": "H6GA03113",
+    "fec_ids": [
+      "H6GA03113"
+    ]
+  },
+  "F000466": {
+    "chamber": "House",
+    "fec": "H6PA08277",
+    "fec_ids": [
+      "H6PA08277"
+    ]
+  },
+  "F000467": {
+    "chamber": "House",
+    "fec": "H8IA01094",
+    "fec_ids": [
+      "H8IA01094"
+    ]
+  },
+  "F000468": {
+    "chamber": "House",
+    "fec": "H8TX07140",
+    "fec_ids": [
+      "H8TX07140"
+    ]
+  },
+  "F000469": {
+    "chamber": "House",
+    "fec": "H8ID01124",
+    "fec_ids": [
+      "H8ID01124"
+    ]
+  },
+  "F000470": {
+    "chamber": "House",
+    "fec": "H0MN07091",
+    "fec_ids": [
+      "H0MN07091"
+    ]
+  },
+  "F000471": {
+    "chamber": "House",
+    "fec": "H0WI05113",
+    "fec_ids": [
+      "H0WI05113"
+    ]
+  },
+  "F000472": {
+    "chamber": "House",
+    "fec": "H0FL15104",
+    "fec_ids": [
+      "H0FL15104"
+    ]
+  },
+  "F000473": {
+    "chamber": "House",
+    "fec": "H2TX34113",
+    "fec_ids": [
+      "H2TX34113"
+    ]
+  },
+  "F000474": {
+    "chamber": "House",
+    "fec": "H2NE01118",
+    "fec_ids": [
+      "H2NE01118"
+    ]
+  },
+  "F000475": {
+    "chamber": "House",
+    "fec": "H2MN01223",
+    "fec_ids": [
+      "H2MN01223"
+    ]
+  },
+  "F000476": {
+    "chamber": "House",
+    "fec": "H2FL10259",
+    "fec_ids": [
+      "H2FL10259"
+    ]
+  },
+  "F000477": {
+    "chamber": "House",
+    "fec": "H2NC06114",
+    "fec_ids": [
+      "H2NC06114"
+    ]
+  },
+  "F000478": {
+    "chamber": "House",
+    "fec": "H2SC07280",
+    "fec_ids": [
+      "H2SC07280",
+      "S6SC04403"
+    ]
+  },
+  "F000479": {
+    "chamber": "Senate",
+    "fec": "S6PA00274",
+    "fec_ids": [
+      "S6PA00274"
+    ]
+  },
+  "F000480": {
+    "chamber": "House",
+    "fec": "H4CA20181",
+    "fec_ids": [
+      "H4CA20181"
+    ]
+  },
+  "F000481": {
+    "chamber": "House",
+    "fec": "H4AL02170",
+    "fec_ids": [
+      "H4AL02170"
+    ]
+  },
+  "F000482": {
+    "chamber": "House",
+    "fec": "H4ND00061",
+    "fec_ids": [
+      "H4ND00061"
+    ]
+  },
+  "F000483": {
+    "chamber": "House",
+    "fec": "H4CA30149",
+    "fec_ids": [
+      "H4CA30149"
+    ]
+  },
+  "F000484": {
+    "chamber": "House",
+    "fec": "H6FL06258",
+    "fec_ids": [
+      "H6FL06258"
+    ]
+  },
+  "F000485": {
+    "chamber": "House",
+    "fec": "H0GA14030",
+    "fec_ids": [
+      "H0GA14030"
+    ]
+  },
+  "G000021": {
+    "chamber": "House",
+    "fec": "H6CA21028",
+    "fec_ids": [
+      "H6CA21028"
+    ]
+  },
+  "G000041": {
+    "chamber": "House",
+    "fec": "H4IA04048",
+    "fec_ids": [
+      "H4IA04048",
+      "S0IA00077"
+    ]
+  },
+  "G000061": {
+    "chamber": "House",
+    "fec": "H0CA25105",
+    "fec_ids": [
+      "H0CA25105"
+    ]
+  },
+  "G000120": {
+    "chamber": "House",
+    "fec": "H0CT02017",
+    "fec_ids": [
+      "H0CT02017"
+    ]
+  },
+  "G000121": {
+    "chamber": "House",
+    "fec": "H2PA17012",
+    "fec_ids": [
+      "H2PA17012"
+    ]
+  },
+  "G000132": {
+    "chamber": "House",
+    "fec": "H6MO03119",
+    "fec_ids": [
+      "H6MO03119"
+    ]
+  },
+  "G000152": {
+    "chamber": "House",
+    "fec": "H6NV02032",
+    "fec_ids": [
+      "H6NV02032"
+    ]
+  },
+  "G000180": {
+    "chamber": "House",
+    "fec": "H8MD01037",
+    "fec_ids": [
+      "H8MD01037"
+    ]
+  },
+  "G000210": {
+    "chamber": "House",
+    "fec": "H8OH05044",
+    "fec_ids": [
+      "H8OH05044"
+    ]
+  },
+  "G000212": {
+    "chamber": "House",
+    "fec": "H6NY26016",
+    "fec_ids": [
+      "H6NY26016"
+    ]
+  },
+  "G000280": {
+    "chamber": "House",
+    "fec": "H6VA05068",
+    "fec_ids": [
+      "H6VA05068"
+    ]
+  },
+  "G000289": {
+    "chamber": "House",
+    "fec": "H2VA06115",
+    "fec_ids": [
+      "H2VA06115"
+    ]
+  },
+  "G000291": {
+    "chamber": "House",
+    "fec": "H6PA19043",
+    "fec_ids": [
+      "H6PA19043"
+    ]
+  },
+  "G000309": {
+    "chamber": "House",
+    "fec": "H4TN04015",
+    "fec_ids": [
+      "H4TN04015"
+    ]
+  },
+  "G000333": {
+    "chamber": "Senate",
+    "fec": "S0WA00019",
+    "fec_ids": [
+      "S0WA00019"
+    ]
+  },
+  "G000336": {
+    "chamber": "House",
+    "fec": "H8FL13037",
+    "fec_ids": [
+      "H8FL13037"
+    ]
+  },
+  "G000352": {
+    "chamber": "Senate",
+    "fec": "S6FL00020",
+    "fec_ids": [
+      "S6FL00020"
+    ]
+  },
+  "G000359": {
+    "chamber": "Senate",
+    "fec": "S0SC00149",
+    "fec_ids": [
+      "S0SC00149",
+      "H4SC03087"
+    ]
+  },
+  "G000365": {
+    "chamber": "Senate",
+    "fec": "S6TX00040",
+    "fec_ids": [
+      "H8TX06027",
+      "S6TX00040"
+    ]
+  },
+  "G000367": {
+    "chamber": "Senate",
+    "fec": "S4MN00213",
+    "fec_ids": [
+      "H2MN06081",
+      "H6MN08112",
+      "S4MN00213"
+    ]
+  },
+  "G000377": {
+    "chamber": "House",
+    "fec": "H6TX12060",
+    "fec_ids": [
+      "H6TX12060"
+    ]
+  },
+  "G000386": {
+    "chamber": "Senate",
+    "fec": "S0IA00028",
+    "fec_ids": [
+      "S0IA00028"
+    ]
+  },
+  "G000410": {
+    "chamber": "House",
+    "fec": "H2TX29030",
+    "fec_ids": [
+      "H2TX29030"
+    ]
+  },
+  "G000439": {
+    "chamber": "House",
+    "fec": "H2PA08037",
+    "fec_ids": [
+      "H2PA08037"
+    ]
+  },
+  "G000445": {
+    "chamber": "Senate",
+    "fec": "S2NH00025",
+    "fec_ids": [
+      "S2NH00025"
+    ]
+  },
+  "G000535": {
+    "chamber": "House",
+    "fec": "H2IL08039",
+    "fec_ids": [
+      "H2IL08039"
+    ]
+  },
+  "G000536": {
+    "chamber": "House",
+    "fec": "H4MN01070",
+    "fec_ids": [
+      "H4MN01070",
+      "S4MN00163"
+    ]
+  },
+  "G000544": {
+    "chamber": "House",
+    "fec": "H8TX20077",
+    "fec_ids": [
+      "H8TX20077"
+    ]
+  },
+  "G000545": {
+    "chamber": "House",
+    "fec": "H8WI00026",
+    "fec_ids": [
+      "H8WI00026"
+    ]
+  },
+  "G000546": {
+    "chamber": "House",
+    "fec": "H0MO06073",
+    "fec_ids": [
+      "H0MO06073"
+    ]
+  },
+  "G000548": {
+    "chamber": "House",
+    "fec": "H8NJ05052",
+    "fec_ids": [
+      "H8NJ05052"
+    ]
+  },
+  "G000549": {
+    "chamber": "House",
+    "fec": "H2PA06114",
+    "fec_ids": [
+      "H2PA06114"
+    ]
+  },
+  "G000550": {
+    "chamber": "House",
+    "fec": "H2GA11149",
+    "fec_ids": [
+      "H2GA11149",
+      "S2GA00100"
+    ]
+  },
+  "G000551": {
+    "chamber": "House",
+    "fec": "H2AZ07070",
+    "fec_ids": [
+      "H2AZ07070"
+    ]
+  },
+  "G000552": {
+    "chamber": "House",
+    "fec": "H4TX04039",
+    "fec_ids": [
+      "H4TX04039"
+    ]
+  },
+  "G000553": {
+    "chamber": "House",
+    "fec": "H4TX09095",
+    "fec_ids": [
+      "H4TX09095"
+    ]
+  },
+  "G000554": {
+    "chamber": "House",
+    "fec": "H6AZ08038",
+    "fec_ids": [
+      "H6AZ08038"
+    ]
+  },
+  "G000555": {
+    "chamber": "Senate",
+    "fec": "S0NY00410",
+    "fec_ids": [
+      "H6NY20167",
+      "S0NY00410"
+    ]
+  },
+  "G000556": {
+    "chamber": "House",
+    "fec": "H6FL08213",
+    "fec_ids": [
+      "H6FL08213"
+    ]
+  },
+  "G000557": {
+    "chamber": "House",
+    "fec": "H8AL05109",
+    "fec_ids": [
+      "H8AL05109"
+    ]
+  },
+  "G000558": {
+    "chamber": "House",
+    "fec": "H8KY02031",
+    "fec_ids": [
+      "H8KY02031"
+    ]
+  },
+  "G000559": {
+    "chamber": "House",
+    "fec": "H0CA10149",
+    "fec_ids": [
+      "H0CA10149"
+    ]
+  },
+  "G000560": {
+    "chamber": "House",
+    "fec": "H0GA09030",
+    "fec_ids": [
+      "H0GA09030"
+    ]
+  },
+  "G000562": {
+    "chamber": "Senate",
+    "fec": "S4CO00395",
+    "fec_ids": [
+      "H0CO04122",
+      "S4CO00395"
+    ]
+  },
+  "G000563": {
+    "chamber": "House",
+    "fec": "H0OH18077",
+    "fec_ids": [
+      "H0OH18077"
+    ]
+  },
+  "G000564": {
+    "chamber": "House",
+    "fec": "H0NY20095",
+    "fec_ids": [
+      "H0NY20095"
+    ]
+  },
+  "G000565": {
+    "chamber": "House",
+    "fec": "H0AZ01259",
+    "fec_ids": [
+      "H0AZ01259"
+    ]
+  },
+  "G000566": {
+    "chamber": "House",
+    "fec": "H0SC04257",
+    "fec_ids": [
+      "H0SC04257"
+    ]
+  },
+  "G000567": {
+    "chamber": "House",
+    "fec": "H0AR02107",
+    "fec_ids": [
+      "H0AR02107"
+    ]
+  },
+  "G000568": {
+    "chamber": "House",
+    "fec": "H0VA09055",
+    "fec_ids": [
+      "H0VA09055"
+    ]
+  },
+  "G000569": {
+    "chamber": "House",
+    "fec": "H0NY13074",
+    "fec_ids": [
+      "H0NY13074"
+    ]
+  },
+  "G000570": {
+    "chamber": "House",
+    "fec": "H0NH01217",
+    "fec_ids": [
+      "H0NH01217"
+    ]
+  },
+  "G000571": {
+    "chamber": "House",
+    "fec": "H2HI02508",
+    "fec_ids": [
+      "H2HI02508"
+    ]
+  },
+  "G000572": {
+    "chamber": "House",
+    "fec": "H2TX23124",
+    "fec_ids": [
+      "H2TX23124"
+    ]
+  },
+  "G000573": {
+    "chamber": "House",
+    "fec": "H8FL25015",
+    "fec_ids": [
+      "H8FL25015",
+      "H2FL26057"
+    ]
+  },
+  "G000574": {
+    "chamber": "Senate",
+    "fec": "S4AZ00139",
+    "fec_ids": [
+      "H4AZ07043",
+      "S4AZ00139"
+    ]
+  },
+  "G000575": {
+    "chamber": "House",
+    "fec": "H4FL02062",
+    "fec_ids": [
+      "H4FL02062"
+    ]
+  },
+  "G000576": {
+    "chamber": "House",
+    "fec": "H4WI06048",
+    "fec_ids": [
+      "H4WI06048"
+    ]
+  },
+  "G000577": {
+    "chamber": "House",
+    "fec": "H4LA06153",
+    "fec_ids": [
+      "H4LA06153"
+    ]
+  },
+  "G000578": {
+    "chamber": "House",
+    "fec": "H6FL01119",
+    "fec_ids": [
+      "H6FL01119"
+    ]
+  },
+  "G000579": {
+    "chamber": "House",
+    "fec": "H6WI08155",
+    "fec_ids": [
+      "H6WI08155"
+    ]
+  },
+  "G000580": {
+    "chamber": "House",
+    "fec": "H6VA05142",
+    "fec_ids": [
+      "H6VA05142"
+    ]
+  },
+  "G000581": {
+    "chamber": "House",
+    "fec": "H6TX15162",
+    "fec_ids": [
+      "H6TX15162"
+    ]
+  },
+  "G000582": {
+    "chamber": "House",
+    "fec": "H6PR00082",
+    "fec_ids": [
+      "H6PR00082"
+    ]
+  },
+  "G000583": {
+    "chamber": "House",
+    "fec": "H6NJ05171",
+    "fec_ids": [
+      "H6NJ05171"
+    ]
+  },
+  "G000584": {
+    "chamber": "House",
+    "fec": "H8MT01182",
+    "fec_ids": [
+      "H8MT01182"
+    ]
+  },
+  "G000585": {
+    "chamber": "House",
+    "fec": "H8CA34266",
+    "fec_ids": [
+      "H8CA34266"
+    ]
+  },
+  "G000586": {
+    "chamber": "House",
+    "fec": "H8IL04134",
+    "fec_ids": [
+      "H8IL04134"
+    ]
+  },
+  "G000587": {
+    "chamber": "House",
+    "fec": "H8TX29052",
+    "fec_ids": [
+      "H8TX29052"
+    ]
+  },
+  "G000588": {
+    "chamber": "House",
+    "fec": "H8OH16124",
+    "fec_ids": [
+      "H8OH16124"
+    ]
+  },
+  "G000589": {
+    "chamber": "House",
+    "fec": "H8TX05144",
+    "fec_ids": [
+      "H8TX05144"
+    ]
+  },
+  "G000590": {
+    "chamber": "House",
+    "fec": "H8TN07076",
+    "fec_ids": [
+      "H8TN07076"
+    ]
+  },
+  "G000591": {
+    "chamber": "House",
+    "fec": "H8MS03125",
+    "fec_ids": [
+      "H8MS03125"
+    ]
+  },
+  "G000592": {
+    "chamber": "House",
+    "fec": "H8ME02185",
+    "fec_ids": [
+      "H8ME02185"
+    ]
+  },
+  "G000593": {
+    "chamber": "House",
+    "fec": "H0FL26036",
+    "fec_ids": [
+      "H0FL26036"
+    ]
+  },
+  "G000594": {
+    "chamber": "House",
+    "fec": "H0TX35015",
+    "fec_ids": [
+      "H0TX35015"
+    ]
+  },
+  "G000595": {
+    "chamber": "House",
+    "fec": "H0VA05160",
+    "fec_ids": [
+      "H0VA05160"
+    ]
+  },
+  "G000596": {
+    "chamber": "House",
+    "fec": "H0GA06192",
+    "fec_ids": [
+      "H0GA06192"
+    ]
+  },
+  "G000597": {
+    "chamber": "House",
+    "fec": "H0NY02234",
+    "fec_ids": [
+      "H0NY02234"
+    ]
+  },
+  "G000598": {
+    "chamber": "House",
+    "fec": "H2CA47188",
+    "fec_ids": [
+      "H2CA47188"
+    ]
+  },
+  "G000599": {
+    "chamber": "House",
+    "fec": "H2NY10308",
+    "fec_ids": [
+      "H2NY10308"
+    ]
+  },
+  "G000600": {
+    "chamber": "House",
+    "fec": "H2WA03217",
+    "fec_ids": [
+      "H2WA03217"
+    ]
+  },
+  "G000601": {
+    "chamber": "House",
+    "fec": "H4TX12065",
+    "fec_ids": [
+      "H4TX12065"
+    ]
+  },
+  "G000602": {
+    "chamber": "House",
+    "fec": "H4NY04158",
+    "fec_ids": [
+      "H4NY04158",
+      "H2NY04244"
+    ]
+  },
+  "G000603": {
+    "chamber": "House",
+    "fec": "H4TX26149",
+    "fec_ids": [
+      "H4TX26149"
+    ]
+  },
+  "G000604": {
+    "chamber": "House",
+    "fec": "H4NH02399",
+    "fec_ids": [
+      "H4NH02399"
+    ]
+  },
+  "G000605": {
+    "chamber": "House",
+    "fec": "H2CA13115",
+    "fec_ids": [
+      "H2CA13115"
+    ]
+  },
+  "G000606": {
+    "chamber": "House",
+    "fec": "H6AZ07121",
+    "fec_ids": [
+      "H6AZ07121"
+    ]
+  },
+  "G000607": {
+    "chamber": "House",
+    "fec": "H6CA01285",
+    "fec_ids": [
+      "H6CA01285"
+    ]
+  },
+  "H000067": {
+    "chamber": "House",
+    "fec": "H0TX04037",
+    "fec_ids": [
+      "H0TX04037"
+    ]
+  },
+  "H000074": {
+    "chamber": "House",
+    "fec": "H8OH03015",
+    "fec_ids": [
+      "H8OH03015"
+    ]
+  },
+  "H000172": {
+    "chamber": "House",
+    "fec": "H0UT01015",
+    "fec_ids": [
+      "H0UT01015"
+    ]
+  },
+  "H000206": {
+    "chamber": "Senate",
+    "fec": "S4IA00020",
+    "fec_ids": [
+      "S4IA00020",
+      "P20000741"
+    ]
+  },
+  "H000213": {
+    "chamber": "House",
+    "fec": "H2CA27107",
+    "fec_ids": [
+      "H2CA27107"
+    ]
+  },
+  "H000273": {
+    "chamber": "Senate",
+    "fec": "S0CO00575",
+    "fec_ids": [
+      "S0CO00575"
+    ]
+  },
+  "H000323": {
+    "chamber": "House",
+    "fec": "H6IL14095",
+    "fec_ids": [
+      "H6IL14095"
+    ]
+  },
+  "H000324": {
+    "chamber": "House",
+    "fec": "H2FL23021",
+    "fec_ids": [
+      "H2FL23021"
+    ]
+  },
+  "H000329": {
+    "chamber": "House",
+    "fec": "H2WA04041",
+    "fec_ids": [
+      "H2WA04041"
+    ]
+  },
+  "H000338": {
+    "chamber": "Senate",
+    "fec": "S6UT00063",
+    "fec_ids": [
+      "S6UT00063",
+      "P00003806"
+    ]
+  },
+  "H000413": {
+    "chamber": "House",
+    "fec": "H4AZ06052",
+    "fec_ids": [
+      "H4AZ06052",
+      "S0AZ00251"
+    ]
+  },
+  "H000444": {
+    "chamber": "House",
+    "fec": "H6CO05076",
+    "fec_ids": [
+      "H6CO05076"
+    ]
+  },
+  "H000463": {
+    "chamber": "Senate",
+    "fec": "S8NC00015",
+    "fec_ids": [
+      "S8NC00015"
+    ]
+  },
+  "H000528": {
+    "chamber": "House",
+    "fec": "H6CA02010",
+    "fec_ids": [
+      "H6CA02010"
+    ]
+  },
+  "H000601": {
+    "chamber": "Senate",
+    "fec": "S0TN00169",
+    "fec_ids": [
+      "S0TN00169"
+    ]
+  },
+  "H000605": {
+    "chamber": "House",
+    "fec": "H6MT00014",
+    "fec_ids": [
+      "H6MT00014"
+    ]
+  },
+  "H000615": {
+    "chamber": "House",
+    "fec": "H4TN04072",
+    "fec_ids": [
+      "H4TN04072"
+    ]
+  },
+  "H000621": {
+    "chamber": "House",
+    "fec": "H2AL07041",
+    "fec_ids": [
+      "H2AL07041"
+    ]
+  },
+  "H000627": {
+    "chamber": "House",
+    "fec": "H2NY26080",
+    "fec_ids": [
+      "H2NY26080"
+    ]
+  },
+  "H000636": {
+    "chamber": "House",
+    "fec": "H6TX15055",
+    "fec_ids": [
+      "H6TX15055"
+    ]
+  },
+  "H000666": {
+    "chamber": "House",
+    "fec": "H0OH07021",
+    "fec_ids": [
+      "H0OH07021"
+    ]
+  },
+  "H000676": {
+    "chamber": "House",
+    "fec": "H2MI02066",
+    "fec_ids": [
+      "H2MI02066"
+    ]
+  },
+  "H000712": {
+    "chamber": "House",
+    "fec": "H2PA06080",
+    "fec_ids": [
+      "H2PA06080"
+    ]
+  },
+  "H000725": {
+    "chamber": "Senate",
+    "fec": "S4SC00018",
+    "fec_ids": [
+      "S4SC00018"
+    ]
+  },
+  "H000762": {
+    "chamber": "House",
+    "fec": "H6OR05069",
+    "fec_ids": [
+      "H6OR05069"
+    ]
+  },
+  "H000789": {
+    "chamber": "House",
+    "fec": "H8CA42046",
+    "fec_ids": [
+      "H8CA42046"
+    ]
+  },
+  "H000807": {
+    "chamber": "House",
+    "fec": "H4IN08108",
+    "fec_ids": [
+      "H4IN08108",
+      "H4IN08264",
+      "S0IN00137"
+    ]
+  },
+  "H000814": {
+    "chamber": "House",
+    "fec": "H6NY34069",
+    "fec_ids": [
+      "H6NY34069"
+    ]
+  },
+  "H000874": {
+    "chamber": "House",
+    "fec": "H2MD05155",
+    "fec_ids": [
+      "H2MD05155"
+    ]
+  },
+  "H000948": {
+    "chamber": "House",
+    "fec": "H4MO09046",
+    "fec_ids": [
+      "H4MO09046"
+    ]
+  },
+  "H000981": {
+    "chamber": "House",
+    "fec": "H2CA42023",
+    "fec_ids": [
+      "H2CA42023"
+    ]
+  },
+  "H001014": {
+    "chamber": "House",
+    "fec": "H6AR03011",
+    "fec_ids": [
+      "H6AR03011",
+      "S6AR00017"
+    ]
+  },
+  "H001015": {
+    "chamber": "Senate",
+    "fec": "S6AR00124",
+    "fec_ids": [
+      "H2AR03069",
+      "S6AR00124"
+    ]
+  },
+  "H001016": {
+    "chamber": "Senate",
+    "fec": "S4TX00086",
+    "fec_ids": [
+      "S4TX00086"
+    ]
+  },
+  "H001022": {
+    "chamber": "House",
+    "fec": "H6IL06026",
+    "fec_ids": [
+      "H6IL06026"
+    ]
+  },
+  "H001028": {
+    "chamber": "Senate",
+    "fec": "S6NE00087",
+    "fec_ids": [
+      "S6NE00087"
+    ]
+  },
+  "H001029": {
+    "chamber": "House",
+    "fec": "H8NC08042",
+    "fec_ids": [
+      "H8NC08042"
+    ]
+  },
+  "H001030": {
+    "chamber": "House",
+    "fec": "H8IN09032",
+    "fec_ids": [
+      "H8IN09032"
+    ]
+  },
+  "H001031": {
+    "chamber": "House",
+    "fec": "H4PA13017",
+    "fec_ids": [
+      "H4PA13017",
+      "H8PA04132",
+      "S4PA00147"
+    ]
+  },
+  "H001032": {
+    "chamber": "House",
+    "fec": "H6NJ12144",
+    "fec_ids": [
+      "H6NJ12144"
+    ]
+  },
+  "H001034": {
+    "chamber": "House",
+    "fec": "H0CA15148",
+    "fec_ids": [
+      "H0CA15148"
+    ]
+  },
+  "H001036": {
+    "chamber": "House",
+    "fec": "H2TX05121",
+    "fec_ids": [
+      "H2TX05121"
+    ]
+  },
+  "H001037": {
+    "chamber": "House",
+    "fec": "H2SD00092",
+    "fec_ids": [
+      "H2SD00092"
+    ]
+  },
+  "H001038": {
+    "chamber": "House",
+    "fec": "H4NY27076",
+    "fec_ids": [
+      "H4NY27076"
+    ]
+  },
+  "H001039": {
+    "chamber": "House",
+    "fec": "H6NY19144",
+    "fec_ids": [
+      "H6NY19144"
+    ]
+  },
+  "H001040": {
+    "chamber": "House",
+    "fec": "H6IL17155",
+    "fec_ids": [
+      "H6IL17155"
+    ]
+  },
+  "H001041": {
+    "chamber": "Senate",
+    "fec": "S2NV00183",
+    "fec_ids": [
+      "H6NV02164",
+      "S2NV00183"
+    ]
+  },
+  "H001042": {
+    "chamber": "Senate",
+    "fec": "S2HI00106",
+    "fec_ids": [
+      "H6HI02251",
+      "S2HI00106"
+    ]
+  },
+  "H001043": {
+    "chamber": "House",
+    "fec": "H4NH02175",
+    "fec_ids": [
+      "H4NH02175"
+    ]
+  },
+  "H001044": {
+    "chamber": "House",
+    "fec": "H8IL11113",
+    "fec_ids": [
+      "H8IL11113"
+    ]
+  },
+  "H001045": {
+    "chamber": "House",
+    "fec": "H8MS03067",
+    "fec_ids": [
+      "H8MS03067"
+    ]
+  },
+  "H001046": {
+    "chamber": "Senate",
+    "fec": "S2NM00088",
+    "fec_ids": [
+      "H8NM01224",
+      "S2NM00088"
+    ]
+  },
+  "H001047": {
+    "chamber": "House",
+    "fec": "H8CT04172",
+    "fec_ids": [
+      "H8CT04172"
+    ]
+  },
+  "H001048": {
+    "chamber": "House",
+    "fec": "H8CA52052",
+    "fec_ids": [
+      "H8CA52052"
+    ]
+  },
+  "H001049": {
+    "chamber": "Senate",
+    "fec": "S8NC00239",
+    "fec_ids": [
+      "S8NC00239"
+    ]
+  },
+  "H001050": {
+    "chamber": "House",
+    "fec": "H2HI02110",
+    "fec_ids": [
+      "H2HI02110",
+      "S4HI00144"
+    ]
+  },
+  "H001051": {
+    "chamber": "House",
+    "fec": "H8NY24066",
+    "fec_ids": [
+      "H8NY24066"
+    ]
+  },
+  "H001052": {
+    "chamber": "House",
+    "fec": "H8MD01094",
+    "fec_ids": [
+      "H8MD01094"
+    ]
+  },
+  "H001053": {
+    "chamber": "House",
+    "fec": "H0MO04086",
+    "fec_ids": [
+      "H0MO04086"
+    ]
+  },
+  "H001054": {
+    "chamber": "House",
+    "fec": "H0NY19139",
+    "fec_ids": [
+      "H0NY19139"
+    ]
+  },
+  "H001055": {
+    "chamber": "House",
+    "fec": "H0NV03058",
+    "fec_ids": [
+      "H0NV03058"
+    ]
+  },
+  "H001056": {
+    "chamber": "House",
+    "fec": "H0WA03187",
+    "fec_ids": [
+      "H0WA03187"
+    ]
+  },
+  "H001057": {
+    "chamber": "House",
+    "fec": "H6KS01146",
+    "fec_ids": [
+      "H6KS01146"
+    ]
+  },
+  "H001058": {
+    "chamber": "House",
+    "fec": "H0MI02094",
+    "fec_ids": [
+      "H0MI02094"
+    ]
+  },
+  "H001059": {
+    "chamber": "House",
+    "fec": "H0IL14080",
+    "fec_ids": [
+      "H0IL14080"
+    ]
+  },
+  "H001060": {
+    "chamber": "House",
+    "fec": "H0VA05095",
+    "fec_ids": [
+      "H0VA05095"
+    ]
+  },
+  "H001061": {
+    "chamber": "Senate",
+    "fec": "S0ND00093",
+    "fec_ids": [
+      "S0ND00093"
+    ]
+  },
+  "H001062": {
+    "chamber": "House",
+    "fec": "H2NY00036",
+    "fec_ids": [
+      "H2NY00036"
+    ]
+  },
+  "H001063": {
+    "chamber": "House",
+    "fec": "H8CA36097",
+    "fec_ids": [
+      "H8CA36097"
+    ]
+  },
+  "H001064": {
+    "chamber": "House",
+    "fec": "H0WA03161",
+    "fec_ids": [
+      "H0WA03161"
+    ]
+  },
+  "H001065": {
+    "chamber": "House",
+    "fec": "H2NC13110",
+    "fec_ids": [
+      "H2NC13110"
+    ]
+  },
+  "H001066": {
+    "chamber": "House",
+    "fec": "H2NV04011",
+    "fec_ids": [
+      "H2NV04011"
+    ]
+  },
+  "H001067": {
+    "chamber": "House",
+    "fec": "H2NC08185",
+    "fec_ids": [
+      "H2NC08185"
+    ]
+  },
+  "H001068": {
+    "chamber": "House",
+    "fec": "H2CA06259",
+    "fec_ids": [
+      "H2CA06259"
+    ]
+  },
+  "H001069": {
+    "chamber": "Senate",
+    "fec": "S2ND00099",
+    "fec_ids": [
+      "S2ND00099"
+    ]
+  },
+  "H001070": {
+    "chamber": "House",
+    "fec": "H4NV04017",
+    "fec_ids": [
+      "H4NV04017"
+    ]
+  },
+  "H001071": {
+    "chamber": "House",
+    "fec": "H0GA07125",
+    "fec_ids": [
+      "H0GA07125"
+    ]
+  },
+  "H001072": {
+    "chamber": "House",
+    "fec": "H4AR02141",
+    "fec_ids": [
+      "H4AR02141"
+    ]
+  },
+  "H001073": {
+    "chamber": "House",
+    "fec": "H0TX23086",
+    "fec_ids": [
+      "H0TX23086"
+    ]
+  },
+  "H001074": {
+    "chamber": "House",
+    "fec": "H6IN09176",
+    "fec_ids": [
+      "H6IN09176"
+    ]
+  },
+  "H001075": {
+    "chamber": "Senate",
+    "fec": "S6CA00584",
+    "fec_ids": [
+      "S6CA00584"
+    ]
+  },
+  "H001076": {
+    "chamber": "Senate",
+    "fec": "S6NH00091",
+    "fec_ids": [
+      "S6NH00091"
+    ]
+  },
+  "H001077": {
+    "chamber": "House",
+    "fec": "H6LA03148",
+    "fec_ids": [
+      "H6LA03148"
+    ]
+  },
+  "H001078": {
+    "chamber": "House",
+    "fec": "H8GA06286",
+    "fec_ids": [
+      "H8GA06286"
+    ]
+  },
+  "H001079": {
+    "chamber": "Senate",
+    "fec": "S8MS00261",
+    "fec_ids": [
+      "S8MS00261"
+    ]
+  },
+  "H001080": {
+    "chamber": "House",
+    "fec": "H8NM01331",
+    "fec_ids": [
+      "H8NM01331"
+    ]
+  },
+  "H001081": {
+    "chamber": "House",
+    "fec": "H8CT05245",
+    "fec_ids": [
+      "H8CT05245"
+    ]
+  },
+  "H001082": {
+    "chamber": "Senate",
+    "fec": "S6OK04247",
+    "fec_ids": [
+      "H8OK01157",
+      "S6OK04247"
+    ]
+  },
+  "H001083": {
+    "chamber": "House",
+    "fec": "H8OK05109",
+    "fec_ids": [
+      "H8OK05109"
+    ]
+  },
+  "H001084": {
+    "chamber": "House",
+    "fec": "H8NM02156",
+    "fec_ids": [
+      "H8NM02156"
+    ]
+  },
+  "H001085": {
+    "chamber": "House",
+    "fec": "H8PA06087",
+    "fec_ids": [
+      "H8PA06087"
+    ]
+  },
+  "H001086": {
+    "chamber": "House",
+    "fec": "H0TN01118",
+    "fec_ids": [
+      "H0TN01118"
+    ]
+  },
+  "H001087": {
+    "chamber": "House",
+    "fec": "H8CA25074",
+    "fec_ids": [
+      "H8CA25074"
+    ]
+  },
+  "H001088": {
+    "chamber": "House",
+    "fec": "H0MN01045",
+    "fec_ids": [
+      "H0MN01045"
+    ]
+  },
+  "H001089": {
+    "chamber": "Senate",
+    "fec": "S8MO00160",
+    "fec_ids": [
+      "S8MO00160"
+    ]
+  },
+  "H001090": {
+    "chamber": "House",
+    "fec": "H8CA10126",
+    "fec_ids": [
+      "H8CA10126"
+    ]
+  },
+  "H001091": {
+    "chamber": "House",
+    "fec": "H0IA01174",
+    "fec_ids": [
+      "H0IA01174"
+    ]
+  },
+  "H001092": {
+    "chamber": "House",
+    "fec": "H0GA05327",
+    "fec_ids": [
+      "H0GA05327"
+    ]
+  },
+  "H001093": {
+    "chamber": "House",
+    "fec": "H6IN09143",
+    "fec_ids": [
+      "H6IN09143"
+    ]
+  },
+  "H001094": {
+    "chamber": "House",
+    "fec": "H2OR04095",
+    "fec_ids": [
+      "H2OR04095"
+    ]
+  },
+  "H001095": {
+    "chamber": "House",
+    "fec": "H0TX07170",
+    "fec_ids": [
+      "H0TX07170",
+      "S6TX00511"
+    ]
+  },
+  "H001096": {
+    "chamber": "House",
+    "fec": "H2WY00166",
+    "fec_ids": [
+      "H2WY00166",
+      "S6WY00209"
+    ]
+  },
+  "H001098": {
+    "chamber": "House",
+    "fec": "H4AZ08108",
+    "fec_ids": [
+      "H4AZ08108"
+    ]
+  },
+  "H001099": {
+    "chamber": "House",
+    "fec": "H4FL08168",
+    "fec_ids": [
+      "H4FL08168"
+    ]
+  },
+  "H001100": {
+    "chamber": "House",
+    "fec": "H4CO03357",
+    "fec_ids": [
+      "H4CO03357"
+    ]
+  },
+  "H001101": {
+    "chamber": "House",
+    "fec": "H2NC13243",
+    "fec_ids": [
+      "H2NC13243"
+    ]
+  },
+  "H001102": {
+    "chamber": "House",
+    "fec": "H6NC09200",
+    "fec_ids": [
+      "H6NC09200",
+      "H4NC08066"
+    ]
+  },
+  "H001103": {
+    "chamber": "House",
+    "fec": "H4PR01010",
+    "fec_ids": [
+      "H4PR01010"
+    ]
+  },
+  "H001104": {
+    "chamber": "Senate",
+    "fec": "S6OH00304",
+    "fec_ids": [
+      "S6OH00304"
+    ]
+  },
+  "I000023": {
+    "chamber": "House",
+    "fec": "H2SC04022",
+    "fec_ids": [
+      "H2SC04022"
+    ]
+  },
+  "I000024": {
+    "chamber": "Senate",
+    "fec": "S4OK00083",
+    "fec_ids": [
+      "S4OK00083",
+      "H6OK01102"
+    ]
+  },
+  "I000025": {
+    "chamber": "Senate",
+    "fec": "S4HI00011",
+    "fec_ids": [
+      "S4HI00011"
+    ]
+  },
+  "I000026": {
+    "chamber": "House",
+    "fec": "H2WA04090",
+    "fec_ids": [
+      "H2WA04090"
+    ]
+  },
+  "I000047": {
+    "chamber": "House",
+    "fec": "H2OK05045",
+    "fec_ids": [
+      "H2OK05045"
+    ]
+  },
+  "I000055": {
+    "chamber": "Senate",
+    "fec": "S6GA00119",
+    "fec_ids": [
+      "S6GA00119",
+      "H8GA06146"
+    ]
+  },
+  "I000056": {
+    "chamber": "House",
+    "fec": "H0CA48024",
+    "fec_ids": [
+      "H0CA48024",
+      "S8CA00135"
+    ]
+  },
+  "I000057": {
+    "chamber": "House",
+    "fec": "H0NY02085",
+    "fec_ids": [
+      "H0NY02085"
+    ]
+  },
+  "I000058": {
+    "chamber": "House",
+    "fec": "H2MD04315",
+    "fec_ids": [
+      "H2MD04315",
+      "H2MD04232"
+    ]
+  },
+  "J000020": {
+    "chamber": "House",
+    "fec": "H0NY27090",
+    "fec_ids": [
+      "H0NY27090"
+    ]
+  },
+  "J000032": {
+    "chamber": "House",
+    "fec": "H4TX18054",
+    "fec_ids": [
+      "H4TX18054"
+    ]
+  },
+  "J000070": {
+    "chamber": "House",
+    "fec": "H0LA02119",
+    "fec_ids": [
+      "H0LA02119"
+    ]
+  },
+  "J000072": {
+    "chamber": "Senate",
+    "fec": "S8VT00018",
+    "fec_ids": [
+      "H6VT00053",
+      "S8VT00018"
+    ]
+  },
+  "J000082": {
+    "chamber": "House",
+    "fec": "H6TN01180",
+    "fec_ids": [
+      "H6TN01180"
+    ]
+  },
+  "J000110": {
+    "chamber": "House",
+    "fec": "H6LA07131",
+    "fec_ids": [
+      "S4LA00040",
+      "H6LA07131"
+    ]
+  },
+  "J000126": {
+    "chamber": "House",
+    "fec": "H2TX00015",
+    "fec_ids": [
+      "H2TX00015"
+    ]
+  },
+  "J000163": {
+    "chamber": "House",
+    "fec": "H2CT06014",
+    "fec_ids": [
+      "H2CT06014"
+    ]
+  },
+  "J000174": {
+    "chamber": "House",
+    "fec": "H2TX03118",
+    "fec_ids": [
+      "H2TX03118"
+    ]
+  },
+  "J000177": {
+    "chamber": "Senate",
+    "fec": "S6SD00051",
+    "fec_ids": [
+      "S6SD00051",
+      "H6SD00044"
+    ]
+  },
+  "J000255": {
+    "chamber": "House",
+    "fec": "H2NC01081",
+    "fec_ids": [
+      "H2NC01081"
+    ]
+  },
+  "J000283": {
+    "chamber": "House",
+    "fec": "H6IL02124",
+    "fec_ids": [
+      "H6IL02124"
+    ]
+  },
+  "J000284": {
+    "chamber": "House",
+    "fec": "H8OH11067",
+    "fec_ids": [
+      "H8OH11067"
+    ]
+  },
+  "J000285": {
+    "chamber": "House",
+    "fec": "H0IL15053",
+    "fec_ids": [
+      "H0IL15053"
+    ]
+  },
+  "J000287": {
+    "chamber": "House",
+    "fec": "H4LA00016",
+    "fec_ids": [
+      "H4LA00016"
+    ]
+  },
+  "J000288": {
+    "chamber": "House",
+    "fec": "H6GA04129",
+    "fec_ids": [
+      "H6GA04129"
+    ]
+  },
+  "J000289": {
+    "chamber": "House",
+    "fec": "H6OH04082",
+    "fec_ids": [
+      "H6OH04082"
+    ]
+  },
+  "J000290": {
+    "chamber": "House",
+    "fec": "H8KS02090",
+    "fec_ids": [
+      "H8KS02090"
+    ]
+  },
+  "J000291": {
+    "chamber": "Senate",
+    "fec": "S8NE00117",
+    "fec_ids": [
+      "S8NE00117"
+    ]
+  },
+  "J000292": {
+    "chamber": "House",
+    "fec": "H0OH06189",
+    "fec_ids": [
+      "H0OH06189"
+    ]
+  },
+  "J000293": {
+    "chamber": "Senate",
+    "fec": "S0WI00197",
+    "fec_ids": [
+      "S0WI00197"
+    ]
+  },
+  "J000294": {
+    "chamber": "House",
+    "fec": "H2NY10092",
+    "fec_ids": [
+      "H2NY10092"
+    ]
+  },
+  "J000295": {
+    "chamber": "House",
+    "fec": "H2OH14064",
+    "fec_ids": [
+      "H2OH14064"
+    ]
+  },
+  "J000296": {
+    "chamber": "House",
+    "fec": "H4FL13101",
+    "fec_ids": [
+      "H4FL13101"
+    ]
+  },
+  "J000297": {
+    "chamber": "House",
+    "fec": "H4WV03070",
+    "fec_ids": [
+      "H4WV03070"
+    ]
+  },
+  "J000298": {
+    "chamber": "House",
+    "fec": "H6WA07458",
+    "fec_ids": [
+      "H6WA07458"
+    ]
+  },
+  "J000299": {
+    "chamber": "House",
+    "fec": "H6LA04138",
+    "fec_ids": [
+      "H6LA04138"
+    ]
+  },
+  "J000300": {
+    "chamber": "Senate",
+    "fec": "S0AL00156",
+    "fec_ids": [
+      "S0AL00156"
+    ]
+  },
+  "J000301": {
+    "chamber": "House",
+    "fec": "H8SD01055",
+    "fec_ids": [
+      "H8SD01055"
+    ]
+  },
+  "J000302": {
+    "chamber": "House",
+    "fec": "H8PA13125",
+    "fec_ids": [
+      "H8PA13125"
+    ]
+  },
+  "J000303": {
+    "chamber": "House",
+    "fec": "H8MI13243",
+    "fec_ids": [
+      "H8MI13243"
+    ]
+  },
+  "J000304": {
+    "chamber": "House",
+    "fec": "H0TX13228",
+    "fec_ids": [
+      "H0TX13228"
+    ]
+  },
+  "J000305": {
+    "chamber": "House",
+    "fec": "H8CA49074",
+    "fec_ids": [
+      "H8CA49074"
+    ]
+  },
+  "J000306": {
+    "chamber": "House",
+    "fec": "H0NY17174",
+    "fec_ids": [
+      "H0NY17174"
+    ]
+  },
+  "J000307": {
+    "chamber": "House",
+    "fec": "H2MI10150",
+    "fec_ids": [
+      "H2MI10150",
+      "S8MI00372"
+    ]
+  },
+  "J000308": {
+    "chamber": "House",
+    "fec": "H2NC14076",
+    "fec_ids": [
+      "H2NC14076"
+    ]
+  },
+  "J000309": {
+    "chamber": "House",
+    "fec": "H2IL01349",
+    "fec_ids": [
+      "H2IL01349"
+    ]
+  },
+  "J000310": {
+    "chamber": "House",
+    "fec": "H4TX32089",
+    "fec_ids": [
+      "H4TX32089"
+    ]
+  },
+  "J000311": {
+    "chamber": "House",
+    "fec": "H4GA03126",
+    "fec_ids": [
+      "H4GA03126"
+    ]
+  },
+  "J000312": {
+    "chamber": "Senate",
+    "fec": "S4WV00332",
+    "fec_ids": [
+      "S4WV00332"
+    ]
+  },
+  "K000008": {
+    "chamber": "House",
+    "fec": "H0PA11050",
+    "fec_ids": [
+      "H0PA11050"
+    ]
+  },
+  "K000009": {
+    "chamber": "House",
+    "fec": "H2OH09031",
+    "fec_ids": [
+      "H2OH09031"
+    ]
+  },
+  "K000016": {
+    "chamber": "House",
+    "fec": "H2OH12027",
+    "fec_ids": [
+      "H2OH12027"
+    ]
+  },
+  "K000078": {
+    "chamber": "House",
+    "fec": "H4NY19073",
+    "fec_ids": [
+      "H4NY19073"
+    ]
+  },
+  "K000105": {
+    "chamber": "Senate",
+    "fec": "S6MA00015",
+    "fec_ids": [
+      "S6MA00015"
+    ]
+  },
+  "K000113": {
+    "chamber": "House",
+    "fec": "H4RI01034",
+    "fec_ids": [
+      "H4RI01034"
+    ]
+  },
+  "K000146": {
+    "chamber": "Senate",
+    "fec": "S8NE00067",
+    "fec_ids": [
+      "S8NE00067"
+    ]
+  },
+  "K000148": {
+    "chamber": "Senate",
+    "fec": "S4MA00069",
+    "fec_ids": [
+      "S4MA00069"
+    ]
+  },
+  "K000172": {
+    "chamber": "House",
+    "fec": "H6MI07108",
+    "fec_ids": [
+      "H6MI07108"
+    ]
+  },
+  "K000180": {
+    "chamber": "House",
+    "fec": "H6MI15127",
+    "fec_ids": [
+      "H6MI15127"
+    ]
+  },
+  "K000188": {
+    "chamber": "House",
+    "fec": "H6WI03099",
+    "fec_ids": [
+      "H6WI03099"
+    ]
+  },
+  "K000210": {
+    "chamber": "House",
+    "fec": "H2NY03089",
+    "fec_ids": [
+      "H2NY03089"
+    ]
+  },
+  "K000220": {
+    "chamber": "House",
+    "fec": "H2GA01157",
+    "fec_ids": [
+      "H2GA01157"
+    ]
+  },
+  "K000259": {
+    "chamber": "House",
+    "fec": "H4WI04027",
+    "fec_ids": [
+      "H4WI04027"
+    ]
+  },
+  "K000270": {
+    "chamber": "House",
+    "fec": "H2PA04093",
+    "fec_ids": [
+      "H2PA04093",
+      "S8PA00171"
+    ]
+  },
+  "K000288": {
+    "chamber": "House",
+    "fec": "H2MI11042",
+    "fec_ids": [
+      "H2MI11042"
+    ]
+  },
+  "K000305": {
+    "chamber": "Senate",
+    "fec": "S6WI00061",
+    "fec_ids": [
+      "S6WI00061"
+    ]
+  },
+  "K000306": {
+    "chamber": "House",
+    "fec": "H2AZ02014",
+    "fec_ids": [
+      "H2AZ02014"
+    ]
+  },
+  "K000336": {
+    "chamber": "House",
+    "fec": "H6OH23033",
+    "fec_ids": [
+      "H6OH23033"
+    ]
+  },
+  "K000352": {
+    "chamber": "Senate",
+    "fec": "S4AZ00030",
+    "fec_ids": [
+      "S4AZ00030"
+    ]
+  },
+  "K000357": {
+    "chamber": "House",
+    "fec": "H2CA47113",
+    "fec_ids": [
+      "H2CA47113",
+      "H8CA36071"
+    ]
+  },
+  "K000360": {
+    "chamber": "Senate",
+    "fec": "S0IL00261",
+    "fec_ids": [
+      "H0IL10120",
+      "S0IL00261"
+    ]
+  },
+  "K000361": {
+    "chamber": "House",
+    "fec": "H0FL08042",
+    "fec_ids": [
+      "H0FL08042"
+    ]
+  },
+  "K000362": {
+    "chamber": "House",
+    "fec": "H2IA05072",
+    "fec_ids": [
+      "H2IA05072"
+    ]
+  },
+  "K000363": {
+    "chamber": "House",
+    "fec": "H8MN06047",
+    "fec_ids": [
+      "H8MN06047"
+    ]
+  },
+  "K000364": {
+    "chamber": "House",
+    "fec": "H4NY29080",
+    "fec_ids": [
+      "H4NY29080"
+    ]
+  },
+  "K000365": {
+    "chamber": "House",
+    "fec": "H6WI08122",
+    "fec_ids": [
+      "H6WI08122"
+    ]
+  },
+  "K000366": {
+    "chamber": "House",
+    "fec": "H6FL22040",
+    "fec_ids": [
+      "H6FL22040"
+    ]
+  },
+  "K000367": {
+    "chamber": "Senate",
+    "fec": "S6MN00267",
+    "fec_ids": [
+      "S6MN00267"
+    ]
+  },
+  "K000368": {
+    "chamber": "House",
+    "fec": "H8AZ01104",
+    "fec_ids": [
+      "H8AZ01104"
+    ]
+  },
+  "K000369": {
+    "chamber": "House",
+    "fec": "H6NC08111",
+    "fec_ids": [
+      "H6NC08111"
+    ]
+  },
+  "K000370": {
+    "chamber": "House",
+    "fec": "H8FL24026",
+    "fec_ids": [
+      "H8FL24026"
+    ]
+  },
+  "K000371": {
+    "chamber": "House",
+    "fec": "H8MD01086",
+    "fec_ids": [
+      "H8MD01086"
+    ]
+  },
+  "K000372": {
+    "chamber": "House",
+    "fec": "H6OH15104",
+    "fec_ids": [
+      "H6OH15104"
+    ]
+  },
+  "K000375": {
+    "chamber": "House",
+    "fec": "H0MA10082",
+    "fec_ids": [
+      "H0MA10082"
+    ]
+  },
+  "K000376": {
+    "chamber": "House",
+    "fec": "H0PA03271",
+    "fec_ids": [
+      "H0PA03271"
+    ]
+  },
+  "K000377": {
+    "chamber": "Senate",
+    "fec": "S0AZ00350",
+    "fec_ids": [
+      "S0AZ00350"
+    ]
+  },
+  "K000378": {
+    "chamber": "House",
+    "fec": "H0IL11052",
+    "fec_ids": [
+      "H0IL11052"
+    ]
+  },
+  "K000379": {
+    "chamber": "House",
+    "fec": "H2MA04073",
+    "fec_ids": [
+      "H2MA04073"
+    ]
+  },
+  "K000380": {
+    "chamber": "House",
+    "fec": "H2MI05119",
+    "fec_ids": [
+      "H2MI05119"
+    ]
+  },
+  "K000381": {
+    "chamber": "House",
+    "fec": "H2WA06129",
+    "fec_ids": [
+      "H2WA06129"
+    ]
+  },
+  "K000382": {
+    "chamber": "House",
+    "fec": "H0NH02181",
+    "fec_ids": [
+      "H0NH02181"
+    ]
+  },
+  "K000383": {
+    "chamber": "Senate",
+    "fec": "S2ME00109",
+    "fec_ids": [
+      "S2ME00109"
+    ]
+  },
+  "K000384": {
+    "chamber": "Senate",
+    "fec": "S2VA00142",
+    "fec_ids": [
+      "S2VA00142"
+    ]
+  },
+  "K000385": {
+    "chamber": "House",
+    "fec": "H2IL02172",
+    "fec_ids": [
+      "H2IL02172",
+      "S6IL00474"
+    ]
+  },
+  "K000386": {
+    "chamber": "House",
+    "fec": "H4NY24073",
+    "fec_ids": [
+      "H4NY24073"
+    ]
+  },
+  "K000387": {
+    "chamber": "House",
+    "fec": "H4CA25123",
+    "fec_ids": [
+      "H4CA25123"
+    ]
+  },
+  "K000388": {
+    "chamber": "House",
+    "fec": "H6MS01131",
+    "fec_ids": [
+      "H6MS01131"
+    ]
+  },
+  "K000389": {
+    "chamber": "House",
+    "fec": "H4CA12055",
+    "fec_ids": [
+      "H4CA12055"
+    ]
+  },
+  "K000390": {
+    "chamber": "House",
+    "fec": "H2NV00050",
+    "fec_ids": [
+      "H2NV00050"
+    ]
+  },
+  "K000391": {
+    "chamber": "House",
+    "fec": "H6IL08147",
+    "fec_ids": [
+      "H6IL08147",
+      "S6IL00482"
+    ]
+  },
+  "K000392": {
+    "chamber": "House",
+    "fec": "H2TN07103",
+    "fec_ids": [
+      "H2TN07103"
+    ]
+  },
+  "K000393": {
+    "chamber": "Senate",
+    "fec": "S4LA00065",
+    "fec_ids": [
+      "S4LA00065"
+    ]
+  },
+  "K000394": {
+    "chamber": "Senate",
+    "fec": "S4NJ00466",
+    "fec_ids": [
+      "H8NJ03206",
+      "S4NJ00466"
+    ]
+  },
+  "K000395": {
+    "chamber": "House",
+    "fec": "H0PA12181",
+    "fec_ids": [
+      "H0PA12181"
+    ]
+  },
+  "K000396": {
+    "chamber": "House",
+    "fec": "H0HI02155",
+    "fec_ids": [
+      "H0HI02155"
+    ]
+  },
+  "K000397": {
+    "chamber": "House",
+    "fec": "H8CA39240",
+    "fec_ids": [
+      "H8CA39240"
+    ]
+  },
+  "K000398": {
+    "chamber": "House",
+    "fec": "H0NJ07261",
+    "fec_ids": [
+      "H0NJ07261"
+    ]
+  },
+  "K000399": {
+    "chamber": "House",
+    "fec": "H2VA02064",
+    "fec_ids": [
+      "H2VA02064"
+    ]
+  },
+  "K000400": {
+    "chamber": "House",
+    "fec": "H2CA37304",
+    "fec_ids": [
+      "H2CA37304"
+    ]
+  },
+  "K000401": {
+    "chamber": "House",
+    "fec": "H2CA03157",
+    "fec_ids": [
+      "H2CA03157"
+    ]
+  },
+  "K000402": {
+    "chamber": "House",
+    "fec": "H4NY26078",
+    "fec_ids": [
+      "H4NY26078"
+    ]
+  },
+  "K000403": {
+    "chamber": "House",
+    "fec": "H4UT03260",
+    "fec_ids": [
+      "H4UT03260"
+    ]
+  },
+  "K000404": {
+    "chamber": "House",
+    "fec": "H4MP01022",
+    "fec_ids": [
+      "H4MP01022"
+    ]
+  },
+  "K000405": {
+    "chamber": "House",
+    "fec": "H4NC13116",
+    "fec_ids": [
+      "H4NC13116"
+    ]
+  },
+  "L000035": {
+    "chamber": "Senate",
+    "fec": "S8AR00112",
+    "fec_ids": [
+      "S8AR00112",
+      "H2AR01022"
+    ]
+  },
+  "L000043": {
+    "chamber": "House",
+    "fec": "H6TX09033",
+    "fec_ids": [
+      "H6TX09033"
+    ]
+  },
+  "L000090": {
+    "chamber": "House",
+    "fec": "H0CA11022",
+    "fec_ids": [
+      "H0CA11022"
+    ]
+  },
+  "L000096": {
+    "chamber": "House",
+    "fec": "H4OK01040",
+    "fec_ids": [
+      "H4OK01040"
+    ]
+  },
+  "L000111": {
+    "chamber": "House",
+    "fec": "H4IA05102",
+    "fec_ids": [
+      "H4IA05102"
+    ]
+  },
+  "L000123": {
+    "chamber": "Senate",
+    "fec": "S2NJ00080",
+    "fec_ids": [
+      "S2NJ00080"
+    ]
+  },
+  "L000155": {
+    "chamber": "House",
+    "fec": "H2NY02057",
+    "fec_ids": [
+      "H2NY02057",
+      "S0NY00303"
+    ]
+  },
+  "L000169": {
+    "chamber": "House",
+    "fec": "H6IA01015",
+    "fec_ids": [
+      "H6IA01015"
+    ]
+  },
+  "L000174": {
+    "chamber": "Senate",
+    "fec": "S4VT00017",
+    "fec_ids": [
+      "S4VT00017"
+    ]
+  },
+  "L000261": {
+    "chamber": "Senate",
+    "fec": "S8MI00158",
+    "fec_ids": [
+      "S8MI00158"
+    ]
+  },
+  "L000263": {
+    "chamber": "House",
+    "fec": "H2MI17023",
+    "fec_ids": [
+      "H2MI17023"
+    ]
+  },
+  "L000266": {
+    "chamber": "House",
+    "fec": "H0KS02188",
+    "fec_ids": [
+      "H0KS02188"
+    ]
+  },
+  "L000273": {
+    "chamber": "House",
+    "fec": "H0NM03102",
+    "fec_ids": [
+      "H0NM03102"
+    ]
+  },
+  "L000274": {
+    "chamber": "House",
+    "fec": "H8CA37079",
+    "fec_ids": [
+      "H8CA37079"
+    ]
+  },
+  "L000287": {
+    "chamber": "House",
+    "fec": "H6GA05217",
+    "fec_ids": [
+      "H6GA05217"
+    ]
+  },
+  "L000293": {
+    "chamber": "House",
+    "fec": "H4KY02030",
+    "fec_ids": [
+      "H4KY02030"
+    ]
+  },
+  "L000304": {
+    "chamber": "Senate",
+    "fec": "S8CT00022",
+    "fec_ids": [
+      "S8CT00022"
+    ]
+  },
+  "L000321": {
+    "chamber": "House",
+    "fec": "H0GA04023",
+    "fec_ids": [
+      "H0GA04023"
+    ]
+  },
+  "L000342": {
+    "chamber": "House",
+    "fec": "H2IL05019",
+    "fec_ids": [
+      "H2IL05019"
+    ]
+  },
+  "L000397": {
+    "chamber": "House",
+    "fec": "H4CA16049",
+    "fec_ids": [
+      "H4CA16049"
+    ]
+  },
+  "L000447": {
+    "chamber": "Senate",
+    "fec": "S8MS00162",
+    "fec_ids": [
+      "S8MS00162"
+    ]
+  },
+  "L000480": {
+    "chamber": "House",
+    "fec": "H8NY20056",
+    "fec_ids": [
+      "H8NY20056"
+    ]
+  },
+  "L000491": {
+    "chamber": "House",
+    "fec": "H4OK06056",
+    "fec_ids": [
+      "H4OK06056"
+    ]
+  },
+  "L000504": {
+    "chamber": "Senate",
+    "fec": "S4IN00014",
+    "fec_ids": [
+      "S4IN00014"
+    ]
+  },
+  "L000517": {
+    "chamber": "House",
+    "fec": "H6CA34112",
+    "fec_ids": [
+      "H6CA34112"
+    ]
+  },
+  "L000521": {
+    "chamber": "House",
+    "fec": "H2MN06073",
+    "fec_ids": [
+      "H2MN06073"
+    ]
+  },
+  "L000550": {
+    "chamber": "Senate",
+    "fec": "S6LA00227",
+    "fec_ids": [
+      "S6LA00227",
+      "P00003483"
+    ]
+  },
+  "L000551": {
+    "chamber": "House",
+    "fec": "H8CA09060",
+    "fec_ids": [
+      "H8CA09060"
+    ]
+  },
+  "L000552": {
+    "chamber": "House",
+    "fec": "H4IL18059",
+    "fec_ids": [
+      "H4IL18059"
+    ]
+  },
+  "L000553": {
+    "chamber": "House",
+    "fec": "H4OH19036",
+    "fec_ids": [
+      "H4OH19036"
+    ]
+  },
+  "L000554": {
+    "chamber": "House",
+    "fec": "H2NJ02037",
+    "fec_ids": [
+      "H2NJ02037"
+    ]
+  },
+  "L000556": {
+    "chamber": "House",
+    "fec": "H6NY36015",
+    "fec_ids": [
+      "H6NY36015"
+    ]
+  },
+  "L000557": {
+    "chamber": "House",
+    "fec": "H8CT01046",
+    "fec_ids": [
+      "H8CT01046"
+    ]
+  },
+  "L000558": {
+    "chamber": "House",
+    "fec": "H8KY00035",
+    "fec_ids": [
+      "H8KY00035"
+    ]
+  },
+  "L000559": {
+    "chamber": "House",
+    "fec": "H0RI02139",
+    "fec_ids": [
+      "H0RI02139"
+    ]
+  },
+  "L000560": {
+    "chamber": "House",
+    "fec": "H0WA02080",
+    "fec_ids": [
+      "H0WA02080"
+    ]
+  },
+  "L000562": {
+    "chamber": "House",
+    "fec": "H2MA09072",
+    "fec_ids": [
+      "H2MA09072",
+      "S0MA00083"
+    ]
+  },
+  "L000563": {
+    "chamber": "House",
+    "fec": "H4IL03077",
+    "fec_ids": [
+      "H4IL03077"
+    ]
+  },
+  "L000564": {
+    "chamber": "House",
+    "fec": "H6CO05159",
+    "fec_ids": [
+      "H6CO05159"
+    ]
+  },
+  "L000565": {
+    "chamber": "House",
+    "fec": "H6IA02146",
+    "fec_ids": [
+      "H6IA02146"
+    ]
+  },
+  "L000566": {
+    "chamber": "House",
+    "fec": "H8OH05036",
+    "fec_ids": [
+      "H8OH05036"
+    ]
+  },
+  "L000567": {
+    "chamber": "House",
+    "fec": "H6NJ12136",
+    "fec_ids": [
+      "H6NJ12136",
+      "H8NJ07124"
+    ]
+  },
+  "L000568": {
+    "chamber": "House",
+    "fec": "H8NY26095",
+    "fec_ids": [
+      "H8NY26095"
+    ]
+  },
+  "L000569": {
+    "chamber": "House",
+    "fec": "H8MO09153",
+    "fec_ids": [
+      "H8MO09153"
+    ]
+  },
+  "L000570": {
+    "chamber": "Senate",
+    "fec": "S0NM00058",
+    "fec_ids": [
+      "H8NM03196",
+      "S0NM00058"
+    ]
+  },
+  "L000571": {
+    "chamber": "Senate",
+    "fec": "S0WY00137",
+    "fec_ids": [
+      "H8WY00148",
+      "S0WY00137"
+    ]
+  },
+  "L000572": {
+    "chamber": "Senate",
+    "fec": "S2FL00227",
+    "fec_ids": [
+      "S2FL00227"
+    ]
+  },
+  "L000573": {
+    "chamber": "House",
+    "fec": "H0ID01253",
+    "fec_ids": [
+      "H0ID01253"
+    ]
+  },
+  "L000574": {
+    "chamber": "House",
+    "fec": "H0LA03141",
+    "fec_ids": [
+      "H0LA03141"
+    ]
+  },
+  "L000575": {
+    "chamber": "Senate",
+    "fec": "S4OK00232",
+    "fec_ids": [
+      "H0OK05114",
+      "S4OK00232"
+    ]
+  },
+  "L000576": {
+    "chamber": "House",
+    "fec": "H0MO07113",
+    "fec_ids": [
+      "H0MO07113"
+    ]
+  },
+  "L000577": {
+    "chamber": "Senate",
+    "fec": "S0UT00165",
+    "fec_ids": [
+      "S0UT00165"
+    ]
+  },
+  "L000578": {
+    "chamber": "House",
+    "fec": "H2CA02142",
+    "fec_ids": [
+      "H2CA02142",
+      "H2CA01144"
+    ]
+  },
+  "L000579": {
+    "chamber": "House",
+    "fec": "H2CA00104",
+    "fec_ids": [
+      "H2CA00104"
+    ]
+  },
+  "L000580": {
+    "chamber": "House",
+    "fec": "H8NM01257",
+    "fec_ids": [
+      "H8NM01257"
+    ]
+  },
+  "L000581": {
+    "chamber": "House",
+    "fec": "H2MI14111",
+    "fec_ids": [
+      "H2MI14111"
+    ]
+  },
+  "L000582": {
+    "chamber": "House",
+    "fec": "H4CA33119",
+    "fec_ids": [
+      "H4CA33119"
+    ]
+  },
+  "L000583": {
+    "chamber": "House",
+    "fec": "H4GA11061",
+    "fec_ids": [
+      "H4GA11061"
+    ]
+  },
+  "L000584": {
+    "chamber": "House",
+    "fec": "H2UT04023",
+    "fec_ids": [
+      "H2UT04023"
+    ]
+  },
+  "L000585": {
+    "chamber": "House",
+    "fec": "H6IL18088",
+    "fec_ids": [
+      "H6IL18088"
+    ]
+  },
+  "L000586": {
+    "chamber": "House",
+    "fec": "H0FL02086",
+    "fec_ids": [
+      "H0FL02086"
+    ]
+  },
+  "L000587": {
+    "chamber": "House",
+    "fec": "H6MN02149",
+    "fec_ids": [
+      "H6MN02149"
+    ]
+  },
+  "L000588": {
+    "chamber": "House",
+    "fec": "H8PA18181",
+    "fec_ids": [
+      "H8PA18181"
+    ]
+  },
+  "L000589": {
+    "chamber": "House",
+    "fec": "H8AZ08158",
+    "fec_ids": [
+      "H8AZ08158"
+    ]
+  },
+  "L000590": {
+    "chamber": "House",
+    "fec": "H6NV04020",
+    "fec_ids": [
+      "H6NV04020"
+    ]
+  },
+  "L000591": {
+    "chamber": "House",
+    "fec": "H8VA02111",
+    "fec_ids": [
+      "H8VA02111"
+    ]
+  },
+  "L000592": {
+    "chamber": "House",
+    "fec": "H8MI09118",
+    "fec_ids": [
+      "H8MI09118"
+    ]
+  },
+  "L000593": {
+    "chamber": "House",
+    "fec": "H8CA49058",
+    "fec_ids": [
+      "H8CA49058"
+    ]
+  },
+  "L000594": {
+    "chamber": "Senate",
+    "fec": "S0GA00526",
+    "fec_ids": [
+      "S0GA00526"
+    ]
+  },
+  "L000595": {
+    "chamber": "House",
+    "fec": "H2LA05126",
+    "fec_ids": [
+      "H2LA05126",
+      "S6LA00664"
+    ]
+  },
+  "L000596": {
+    "chamber": "House",
+    "fec": "H0FL13158",
+    "fec_ids": [
+      "H0FL13158"
+    ]
+  },
+  "L000597": {
+    "chamber": "House",
+    "fec": "H2FL15241",
+    "fec_ids": [
+      "H2FL15241"
+    ]
+  },
+  "L000598": {
+    "chamber": "House",
+    "fec": "H2NY01190",
+    "fec_ids": [
+      "H2NY01190"
+    ]
+  },
+  "L000599": {
+    "chamber": "House",
+    "fec": "H2NY17162",
+    "fec_ids": [
+      "H2NY17162"
+    ]
+  },
+  "L000600": {
+    "chamber": "House",
+    "fec": "H2NY23228",
+    "fec_ids": [
+      "H2NY23228"
+    ]
+  },
+  "L000601": {
+    "chamber": "House",
+    "fec": "H2OH01194",
+    "fec_ids": [
+      "H2OH01194"
+    ]
+  },
+  "L000602": {
+    "chamber": "House",
+    "fec": "H2PA18200",
+    "fec_ids": [
+      "H2PA18200"
+    ]
+  },
+  "L000603": {
+    "chamber": "House",
+    "fec": "H2TX08182",
+    "fec_ids": [
+      "H2TX08182"
+    ]
+  },
+  "L000604": {
+    "chamber": "House",
+    "fec": "H4CO04348",
+    "fec_ids": [
+      "H4CO04348"
+    ]
+  },
+  "L000605": {
+    "chamber": "House",
+    "fec": "H4TX18245",
+    "fec_ids": [
+      "H4TX18245"
+    ]
+  },
+  "L000606": {
+    "chamber": "House",
+    "fec": "H4NY16087",
+    "fec_ids": [
+      "H4NY16087"
+    ]
+  },
+  "L000607": {
+    "chamber": "House",
+    "fec": "H4CA16197",
+    "fec_ids": [
+      "H4CA16197"
+    ]
+  },
+  "M000019": {
+    "chamber": "Senate",
+    "fec": "S8FL00034",
+    "fec_ids": [
+      "H2FL10051",
+      "S8FL00034"
+    ]
+  },
+  "M000087": {
+    "chamber": "House",
+    "fec": "H2NY14037",
+    "fec_ids": [
+      "H2NY14037"
+    ]
+  },
+  "M000090": {
+    "chamber": "House",
+    "fec": "H4CT05053",
+    "fec_ids": [
+      "H4CT05053"
+    ]
+  },
+  "M000133": {
+    "chamber": "Senate",
+    "fec": "S4MA00028",
+    "fec_ids": [
+      "H6MA07101",
+      "S4MA00028"
+    ]
+  },
+  "M000194": {
+    "chamber": "House",
+    "fec": "H0SC01394",
+    "fec_ids": [
+      "H0SC01394"
+    ]
+  },
+  "M000206": {
+    "chamber": "House",
+    "fec": "H2CA30028",
+    "fec_ids": [
+      "H2CA30028"
+    ]
+  },
+  "M000212": {
+    "chamber": "House",
+    "fec": "H2PA20065",
+    "fec_ids": [
+      "H2PA20065"
+    ]
+  },
+  "M000249": {
+    "chamber": "House",
+    "fec": "H8CA03014",
+    "fec_ids": [
+      "H8CA03014",
+      "S2CA00302"
+    ]
+  },
+  "M000303": {
+    "chamber": "Senate",
+    "fec": "S6AZ00019",
+    "fec_ids": [
+      "S6AZ00019",
+      "P80002801"
+    ]
+  },
+  "M000309": {
+    "chamber": "House",
+    "fec": "H6NY04112",
+    "fec_ids": [
+      "H6NY04112"
+    ]
+  },
+  "M000312": {
+    "chamber": "House",
+    "fec": "H4MA03022",
+    "fec_ids": [
+      "H4MA03022"
+    ]
+  },
+  "M000316": {
+    "chamber": "House",
+    "fec": "H4MO05069",
+    "fec_ids": [
+      "H4MO05069"
+    ]
+  },
+  "M000317": {
+    "chamber": "House",
+    "fec": "H0NY11078",
+    "fec_ids": [
+      "H0NY11078"
+    ]
+  },
+  "M000350": {
+    "chamber": "House",
+    "fec": "H0FL05014",
+    "fec_ids": [
+      "H0FL05014",
+      "S8FL00075"
+    ]
+  },
+  "M000355": {
+    "chamber": "Senate",
+    "fec": "S2KY00012",
+    "fec_ids": [
+      "S2KY00012"
+    ]
+  },
+  "M000388": {
+    "chamber": "House",
+    "fec": "H8LA04134",
+    "fec_ids": [
+      "H8LA04134"
+    ]
+  },
+  "M000404": {
+    "chamber": "House",
+    "fec": "H8WA07132",
+    "fec_ids": [
+      "H8WA07132"
+    ]
+  },
+  "M000472": {
+    "chamber": "House",
+    "fec": "H2NY24036",
+    "fec_ids": [
+      "H2NY24036"
+    ]
+  },
+  "M000477": {
+    "chamber": "House",
+    "fec": "H2CO03054",
+    "fec_ids": [
+      "H2CO03054",
+      "S8CO00164"
+    ]
+  },
+  "M000481": {
+    "chamber": "House",
+    "fec": "H4IN02051",
+    "fec_ids": [
+      "H4IN02051"
+    ]
+  },
+  "M000485": {
+    "chamber": "House",
+    "fec": "H8NC07044",
+    "fec_ids": [
+      "H8NC07044"
+    ]
+  },
+  "M000508": {
+    "chamber": "House",
+    "fec": "H2CA25036",
+    "fec_ids": [
+      "H2CA25036"
+    ]
+  },
+  "M000523": {
+    "chamber": "House",
+    "fec": "H2GA11016",
+    "fec_ids": [
+      "H2GA11016"
+    ]
+  },
+  "M000590": {
+    "chamber": "House",
+    "fec": "H8NY23084",
+    "fec_ids": [
+      "H8NY23084"
+    ]
+  },
+  "M000627": {
+    "chamber": "House",
+    "fec": "H2MA05054",
+    "fec_ids": [
+      "H2MA05054"
+    ]
+  },
+  "M000628": {
+    "chamber": "House",
+    "fec": "H2FL17023",
+    "fec_ids": [
+      "H2FL17023"
+    ]
+  },
+  "M000639": {
+    "chamber": "Senate",
+    "fec": "S6NJ00289",
+    "fec_ids": [
+      "H2NJ13075",
+      "S6NJ00289"
+    ]
+  },
+  "M000669": {
+    "chamber": "House",
+    "fec": "H2WA02045",
+    "fec_ids": [
+      "H2WA02045"
+    ]
+  },
+  "M000687": {
+    "chamber": "House",
+    "fec": "H6MD07020",
+    "fec_ids": [
+      "S6MD03185",
+      "H6MD07020",
+      "H0MD07114"
+    ]
+  },
+  "M000689": {
+    "chamber": "House",
+    "fec": "H2FL08055",
+    "fec_ids": [
+      "H2FL08055"
+    ]
+  },
+  "M000702": {
+    "chamber": "Senate",
+    "fec": "S6MD00140",
+    "fec_ids": [
+      "S6MD00140"
+    ]
+  },
+  "M000714": {
+    "chamber": "House",
+    "fec": "H6CA37222",
+    "fec_ids": [
+      "H6CA37222"
+    ]
+  },
+  "M000720": {
+    "chamber": "House",
+    "fec": "H2FL10119",
+    "fec_ids": [
+      "H2FL10119"
+    ]
+  },
+  "M000725": {
+    "chamber": "House",
+    "fec": "H6CA07043",
+    "fec_ids": [
+      "H6CA07043"
+    ]
+  },
+  "M000795": {
+    "chamber": "House",
+    "fec": "H2MN02056",
+    "fec_ids": [
+      "H2MN02056",
+      "S0MN00120"
+    ]
+  },
+  "M000797": {
+    "chamber": "House",
+    "fec": "H6HI02038",
+    "fec_ids": [
+      "H6HI02038"
+    ]
+  },
+  "M000834": {
+    "chamber": "House",
+    "fec": "H6MA09032",
+    "fec_ids": [
+      "H6MA09032"
+    ]
+  },
+  "M000844": {
+    "chamber": "House",
+    "fec": "H2WV01029",
+    "fec_ids": [
+      "H2WV01029"
+    ]
+  },
+  "M000871": {
+    "chamber": "House",
+    "fec": "H0KS01123",
+    "fec_ids": [
+      "H0KS01123"
+    ]
+  },
+  "M000933": {
+    "chamber": "House",
+    "fec": "H0VA08040",
+    "fec_ids": [
+      "H0VA08040"
+    ]
+  },
+  "M000934": {
+    "chamber": "Senate",
+    "fec": "S0KS00091",
+    "fec_ids": [
+      "H6KS01096",
+      "S0KS00091"
+    ]
+  },
+  "M000941": {
+    "chamber": "House",
+    "fec": "H0MD08021",
+    "fec_ids": [
+      "H0MD08021"
+    ]
+  },
+  "M001054": {
+    "chamber": "Senate",
+    "fec": "S6NY00052",
+    "fec_ids": [
+      "S6NY00052"
+    ]
+  },
+  "M001085": {
+    "chamber": "Senate",
+    "fec": "S0AK00063",
+    "fec_ids": [
+      "S0AK00063"
+    ]
+  },
+  "M001111": {
+    "chamber": "Senate",
+    "fec": "S2WA00189",
+    "fec_ids": [
+      "S2WA00189"
+    ]
+  },
+  "M001120": {
+    "chamber": "House",
+    "fec": "H6PA12030",
+    "fec_ids": [
+      "H6PA12030"
+    ]
+  },
+  "M001134": {
+    "chamber": "House",
+    "fec": "H4NC09106",
+    "fec_ids": [
+      "H4NC09106"
+    ]
+  },
+  "M001135": {
+    "chamber": "House",
+    "fec": "H8NC13067",
+    "fec_ids": [
+      "H8NC13067"
+    ]
+  },
+  "M001136": {
+    "chamber": "House",
+    "fec": "H0MI10287",
+    "fec_ids": [
+      "H0MI10287"
+    ]
+  },
+  "M001137": {
+    "chamber": "House",
+    "fec": "H8NY06048",
+    "fec_ids": [
+      "H8NY06048"
+    ]
+  },
+  "M001138": {
+    "chamber": "House",
+    "fec": "H0IL16085",
+    "fec_ids": [
+      "H0IL16085"
+    ]
+  },
+  "M001139": {
+    "chamber": "House",
+    "fec": "H8CA41063",
+    "fec_ids": [
+      "H8CA41063"
+    ]
+  },
+  "M001140": {
+    "chamber": "House",
+    "fec": "H8KS03049",
+    "fec_ids": [
+      "H8KS03049"
+    ]
+  },
+  "M001142": {
+    "chamber": "House",
+    "fec": "H0UT02096",
+    "fec_ids": [
+      "H0UT02096"
+    ]
+  },
+  "M001143": {
+    "chamber": "House",
+    "fec": "H0MN04049",
+    "fec_ids": [
+      "H0MN04049"
+    ]
+  },
+  "M001144": {
+    "chamber": "House",
+    "fec": "H2FL01100",
+    "fec_ids": [
+      "H2FL01100"
+    ]
+  },
+  "M001146": {
+    "chamber": "House",
+    "fec": "H0GA08032",
+    "fec_ids": [
+      "H0GA08032"
+    ]
+  },
+  "M001147": {
+    "chamber": "House",
+    "fec": "H2MI00037",
+    "fec_ids": [
+      "H2MI00037"
+    ]
+  },
+  "M001148": {
+    "chamber": "House",
+    "fec": "H2FL17056",
+    "fec_ids": [
+      "H2FL17056"
+    ]
+  },
+  "M001149": {
+    "chamber": "House",
+    "fec": "H2ME02097",
+    "fec_ids": [
+      "H2ME02097"
+    ]
+  },
+  "M001150": {
+    "chamber": "House",
+    "fec": "H6MI12181",
+    "fec_ids": [
+      "H6MI12181"
+    ]
+  },
+  "M001151": {
+    "chamber": "House",
+    "fec": "H2PA18143",
+    "fec_ids": [
+      "H2PA18143"
+    ]
+  },
+  "M001152": {
+    "chamber": "House",
+    "fec": "H2CO04045",
+    "fec_ids": [
+      "H2CO04045"
+    ]
+  },
+  "M001153": {
+    "chamber": "Senate",
+    "fec": "S4AK00099",
+    "fec_ids": [
+      "S4AK00099"
+    ]
+  },
+  "M001154": {
+    "chamber": "House",
+    "fec": "H2NC13029",
+    "fec_ids": [
+      "H2NC13029"
+    ]
+  },
+  "M001155": {
+    "chamber": "House",
+    "fec": "H4FL14059",
+    "fec_ids": [
+      "H4FL14059"
+    ]
+  },
+  "M001156": {
+    "chamber": "House",
+    "fec": "H4NC10047",
+    "fec_ids": [
+      "H4NC10047"
+    ]
+  },
+  "M001157": {
+    "chamber": "House",
+    "fec": "H4TX10093",
+    "fec_ids": [
+      "H4TX10093"
+    ]
+  },
+  "M001158": {
+    "chamber": "House",
+    "fec": "H4TX24094",
+    "fec_ids": [
+      "H4TX24094"
+    ]
+  },
+  "M001159": {
+    "chamber": "House",
+    "fec": "H4WA05077",
+    "fec_ids": [
+      "H4WA05077"
+    ]
+  },
+  "M001160": {
+    "chamber": "House",
+    "fec": "H4WI04183",
+    "fec_ids": [
+      "H4WI04183"
+    ]
+  },
+  "M001161": {
+    "chamber": "House",
+    "fec": "H4LA03028",
+    "fec_ids": [
+      "H4LA03028"
+    ]
+  },
+  "M001162": {
+    "chamber": "Senate",
+    "fec": "S4FL00298",
+    "fec_ids": [
+      "S4FL00298"
+    ]
+  },
+  "M001163": {
+    "chamber": "House",
+    "fec": "H6CA05195",
+    "fec_ids": [
+      "H6CA05195"
+    ]
+  },
+  "M001164": {
+    "chamber": "House",
+    "fec": "H6FL16059",
+    "fec_ids": [
+      "H6FL16059"
+    ]
+  },
+  "M001165": {
+    "chamber": "House",
+    "fec": "H6CA22125",
+    "fec_ids": [
+      "H6CA22125"
+    ]
+  },
+  "M001166": {
+    "chamber": "House",
+    "fec": "H4CA11081",
+    "fec_ids": [
+      "H4CA11081"
+    ]
+  },
+  "M001167": {
+    "chamber": "House",
+    "fec": "H6AZ05067",
+    "fec_ids": [
+      "H6AZ05067"
+    ]
+  },
+  "M001168": {
+    "chamber": "House",
+    "fec": "H6PA08194",
+    "fec_ids": [
+      "H6PA08194"
+    ]
+  },
+  "M001169": {
+    "chamber": "Senate",
+    "fec": "S2CT00132",
+    "fec_ids": [
+      "H6CT05124",
+      "S2CT00132"
+    ]
+  },
+  "M001170": {
+    "chamber": "Senate",
+    "fec": "S6MO00305",
+    "fec_ids": [
+      "S6MO00305",
+      "P80005721"
+    ]
+  },
+  "M001171": {
+    "chamber": "House",
+    "fec": "H6NY25125",
+    "fec_ids": [
+      "H6NY25125"
+    ]
+  },
+  "M001172": {
+    "chamber": "House",
+    "fec": "H8CO04067",
+    "fec_ids": [
+      "H8CO04067"
+    ]
+  },
+  "M001173": {
+    "chamber": "House",
+    "fec": "H6NY29168",
+    "fec_ids": [
+      "H6NY29168"
+    ]
+  },
+  "M001174": {
+    "chamber": "House",
+    "fec": "H8NY13077",
+    "fec_ids": [
+      "H8NY13077"
+    ]
+  },
+  "M001175": {
+    "chamber": "House",
+    "fec": "H8ID01090",
+    "fec_ids": [
+      "H8ID01090"
+    ]
+  },
+  "M001176": {
+    "chamber": "Senate",
+    "fec": "S8OR00207",
+    "fec_ids": [
+      "S8OR00207"
+    ]
+  },
+  "M001177": {
+    "chamber": "House",
+    "fec": "H8CA04152",
+    "fec_ids": [
+      "H8CA04152",
+      "H6CA21135"
+    ]
+  },
+  "M001178": {
+    "chamber": "House",
+    "fec": "H0NY20079",
+    "fec_ids": [
+      "H0NY20079"
+    ]
+  },
+  "M001179": {
+    "chamber": "House",
+    "fec": "H0PA10078",
+    "fec_ids": [
+      "H0PA10078"
+    ]
+  },
+  "M001180": {
+    "chamber": "House",
+    "fec": "H0WV01072",
+    "fec_ids": [
+      "H0WV01072"
+    ]
+  },
+  "M001181": {
+    "chamber": "House",
+    "fec": "H0PA07082",
+    "fec_ids": [
+      "H0PA07082"
+    ]
+  },
+  "M001182": {
+    "chamber": "House",
+    "fec": "H0SC05031",
+    "fec_ids": [
+      "H0SC05031"
+    ]
+  },
+  "M001183": {
+    "chamber": "Senate",
+    "fec": "S0WV00090",
+    "fec_ids": [
+      "S0WV00090"
+    ]
+  },
+  "M001184": {
+    "chamber": "House",
+    "fec": "H2KY04121",
+    "fec_ids": [
+      "H2KY04121"
+    ]
+  },
+  "M001185": {
+    "chamber": "House",
+    "fec": "H2NY22139",
+    "fec_ids": [
+      "H2NY22139"
+    ]
+  },
+  "M001186": {
+    "chamber": "House",
+    "fec": "H0MI03308",
+    "fec_ids": [
+      "H0MI03308"
+    ]
+  },
+  "M001187": {
+    "chamber": "House",
+    "fec": "H2NC11080",
+    "fec_ids": [
+      "H2NC11080"
+    ]
+  },
+  "M001188": {
+    "chamber": "House",
+    "fec": "H2NY06116",
+    "fec_ids": [
+      "H2NY06116"
+    ]
+  },
+  "M001189": {
+    "chamber": "House",
+    "fec": "H0IN02125",
+    "fec_ids": [
+      "H0IN02125",
+      "H0IN05094"
+    ]
+  },
+  "M001190": {
+    "chamber": "Senate",
+    "fec": "S2OK00186",
+    "fec_ids": [
+      "H2OK02083",
+      "S2OK00186"
+    ]
+  },
+  "M001191": {
+    "chamber": "House",
+    "fec": "H2FL22072",
+    "fec_ids": [
+      "H2FL22072"
+    ]
+  },
+  "M001192": {
+    "chamber": "House",
+    "fec": "H4LA05130",
+    "fec_ids": [
+      "H4LA05130"
+    ]
+  },
+  "M001193": {
+    "chamber": "House",
+    "fec": "H4NJ03130",
+    "fec_ids": [
+      "H4NJ03130"
+    ]
+  },
+  "M001194": {
+    "chamber": "House",
+    "fec": "H4MI04126",
+    "fec_ids": [
+      "H4MI04126"
+    ]
+  },
+  "M001195": {
+    "chamber": "House",
+    "fec": "H4WV02080",
+    "fec_ids": [
+      "H4WV02080"
+    ]
+  },
+  "M001196": {
+    "chamber": "House",
+    "fec": "H4MA06090",
+    "fec_ids": [
+      "H4MA06090",
+      "S6MA00296"
+    ]
+  },
+  "M001197": {
+    "chamber": "Senate",
+    "fec": "S8AZ00221",
+    "fec_ids": [
+      "S8AZ00221",
+      "H2AZ08102"
+    ]
+  },
+  "M001198": {
+    "chamber": "Senate",
+    "fec": "S0KS00315",
+    "fec_ids": [
+      "H6KS01179",
+      "S0KS00315"
+    ]
+  },
+  "M001199": {
+    "chamber": "House",
+    "fec": "H6FL18097",
+    "fec_ids": [
+      "H6FL18097"
+    ]
+  },
+  "M001200": {
+    "chamber": "House",
+    "fec": "H6VA04061",
+    "fec_ids": [
+      "H6VA04061"
+    ]
+  },
+  "M001201": {
+    "chamber": "House",
+    "fec": "H4MI04118",
+    "fec_ids": [
+      "H4MI04118"
+    ]
+  },
+  "M001202": {
+    "chamber": "House",
+    "fec": "H6FL07140",
+    "fec_ids": [
+      "H6FL07140"
+    ]
+  },
+  "M001203": {
+    "chamber": "House",
+    "fec": "H8NJ07223",
+    "fec_ids": [
+      "H8NJ07223"
+    ]
+  },
+  "M001204": {
+    "chamber": "House",
+    "fec": "H8PA10147",
+    "fec_ids": [
+      "H8PA10147"
+    ]
+  },
+  "M001205": {
+    "chamber": "House",
+    "fec": "H8WV03097",
+    "fec_ids": [
+      "H8WV03097"
+    ]
+  },
+  "M001206": {
+    "chamber": "House",
+    "fec": "H8NY25105",
+    "fec_ids": [
+      "H8NY25105"
+    ]
+  },
+  "M001207": {
+    "chamber": "House",
+    "fec": "H8FL26039",
+    "fec_ids": [
+      "H8FL26039"
+    ]
+  },
+  "M001208": {
+    "chamber": "House",
+    "fec": "H8GA06393",
+    "fec_ids": [
+      "H8GA06393"
+    ]
+  },
+  "M001209": {
+    "chamber": "House",
+    "fec": "H8UT04053",
+    "fec_ids": [
+      "H8UT04053"
+    ]
+  },
+  "M001210": {
+    "chamber": "House",
+    "fec": "H0NC03172",
+    "fec_ids": [
+      "H0NC03172"
+    ]
+  },
+  "M001211": {
+    "chamber": "House",
+    "fec": "H0IL15129",
+    "fec_ids": [
+      "H0IL15129"
+    ]
+  },
+  "M001212": {
+    "chamber": "House",
+    "fec": "H8AL02171",
+    "fec_ids": [
+      "H8AL02171",
+      "S6AL00476"
+    ]
+  },
+  "M001213": {
+    "chamber": "House",
+    "fec": "H0UT01205",
+    "fec_ids": [
+      "H0UT01205"
+    ]
+  },
+  "M001214": {
+    "chamber": "House",
+    "fec": "H0IN01150",
+    "fec_ids": [
+      "H0IN01150"
+    ]
+  },
+  "M001215": {
+    "chamber": "House",
+    "fec": "H8IA02043",
+    "fec_ids": [
+      "H8IA02043"
+    ]
+  },
+  "M001216": {
+    "chamber": "House",
+    "fec": "H2FL07156",
+    "fec_ids": [
+      "H2FL07156"
+    ]
+  },
+  "M001217": {
+    "chamber": "House",
+    "fec": "H2FL22171",
+    "fec_ids": [
+      "H2FL22171"
+    ]
+  },
+  "M001218": {
+    "chamber": "House",
+    "fec": "H0GA07273",
+    "fec_ids": [
+      "H0GA07273"
+    ]
+  },
+  "M001219": {
+    "chamber": "House",
+    "fec": "H2GU01031",
+    "fec_ids": [
+      "H2GU01031"
+    ]
+  },
+  "M001220": {
+    "chamber": "House",
+    "fec": "H2KY03206",
+    "fec_ids": [
+      "H2KY03206"
+    ]
+  },
+  "M001221": {
+    "chamber": "House",
+    "fec": "H2NY19127",
+    "fec_ids": [
+      "H2NY19127"
+    ]
+  },
+  "M001222": {
+    "chamber": "House",
+    "fec": "H2OH16051",
+    "fec_ids": [
+      "H2OH16051"
+    ]
+  },
+  "M001223": {
+    "chamber": "House",
+    "fec": "H2RI02184",
+    "fec_ids": [
+      "H2RI02184"
+    ]
+  },
+  "M001224": {
+    "chamber": "House",
+    "fec": "H2TX01112",
+    "fec_ids": [
+      "H2TX01112"
+    ]
+  },
+  "M001225": {
+    "chamber": "House",
+    "fec": "H2CA14162",
+    "fec_ids": [
+      "H2CA14162"
+    ]
+  },
+  "M001226": {
+    "chamber": "House",
+    "fec": "H2NJ08232",
+    "fec_ids": [
+      "H2NJ08232"
+    ]
+  },
+  "M001227": {
+    "chamber": "House",
+    "fec": "H4VA04066",
+    "fec_ids": [
+      "H4VA04066"
+    ]
+  },
+  "M001228": {
+    "chamber": "House",
+    "fec": "H4UT02296",
+    "fec_ids": [
+      "H4UT02296"
+    ]
+  },
+  "M001229": {
+    "chamber": "House",
+    "fec": "H4NJ10176",
+    "fec_ids": [
+      "H4NJ10176"
+    ]
+  },
+  "M001230": {
+    "chamber": "House",
+    "fec": "H8PA15195",
+    "fec_ids": [
+      "H8PA15195"
+    ]
+  },
+  "M001231": {
+    "chamber": "House",
+    "fec": "H4NY22085",
+    "fec_ids": [
+      "H4NY22085"
+    ]
+  },
+  "M001232": {
+    "chamber": "House",
+    "fec": "H4MD06340",
+    "fec_ids": [
+      "H4MD06340"
+    ]
+  },
+  "M001233": {
+    "chamber": "House",
+    "fec": "H4IN08249",
+    "fec_ids": [
+      "H4IN08249"
+    ]
+  },
+  "M001234": {
+    "chamber": "House",
+    "fec": "H4MN03118",
+    "fec_ids": [
+      "H4MN03118"
+    ]
+  },
+  "M001235": {
+    "chamber": "House",
+    "fec": "H4WV02205",
+    "fec_ids": [
+      "H4WV02205"
+    ]
+  },
+  "M001236": {
+    "chamber": "House",
+    "fec": "H4NC14015",
+    "fec_ids": [
+      "H4NC14015"
+    ]
+  },
+  "M001237": {
+    "chamber": "House",
+    "fec": "H4MI08218",
+    "fec_ids": [
+      "H4MI08218"
+    ]
+  },
+  "M001238": {
+    "chamber": "House",
+    "fec": "H4DE00045",
+    "fec_ids": [
+      "H4DE00045"
+    ]
+  },
+  "M001239": {
+    "chamber": "House",
+    "fec": "H2VA07196",
+    "fec_ids": [
+      "H2VA07196",
+      "H0VA07133"
+    ]
+  },
+  "M001240": {
+    "chamber": "House",
+    "fec": "H4NC06177",
+    "fec_ids": [
+      "H4NC06177"
+    ]
+  },
+  "M001241": {
+    "chamber": "House",
+    "fec": "H4CA47085",
+    "fec_ids": [
+      "H4CA47085"
+    ]
+  },
+  "M001242": {
+    "chamber": "Senate",
+    "fec": "S4OH00192",
+    "fec_ids": [
+      "S4OH00192"
+    ]
+  },
+  "M001243": {
+    "chamber": "Senate",
+    "fec": "S2PA00661",
+    "fec_ids": [
+      "S2PA00661"
+    ]
+  },
+  "M001244": {
+    "chamber": "Senate",
+    "fec": "S6FL00640",
+    "fec_ids": [
+      "S6FL00640"
+    ]
+  },
+  "M001245": {
+    "chamber": "House",
+    "fec": "H6TX18232",
+    "fec_ids": [
+      "H6TX18232"
+    ]
+  },
+  "M001246": {
+    "chamber": "House",
+    "fec": "H6NJ11286",
+    "fec_ids": [
+      "H6NJ11286"
+    ]
+  },
+  "N000002": {
+    "chamber": "House",
+    "fec": "H2NY17071",
+    "fec_ids": [
+      "H2NY17071"
+    ]
+  },
+  "N000015": {
+    "chamber": "House",
+    "fec": "H8MA02041",
+    "fec_ids": [
+      "H8MA02041"
+    ]
+  },
+  "N000026": {
+    "chamber": "House",
+    "fec": "H0TX22302",
+    "fec_ids": [
+      "H0TX22302"
+    ]
+  },
+  "N000032": {
+    "chamber": "Senate",
+    "fec": "S8FL00166",
+    "fec_ids": [
+      "S8FL00166"
+    ]
+  },
+  "N000051": {
+    "chamber": "House",
+    "fec": "H4WA05028",
+    "fec_ids": [
+      "H4WA05028",
+      "S4WA00458"
+    ]
+  },
+  "N000081": {
+    "chamber": "House",
+    "fec": "H4OH18079",
+    "fec_ids": [
+      "H4OH18079"
+    ]
+  },
+  "N000102": {
+    "chamber": "Senate",
+    "fec": "S0OK00107",
+    "fec_ids": [
+      "S0OK00107"
+    ]
+  },
+  "N000127": {
+    "chamber": "House",
+    "fec": "H2MN08111",
+    "fec_ids": [
+      "H2MN08111"
+    ]
+  },
+  "N000143": {
+    "chamber": "House",
+    "fec": "H6KY03090",
+    "fec_ids": [
+      "H6KY03090"
+    ]
+  },
+  "N000147": {
+    "chamber": "House",
+    "fec": "H0DC00058",
+    "fec_ids": [
+      "H0DC00058"
+    ]
+  },
+  "N000159": {
+    "chamber": "House",
+    "fec": "H4GA10022",
+    "fec_ids": [
+      "H4GA10022"
+    ]
+  },
+  "N000172": {
+    "chamber": "House",
+    "fec": "H0IA02040",
+    "fec_ids": [
+      "H0IA02040"
+    ]
+  },
+  "N000179": {
+    "chamber": "House",
+    "fec": "H8CA34068",
+    "fec_ids": [
+      "H8CA34068"
+    ]
+  },
+  "N000180": {
+    "chamber": "Senate",
+    "fec": "S6NE00095",
+    "fec_ids": [
+      "S6NE00095"
+    ]
+  },
+  "N000181": {
+    "chamber": "House",
+    "fec": "H8CA20059",
+    "fec_ids": [
+      "H8CA20059"
+    ]
+  },
+  "N000182": {
+    "chamber": "House",
+    "fec": "H4TX19102",
+    "fec_ids": [
+      "H4TX19102"
+    ]
+  },
+  "N000183": {
+    "chamber": "House",
+    "fec": "H8VA02046",
+    "fec_ids": [
+      "H8VA02046"
+    ]
+  },
+  "N000184": {
+    "chamber": "House",
+    "fec": "H0SD00054",
+    "fec_ids": [
+      "H0SD00054"
+    ]
+  },
+  "N000185": {
+    "chamber": "House",
+    "fec": "H0FL05139",
+    "fec_ids": [
+      "H0FL05139"
+    ]
+  },
+  "N000186": {
+    "chamber": "House",
+    "fec": "H0MS01043",
+    "fec_ids": [
+      "H0MS01043"
+    ]
+  },
+  "N000187": {
+    "chamber": "House",
+    "fec": "H2CA35118",
+    "fec_ids": [
+      "H2CA35118"
+    ]
+  },
+  "N000188": {
+    "chamber": "House",
+    "fec": "H4NJ01084",
+    "fec_ids": [
+      "H4NJ01084"
+    ]
+  },
+  "N000189": {
+    "chamber": "House",
+    "fec": "H4WA04104",
+    "fec_ids": [
+      "H4WA04104"
+    ]
+  },
+  "N000190": {
+    "chamber": "House",
+    "fec": "H8SC05158",
+    "fec_ids": [
+      "H8SC05158",
+      "S6SC04445"
+    ]
+  },
+  "N000191": {
+    "chamber": "House",
+    "fec": "H8CO02160",
+    "fec_ids": [
+      "H8CO02160"
+    ]
+  },
+  "N000192": {
+    "chamber": "House",
+    "fec": "H8IL03102",
+    "fec_ids": [
+      "H8IL03102"
+    ]
+  },
+  "N000193": {
+    "chamber": "House",
+    "fec": "H2IA03119",
+    "fec_ids": [
+      "H2IA03119"
+    ]
+  },
+  "N000194": {
+    "chamber": "House",
+    "fec": "H2NC14019",
+    "fec_ids": [
+      "H2NC14019"
+    ]
+  },
+  "O000006": {
+    "chamber": "House",
+    "fec": "H6MN08047",
+    "fec_ids": [
+      "H6MN08047"
+    ]
+  },
+  "O000007": {
+    "chamber": "House",
+    "fec": "H6WI07033",
+    "fec_ids": [
+      "H6WI07033"
+    ]
+  },
+  "O000019": {
+    "chamber": "House",
+    "fec": "H0CA08135",
+    "fec_ids": [
+      "H0CA08135"
+    ]
+  },
+  "O000085": {
+    "chamber": "House",
+    "fec": "H2MA01020",
+    "fec_ids": [
+      "H2MA01020"
+    ]
+  },
+  "O000086": {
+    "chamber": "House",
+    "fec": "H0UT04076",
+    "fec_ids": [
+      "H0UT04076"
+    ]
+  },
+  "O000107": {
+    "chamber": "House",
+    "fec": "H2TX27026",
+    "fec_ids": [
+      "H2TX27026"
+    ]
+  },
+  "O000159": {
+    "chamber": "House",
+    "fec": "H2NY12023",
+    "fec_ids": [
+      "H2NY12023"
+    ]
+  },
+  "O000163": {
+    "chamber": "House",
+    "fec": "H2OH04032",
+    "fec_ids": [
+      "H2OH04032"
+    ]
+  },
+  "O000164": {
+    "chamber": "House",
+    "fec": "H8CA03105",
+    "fec_ids": [
+      "H8CA03105"
+    ]
+  },
+  "O000167": {
+    "chamber": "Senate",
+    "fec": "S4IL00180",
+    "fec_ids": [
+      "S4IL00180"
+    ]
+  },
+  "O000168": {
+    "chamber": "House",
+    "fec": "H8TX22107",
+    "fec_ids": [
+      "H8TX22107"
+    ]
+  },
+  "O000169": {
+    "chamber": "House",
+    "fec": "H0NY23081",
+    "fec_ids": [
+      "H0NY23081"
+    ]
+  },
+  "O000170": {
+    "chamber": "House",
+    "fec": "H2TX16185",
+    "fec_ids": [
+      "H2TX16185"
+    ]
+  },
+  "O000171": {
+    "chamber": "House",
+    "fec": "H6AZ01199",
+    "fec_ids": [
+      "H6AZ01199"
+    ]
+  },
+  "O000172": {
+    "chamber": "House",
+    "fec": "H8NY15148",
+    "fec_ids": [
+      "H8NY15148"
+    ]
+  },
+  "O000173": {
+    "chamber": "House",
+    "fec": "H8MN05239",
+    "fec_ids": [
+      "H8MN05239"
+    ]
+  },
+  "O000174": {
+    "chamber": "Senate",
+    "fec": "S8GA00180",
+    "fec_ids": [
+      "H8GA06195",
+      "S8GA00180"
+    ]
+  },
+  "O000175": {
+    "chamber": "House",
+    "fec": "H2TN05446",
+    "fec_ids": [
+      "H2TN05446"
+    ]
+  },
+  "O000176": {
+    "chamber": "House",
+    "fec": "H4MD02232",
+    "fec_ids": [
+      "H4MD02232"
+    ]
+  },
+  "O000177": {
+    "chamber": "House",
+    "fec": "H8MO09146",
+    "fec_ids": [
+      "H8MO09146",
+      "H4MO03221"
+    ]
+  },
+  "P000005": {
+    "chamber": "House",
+    "fec": "H2CA43047",
+    "fec_ids": [
+      "H2CA43047"
+    ]
+  },
+  "P000034": {
+    "chamber": "House",
+    "fec": "H8NJ03073",
+    "fec_ids": [
+      "H8NJ03073",
+      "S6NJ00263"
+    ]
+  },
+  "P000048": {
+    "chamber": "House",
+    "fec": "H0TX11230",
+    "fec_ids": [
+      "H0TX11230"
+    ]
+  },
+  "P000096": {
+    "chamber": "House",
+    "fec": "H6NJ08118",
+    "fec_ids": [
+      "H6NJ08118"
+    ]
+  },
+  "P000099": {
+    "chamber": "House",
+    "fec": "H2AZ02055",
+    "fec_ids": [
+      "H2AZ02055"
+    ]
+  },
+  "P000145": {
+    "chamber": "Senate",
+    "fec": "S2CA00955",
+    "fec_ids": [
+      "S2CA00955"
+    ]
+  },
+  "P000149": {
+    "chamber": "House",
+    "fec": "H0NJ10026",
+    "fec_ids": [
+      "H0NJ10026"
+    ]
+  },
+  "P000171": {
+    "chamber": "House",
+    "fec": "H6IN07121",
+    "fec_ids": [
+      "H6IN07121"
+    ]
+  },
+  "P000197": {
+    "chamber": "House",
+    "fec": "H8CA05035",
+    "fec_ids": [
+      "H8CA05035"
+    ]
+  },
+  "P000258": {
+    "chamber": "House",
+    "fec": "H2MN07014",
+    "fec_ids": [
+      "H2MN07014"
+    ]
+  },
+  "P000263": {
+    "chamber": "House",
+    "fec": "H6PA05091",
+    "fec_ids": [
+      "H6PA05091"
+    ]
+  },
+  "P000265": {
+    "chamber": "House",
+    "fec": "H0WI06061",
+    "fec_ids": [
+      "H0WI06061"
+    ]
+  },
+  "P000323": {
+    "chamber": "House",
+    "fec": "H6MS03046",
+    "fec_ids": [
+      "H6MS03046"
+    ]
+  },
+  "P000326": {
+    "chamber": "House",
+    "fec": "H6VA02057",
+    "fec_ids": [
+      "H6VA02057",
+      "S2VA00050"
+    ]
+  },
+  "P000373": {
+    "chamber": "House",
+    "fec": "H6PA16197",
+    "fec_ids": [
+      "H6PA16197"
+    ]
+  },
+  "P000419": {
+    "chamber": "House",
+    "fec": "H2CA11051",
+    "fec_ids": [
+      "H2CA11051"
+    ]
+  },
+  "P000422": {
+    "chamber": "House",
+    "fec": "H2ND00057",
+    "fec_ids": [
+      "H2ND00057"
+    ]
+  },
+  "P000444": {
+    "chamber": "House",
+    "fec": "H8IL10016",
+    "fec_ids": [
+      "H8IL10016"
+    ]
+  },
+  "P000449": {
+    "chamber": "Senate",
+    "fec": "S0OH00133",
+    "fec_ids": [
+      "S0OH00133",
+      "H4OH02032"
+    ]
+  },
+  "P000523": {
+    "chamber": "House",
+    "fec": "H6NC04037",
+    "fec_ids": [
+      "H6NC04037"
+    ]
+  },
+  "P000555": {
+    "chamber": "House",
+    "fec": "H2OH15046",
+    "fec_ids": [
+      "H2OH15046"
+    ]
+  },
+  "P000583": {
+    "chamber": "House",
+    "fec": "H6TX22101",
+    "fec_ids": [
+      "H6TX22101"
+    ]
+  },
+  "P000584": {
+    "chamber": "House",
+    "fec": "H8IL19066",
+    "fec_ids": [
+      "H8IL19066"
+    ]
+  },
+  "P000585": {
+    "chamber": "House",
+    "fec": "H0PA19053",
+    "fec_ids": [
+      "H0PA19053"
+    ]
+  },
+  "P000586": {
+    "chamber": "House",
+    "fec": "H0FL12051",
+    "fec_ids": [
+      "H0FL12051"
+    ]
+  },
+  "P000587": {
+    "chamber": "House",
+    "fec": "H8IN02060",
+    "fec_ids": [
+      "H8IN02060"
+    ]
+  },
+  "P000588": {
+    "chamber": "House",
+    "fec": "H2NM02126",
+    "fec_ids": [
+      "H2NM02126",
+      "S0NM00041"
+    ]
+  },
+  "P000589": {
+    "chamber": "House",
+    "fec": "H0NV01078",
+    "fec_ids": [
+      "H0NV01078"
+    ]
+  },
+  "P000590": {
+    "chamber": "Senate",
+    "fec": "S0AR00028",
+    "fec_ids": [
+      "S0AR00028"
+    ]
+  },
+  "P000591": {
+    "chamber": "House",
+    "fec": "H4GA06087",
+    "fec_ids": [
+      "H4GA06087"
+    ]
+  },
+  "P000592": {
+    "chamber": "House",
+    "fec": "H4TX02108",
+    "fec_ids": [
+      "H4TX02108"
+    ]
+  },
+  "P000593": {
+    "chamber": "House",
+    "fec": "H6CO07023",
+    "fec_ids": [
+      "H6CO07023"
+    ]
+  },
+  "P000594": {
+    "chamber": "House",
+    "fec": "H8MN03077",
+    "fec_ids": [
+      "H8MN03077"
+    ]
+  },
+  "P000595": {
+    "chamber": "Senate",
+    "fec": "S4MI00355",
+    "fec_ids": [
+      "H8MI09068",
+      "S4MI00355"
+    ]
+  },
+  "P000596": {
+    "chamber": "House",
+    "fec": "H8PR00062",
+    "fec_ids": [
+      "H8PR00062"
+    ]
+  },
+  "P000597": {
+    "chamber": "House",
+    "fec": "H8ME01120",
+    "fec_ids": [
+      "H8ME01120",
+      "S0ME00038"
+    ]
+  },
+  "P000598": {
+    "chamber": "House",
+    "fec": "H8CO02137",
+    "fec_ids": [
+      "H8CO02137"
+    ]
+  },
+  "P000599": {
+    "chamber": "House",
+    "fec": "H8FL15107",
+    "fec_ids": [
+      "H8FL15107"
+    ]
+  },
+  "P000600": {
+    "chamber": "House",
+    "fec": "H8VA05106",
+    "fec_ids": [
+      "H8VA05106"
+    ]
+  },
+  "P000601": {
+    "chamber": "House",
+    "fec": "H0MS04120",
+    "fec_ids": [
+      "H0MS04120"
+    ]
+  },
+  "P000602": {
+    "chamber": "House",
+    "fec": "H0KS04051",
+    "fec_ids": [
+      "H0KS04051"
+    ]
+  },
+  "P000603": {
+    "chamber": "Senate",
+    "fec": "S0KY00156",
+    "fec_ids": [
+      "S0KY00156"
+    ]
+  },
+  "P000604": {
+    "chamber": "House",
+    "fec": "H2NJ10154",
+    "fec_ids": [
+      "H2NJ10154"
+    ]
+  },
+  "P000605": {
+    "chamber": "House",
+    "fec": "H2PA04135",
+    "fec_ids": [
+      "H2PA04135"
+    ]
+  },
+  "P000606": {
+    "chamber": "House",
+    "fec": "H2NC09134",
+    "fec_ids": [
+      "H2NC09134"
+    ]
+  },
+  "P000607": {
+    "chamber": "House",
+    "fec": "H2WI02124",
+    "fec_ids": [
+      "H2WI02124"
+    ]
+  },
+  "P000608": {
+    "chamber": "House",
+    "fec": "H2CA52089",
+    "fec_ids": [
+      "H2CA52089"
+    ]
+  },
+  "P000609": {
+    "chamber": "House",
+    "fec": "H4AL06098",
+    "fec_ids": [
+      "H4AL06098"
+    ]
+  },
+  "P000610": {
+    "chamber": "House",
+    "fec": "H2VI00082",
+    "fec_ids": [
+      "H2VI00082"
+    ]
+  },
+  "P000611": {
+    "chamber": "House",
+    "fec": "H4ME02234",
+    "fec_ids": [
+      "S2ME00158",
+      "H4ME02234"
+    ]
+  },
+  "P000612": {
+    "chamber": "Senate",
+    "fec": "S4GA11285",
+    "fec_ids": [
+      "S4GA11285"
+    ]
+  },
+  "P000613": {
+    "chamber": "House",
+    "fec": "H6CA20152",
+    "fec_ids": [
+      "H6CA20152"
+    ]
+  },
+  "P000614": {
+    "chamber": "House",
+    "fec": "H8NH01210",
+    "fec_ids": [
+      "H8NH01210",
+      "S6NH00141"
+    ]
+  },
+  "P000615": {
+    "chamber": "House",
+    "fec": "H8IN06129",
+    "fec_ids": [
+      "H8IN06129"
+    ]
+  },
+  "P000616": {
+    "chamber": "House",
+    "fec": "H8MN03143",
+    "fec_ids": [
+      "H8MN03143"
+    ]
+  },
+  "P000617": {
+    "chamber": "House",
+    "fec": "H8MA07032",
+    "fec_ids": [
+      "H8MA07032"
+    ]
+  },
+  "P000618": {
+    "chamber": "House",
+    "fec": "H8CA45130",
+    "fec_ids": [
+      "H8CA45130"
+    ]
+  },
+  "P000619": {
+    "chamber": "House",
+    "fec": "H2AK01158",
+    "fec_ids": [
+      "H2AK01158"
+    ]
+  },
+  "P000620": {
+    "chamber": "House",
+    "fec": "H8CO07045",
+    "fec_ids": [
+      "H8CO07045"
+    ]
+  },
+  "P000621": {
+    "chamber": "House",
+    "fec": "H4NJ09194",
+    "fec_ids": [
+      "H4NJ09194"
+    ]
+  },
+  "P000622": {
+    "chamber": "House",
+    "fec": "H6FL01390",
+    "fec_ids": [
+      "H6FL01390"
+    ]
+  },
+  "Q000016": {
+    "chamber": "House",
+    "fec": "H2NY30041",
+    "fec_ids": [
+      "H2NY30041"
+    ]
+  },
+  "Q000023": {
+    "chamber": "House",
+    "fec": "H0IL05096",
+    "fec_ids": [
+      "H0IL05096"
+    ]
+  },
+  "Q000024": {
+    "chamber": "House",
+    "fec": "H0AZ03362",
+    "fec_ids": [
+      "H0AZ03362"
+    ]
+  },
+  "R000004": {
+    "chamber": "House",
+    "fec": "H2CA19054",
+    "fec_ids": [
+      "H2CA19054"
+    ]
+  },
+  "R000011": {
+    "chamber": "House",
+    "fec": "H6WV04057",
+    "fec_ids": [
+      "H6WV04057"
+    ]
+  },
+  "R000033": {
+    "chamber": "House",
+    "fec": "H0MN00013",
+    "fec_ids": [
+      "H0MN00013"
+    ]
+  },
+  "R000053": {
+    "chamber": "House",
+    "fec": "H6NY19029",
+    "fec_ids": [
+      "H6NY19029"
+    ]
+  },
+  "R000103": {
+    "chamber": "House",
+    "fec": "H4MT00050",
+    "fec_ids": [
+      "H4MT00050"
+    ]
+  },
+  "R000122": {
+    "chamber": "Senate",
+    "fec": "S6RI00163",
+    "fec_ids": [
+      "S6RI00163",
+      "H0RI02071"
+    ]
+  },
+  "R000141": {
+    "chamber": "House",
+    "fec": "H6OH16029",
+    "fec_ids": [
+      "H6OH16029"
+    ]
+  },
+  "R000146": {
+    "chamber": "Senate",
+    "fec": "S6NV00028",
+    "fec_ids": [
+      "S6NV00028"
+    ]
+  },
+  "R000170": {
+    "chamber": "House",
+    "fec": "H6TX00115",
+    "fec_ids": [
+      "H6TX00115"
+    ]
+  },
+  "R000258": {
+    "chamber": "House",
+    "fec": "H6AL03058",
+    "fec_ids": [
+      "H6AL03058"
+    ]
+  },
+  "R000281": {
+    "chamber": "House",
+    "fec": "H4MI13093",
+    "fec_ids": [
+      "H4MI13093"
+    ]
+  },
+  "R000295": {
+    "chamber": "Senate",
+    "fec": "S8VA00156",
+    "fec_ids": [
+      "S8VA00156"
+    ]
+  },
+  "R000305": {
+    "chamber": "House",
+    "fec": "H0NC02125",
+    "fec_ids": [
+      "H0NC02125"
+    ]
+  },
+  "R000307": {
+    "chamber": "Senate",
+    "fec": "S6KS00080",
+    "fec_ids": [
+      "S6KS00080",
+      "H0KS01016"
+    ]
+  },
+  "R000361": {
+    "chamber": "Senate",
+    "fec": "S4WV00027",
+    "fec_ids": [
+      "S4WV00027"
+    ]
+  },
+  "R000385": {
+    "chamber": "House",
+    "fec": "H0IN03065",
+    "fec_ids": [
+      "H0IN03065"
+    ]
+  },
+  "R000386": {
+    "chamber": "House",
+    "fec": "H6CA27231",
+    "fec_ids": [
+      "H6CA27231"
+    ]
+  },
+  "R000395": {
+    "chamber": "House",
+    "fec": "H0KY05015",
+    "fec_ids": [
+      "H0KY05015"
+    ]
+  },
+  "R000409": {
+    "chamber": "House",
+    "fec": "H8CA42061",
+    "fec_ids": [
+      "H8CA42061"
+    ]
+  },
+  "R000417": {
+    "chamber": "House",
+    "fec": "H2PR00016",
+    "fec_ids": [
+      "H2PR00016"
+    ]
+  },
+  "R000435": {
+    "chamber": "House",
+    "fec": "H0FL18025",
+    "fec_ids": [
+      "H0FL18025"
+    ]
+  },
+  "R000460": {
+    "chamber": "Senate",
+    "fec": "S6DE00016",
+    "fec_ids": [
+      "S6DE00016"
+    ]
+  },
+  "R000462": {
+    "chamber": "House",
+    "fec": "H6NJ09165",
+    "fec_ids": [
+      "H6NJ09165"
+    ]
+  },
+  "R000465": {
+    "chamber": "House",
+    "fec": "H8NJ07017",
+    "fec_ids": [
+      "H8NJ07017"
+    ]
+  },
+  "R000486": {
+    "chamber": "House",
+    "fec": "H2CA33048",
+    "fec_ids": [
+      "H2CA33048"
+    ]
+  },
+  "R000487": {
+    "chamber": "House",
+    "fec": "H6CA39020",
+    "fec_ids": [
+      "H6CA39020"
+    ]
+  },
+  "R000515": {
+    "chamber": "House",
+    "fec": "H2IL01042",
+    "fec_ids": [
+      "H2IL01042"
+    ]
+  },
+  "R000566": {
+    "chamber": "House",
+    "fec": "H6KS02227",
+    "fec_ids": [
+      "H6KS02227"
+    ]
+  },
+  "R000568": {
+    "chamber": "House",
+    "fec": "H8TX28013",
+    "fec_ids": [
+      "H8TX28013"
+    ]
+  },
+  "R000569": {
+    "chamber": "House",
+    "fec": "H8NY27077",
+    "fec_ids": [
+      "H8NY27077"
+    ]
+  },
+  "R000570": {
+    "chamber": "House",
+    "fec": "H8WI01024",
+    "fec_ids": [
+      "H8WI01024"
+    ]
+  },
+  "R000571": {
+    "chamber": "House",
+    "fec": "H0MT00033",
+    "fec_ids": [
+      "H0MT00033"
+    ]
+  },
+  "R000572": {
+    "chamber": "House",
+    "fec": "H0MI08042",
+    "fec_ids": [
+      "H0MI08042"
+    ]
+  },
+  "R000573": {
+    "chamber": "House",
+    "fec": "H0AR04038",
+    "fec_ids": [
+      "H0AR04038"
+    ]
+  },
+  "R000574": {
+    "chamber": "House",
+    "fec": "H2AZ01172",
+    "fec_ids": [
+      "H2AZ01172"
+    ]
+  },
+  "R000575": {
+    "chamber": "House",
+    "fec": "H2AL03032",
+    "fec_ids": [
+      "H2AL03032"
+    ]
+  },
+  "R000576": {
+    "chamber": "House",
+    "fec": "H2MD02160",
+    "fec_ids": [
+      "H2MD02160"
+    ]
+  },
+  "R000577": {
+    "chamber": "House",
+    "fec": "H2OH17109",
+    "fec_ids": [
+      "H2OH17109"
+    ]
+  },
+  "R000578": {
+    "chamber": "House",
+    "fec": "H4WA08071",
+    "fec_ids": [
+      "H4WA08071"
+    ]
+  },
+  "R000579": {
+    "chamber": "House",
+    "fec": "H8NY19223",
+    "fec_ids": [
+      "H8NY19223"
+    ]
+  },
+  "R000580": {
+    "chamber": "House",
+    "fec": "H6IL06117",
+    "fec_ids": [
+      "H6IL06117",
+      "H8IL13051"
+    ]
+  },
+  "R000581": {
+    "chamber": "House",
+    "fec": "H8CA37137",
+    "fec_ids": [
+      "H8CA37137"
+    ]
+  },
+  "R000582": {
+    "chamber": "House",
+    "fec": "H6TN01388",
+    "fec_ids": [
+      "H6TN01388"
+    ]
+  },
+  "R000583": {
+    "chamber": "House",
+    "fec": "H8FL16022",
+    "fec_ids": [
+      "H8FL16022"
+    ]
+  },
+  "R000584": {
+    "chamber": "Senate",
+    "fec": "S8ID00092",
+    "fec_ids": [
+      "S8ID00092"
+    ]
+  },
+  "R000585": {
+    "chamber": "House",
+    "fec": "H0NY29054",
+    "fec_ids": [
+      "H0NY29054"
+    ]
+  },
+  "R000586": {
+    "chamber": "House",
+    "fec": "H0OH16097",
+    "fec_ids": [
+      "H0OH16097"
+    ]
+  },
+  "R000587": {
+    "chamber": "House",
+    "fec": "H0WI08075",
+    "fec_ids": [
+      "H0WI08075"
+    ]
+  },
+  "R000588": {
+    "chamber": "House",
+    "fec": "H8LA02054",
+    "fec_ids": [
+      "H8LA02054"
+    ]
+  },
+  "R000589": {
+    "chamber": "House",
+    "fec": "H0VA02084",
+    "fec_ids": [
+      "H0VA02084"
+    ]
+  },
+  "R000590": {
+    "chamber": "House",
+    "fec": "H0FL25038",
+    "fec_ids": [
+      "H0FL25038"
+    ]
+  },
+  "R000591": {
+    "chamber": "House",
+    "fec": "H0AL02087",
+    "fec_ids": [
+      "H0AL02087"
+    ]
+  },
+  "R000592": {
+    "chamber": "House",
+    "fec": "H0IN04170",
+    "fec_ids": [
+      "H0IN04170"
+    ]
+  },
+  "R000593": {
+    "chamber": "House",
+    "fec": "H0FL12101",
+    "fec_ids": [
+      "H0FL12101"
+    ]
+  },
+  "R000594": {
+    "chamber": "House",
+    "fec": "H0NJ03153",
+    "fec_ids": [
+      "H0NJ03153"
+    ]
+  },
+  "R000595": {
+    "chamber": "Senate",
+    "fec": "S0FL00338",
+    "fec_ids": [
+      "S0FL00338"
+    ]
+  },
+  "R000596": {
+    "chamber": "House",
+    "fec": "H2FL14194",
+    "fec_ids": [
+      "H2FL14194"
+    ]
+  },
+  "R000597": {
+    "chamber": "House",
+    "fec": "H2SC07066",
+    "fec_ids": [
+      "H2SC07066"
+    ]
+  },
+  "R000598": {
+    "chamber": "House",
+    "fec": "H0PA04220",
+    "fec_ids": [
+      "H0PA04220"
+    ]
+  },
+  "R000599": {
+    "chamber": "House",
+    "fec": "H2CA36439",
+    "fec_ids": [
+      "H2CA36439"
+    ]
+  },
+  "R000600": {
+    "chamber": "House",
+    "fec": "H4AS00036",
+    "fec_ids": [
+      "H4AS00036"
+    ]
+  },
+  "R000601": {
+    "chamber": "House",
+    "fec": "H4TX04153",
+    "fec_ids": [
+      "H4TX04153"
+    ]
+  },
+  "R000602": {
+    "chamber": "House",
+    "fec": "H4NY04075",
+    "fec_ids": [
+      "H4NY04075"
+    ]
+  },
+  "R000603": {
+    "chamber": "House",
+    "fec": "H2NC07096",
+    "fec_ids": [
+      "H2NC07096"
+    ]
+  },
+  "R000604": {
+    "chamber": "House",
+    "fec": "H4OK05132",
+    "fec_ids": [
+      "H4OK05132"
+    ]
+  },
+  "R000605": {
+    "chamber": "Senate",
+    "fec": "S4SD00049",
+    "fec_ids": [
+      "S4SD00049"
+    ]
+  },
+  "R000606": {
+    "chamber": "House",
+    "fec": "H6MD08457",
+    "fec_ids": [
+      "H6MD08457"
+    ]
+  },
+  "R000607": {
+    "chamber": "House",
+    "fec": "H6FL19087",
+    "fec_ids": [
+      "H6FL19087"
+    ]
+  },
+  "R000608": {
+    "chamber": "Senate",
+    "fec": "S8NV00156",
+    "fec_ids": [
+      "H6NV03139",
+      "S8NV00156"
+    ]
+  },
+  "R000609": {
+    "chamber": "House",
+    "fec": "H6FL04105",
+    "fec_ids": [
+      "H6FL04105"
+    ]
+  },
+  "R000610": {
+    "chamber": "House",
+    "fec": "H8PA18199",
+    "fec_ids": [
+      "H8PA18199"
+    ]
+  },
+  "R000611": {
+    "chamber": "House",
+    "fec": "H8VA05171",
+    "fec_ids": [
+      "H8VA05171"
+    ]
+  },
+  "R000612": {
+    "chamber": "House",
+    "fec": "H8TN06094",
+    "fec_ids": [
+      "H8TN06094"
+    ]
+  },
+  "R000613": {
+    "chamber": "House",
+    "fec": "H8NY11113",
+    "fec_ids": [
+      "H8NY11113"
+    ]
+  },
+  "R000614": {
+    "chamber": "House",
+    "fec": "H8TX21307",
+    "fec_ids": [
+      "H8TX21307"
+    ]
+  },
+  "R000615": {
+    "chamber": "Senate",
+    "fec": "S8UT00176",
+    "fec_ids": [
+      "S8UT00176",
+      "S4MA00143"
+    ]
+  },
+  "R000616": {
+    "chamber": "House",
+    "fec": "H8CA48035",
+    "fec_ids": [
+      "H8CA48035"
+    ]
+  },
+  "R000617": {
+    "chamber": "House",
+    "fec": "H2IL03162",
+    "fec_ids": [
+      "H2IL03162"
+    ]
+  },
+  "R000618": {
+    "chamber": "Senate",
+    "fec": "S6NE00129",
+    "fec_ids": [
+      "S6NE00129"
+    ]
+  },
+  "R000619": {
+    "chamber": "House",
+    "fec": "H4OH06165",
+    "fec_ids": [
+      "H4OH06165"
+    ]
+  },
+  "R000620": {
+    "chamber": "House",
+    "fec": "H4CA29141",
+    "fec_ids": [
+      "H4CA29141"
+    ]
+  },
+  "R000621": {
+    "chamber": "House",
+    "fec": "H4WA06117",
+    "fec_ids": [
+      "H4WA06117"
+    ]
+  },
+  "R000622": {
+    "chamber": "House",
+    "fec": "H8NY22177",
+    "fec_ids": [
+      "H8NY22177"
+    ]
+  },
+  "S000005": {
+    "chamber": "House",
+    "fec": "H8MN05023",
+    "fec_ids": [
+      "H8MN05023"
+    ]
+  },
+  "S000018": {
+    "chamber": "House",
+    "fec": "H4AZ01038",
+    "fec_ids": [
+      "H4AZ01038",
+      "H2AZ06130"
+    ]
+  },
+  "S000030": {
+    "chamber": "House",
+    "fec": "H6CA46033",
+    "fec_ids": [
+      "H6CA46033"
+    ]
+  },
+  "S000033": {
+    "chamber": "Senate",
+    "fec": "S4VT00033",
+    "fec_ids": [
+      "H8VT01016",
+      "S4VT00033"
+    ]
+  },
+  "S000044": {
+    "chamber": "House",
+    "fec": "H6TX01162",
+    "fec_ids": [
+      "H6TX01162"
+    ]
+  },
+  "S000051": {
+    "chamber": "House",
+    "fec": "H4SC01073",
+    "fec_ids": [
+      "H4SC01073"
+    ]
+  },
+  "S000059": {
+    "chamber": "Senate",
+    "fec": "S4PA00063",
+    "fec_ids": [
+      "H0PA18030",
+      "S4PA00063"
+    ]
+  },
+  "S000064": {
+    "chamber": "Senate",
+    "fec": "S6MD00066",
+    "fec_ids": [
+      "S6MD00066"
+    ]
+  },
+  "S000094": {
+    "chamber": "House",
+    "fec": "H6OH13158",
+    "fec_ids": [
+      "H6OH13158",
+      "H6OH14040"
+    ]
+  },
+  "S000097": {
+    "chamber": "House",
+    "fec": "H4NJ13022",
+    "fec_ids": [
+      "H4NJ13022"
+    ]
+  },
+  "S000106": {
+    "chamber": "House",
+    "fec": "H4FL01056",
+    "fec_ids": [
+      "H4FL01056"
+    ]
+  },
+  "S000112": {
+    "chamber": "House",
+    "fec": "H6CO04087",
+    "fec_ids": [
+      "H6CO04087"
+    ]
+  },
+  "S000148": {
+    "chamber": "Senate",
+    "fec": "S8NY00082",
+    "fec_ids": [
+      "S8NY00082",
+      "H0NY16010"
+    ]
+  },
+  "S000168": {
+    "chamber": "House",
+    "fec": "H8FL27185",
+    "fec_ids": [
+      "H8FL27185"
+    ]
+  },
+  "S000185": {
+    "chamber": "House",
+    "fec": "H6VA01117",
+    "fec_ids": [
+      "H6VA01117"
+    ]
+  },
+  "S000244": {
+    "chamber": "House",
+    "fec": "H8WI09050",
+    "fec_ids": [
+      "H8WI09050"
+    ]
+  },
+  "S000248": {
+    "chamber": "House",
+    "fec": "H0NY18065",
+    "fec_ids": [
+      "H0NY18065"
+    ]
+  },
+  "S000250": {
+    "chamber": "House",
+    "fec": "H2TX03126",
+    "fec_ids": [
+      "H2TX03126"
+    ]
+  },
+  "S000275": {
+    "chamber": "House",
+    "fec": "H4AZ04016",
+    "fec_ids": [
+      "H4AZ04016"
+    ]
+  },
+  "S000303": {
+    "chamber": "House",
+    "fec": "H0FL12010",
+    "fec_ids": [
+      "H0FL12010"
+    ]
+  },
+  "S000320": {
+    "chamber": "Senate",
+    "fec": "S6AL00013",
+    "fec_ids": [
+      "S6AL00013"
+    ]
+  },
+  "S000344": {
+    "chamber": "House",
+    "fec": "H6CA24113",
+    "fec_ids": [
+      "H6CA24113"
+    ]
+  },
+  "S000364": {
+    "chamber": "House",
+    "fec": "H2IL20042",
+    "fec_ids": [
+      "H2IL20042"
+    ]
+  },
+  "S000394": {
+    "chamber": "House",
+    "fec": "H6PA09051",
+    "fec_ids": [
+      "H6PA09051"
+    ]
+  },
+  "S000453": {
+    "chamber": "House",
+    "fec": "H2VA04011",
+    "fec_ids": [
+      "H2VA04011"
+    ]
+  },
+  "S000463": {
+    "chamber": "House",
+    "fec": "H0NM02039",
+    "fec_ids": [
+      "H0NM02039"
+    ]
+  },
+  "S000465": {
+    "chamber": "House",
+    "fec": "H6MO04141",
+    "fec_ids": [
+      "H6MO04141"
+    ]
+  },
+  "S000480": {
+    "chamber": "House",
+    "fec": "H6NY03031",
+    "fec_ids": [
+      "H6NY03031"
+    ]
+  },
+  "S000510": {
+    "chamber": "House",
+    "fec": "H6WA09025",
+    "fec_ids": [
+      "H6WA09025"
+    ]
+  },
+  "S000522": {
+    "chamber": "House",
+    "fec": "H8NJ04014",
+    "fec_ids": [
+      "H8NJ04014"
+    ]
+  },
+  "S000583": {
+    "chamber": "House",
+    "fec": "H6TX21012",
+    "fec_ids": [
+      "H6TX21012"
+    ]
+  },
+  "S000597": {
+    "chamber": "House",
+    "fec": "H2MI04021",
+    "fec_ids": [
+      "H2MI04021"
+    ]
+  },
+  "S000606": {
+    "chamber": "Senate",
+    "fec": "S0NH00144",
+    "fec_ids": [
+      "H0NH01019",
+      "S0NH00144"
+    ]
+  },
+  "S000663": {
+    "chamber": "Senate",
+    "fec": "S4ME00055",
+    "fec_ids": [
+      "S4ME00055"
+    ]
+  },
+  "S000672": {
+    "chamber": "House",
+    "fec": "H6AR02203",
+    "fec_ids": [
+      "H6AR02203"
+    ]
+  },
+  "S000709": {
+    "chamber": "Senate",
+    "fec": "S6PA00100",
+    "fec_ids": [
+      "S6PA00100"
+    ]
+  },
+  "S000718": {
+    "chamber": "House",
+    "fec": "H6SC02043",
+    "fec_ids": [
+      "H6SC02043"
+    ]
+  },
+  "S000749": {
+    "chamber": "House",
+    "fec": "H2SC05052",
+    "fec_ids": [
+      "H2SC05052"
+    ]
+  },
+  "S000770": {
+    "chamber": "Senate",
+    "fec": "S8MI00281",
+    "fec_ids": [
+      "S8MI00281",
+      "H6MI08163"
+    ]
+  },
+  "S000810": {
+    "chamber": "House",
+    "fec": "H6CA09023",
+    "fec_ids": [
+      "H6CA09023"
+    ]
+  },
+  "S000822": {
+    "chamber": "House",
+    "fec": "H8FL06056",
+    "fec_ids": [
+      "H8FL06056"
+    ]
+  },
+  "S000851": {
+    "chamber": "House",
+    "fec": "H8TX17081",
+    "fec_ids": [
+      "H8TX17081"
+    ]
+  },
+  "S000888": {
+    "chamber": "Senate",
+    "fec": "S2AK00010",
+    "fec_ids": [
+      "S2AK00010"
+    ]
+  },
+  "S000929": {
+    "chamber": "House",
+    "fec": "H0IN05326",
+    "fec_ids": [
+      "H0IN05326"
+    ]
+  },
+  "S000937": {
+    "chamber": "House",
+    "fec": "H6TX22143",
+    "fec_ids": [
+      "H6TX22143",
+      "H0TX09077"
+    ]
+  },
+  "S001004": {
+    "chamber": "House",
+    "fec": "H6OH06038",
+    "fec_ids": [
+      "H6OH06038",
+      "S6OH00254"
+    ]
+  },
+  "S001044": {
+    "chamber": "House",
+    "fec": "H6AZ03112",
+    "fec_ids": [
+      "H6AZ03112"
+    ]
+  },
+  "S001045": {
+    "chamber": "House",
+    "fec": "H2MI01068",
+    "fec_ids": [
+      "H2MI01068"
+    ]
+  },
+  "S001078": {
+    "chamber": "Senate",
+    "fec": "S0NH00201",
+    "fec_ids": [
+      "S0NH00201"
+    ]
+  },
+  "S001135": {
+    "chamber": "House",
+    "fec": "H0CA48198",
+    "fec_ids": [
+      "H0CA48198"
+    ]
+  },
+  "S001141": {
+    "chamber": "Senate",
+    "fec": "S6AL00195",
+    "fec_ids": [
+      "S6AL00195"
+    ]
+  },
+  "S001142": {
+    "chamber": "Senate",
+    "fec": "S6OR00094",
+    "fec_ids": [
+      "S6OR00094"
+    ]
+  },
+  "S001143": {
+    "chamber": "House",
+    "fec": "H4IN04099",
+    "fec_ids": [
+      "H4IN04099"
+    ]
+  },
+  "S001144": {
+    "chamber": "House",
+    "fec": "H8CT04057",
+    "fec_ids": [
+      "H8CT04057"
+    ]
+  },
+  "S001145": {
+    "chamber": "House",
+    "fec": "H8IL09067",
+    "fec_ids": [
+      "H8IL09067"
+    ]
+  },
+  "S001146": {
+    "chamber": "House",
+    "fec": "H8PA10055",
+    "fec_ids": [
+      "H8PA10055"
+    ]
+  },
+  "S001147": {
+    "chamber": "House",
+    "fec": "S8MS00204",
+    "fec_ids": [
+      "S8MS00204"
+    ]
+  },
+  "S001148": {
+    "chamber": "House",
+    "fec": "H8ID02064",
+    "fec_ids": [
+      "H8ID02064"
+    ]
+  },
+  "S001149": {
+    "chamber": "House",
+    "fec": "H8NY22045",
+    "fec_ids": [
+      "H8NY22045"
+    ]
+  },
+  "S001150": {
+    "chamber": "Senate",
+    "fec": "S4CA00555",
+    "fec_ids": [
+      "H0CA27085",
+      "S4CA00555"
+    ]
+  },
+  "S001153": {
+    "chamber": "House",
+    "fec": "H0CA31087",
+    "fec_ids": [
+      "H0CA31087"
+    ]
+  },
+  "S001154": {
+    "chamber": "House",
+    "fec": "H2PA09035",
+    "fec_ids": [
+      "H2PA09035"
+    ]
+  },
+  "S001155": {
+    "chamber": "House",
+    "fec": "H2OK01093",
+    "fec_ids": [
+      "H2OK01093"
+    ]
+  },
+  "S001156": {
+    "chamber": "House",
+    "fec": "H2CA39078",
+    "fec_ids": [
+      "H2CA39078"
+    ]
+  },
+  "S001157": {
+    "chamber": "House",
+    "fec": "H2GA13012",
+    "fec_ids": [
+      "H2GA13012"
+    ]
+  },
+  "S001158": {
+    "chamber": "House",
+    "fec": "H4CO03167",
+    "fec_ids": [
+      "H4CO03167"
+    ]
+  },
+  "S001159": {
+    "chamber": "House",
+    "fec": "H0WA10034",
+    "fec_ids": [
+      "H0WA10034"
+    ]
+  },
+  "S001162": {
+    "chamber": "House",
+    "fec": "H4PA13124",
+    "fec_ids": [
+      "H4PA13124",
+      "S8PA00163"
+    ]
+  },
+  "S001163": {
+    "chamber": "Senate",
+    "fec": "S4CO00163",
+    "fec_ids": [
+      "S4CO00163"
+    ]
+  },
+  "S001164": {
+    "chamber": "House",
+    "fec": "H6OH02086",
+    "fec_ids": [
+      "H6OH02086"
+    ]
+  },
+  "S001165": {
+    "chamber": "House",
+    "fec": "H6NJ13191",
+    "fec_ids": [
+      "H6NJ13191"
+    ]
+  },
+  "S001167": {
+    "chamber": "House",
+    "fec": "H6ID01177",
+    "fec_ids": [
+      "H6ID01177"
+    ]
+  },
+  "S001168": {
+    "chamber": "House",
+    "fec": "H6MD03292",
+    "fec_ids": [
+      "H6MD03292"
+    ]
+  },
+  "S001169": {
+    "chamber": "House",
+    "fec": "H6PA07105",
+    "fec_ids": [
+      "H6PA07105"
+    ]
+  },
+  "S001170": {
+    "chamber": "House",
+    "fec": "H6NH01230",
+    "fec_ids": [
+      "H6NH01230"
+    ]
+  },
+  "S001171": {
+    "chamber": "House",
+    "fec": "H6NC11172",
+    "fec_ids": [
+      "H6NC11172"
+    ]
+  },
+  "S001172": {
+    "chamber": "House",
+    "fec": "H6NE03115",
+    "fec_ids": [
+      "H6NE03115"
+    ]
+  },
+  "S001173": {
+    "chamber": "House",
+    "fec": "H6OH18157",
+    "fec_ids": [
+      "H6OH18157"
+    ]
+  },
+  "S001174": {
+    "chamber": "House",
+    "fec": "H6OH13133",
+    "fec_ids": [
+      "H6OH13133"
+    ]
+  },
+  "S001175": {
+    "chamber": "House",
+    "fec": "H8CA12171",
+    "fec_ids": [
+      "H8CA12171"
+    ]
+  },
+  "S001176": {
+    "chamber": "House",
+    "fec": "H0LA01087",
+    "fec_ids": [
+      "H0LA01087"
+    ]
+  },
+  "S001177": {
+    "chamber": "House",
+    "fec": "H8MP00041",
+    "fec_ids": [
+      "H8MP00041"
+    ]
+  },
+  "S001178": {
+    "chamber": "House",
+    "fec": "H8MI07096",
+    "fec_ids": [
+      "H8MI07096"
+    ]
+  },
+  "S001179": {
+    "chamber": "House",
+    "fec": "H8IL18043",
+    "fec_ids": [
+      "H8IL18043"
+    ]
+  },
+  "S001180": {
+    "chamber": "House",
+    "fec": "H8OR05107",
+    "fec_ids": [
+      "H8OR05107"
+    ]
+  },
+  "S001181": {
+    "chamber": "Senate",
+    "fec": "S0NH00219",
+    "fec_ids": [
+      "S0NH00219"
+    ]
+  },
+  "S001182": {
+    "chamber": "House",
+    "fec": "H0IL17059",
+    "fec_ids": [
+      "H0IL17059"
+    ]
+  },
+  "S001183": {
+    "chamber": "House",
+    "fec": "H4AZ06045",
+    "fec_ids": [
+      "H4AZ06045",
+      "H8AZ05097"
+    ]
+  },
+  "S001184": {
+    "chamber": "Senate",
+    "fec": "S4SC00240",
+    "fec_ids": [
+      "H0SC01279",
+      "S4SC00240"
+    ]
+  },
+  "S001185": {
+    "chamber": "House",
+    "fec": "H0AL07086",
+    "fec_ids": [
+      "H0AL07086"
+    ]
+  },
+  "S001186": {
+    "chamber": "House",
+    "fec": "H0FL02110",
+    "fec_ids": [
+      "H0FL02110"
+    ]
+  },
+  "S001187": {
+    "chamber": "House",
+    "fec": "H8OH15076",
+    "fec_ids": [
+      "H8OH15076"
+    ]
+  },
+  "S001188": {
+    "chamber": "House",
+    "fec": "H0IN03198",
+    "fec_ids": [
+      "H0IN03198",
+      "S0IN00095"
+    ]
+  },
+  "S001189": {
+    "chamber": "House",
+    "fec": "H0GA08099",
+    "fec_ids": [
+      "H0GA08099"
+    ]
+  },
+  "S001190": {
+    "chamber": "House",
+    "fec": "H2IL10068",
+    "fec_ids": [
+      "H2IL10068"
+    ]
+  },
+  "S001191": {
+    "chamber": "Senate",
+    "fec": "S8AZ00197",
+    "fec_ids": [
+      "H2AZ09019",
+      "S8AZ00197"
+    ]
+  },
+  "S001192": {
+    "chamber": "House",
+    "fec": "H2UT02324",
+    "fec_ids": [
+      "H2UT02324"
+    ]
+  },
+  "S001193": {
+    "chamber": "House",
+    "fec": "H2CA15094",
+    "fec_ids": [
+      "H2CA15094"
+    ]
+  },
+  "S001194": {
+    "chamber": "Senate",
+    "fec": "S4HI00136",
+    "fec_ids": [
+      "S4HI00136",
+      "H6HI02244"
+    ]
+  },
+  "S001195": {
+    "chamber": "House",
+    "fec": "H4MO08162",
+    "fec_ids": [
+      "H4MO08162"
+    ]
+  },
+  "S001196": {
+    "chamber": "House",
+    "fec": "H4NY21079",
+    "fec_ids": [
+      "H4NY21079"
+    ]
+  },
+  "S001197": {
+    "chamber": "Senate",
+    "fec": "S4NE00090",
+    "fec_ids": [
+      "S4NE00090"
+    ]
+  },
+  "S001198": {
+    "chamber": "Senate",
+    "fec": "S4AK00214",
+    "fec_ids": [
+      "S4AK00214"
+    ]
+  },
+  "S001199": {
+    "chamber": "House",
+    "fec": "H6PA16320",
+    "fec_ids": [
+      "H6PA16320"
+    ]
+  },
+  "S001200": {
+    "chamber": "House",
+    "fec": "H6FL09179",
+    "fec_ids": [
+      "H6FL09179"
+    ]
+  },
+  "S001201": {
+    "chamber": "House",
+    "fec": "H6NY03247",
+    "fec_ids": [
+      "H6NY03247"
+    ]
+  },
+  "S001202": {
+    "chamber": "Senate",
+    "fec": "S8AL00308",
+    "fec_ids": [
+      "S8AL00308"
+    ]
+  },
+  "S001203": {
+    "chamber": "Senate",
+    "fec": "S8MN00578",
+    "fec_ids": [
+      "S8MN00578"
+    ]
+  },
+  "S001204": {
+    "chamber": "House",
+    "fec": "H8GU01020",
+    "fec_ids": [
+      "H8GU01020"
+    ]
+  },
+  "S001205": {
+    "chamber": "House",
+    "fec": "H8PA07200",
+    "fec_ids": [
+      "H8PA07200"
+    ]
+  },
+  "S001206": {
+    "chamber": "House",
+    "fec": "H8FL27193",
+    "fec_ids": [
+      "H8FL27193"
+    ]
+  },
+  "S001207": {
+    "chamber": "House",
+    "fec": "H8NJ11142",
+    "fec_ids": [
+      "H8NJ11142"
+    ]
+  },
+  "S001208": {
+    "chamber": "Senate",
+    "fec": "S4MI00470",
+    "fec_ids": [
+      "H8MI08102",
+      "S4MI00470"
+    ]
+  },
+  "S001209": {
+    "chamber": "House",
+    "fec": "H8VA07094",
+    "fec_ids": [
+      "H8VA07094"
+    ]
+  },
+  "S001210": {
+    "chamber": "House",
+    "fec": "H8FL15230",
+    "fec_ids": [
+      "H8FL15230"
+    ]
+  },
+  "S001211": {
+    "chamber": "House",
+    "fec": "H8AZ09040",
+    "fec_ids": [
+      "H8AZ09040"
+    ]
+  },
+  "S001212": {
+    "chamber": "House",
+    "fec": "H8MN08043",
+    "fec_ids": [
+      "H8MN08043"
+    ]
+  },
+  "S001213": {
+    "chamber": "House",
+    "fec": "H8WI01156",
+    "fec_ids": [
+      "H8WI01156"
+    ]
+  },
+  "S001214": {
+    "chamber": "House",
+    "fec": "H8FL17053",
+    "fec_ids": [
+      "H8FL17053"
+    ]
+  },
+  "S001215": {
+    "chamber": "House",
+    "fec": "H8MI11254",
+    "fec_ids": [
+      "H8MI11254",
+      "S6MI00426"
+    ]
+  },
+  "S001216": {
+    "chamber": "House",
+    "fec": "H8WA08189",
+    "fec_ids": [
+      "H8WA08189"
+    ]
+  },
+  "S001217": {
+    "chamber": "Senate",
+    "fec": "S8FL00273",
+    "fec_ids": [
+      "S8FL00273"
+    ]
+  },
+  "S001218": {
+    "chamber": "House",
+    "fec": "H2NM01144",
+    "fec_ids": [
+      "H2NM01144"
+    ]
+  },
+  "S001219": {
+    "chamber": "House",
+    "fec": "H2NY23137",
+    "fec_ids": [
+      "H2NY23137"
+    ]
+  },
+  "S001220": {
+    "chamber": "House",
+    "fec": "H2AL05102",
+    "fec_ids": [
+      "H2AL05102"
+    ]
+  },
+  "S001221": {
+    "chamber": "House",
+    "fec": "H0MI03316",
+    "fec_ids": [
+      "H0MI03316"
+    ]
+  },
+  "S001222": {
+    "chamber": "House",
+    "fec": "H0NY03083",
+    "fec_ids": [
+      "H0NY03083"
+    ]
+  },
+  "S001223": {
+    "chamber": "House",
+    "fec": "H2OH13264",
+    "fec_ids": [
+      "H2OH13264"
+    ]
+  },
+  "S001224": {
+    "chamber": "House",
+    "fec": "H2TX03290",
+    "fec_ids": [
+      "H2TX03290",
+      "H2TX00064"
+    ]
+  },
+  "S001225": {
+    "chamber": "House",
+    "fec": "H2IL17147",
+    "fec_ids": [
+      "H2IL17147"
+    ]
+  },
+  "S001226": {
+    "chamber": "House",
+    "fec": "H2OR06066",
+    "fec_ids": [
+      "H2OR06066"
+    ]
+  },
+  "S001227": {
+    "chamber": "Senate",
+    "fec": "S2MO00544",
+    "fec_ids": [
+      "S2MO00544"
+    ]
+  },
+  "S001228": {
+    "chamber": "House",
+    "fec": "H4KS02164",
+    "fec_ids": [
+      "H4KS02164"
+    ]
+  },
+  "S001229": {
+    "chamber": "House",
+    "fec": "H4IN06185",
+    "fec_ids": [
+      "H4IN06185"
+    ]
+  },
+  "S001230": {
+    "chamber": "House",
+    "fec": "H4VA10279",
+    "fec_ids": [
+      "H4VA10279"
+    ]
+  },
+  "S001231": {
+    "chamber": "House",
+    "fec": "H4CA12154",
+    "fec_ids": [
+      "H4CA12154"
+    ]
+  },
+  "S001232": {
+    "chamber": "Senate",
+    "fec": "S4MT00183",
+    "fec_ids": [
+      "S4MT00183"
+    ]
+  },
+  "T000024": {
+    "chamber": "Senate",
+    "fec": "S2MO00353",
+    "fec_ids": [
+      "H2MO02037",
+      "S2MO00353"
+    ]
+  },
+  "T000038": {
+    "chamber": "House",
+    "fec": "H8TN08033",
+    "fec_ids": [
+      "H8TN08033"
+    ]
+  },
+  "T000057": {
+    "chamber": "House",
+    "fec": "H6CA10088",
+    "fec_ids": [
+      "H6CA10088"
+    ]
+  },
+  "T000058": {
+    "chamber": "House",
+    "fec": "H0LA03018",
+    "fec_ids": [
+      "H0LA03018"
+    ]
+  },
+  "T000067": {
+    "chamber": "House",
+    "fec": "H8NC11038",
+    "fec_ids": [
+      "H8NC11038"
+    ]
+  },
+  "T000074": {
+    "chamber": "House",
+    "fec": "H8MS05047",
+    "fec_ids": [
+      "H8MS05047"
+    ]
+  },
+  "T000162": {
+    "chamber": "Senate",
+    "fec": "S4WY00055",
+    "fec_ids": [
+      "S4WY00055",
+      "H8WY00106"
+    ]
+  },
+  "T000165": {
+    "chamber": "House",
+    "fec": "H0WI07101",
+    "fec_ids": [
+      "H0WI07101"
+    ]
+  },
+  "T000188": {
+    "chamber": "House",
+    "fec": "H8CA18020",
+    "fec_ids": [
+      "H8CA18020"
+    ]
+  },
+  "T000193": {
+    "chamber": "House",
+    "fec": "H4MS02068",
+    "fec_ids": [
+      "H4MS02068"
+    ]
+  },
+  "T000238": {
+    "chamber": "House",
+    "fec": "H4TX13014",
+    "fec_ids": [
+      "H4TX13014"
+    ]
+  },
+  "T000250": {
+    "chamber": "Senate",
+    "fec": "S2SD00068",
+    "fec_ids": [
+      "S2SD00068",
+      "H6SD00085"
+    ]
+  },
+  "T000253": {
+    "chamber": "House",
+    "fec": "H2FL06067",
+    "fec_ids": [
+      "H2FL06067"
+    ]
+  },
+  "T000254": {
+    "chamber": "Senate",
+    "fec": "S8SC00019",
+    "fec_ids": [
+      "S8SC00019"
+    ]
+  },
+  "T000260": {
+    "chamber": "House",
+    "fec": "H4KS04087",
+    "fec_ids": [
+      "H4KS04087"
+    ]
+  },
+  "T000266": {
+    "chamber": "House",
+    "fec": "H4MA06033",
+    "fec_ids": [
+      "H4MA06033"
+    ]
+  },
+  "T000278": {
+    "chamber": "Senate",
+    "fec": "S0AL00230",
+    "fec_ids": [
+      "S0AL00230"
+    ]
+  },
+  "T000317": {
+    "chamber": "Senate",
+    "fec": "S6NJ00172",
+    "fec_ids": [
+      "H2NJ09016",
+      "S6NJ00172"
+    ]
+  },
+  "T000326": {
+    "chamber": "House",
+    "fec": "H2NY11017",
+    "fec_ids": [
+      "H2NY11017"
+    ]
+  },
+  "T000350": {
+    "chamber": "House",
+    "fec": "H4OH17071",
+    "fec_ids": [
+      "H4OH17071"
+    ]
+  },
+  "T000424": {
+    "chamber": "House",
+    "fec": "H6TX02095",
+    "fec_ids": [
+      "H6TX02095"
+    ]
+  },
+  "T000457": {
+    "chamber": "Senate",
+    "fec": "S4TN00138",
+    "fec_ids": [
+      "S4TN00138"
+    ]
+  },
+  "T000458": {
+    "chamber": "House",
+    "fec": "H8CO06054",
+    "fec_ids": [
+      "H8CO06054"
+    ]
+  },
+  "T000459": {
+    "chamber": "House",
+    "fec": "H8NE02139",
+    "fec_ids": [
+      "H8NE02139"
+    ]
+  },
+  "T000460": {
+    "chamber": "House",
+    "fec": "H8CA01109",
+    "fec_ids": [
+      "H8CA01109"
+    ]
+  },
+  "T000461": {
+    "chamber": "Senate",
+    "fec": "S4PA00121",
+    "fec_ids": [
+      "S4PA00121",
+      "H8PA15096"
+    ]
+  },
+  "T000462": {
+    "chamber": "House",
+    "fec": "H0OH12062",
+    "fec_ids": [
+      "H0OH12062"
+    ]
+  },
+  "T000463": {
+    "chamber": "House",
+    "fec": "H2OH03067",
+    "fec_ids": [
+      "H2OH03067",
+      "H2OH03091"
+    ]
+  },
+  "T000464": {
+    "chamber": "Senate",
+    "fec": "S6MT00162",
+    "fec_ids": [
+      "S6MT00162"
+    ]
+  },
+  "T000465": {
+    "chamber": "House",
+    "fec": "H8MA05143",
+    "fec_ids": [
+      "H8MA05143"
+    ]
+  },
+  "T000466": {
+    "chamber": "House",
+    "fec": "H8NM02032",
+    "fec_ids": [
+      "H8NM02032"
+    ]
+  },
+  "T000467": {
+    "chamber": "House",
+    "fec": "H8PA05071",
+    "fec_ids": [
+      "H8PA05071"
+    ]
+  },
+  "T000468": {
+    "chamber": "House",
+    "fec": "H8NV03036",
+    "fec_ids": [
+      "H8NV03036"
+    ]
+  },
+  "T000469": {
+    "chamber": "House",
+    "fec": "H8NY21203",
+    "fec_ids": [
+      "H8NY21203"
+    ]
+  },
+  "T000470": {
+    "chamber": "House",
+    "fec": "H6CO03139",
+    "fec_ids": [
+      "H6CO03139"
+    ]
+  },
+  "T000471": {
+    "chamber": "House",
+    "fec": "H0NY09072",
+    "fec_ids": [
+      "H0NY09072"
+    ]
+  },
+  "T000472": {
+    "chamber": "House",
+    "fec": "H2CA43245",
+    "fec_ids": [
+      "H2CA43245"
+    ]
+  },
+  "T000473": {
+    "chamber": "House",
+    "fec": "H4HI01134",
+    "fec_ids": [
+      "H4HI01134"
+    ]
+  },
+  "T000474": {
+    "chamber": "House",
+    "fec": "H4CA35031",
+    "fec_ids": [
+      "H4CA35031"
+    ]
+  },
+  "T000475": {
+    "chamber": "House",
+    "fec": "H4MI11097",
+    "fec_ids": [
+      "H4MI11097"
+    ]
+  },
+  "T000476": {
+    "chamber": "Senate",
+    "fec": "S4NC00162",
+    "fec_ids": [
+      "S4NC00162"
+    ]
+  },
+  "T000477": {
+    "chamber": "House",
+    "fec": "H0VA02118",
+    "fec_ids": [
+      "H0VA02118"
+    ]
+  },
+  "T000478": {
+    "chamber": "House",
+    "fec": "H4NY22051",
+    "fec_ids": [
+      "H4NY22051"
+    ]
+  },
+  "T000479": {
+    "chamber": "House",
+    "fec": "H8TX03123",
+    "fec_ids": [
+      "H8TX03123"
+    ]
+  },
+  "T000480": {
+    "chamber": "House",
+    "fec": "H8SC04250",
+    "fec_ids": [
+      "H8SC04250"
+    ]
+  },
+  "T000481": {
+    "chamber": "House",
+    "fec": "H8MI13250",
+    "fec_ids": [
+      "H8MI13250"
+    ]
+  },
+  "T000482": {
+    "chamber": "House",
+    "fec": "H8MA03106",
+    "fec_ids": [
+      "H8MA03106"
+    ]
+  },
+  "T000483": {
+    "chamber": "House",
+    "fec": "H6MD08549",
+    "fec_ids": [
+      "H6MD08549"
+    ]
+  },
+  "T000484": {
+    "chamber": "House",
+    "fec": "H8NM02248",
+    "fec_ids": [
+      "H8NM02248"
+    ]
+  },
+  "T000486": {
+    "chamber": "House",
+    "fec": "H0NY15160",
+    "fec_ids": [
+      "H0NY15160"
+    ]
+  },
+  "T000487": {
+    "chamber": "House",
+    "fec": "H2HI02581",
+    "fec_ids": [
+      "H2HI02581"
+    ]
+  },
+  "T000488": {
+    "chamber": "House",
+    "fec": "H2MI13204",
+    "fec_ids": [
+      "H2MI13204"
+    ]
+  },
+  "T000489": {
+    "chamber": "House",
+    "fec": "H4TX18237",
+    "fec_ids": [
+      "H4TX18237"
+    ]
+  },
+  "T000490": {
+    "chamber": "House",
+    "fec": "H4OH02248",
+    "fec_ids": [
+      "H4OH02248"
+    ]
+  },
+  "T000491": {
+    "chamber": "House",
+    "fec": "H4CA45170",
+    "fec_ids": [
+      "H4CA45170"
+    ]
+  },
+  "T000493": {
+    "chamber": "House",
+    "fec": "H6OK01235",
+    "fec_ids": [
+      "H6OK01235"
+    ]
+  },
+  "U000014": {
+    "chamber": "House",
+    "fec": "H0GU01035",
+    "fec_ids": [
+      "H0GU01035",
+      "H2GU00025"
+    ]
+  },
+  "U000031": {
+    "chamber": "House",
+    "fec": "H6MI04113",
+    "fec_ids": [
+      "H6MI04113"
+    ]
+  },
+  "U000038": {
+    "chamber": "Senate",
+    "fec": "S8CO00172",
+    "fec_ids": [
+      "H8CO02087",
+      "S8CO00172"
+    ]
+  },
+  "U000039": {
+    "chamber": "Senate",
+    "fec": "S8NM00184",
+    "fec_ids": [
+      "H8NM03097",
+      "S8NM00184"
+    ]
+  },
+  "U000040": {
+    "chamber": "House",
+    "fec": "H8IL14174",
+    "fec_ids": [
+      "H8IL14174"
+    ]
+  },
+  "V000081": {
+    "chamber": "House",
+    "fec": "H2NY00010",
+    "fec_ids": [
+      "H2NY00010"
+    ]
+  },
+  "V000087": {
+    "chamber": "House",
+    "fec": "H6MN04103",
+    "fec_ids": [
+      "H6MN04103"
+    ]
+  },
+  "V000108": {
+    "chamber": "House",
+    "fec": "H4IN01012",
+    "fec_ids": [
+      "H4IN01012"
+    ]
+  },
+  "V000126": {
+    "chamber": "Senate",
+    "fec": "S8OH00011",
+    "fec_ids": [
+      "S8OH00011"
+    ]
+  },
+  "V000127": {
+    "chamber": "Senate",
+    "fec": "S4LA00057",
+    "fec_ids": [
+      "S4LA00057",
+      "H0LA01079"
+    ]
+  },
+  "V000128": {
+    "chamber": "Senate",
+    "fec": "S6MD03441",
+    "fec_ids": [
+      "H2MD08126",
+      "S6MD03441"
+    ]
+  },
+  "V000129": {
+    "chamber": "House",
+    "fec": "H2CA20094",
+    "fec_ids": [
+      "H2CA20094"
+    ]
+  },
+  "V000130": {
+    "chamber": "House",
+    "fec": "H2CA50026",
+    "fec_ids": [
+      "H2CA50026"
+    ]
+  },
+  "V000131": {
+    "chamber": "House",
+    "fec": "H2TX33073",
+    "fec_ids": [
+      "H2TX33073"
+    ]
+  },
+  "V000132": {
+    "chamber": "House",
+    "fec": "H2TX27190",
+    "fec_ids": [
+      "H2TX27190"
+    ]
+  },
+  "V000133": {
+    "chamber": "House",
+    "fec": "H8NJ02166",
+    "fec_ids": [
+      "H8NJ02166"
+    ]
+  },
+  "V000134": {
+    "chamber": "House",
+    "fec": "H0TX24209",
+    "fec_ids": [
+      "H0TX24209"
+    ]
+  },
+  "V000135": {
+    "chamber": "House",
+    "fec": "H0WI03175",
+    "fec_ids": [
+      "H0WI03175"
+    ]
+  },
+  "V000136": {
+    "chamber": "House",
+    "fec": "H2NM02191",
+    "fec_ids": [
+      "H2NM02191"
+    ]
+  },
+  "V000137": {
+    "chamber": "Senate",
+    "fec": "S2OH00436",
+    "fec_ids": [
+      "S2OH00436"
+    ]
+  },
+  "V000138": {
+    "chamber": "House",
+    "fec": "H4VA07234",
+    "fec_ids": [
+      "H4VA07234"
+    ]
+  },
+  "V000139": {
+    "chamber": "House",
+    "fec": "H6TN07161",
+    "fec_ids": [
+      "H6TN07161"
+    ]
+  },
+  "W000099": {
+    "chamber": "House",
+    "fec": "H8NY27036",
+    "fec_ids": [
+      "H8NY27036"
+    ]
+  },
+  "W000119": {
+    "chamber": "House",
+    "fec": "H2TN03052",
+    "fec_ids": [
+      "H2TN03052"
+    ]
+  },
+  "W000154": {
+    "chamber": "Senate",
+    "fec": "S8VA00107",
+    "fec_ids": [
+      "S8VA00107"
+    ]
+  },
+  "W000187": {
+    "chamber": "House",
+    "fec": "H4CA23011",
+    "fec_ids": [
+      "H4CA23011"
+    ]
+  },
+  "W000194": {
+    "chamber": "House",
+    "fec": "H6OK03074",
+    "fec_ids": [
+      "H6OK03074"
+    ]
+  },
+  "W000207": {
+    "chamber": "House",
+    "fec": "H2NC12021",
+    "fec_ids": [
+      "H2NC12021"
+    ]
+  },
+  "W000210": {
+    "chamber": "House",
+    "fec": "H4OK04036",
+    "fec_ids": [
+      "H4OK04036"
+    ]
+  },
+  "W000215": {
+    "chamber": "House",
+    "fec": "H6CA24048",
+    "fec_ids": [
+      "H6CA24048"
+    ]
+  },
+  "W000267": {
+    "chamber": "House",
+    "fec": "H4FL15114",
+    "fec_ids": [
+      "H4FL15114"
+    ]
+  },
+  "W000268": {
+    "chamber": "House",
+    "fec": "H4PA07027",
+    "fec_ids": [
+      "H4PA07027"
+    ]
+  },
+  "W000273": {
+    "chamber": "House",
+    "fec": "H4IL11096",
+    "fec_ids": [
+      "H4IL11096"
+    ]
+  },
+  "W000288": {
+    "chamber": "Senate",
+    "fec": "S0MN00013",
+    "fec_ids": [
+      "S0MN00013"
+    ]
+  },
+  "W000314": {
+    "chamber": "House",
+    "fec": "H6FL19038",
+    "fec_ids": [
+      "H6FL19038"
+    ]
+  },
+  "W000315": {
+    "chamber": "House",
+    "fec": "H6RI02151",
+    "fec_ids": [
+      "H6RI02151",
+      "S8RI00086"
+    ]
+  },
+  "W000413": {
+    "chamber": "House",
+    "fec": "H4KY01040",
+    "fec_ids": [
+      "H4KY01040"
+    ]
+  },
+  "W000437": {
+    "chamber": "Senate",
+    "fec": "S8MS00196",
+    "fec_ids": [
+      "H4MS01078",
+      "S8MS00196"
+    ]
+  },
+  "W000654": {
+    "chamber": "House",
+    "fec": "H2WV03025",
+    "fec_ids": [
+      "H2WV03025"
+    ]
+  },
+  "W000672": {
+    "chamber": "House",
+    "fec": "H6VA10050",
+    "fec_ids": [
+      "H6VA10050"
+    ]
+  },
+  "W000738": {
+    "chamber": "House",
+    "fec": "H2CA01045",
+    "fec_ids": [
+      "H2CA01045"
+    ]
+  },
+  "W000779": {
+    "chamber": "Senate",
+    "fec": "S6OR00110",
+    "fec_ids": [
+      "S6OR00110",
+      "H0OR03026"
+    ]
+  },
+  "W000784": {
+    "chamber": "House",
+    "fec": "H2MD05361",
+    "fec_ids": [
+      "H2MD05361"
+    ]
+  },
+  "W000788": {
+    "chamber": "House",
+    "fec": "H0GA05301",
+    "fec_ids": [
+      "H0GA05301"
+    ]
+  },
+  "W000789": {
+    "chamber": "House",
+    "fec": "H8NM01174",
+    "fec_ids": [
+      "H8NM01174"
+    ]
+  },
+  "W000790": {
+    "chamber": "Senate",
+    "fec": "S0GA00559",
+    "fec_ids": [
+      "S0GA00559"
+    ]
+  },
+  "W000791": {
+    "chamber": "House",
+    "fec": "H6OR02116",
+    "fec_ids": [
+      "H6OR02116"
+    ]
+  },
+  "W000792": {
+    "chamber": "House",
+    "fec": "H8NY09091",
+    "fec_ids": [
+      "H8NY09091"
+    ]
+  },
+  "W000793": {
+    "chamber": "House",
+    "fec": "H8OR01072",
+    "fec_ids": [
+      "H8OR01072"
+    ]
+  },
+  "W000794": {
+    "chamber": "House",
+    "fec": "H2CA32099",
+    "fec_ids": [
+      "H2CA32099"
+    ]
+  },
+  "W000795": {
+    "chamber": "House",
+    "fec": "H2SC02059",
+    "fec_ids": [
+      "H2SC02059"
+    ]
+  },
+  "W000796": {
+    "chamber": "House",
+    "fec": "H4GA08067",
+    "fec_ids": [
+      "H4GA08067"
+    ]
+  },
+  "W000797": {
+    "chamber": "House",
+    "fec": "H4FL20023",
+    "fec_ids": [
+      "H4FL20023"
+    ]
+  },
+  "W000798": {
+    "chamber": "House",
+    "fec": "H4MI07103",
+    "fec_ids": [
+      "H4MI07103"
+    ]
+  },
+  "W000799": {
+    "chamber": "House",
+    "fec": "H6MN01174",
+    "fec_ids": [
+      "H6MN01174"
+    ]
+  },
+  "W000800": {
+    "chamber": "Senate",
+    "fec": "S2VT00235",
+    "fec_ids": [
+      "H6VT00160",
+      "H8VT00034",
+      "S2VT00235"
+    ]
+  },
+  "W000801": {
+    "chamber": "House",
+    "fec": "H6OH06095",
+    "fec_ids": [
+      "H6OH06095"
+    ]
+  },
+  "W000802": {
+    "chamber": "Senate",
+    "fec": "S6RI00221",
+    "fec_ids": [
+      "S6RI00221"
+    ]
+  },
+  "W000803": {
+    "chamber": "Senate",
+    "fec": "S6VA00127",
+    "fec_ids": [
+      "S6VA00127"
+    ]
+  },
+  "W000804": {
+    "chamber": "House",
+    "fec": "H8VA01147",
+    "fec_ids": [
+      "H8VA01147"
+    ]
+  },
+  "W000805": {
+    "chamber": "Senate",
+    "fec": "S6VA00093",
+    "fec_ids": [
+      "S6VA00093",
+      "P80003023"
+    ]
+  },
+  "W000806": {
+    "chamber": "House",
+    "fec": "H0FL08208",
+    "fec_ids": [
+      "H0FL08208",
+      "S4FL00256"
+    ]
+  },
+  "W000807": {
+    "chamber": "House",
+    "fec": "H8FL22038",
+    "fec_ids": [
+      "H8FL22038"
+    ]
+  },
+  "W000808": {
+    "chamber": "House",
+    "fec": "H0FL17068",
+    "fec_ids": [
+      "H0FL17068"
+    ]
+  },
+  "W000809": {
+    "chamber": "House",
+    "fec": "H0AR03055",
+    "fec_ids": [
+      "H0AR03055"
+    ]
+  },
+  "W000810": {
+    "chamber": "House",
+    "fec": "H0GA07133",
+    "fec_ids": [
+      "H0GA07133"
+    ]
+  },
+  "W000811": {
+    "chamber": "House",
+    "fec": "H0IL08090",
+    "fec_ids": [
+      "H0IL08090"
+    ]
+  },
+  "W000812": {
+    "chamber": "House",
+    "fec": "H2MO02102",
+    "fec_ids": [
+      "H2MO02102"
+    ]
+  },
+  "W000813": {
+    "chamber": "House",
+    "fec": "H0IN02190",
+    "fec_ids": [
+      "H0IN02190"
+    ]
+  },
+  "W000814": {
+    "chamber": "House",
+    "fec": "H2TX14149",
+    "fec_ids": [
+      "H2TX14149"
+    ]
+  },
+  "W000815": {
+    "chamber": "House",
+    "fec": "H2OH02085",
+    "fec_ids": [
+      "H2OH02085"
+    ]
+  },
+  "W000816": {
+    "chamber": "House",
+    "fec": "H2TX33040",
+    "fec_ids": [
+      "H2TX33040",
+      "S2TX00270"
+    ]
+  },
+  "W000817": {
+    "chamber": "Senate",
+    "fec": "S2MA00170",
+    "fec_ids": [
+      "S2MA00170"
+    ]
+  },
+  "W000818": {
+    "chamber": "Senate",
+    "fec": "S4MT00118",
+    "fec_ids": [
+      "S4MT00118"
+    ]
+  },
+  "W000819": {
+    "chamber": "House",
+    "fec": "H4NC06052",
+    "fec_ids": [
+      "H4NC06052"
+    ]
+  },
+  "W000820": {
+    "chamber": "House",
+    "fec": "H4CA45097",
+    "fec_ids": [
+      "H4CA45097"
+    ]
+  },
+  "W000821": {
+    "chamber": "House",
+    "fec": "H4AR04048",
+    "fec_ids": [
+      "H4AR04048"
+    ]
+  },
+  "W000822": {
+    "chamber": "House",
+    "fec": "H4NJ12149",
+    "fec_ids": [
+      "H4NJ12149"
+    ]
+  },
+  "W000823": {
+    "chamber": "House",
+    "fec": "H8FL06148",
+    "fec_ids": [
+      "H8FL06148"
+    ]
+  },
+  "W000824": {
+    "chamber": "House",
+    "fec": "H8KS02199",
+    "fec_ids": [
+      "H8KS02199"
+    ]
+  },
+  "W000825": {
+    "chamber": "House",
+    "fec": "H8VA10106",
+    "fec_ids": [
+      "H8VA10106"
+    ]
+  },
+  "W000826": {
+    "chamber": "House",
+    "fec": "H8PA15229",
+    "fec_ids": [
+      "H8PA15229"
+    ]
+  },
+  "W000827": {
+    "chamber": "House",
+    "fec": "H8TX06233",
+    "fec_ids": [
+      "H8TX06233"
+    ]
+  },
+  "W000828": {
+    "chamber": "House",
+    "fec": "H2NY22212",
+    "fec_ids": [
+      "H2NY22212"
+    ]
+  },
+  "W000829": {
+    "chamber": "House",
+    "fec": "H4WI08119",
+    "fec_ids": [
+      "H4WI08119"
+    ]
+  },
+  "W000830": {
+    "chamber": "House",
+    "fec": "H4CA27111",
+    "fec_ids": [
+      "H4CA27111"
+    ]
+  },
+  "W000831": {
+    "chamber": "House",
+    "fec": "H6VA11066",
+    "fec_ids": [
+      "H6VA11066"
+    ]
+  },
+  "W000832": {
+    "chamber": "House",
+    "fec": "H0CA15213",
+    "fec_ids": [
+      "H0CA15213"
+    ]
+  },
+  "Y000031": {
+    "chamber": "House",
+    "fec": "H6FL06035",
+    "fec_ids": [
+      "H6FL06035"
+    ]
+  },
+  "Y000033": {
+    "chamber": "House",
+    "fec": "H6AK00045",
+    "fec_ids": [
+      "H6AK00045"
+    ]
+  },
+  "Y000062": {
+    "chamber": "House",
+    "fec": "H6KY03124",
+    "fec_ids": [
+      "H6KY03124"
+    ]
+  },
+  "Y000063": {
+    "chamber": "House",
+    "fec": "H0KS03137",
+    "fec_ids": [
+      "H0KS03137"
+    ]
+  },
+  "Y000064": {
+    "chamber": "Senate",
+    "fec": "S6IN00191",
+    "fec_ids": [
+      "H0IN09070",
+      "S6IN00191"
+    ]
+  },
+  "Y000065": {
+    "chamber": "House",
+    "fec": "H2FL06109",
+    "fec_ids": [
+      "H2FL06109"
+    ]
+  },
+  "Y000066": {
+    "chamber": "House",
+    "fec": "H4IA03115",
+    "fec_ids": [
+      "S4IA00103",
+      "H4IA03115"
+    ]
+  },
+  "Y000067": {
+    "chamber": "House",
+    "fec": "H2IN02295",
+    "fec_ids": [
+      "H2IN02295"
+    ]
+  },
+  "Z000017": {
+    "chamber": "House",
+    "fec": "H8NY01148",
+    "fec_ids": [
+      "H8NY01148"
+    ]
+  },
+  "Z000018": {
+    "chamber": "House",
+    "fec": "H4MT01041",
+    "fec_ids": [
+      "H4MT01041"
+    ]
+  }
+}

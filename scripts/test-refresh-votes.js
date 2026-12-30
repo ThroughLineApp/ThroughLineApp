@@ -157,6 +157,11 @@ function pairingChecks() {
   ], 1);
   assert.strictEqual(top.get("p1").length, 1);
   assert.strictEqual(top.get("p1")[0].pac_name, "Big PAC");
+  const classifiedFirst = topDonorsByPolitician([
+    { politician_id: "p1", pac_id: "C00000021", pac_name: "Leadership PAC", total_amount: 9000, latest_date: "2024-03-01" },
+    { politician_id: "p1", pac_id: "C00000022", pac_name: "Nurses PAC", total_amount: 1000, latest_date: "2024-01-01", dimension: "healthcare" },
+  ], 1);
+  assert.strictEqual(classifiedFirst.get("p1")[0].pac_name, "Nurses PAC");
 }
 
 function queueChecks() {

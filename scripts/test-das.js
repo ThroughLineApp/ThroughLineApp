@@ -3,6 +3,7 @@
 const assert = require("assert");
 const { classifyDonation, mapOrgType, mapCatcode } = require("../lib/donorIndustries");
 const { scoreAllMembers, scoreMember, dasDisplay, DAS_NOTE, MIN_SCORED_VOTES } = require("../lib/das");
+const { buildMembers } = require("./recalculate-das");
 
 function tenVotes(side) {
   return Array.from({ length: 10 }, (_, i) => ({
@@ -71,6 +72,29 @@ function checks() {
     "Votes lined up with top donors' interests 80% of the time (12 votes)."
   );
   assert.ok(DAS_NOTE.includes("not proof"));
+
+  const unclassified = buildMembers(
+    [{ id: "ernst" }],
+    [{ politician_id: "ernst", total_amount: 5000, dimension: "healthcare", catcode: "", org_type: null }],
+    [{ politician_id: "ernst", govtrack_vote_id: "senate-1", bill_title: "S. 1", vote_position: "Yea", voted_at: "2026-06-01" }],
+    [],
+  );
+  assert.strictEqual(unclassified.members[0].ballots.length, 0);
+  const classified = buildMembers(
+    [{ id: "ernst" }],
+    [{ politician_id: "ernst", total_amount: 5000, dimension: "economic", catcode: "", org_type: null }],
+    [{ politician_id: "ernst", govtrack_vote_id: "senate-2", bill_title: "S. 2: Medicare drug price negotiation", vote_position: "Yea", voted_at: "2026-06-01" }],
+    [{ bill_key: "119:s:2", bill_title: "Medicare drug price negotiation", policy_area: "Health", subjects: ["Medicare"], issue_tags: ["healthcare"] }],
+  );
+  assert.strictEqual(classified.members[0].ballots.length, 1);
+  assert.strictEqual(classified.members[0].ballots[0].dimension, "healthcare");
+  const otherCongress = buildMembers(
+    [{ id: "ernst" }],
+    [{ politician_id: "ernst", total_amount: 5000, dimension: "healthcare", catcode: "", org_type: null }],
+    [{ politician_id: "ernst", govtrack_vote_id: "senate-3", bill_title: "S. 2", vote_position: "Yea", voted_at: "2024-06-01" }],
+    [{ bill_key: "119:s:2", bill_title: "Medicare drug price negotiation", policy_area: "Health", subjects: ["Medicare"], issue_tags: ["healthcare"] }],
+  );
+  assert.strictEqual(otherCongress.members[0].ballots.length, 0);
   console.log("das tests passed");
 }
 
