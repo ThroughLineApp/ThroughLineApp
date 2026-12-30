@@ -361,10 +361,10 @@ async function main() {
 
   const wary = viewerVoteAlignment("Nay", ["economic"], { economic: 20 });
   assert.strictEqual(wary.tone, "with");
-  assert.strictEqual(wary.label, "Voted Nay · with your views");
+  assert.strictEqual(wary.label, "Lines up with your answers");
   const against = viewerVoteAlignment("Yea", ["economic"], { economic: 20 });
   assert.strictEqual(against.tone, "against");
-  assert.strictEqual(against.label, "Voted Yea · against your views");
+  assert.strictEqual(against.label, "Goes against your answers");
   const noQuiz = viewerVoteAlignment("Nay", ["economic"], null);
   assert.strictEqual(noQuiz.tone, "neutral");
   assert.ok(noQuiz.hint.includes("optional quiz"));

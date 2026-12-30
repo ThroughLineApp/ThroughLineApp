@@ -259,16 +259,16 @@ function PoliticianCard({ politician, quizScores, donationData, isMyRep, isFollo
           )}
         </div>
 
-        {/* DAS */}
+        {/* Alignment */}
         <div style={{ flex:1, background:C.bg, borderRadius:8, padding:"10px 14px", textAlign:"center" }}>
-          {das != null ? (
-            <div style={{ fontFamily:"var(--tl-sans)", fontSize:24, fontWeight:700, color:dasColor(das), lineHeight:1 }}>
-              {das}
-            </div>
-          ) : (
-            <div style={{ fontSize:11, color:C.parchmentDim, fontFamily:"var(--tl-sans)", paddingTop:4 }}>Not enough data yet</div>
-          )}
-          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>{dasView.ready ? dasView.text : "DAS"}</div>
+          <div style={{ fontFamily:"var(--tl-sans)", fontSize:18, fontWeight:700, color:"#f07167", lineHeight:1 }}>
+            {politician.big_money_alignment ?? "—"}
+          </div>
+          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>Big-money</div>
+          <div style={{ fontFamily:"var(--tl-sans)", fontSize:18, fontWeight:700, color:"#3ecf8e", lineHeight:1, marginTop:6 }}>
+            {politician.small_donor_alignment ?? "—"}
+          </div>
+          <div style={{ fontSize:10, color:C.parchmentDim, marginTop:3, fontFamily:"var(--tl-sans)" }}>Small-donor</div>
         </div>
 
         {/* Donation source */}
@@ -450,7 +450,7 @@ export default function ExplorePage() {
     try {
       let query = supabase
         .from("politicians")
-        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
+        .select("id, name, party, state, chamber, slug, bioguide_id, donor_alignment_score, das_scored_votes, big_money_alignment, small_donor_alignment, score_economic, score_healthcare, score_climate, score_criminal, score_immigration, score_foreign, score_education, score_freedom, score_guns, score_housing, score_tech, score_voting, prominence_score, top_donor_industry")
         .order("prominence_score", { ascending: false })
         .limit(100);
 
@@ -567,7 +567,7 @@ export default function ExplorePage() {
         return (b._matchPct ?? -1) - (a._matchPct ?? -1);
       }
       if (sortBy === "das") {
-        return (b.donor_alignment_score ?? -1) - (a.donor_alignment_score ?? -1);
+        return (b.big_money_alignment ?? -1) - (a.big_money_alignment ?? -1);
       }
       // prominence (default)
       return (b.prominence_score ?? 0) - (a.prominence_score ?? 0);
@@ -674,7 +674,7 @@ export default function ExplorePage() {
           <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, color:C.parchmentDim, letterSpacing:"0.1em", flexShrink:0 }}>SORT:</span>
           <Pill label="Prominence" active={sortBy === "prominence"} onClick={() => setSortBy("prominence")} />
           <Pill label="Match %" active={sortBy === "match"} onClick={() => hasQuiz && setSortBy("match")} disabled={!hasQuiz} />
-          <Pill label="DAS" active={sortBy === "das"} onClick={() => setSortBy("das")} />
+          <Pill label="Big-money" active={sortBy === "das"} onClick={() => setSortBy("das")} />
           </div>
           {/* Right-edge scroll fade */}
           <div className="tl-filter-fade" style={{ position:"absolute", right:0, top:0, bottom:0, width:40, background:"linear-gradient(to right, transparent, #0a0b0d)", pointerEvents:"none", zIndex:2 }} />

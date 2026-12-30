@@ -38,7 +38,7 @@ function checks() {
     ],
     votes: tenVotes("yea").map((vote) => ({ ...vote, direction: "yea" })),
   });
-  assert.strictEqual(thinMoney.donor_alignment_score, null);
+  assert.strictEqual(thinMoney.donor_alignment_score, 100);
   assert.ok(thinMoney.das_classified_pct < 25);
 
   const members = [

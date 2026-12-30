@@ -16,6 +16,8 @@ const C = {
   warm: "#e08a3c",
   parchment: "#f3ead4",
   dim: "#cbbfa6",
+  good: "#3ecf8e",
+  bad: "#f07167",
 };
 
 const KIND = {
@@ -46,9 +48,17 @@ function photoUrl(bioguide) {
   return `https://bioguide.congress.gov/bioguide/photo/${bioguide[0].toUpperCase()}/${bioguide}.jpg`;
 }
 
-function voteAccent(tone) {
+function voteAccent(tone, label) {
+  if (label === "Voted with donor's interest") return C.bad;
+  if (label === "Voted against donor's interest") return C.good;
   if (tone === "with") return C.teal;
   if (tone === "against") return C.warm;
+  return C.dim;
+}
+
+function quizColor(label) {
+  if (label === "Lines up with your answers") return C.good;
+  if (label === "Goes against your answers") return C.bad;
   return C.dim;
 }
 
@@ -70,7 +80,7 @@ export function DonationLegend() {
         ))}
       </div>
       <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment, lineHeight: 1.5 }}>
-        Vote pill: warm means the vote matches the donor industry's interest. Teal means it goes against that interest. A neutral pill means the donor interest is not clear. If you took the quiz, a second line says whether the vote matches your views.
+        Voted with donor's interest marks a vote that matched the donor. Voted against donor's interest marks a vote that went the other way. Donor interest unclear stays neutral. Lines up with your answers marks a vote that matches the quiz. Goes against your answers marks a vote that does not.
       </div>
     </div>
   );
@@ -305,12 +315,12 @@ export function ThroughlineTimeline({ story, compact = false }) {
                 <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 8 }}>Voted {donorVote.voteWord || story.howVoted}</div>
                 <span style={{
                   display: "inline-block", marginTop: 6, padding: "4px 10px", borderRadius: 999,
-                  border: `1px solid ${voteAccent(donorVote.tone)}`,
-                  color: voteAccent(donorVote.tone),
+                  border: `1px solid ${voteAccent(donorVote.tone, donorVote.label)}`,
+                  color: voteAccent(donorVote.tone, donorVote.label),
                   fontFamily: "var(--tl-sans)", fontSize: 12, fontWeight: 700,
                 }}>{donorVote.tone === "neutral" ? "Donor interest unclear" : donorVote.label}</span>
                 {quizClear ? (
-                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 6 }}>{quiz.label}</div>
+                  <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: quizColor(quiz.label), marginTop: 6 }}>{quiz.label}</div>
                 ) : quiz?.hint ? (
                   <div style={{ fontFamily: "var(--tl-sans)", fontSize: 11, color: C.dim, marginTop: 6 }}>{quiz.hint}</div>
                 ) : null}
