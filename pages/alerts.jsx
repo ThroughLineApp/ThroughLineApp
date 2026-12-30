@@ -21,6 +21,53 @@ const { fecCommitteeUrl, DAS_NOTE } = dasLib;
 import { topicsFromProfile } from "../lib/feedUtils";
 import { donorDisplayName } from "../lib/donorDisplay";
 import { politicianPhotoUrl } from "../lib/politicianPhoto";
+import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
+import voteTitle from "../lib/voteTitle";
+import billTitleView from "../lib/billTitleView";
+
+const { splitVoteTitle } = voteTitle;
+const { disambiguateShortTitles } = billTitleView;
+
+function alertStory(event) {
+  const pacId = /^C\d{8}$/i.test(event.donor_name || "") ? String(event.donor_name).toUpperCase() : null;
+  const titles = splitVoteTitle({
+    rawName: event.bill_name,
+    enriched: event.bill_name_enriched,
+    billId: event.bill_id,
+  });
+  return {
+    id: event.id,
+    kind: "throughline",
+    politicianName: event.name || "Member of Congress",
+    politicianSlug: event.slug,
+    bioguideId: event.bioguide_id,
+    state: event.state,
+    billName: event.short_title || titles.shortTitle,
+    shortTitle: event.short_title || titles.shortTitle,
+    officialTitle: titles.officialTitle || event.bill_name_enriched || null,
+    proceduralStep: titles.proceduralStep,
+    voteQuestion: event.bill_name,
+    bill_id: event.bill_id || null,
+    voteDate: event.vote_date,
+    howVoted: event.how_voted,
+    donorInterestVote: event.donor_interest_vote || null,
+    donorInterestSide: event.donor_interest_side || null,
+    issues: event.issue_tags?.length ? event.issue_tags : (event.dimension ? [event.dimension] : []),
+    donors: [{
+      pacId,
+      name: donorDisplayName(event),
+      amount: event.donation_amount,
+      date: event.donation_date,
+      fecUrl: pacId ? `https://www.fec.gov/data/committee/${pacId}/` : null,
+      donationKind: event.donation_kind || "pac",
+      causeLabel: event.donor_industry || null,
+    }],
+    donorShare: event.donor_share ?? null,
+    detailHref: event.id ? `/receipt/${event.id}` : null,
+    voteUrl: event.source_url || null,
+    billUrl: event.bill_link || null,
+  };
+}
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -161,193 +208,6 @@ function PolPhoto({ bioguideId, wikipediaPhotoUrl, name, party, size = 44 }) {
   );
 }
 
-function AlertCard({ event, isUnread, followedIssues, onNavigate }) {
-  const donorName = donorDisplayName(event);
-  const dim      = event.dimension || "";
-  const dimColor = DIM_COLORS[dim] || "#c9a84c";
-  const dimLabel = DIM_LABELS[dim] || dim.toUpperCase();
-  const isYea    = event.how_voted === "Yea";
-  const voteColor = isYea ? "#4ca87c" : "#c94c4c";
-  const voteWord  = isYea ? "YES" : "NO";
-  const daysAbs   = Math.abs(event.days_between || 0);
-  const hasBeliefConflict = Array.isArray(followedIssues) && followedIssues.includes(dim);
-  const hasReceipt = (event.corruption_contribution || 0) > 0;
-  const isHouse    = event.chamber === "House";
-
-  return (
-    <div
-      onClick={() => onNavigate(`/politician/${event.slug}?tab=throughline`)}
-      style={{
-        background: isUnread ? "#13151f" : "#0f1117",
-        borderLeft: `3px solid ${isUnread ? "#c9a84c" : "rgba(201,168,76,0.3)"}`,
-        borderRadius: "0 6px 6px 0",
-        padding: "14px 14px 12px 14px",
-        cursor: "pointer",
-      }}
-    >
-      {/* ROW 1 — Meta strip */}
-      <div style={{
-        display: "flex", alignItems: "center",
-        justifyContent: "space-between", marginBottom: 10,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", flex: 1 }}>
-          {isUnread && (
-            <div style={{
-              width: 6, height: 6, borderRadius: "50%",
-              background: "#c9a84c", flexShrink: 0,
-            }} />
-          )}
-          <span style={{
-            background: dimColor, color: "#fff",
-            fontFamily: "var(--tl-sans)",
-            fontSize: 10, padding: "3px 8px", borderRadius: 2,
-            letterSpacing: "0.05em",
-          }}>{dimLabel}</span>
-          {hasReceipt && (
-            <span style={{
-              fontFamily: "var(--tl-sans)",
-              fontSize: 9, color: "#c9a84c",
-              background: "rgba(201,168,76,0.12)",
-              padding: "2px 6px", borderRadius: 2,
-              letterSpacing: "0.05em",
-            }}>RECEIPT</span>
-          )}
-          {hasBeliefConflict && (
-            <span style={{
-              fontFamily: "var(--tl-sans)",
-              fontSize: 9, color: dimColor,
-              background: `${dimColor}22`,
-              padding: "2px 6px", borderRadius: 2,
-              letterSpacing: "0.05em",
-            }}>BELIEF</span>
-          )}
-        </div>
-        <span style={{
-          fontFamily: "var(--tl-mono)",
-          fontSize: 11, color: "#a89d88",
-          flexShrink: 0, marginLeft: 8,
-        }}>{formatDate(event.vote_date)}</span>
-      </div>
-
-      {/* ROW 2 — Politician identity + PAC logo */}
-      <div style={{
-        display: "flex", alignItems: "center",
-        justifyContent: "space-between", marginBottom: 10,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <PolPhoto
-            bioguideId={event.bioguide_id}
-            wikipediaPhotoUrl={event.wikipedia_photo_url}
-            name={event.name}
-            party={event.party}
-            size={44}
-          />
-          <div>
-            <div style={{
-              fontFamily: "var(--tl-sans)",
-              fontSize: 18, color: "#e8dfc8", lineHeight: 1.1,
-            }}>{event.name}</div>
-            <div style={{
-              fontFamily: "var(--tl-sans)",
-              fontSize: 11, color: "#a89d88", marginTop: 2,
-            }}>
-              {[event.party, event.chamber, event.state].filter(Boolean).join(" · ")}
-            </div>
-          </div>
-        </div>
-        <PacLogo pacName={donorName} size={36} />
-      </div>
-
-      {/* ROW 3 — Headline */}
-      <div style={{
-        fontFamily: "var(--tl-sans)",
-        fontStyle: "italic",
-        fontSize: 15, color: "#e8dfc8",
-        lineHeight: 1.4, marginBottom: 8,
-      }}>
-        <strong style={{ fontStyle: "normal" }}>{event.name}</strong> voted{" "}
-        <span style={{ color: voteColor, fontStyle: "normal", fontWeight: 700 }}>
-          {voteWord}
-        </span>{" "}
-        on <em>{event.bill_name}</em> — {daysAbs} day{daysAbs !== 1 ? "s" : ""} after
-        a {formatAmount(event.donation_amount)} donation from{" "}
-        <strong style={{ fontStyle: "normal" }}>{donorName}</strong>
-      </div>
-
-      {/* ROW 4 — Belief conflict line */}
-      {hasBeliefConflict && (
-        <div style={{
-          fontFamily: "var(--tl-sans)",
-          fontSize: 12, color: dimColor, marginBottom: 8,
-        }}>
-          ⚡ This conflicts with your position on {DIM_LABELS[dim] || dim}
-        </div>
-      )}
-
-      {/* ROW 5 — PAC name with FEC link */}
-      <div style={{
-        fontFamily: "var(--tl-sans)",
-        fontSize: 11, color: "#a89d88", marginBottom: 10,
-      }}>
-        Funded by:{" "}
-        <a
-          href={fecCommitteeUrl(event.donor_name) || `https://www.fec.gov/data/committee/?name=${encodeURIComponent(donorName || "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={e => e.stopPropagation()}
-          style={{ color: "#c9a84c", textDecoration: "none" }}
-          onMouseEnter={e => (e.currentTarget.style.textDecoration = "underline")}
-          onMouseLeave={e => (e.currentTarget.style.textDecoration = "none")}
-        >
-          {donorName}
-        </a>
-        <div style={{ marginTop: 6, lineHeight: 1.4 }}>{DAS_NOTE}</div>
-      </div>
-
-      {/* ROW 6 — Action strip */}
-      <div
-        style={{
-          display: "flex", justifyContent: "space-between", alignItems: "center",
-          borderTop: "1px solid rgba(201,168,76,0.08)",
-          paddingTop: 10,
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        <button
-          onClick={() => onNavigate(`/politician/${event.slug}?tab=receipt`)}
-          style={{
-            background: "none", border: "none", cursor: "pointer",
-            color: "#c9a84c",
-            fontFamily: "var(--tl-sans)", fontSize: 11, padding: 0,
-          }}
-        >View receipt →</button>
-
-        <a
-          href={`https://www.c-span.org/search/?searchtype=Videos&query=${encodeURIComponent(event.bill_name || "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "var(--tl-sans)", fontSize: 11 }}
-          onMouseEnter={e => (e.currentTarget.style.color = "#e8dfc8")}
-          onMouseLeave={e => (e.currentTarget.style.color = "#a89d88")}
-        >C-SPAN footage</a>
-
-        <a
-          href={isHouse
-            ? "https://clerk.house.gov/evs/"
-            : "https://www.senate.gov/legislative/votes_new.htm"}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "#a89d88", textDecoration: "none", fontFamily: "var(--tl-sans)", fontSize: 11 }}
-          onMouseEnter={e => (e.currentTarget.style.color = "#e8dfc8")}
-          onMouseLeave={e => (e.currentTarget.style.color = "#a89d88")}
-        >Yea/Nay breakdown →</a>
-      </div>
-    </div>
-  );
-}
-
-// ── Page ──────────────────────────────────────────────────────────────────────
-
 export default function AlertsPage() {
   const router = useRouter();
   const { user, profile, loading: authLoading, requireAuth } = useAuth();
@@ -389,48 +249,51 @@ export default function AlertsPage() {
     setAlertsLastSeen(lastSeen);
 
     try {
-      // ── Query 1: fetch events (no join — avoids PostgREST FK issues) ───────
-      let eventsQuery = supabase
-        .from("throughline_events")
-        .select("id, politician_id, donor_name, donor_pac_name, donor_industry, donation_amount, donation_date, bill_name, bill_id, bill_link, vote_date, days_between, how_voted, dimension, corruption_contribution")
-        .order("vote_date", { ascending: false });
+      let cardsQuery = supabase
+        .from("matched_feed_cards")
+        .select("event_id, politician_id, vote_date, issue_tags, payload")
+        .order("vote_date", { ascending: false })
+        .limit(user && (hasFollowedPols || followedIssues.length) ? 80 : 20);
 
-      if (user && hasFollowedPols) {
-        eventsQuery = eventsQuery.in("politician_id", followedPols).limit(50);
-      } else {
-        eventsQuery = eventsQuery.limit(20);
-      }
+      const { data: cardRows, error: cardsError } = await cardsQuery;
+      if (cardsError) throw cardsError;
 
-      const { data: eventsData, error: eventsError } = await eventsQuery;
-      if (eventsError) throw eventsError;
-
-      const rows = eventsData || [];
-
-      // ── Query 2: fetch politicians for those event rows ───────────────────
-      const polIds = [...new Set(rows.map(e => e.politician_id).filter(Boolean))];
-      const polMap = {};
-      if (polIds.length > 0) {
-        const { data: polRows, error: polError } = await supabase
-          .from("politicians")
-          .select("id, name, party, chamber, state, bioguide_id, slug, wikipedia_photo_url")
-          .in("id", polIds);
-        if (polError) throw polError;
-        (polRows || []).forEach(p => { polMap[p.id] = p; });
-      }
-
-      // ── Merge ─────────────────────────────────────────────────────────────
-      const flat = rows.map(e => {
-        const pol = polMap[e.politician_id] || {};
+      const flat = (cardRows || []).map((row) => {
+        const payload = row.payload || {};
         return {
-          ...e,
-          name:        pol.name        || null,
-          party:       pol.party       || null,
-          chamber:     pol.chamber     || null,
-          state:       pol.state       || null,
-          bioguide_id: pol.bioguide_id || null,
-          wikipedia_photo_url: pol.wikipedia_photo_url || null,
-          slug:        pol.slug        || null,
+          id: payload.id || row.event_id,
+          politician_id: row.politician_id || payload.politician_id,
+          donor_name: payload.donor_pac_id || payload.donor_name,
+          donor_pac_name: payload.donor_name,
+          donor_industry: payload.cause_label || payload.industry || payload.donor_industry,
+          donation_amount: payload.donation_amount,
+          donation_date: payload.donation_date,
+          bill_name: payload.vote_question || payload.bill_name,
+          bill_name_enriched: payload.bill_title,
+          short_title: payload.short_title,
+          bill_id: payload.bill_id,
+          bill_link: payload.bill_link,
+          source_url: payload.source_url,
+          vote_date: payload.vote_date || row.vote_date,
+          days_between: payload.days_between,
+          how_voted: payload.how_voted,
+          dimension: payload.dimension || (row.issue_tags || [])[0] || null,
+          issue_tags: row.issue_tags || payload.issue_tags || [],
+          donor_interest_vote: payload.donor_interest_vote || null,
+          donor_interest_side: payload.donor_interest_side || null,
+          name: payload.politician_name || null,
+          state: payload.politician_state || null,
+          bioguide_id: payload.politician_bioguide_id || null,
+          wikipedia_photo_url: payload.wikipedia_photo_url || null,
+          slug: payload.politician_slug || null,
+          donation_kind: payload.donation_kind || "pac",
+          donor_share: payload.donor_share ?? null,
         };
+      }).filter((event) => {
+        if (!user) return true;
+        if (hasFollowedPols && followedPols.includes(event.politician_id)) return true;
+        if (followedIssues.length && (event.issue_tags || []).some((tag) => followedIssues.includes(tag))) return true;
+        return !hasFollowedPols && !followedIssues.length;
       });
 
       setEvents(flat);
@@ -446,7 +309,7 @@ export default function AlertsPage() {
   const filteredEvents = events.filter(e => {
     if (activeFilter === "all")       return true;
     if (activeFilter === "following") return user && followedPols.includes(e.politician_id);
-    return e.dimension === activeFilter;
+    return e.dimension === activeFilter || (e.issue_tags || []).includes(activeFilter);
   });
 
   const isUnread = (event) => {
@@ -481,7 +344,7 @@ export default function AlertsPage() {
           height: 52,
           display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "0 16px",
-          maxWidth: 600,
+          maxWidth: 720,
           margin: "0 auto",
           width: "100%",
           boxSizing: "border-box",
@@ -504,7 +367,7 @@ export default function AlertsPage() {
         </div>
 
         {/* ── Content ── */}
-        <div style={{ maxWidth: 600, margin: "0 auto", padding: "0 16px" }}>
+        <div style={{ maxWidth: 720, margin: "0 auto", padding: "0 16px" }}>
 
           {/* Gold separator */}
           <div style={{ height: 1, background: "rgba(201,168,76,0.15)", marginBottom: 12 }} />
@@ -618,21 +481,13 @@ export default function AlertsPage() {
           {/* Cards feed */}
           {!loading && !authLoading && filteredEvents.length > 0 && (
             <div style={{ paddingBottom: 80 }}>
-              {filteredEvents.map((event, idx) => (
-                <div key={event.id || idx}>
-                  <AlertCard
-                    event={event}
-                    isUnread={isUnread(event)}
-                    followedIssues={followedIssues}
-                    onNavigate={navigate}
-                  />
-                  {idx < filteredEvents.length - 1 && (
-                    <div style={{
-                      height: 1,
-                      background: "rgba(201,168,76,0.08)",
-                      margin: "12px 0",
-                    }} />
-                  )}
+              <div style={{ margin: "12px 0 16px" }}><DonationLegend /></div>
+              {disambiguateShortTitles(filteredEvents.map(alertStory)).map((story, idx) => (
+                <div key={story.id || idx} style={{ marginBottom: 14 }}>
+                  {isUnread(filteredEvents[idx]) ? (
+                    <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#c9a84c", marginBottom: 6 }}>New alert</div>
+                  ) : null}
+                  <ThroughlineStoryCard story={story} detailHref={story.id ? `/receipt/${story.id}` : null} />
                 </div>
               ))}
             </div>
