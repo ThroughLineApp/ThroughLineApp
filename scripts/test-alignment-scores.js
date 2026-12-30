@@ -82,6 +82,13 @@ assert.strictEqual(alignmentView({ small_donor_basis: "no FEC match" }).smallTex
 const { causeFromCommittee } = require("../lib/pacAttribution");
 assert.strictEqual(causeFromCommittee({ committeeName: "BANKS FOR SENATE" }).industry, null);
 assert.strictEqual(causeFromCommittee({ committeeName: "UNION PACIFIC CORP. FUND FOR EFFECTIVE GOVERNMENT" }).industry, null);
+assert.strictEqual(causeFromCommittee({ committeeName: "AMERICA'S CREDIT UNIONS PAC" }).industry, "finance");
+assert.strictEqual(causeFromCommittee({ committeeName: "NATIONAL APARTMENT ASSOCIATION POLITICAL ACTION COMMITTEE" }).industry, "housing");
+assert.strictEqual(causeFromCommittee({ committeeName: "CPAC ACTION PAC" }).industry, null);
+const { classifyDonation } = require("../lib/donorIndustries");
+assert.strictEqual(classifyDonation({ pac_name: "AMERICA'S CREDIT UNIONS PAC", dimension: null }), "economic");
+assert.strictEqual(classifyDonation({ pac_name: "NATIONAL APARTMENT ASSOCIATION POLITICAL ACTION COMMITTEE", dimension: "economic", org_type: "L" }), "housing");
+assert.strictEqual(classifyDonation({ pac_name: "CPAC ACTION PAC", dimension: "economic" }), null);
 const { verifiedCandidateId } = require("../lib/fecTotals");
 assert.ok(require("../lib/fecTotals").verifiedCandidateIds({ bioguide_id: "I000058", chamber: "House" }).includes("H2MD04232"));
 assert.strictEqual(verifiedCandidateId({ bioguide_id: "P000034", chamber: "House" }), "H8NJ03073");

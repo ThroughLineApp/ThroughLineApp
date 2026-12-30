@@ -13,7 +13,7 @@ const { createClient } = require("@supabase/supabase-js");
 const { scoreMemberAlignment, assignSmallDonorPercentiles } = require("../lib/alignmentScores");
 const { scoreAllMembers, MIN_SCORED_VOTES } = require("../lib/das");
 const { buildMembers } = require("./recalculate-das");
-const { loadSmallDollarTotals } = require("../lib/fecTotals");
+const { loadSmallDollarTotals, loadBulkSummaries, verifiedCandidateIds } = require("../lib/fecTotals");
 
 async function fetchAll(supabase, table, columns, filter) {
   const rows = [];
@@ -161,14 +161,25 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   let failed = 0;
   let fecLoaded = 0;
   let fecSkipped = 0;
+  let fecDownloadFailed = false;
   const samples = [];
   const pending = [];
+
+  if (fetchFec) {
+    try {
+      await loadBulkSummaries({ refresh: true });
+    } catch (err) {
+      fecDownloadFailed = true;
+      fetchFec = false;
+      console.error(`FEC bulk download failed; keeping stored small-donor values. ${err.message}`);
+    }
+  }
 
   for (const member of politicians) {
     let fec = null;
     if (fetchFec) {
       try {
-        const fresh = await loadSmallDollarTotals(member, { refresh: true });
+        const fresh = await loadSmallDollarTotals(member, { refresh: false });
         if (fresh) {
           fec = fresh;
           fecLoaded += 1;
@@ -176,20 +187,31 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
           fecSkipped += 1;
         }
       } catch (err) {
-        fecSkipped += 1;
-        if (err.rateLimited) fetchFec = false;
+        fecDownloadFailed = true;
+        fetchFec = false;
+        console.error(`FEC totals lookup failed for ${member.name}; keeping stored small-donor values. ${err.message}`);
       }
     }
-    if (!fec && !fetchFec && member.fec_candidate_id && member.fec_receipts && member.small_dollar_amount != null) {
-      const { verifiedCandidateIds } = require("../lib/fecTotals");
-      if (verifiedCandidateIds(member).includes(member.fec_candidate_id)) {
-        fec = {
-          fec_candidate_id: member.fec_candidate_id,
-          fec_cycle: member.fec_cycle,
-          fec_receipts: member.fec_receipts,
-          small_dollar_amount: member.small_dollar_amount,
-        };
-      }
+    const storedVerified = member.fec_candidate_id
+      && verifiedCandidateIds(member).includes(member.fec_candidate_id)
+      && member.fec_receipts
+      && member.small_dollar_amount != null;
+    if (!fec && (!fetchFec || fecDownloadFailed) && storedVerified) {
+      fec = {
+        fec_candidate_id: member.fec_candidate_id,
+        fec_cycle: member.fec_cycle,
+        fec_receipts: member.fec_receipts,
+        small_dollar_amount: member.small_dollar_amount,
+      };
+    }
+    if (!fec && fecDownloadFailed) {
+      fec = {
+        fec_candidate_id: member.fec_candidate_id || null,
+        fec_cycle: member.fec_cycle || null,
+        fec_receipts: member.fec_receipts ?? null,
+        small_dollar_amount: member.small_dollar_amount ?? null,
+        keep_stored: true,
+      };
     }
     if (!fec) fec = { no_match: true };
 
@@ -219,10 +241,10 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       small_donor_basis: publish || score.small_dollar_share == null ? score.small_donor_basis : null,
       constituent_alignment: publish ? score.constituent_alignment : null,
       small_donor_percentile: null,
-      fec_candidate_id: fec?.no_match ? null : (fec?.fec_candidate_id || null),
-      fec_cycle: fec?.no_match ? null : (fec?.fec_cycle || null),
-      fec_receipts: fec?.no_match ? null : (fec?.fec_receipts ?? null),
-      small_dollar_amount: fec?.no_match ? null : (fec?.small_dollar_amount ?? null),
+      fec_candidate_id: fec?.keep_stored ? (member.fec_candidate_id || null) : (fec?.no_match ? null : (fec?.fec_candidate_id || null)),
+      fec_cycle: fec?.keep_stored ? (member.fec_cycle || null) : (fec?.no_match ? null : (fec?.fec_cycle || null)),
+      fec_receipts: fec?.keep_stored ? (member.fec_receipts ?? null) : (fec?.no_match ? null : (fec?.fec_receipts ?? null)),
+      small_dollar_amount: fec?.keep_stored ? (member.small_dollar_amount ?? null) : (fec?.no_match ? null : (fec?.small_dollar_amount ?? null)),
       alignment_scored_at: new Date().toISOString(),
     };
 
@@ -265,7 +287,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
     }
   }
 
-  return { members: selected.length, updated, failed, fecLoaded, fecSkipped, samples };
+  return { members: selected.length, updated, failed, fecLoaded, fecSkipped, fecDownloadFailed, samples };
 }
 
 async function main() {

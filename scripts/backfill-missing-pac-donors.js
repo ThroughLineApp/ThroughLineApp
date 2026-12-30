@@ -133,19 +133,20 @@ function scoreCandidate(member, candidate) {
 
 const CROSSWALK = require("../data/fecCandidateIds.json");
 
-function verifiedCandidateId(member) {
+function verifiedCandidateIds(member) {
   const row = member?.bioguide_id ? CROSSWALK[member.bioguide_id] : null;
-  if (!row) return null;
+  if (!row) return [];
   const office = officeFor(member);
-  const ids = Array.isArray(row.fec_ids) ? row.fec_ids : [];
-  const match = ids.find((id) => String(id).startsWith(office));
-  return match || row.fec || null;
+  const ids = Array.isArray(row.fec_ids) ? row.fec_ids.map(String) : [];
+  const scoped = ids.filter((id) => id.startsWith(office));
+  if (scoped.length) return scoped;
+  return row.fec ? [String(row.fec)] : [];
 }
 
 function matchMember(member, candidates) {
-  const candidateId = verifiedCandidateId(member);
-  if (!candidateId) return null;
-  return candidates.find((candidate) => candidate.id === candidateId) || { id: candidateId, name: member.name };
+  const candidateIds = verifiedCandidateIds(member);
+  if (!candidateIds.length) return null;
+  return candidateIds.map((candidateId) => candidates.find((candidate) => candidate.id === candidateId) || { id: candidateId, name: member.name });
 }
 
 async function downloadIfMissing(url, dest) {
@@ -246,13 +247,15 @@ async function main() {
   const unmatched = [];
   const wanted = new Map();
   for (const member of members) {
-    const candidate = matchMember(member, candidates);
-    if (!candidate || candidate.ambiguous) {
-      unmatched.push({ name: member.name, reason: candidate?.ambiguous ? `ambiguous ${candidate.ambiguous.join(",")}` : "no FEC candidate match" });
+    const matchedCandidates = matchMember(member, candidates);
+    if (!matchedCandidates) {
+      unmatched.push({ name: member.name, reason: "no FEC candidate match" });
       continue;
     }
-    matched.push({ name: member.name, politician_id: member.id, fec_candidate_id: candidate.id, fec_name: candidate.name });
-    wanted.set(candidate.id, member.id);
+    for (const candidate of matchedCandidates) {
+      matched.push({ name: member.name, politician_id: member.id, fec_candidate_id: candidate.id, fec_name: candidate.name });
+      wanted.set(candidate.id, member.id);
+    }
   }
   const gifts = [
     ...loadGifts("/tmp/fec/pas224.zip", "2024", wanted),

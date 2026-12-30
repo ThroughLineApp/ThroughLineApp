@@ -51,24 +51,21 @@ async function loadDonors(supabase) {
 }
 
 function congressFor(date) {
-  const year = Number(String(date || "").slice(0, 4));
+  const text = String(date || "").slice(0, 10);
+  const year = Number(text.slice(0, 4));
   if (!Number.isInteger(year) || year < 1789) return null;
-  return Math.floor((year - 1789) / 2) + 1;
+  let congress = Math.floor((year - 1789) / 2) + 1;
+  if (year % 2 === 1 && text && text < `${year}-01-03`) congress -= 1;
+  return congress;
 }
 
 function indexBills(bills) {
   const byKey = new Map();
-  const byTypeNumber = new Map();
   for (const bill of bills || []) {
     if (!bill?.bill_key) continue;
     byKey.set(bill.bill_key, bill);
-    const parts = String(bill.bill_key).split(":");
-    if (parts.length !== 3) continue;
-    const key = `${parts[1]}:${parts[2]}`;
-    const prior = byTypeNumber.get(key);
-    if (!prior || Number(parts[0]) > Number(String(prior.bill_key).split(":")[0])) byTypeNumber.set(key, bill);
   }
-  return { byKey, byTypeNumber };
+  return { byKey };
 }
 
 function dimensionFromTags(tags) {
@@ -93,9 +90,7 @@ function dimensionForVote(vote, index) {
   const parts = legislationParts(title);
   if (parts) {
     const congress = congressFor(vote.voted_at);
-    const bill = (congress && index.byKey.get(`${congress}:${parts.type}:${parts.number}`))
-      || index.byTypeNumber.get(`${parts.type}:${parts.number}`)
-      || null;
+    const bill = congress ? index.byKey.get(`${congress}:${parts.type}:${parts.number}`) || null : null;
     const dimension = dimensionForBill(bill, title);
     if (dimension) return dimension;
   }

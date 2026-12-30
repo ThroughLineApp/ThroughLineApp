@@ -229,15 +229,16 @@ def load_fec_crosswalk():
     with open(path) as handle:
         return json.load(handle)
 
-def verified_fec_id(pol, crosswalk):
+def verified_fec_ids(pol, crosswalk):
     row = crosswalk.get(pol.get("bioguide_id") or "")
     if not row:
-        return None
+        return []
     office = "S" if pol.get("chamber") == "Senate" else "H"
-    for candidate_id in row.get("fec_ids") or []:
-        if str(candidate_id).startswith(office):
-            return candidate_id
-    return row.get("fec")
+    ids = [str(candidate_id) for candidate_id in (row.get("fec_ids") or []) if str(candidate_id).startswith(office)]
+    if ids:
+        return ids
+    fec = row.get("fec")
+    return [str(fec)] if fec else []
 
 def match_politicians_to_fec(politicians, fec_by_key, fec_by_id):
     matched = {}
@@ -245,9 +246,10 @@ def match_politicians_to_fec(politicians, fec_by_key, fec_by_id):
     crosswalk = load_fec_crosswalk()
 
     for pol in politicians:
-        fec_cand_id = verified_fec_id(pol, crosswalk)
-        if fec_cand_id:
-            matched[fec_cand_id] = pol
+        fec_ids = verified_fec_ids(pol, crosswalk)
+        if fec_ids:
+            for fec_cand_id in fec_ids:
+                matched[fec_cand_id] = pol
         else:
             unmatched.append(f"{pol['name']} (no verified FEC candidate ID)")
     print(f"  Matched {len(matched)} of {len(politicians)} politicians to FEC IDs")

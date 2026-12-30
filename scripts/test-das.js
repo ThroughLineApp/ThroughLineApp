@@ -88,6 +88,13 @@ function checks() {
   );
   assert.strictEqual(classified.members[0].ballots.length, 1);
   assert.strictEqual(classified.members[0].ballots[0].dimension, "healthcare");
+  const otherCongress = buildMembers(
+    [{ id: "ernst" }],
+    [{ politician_id: "ernst", total_amount: 5000, dimension: "healthcare", catcode: "", org_type: null }],
+    [{ politician_id: "ernst", govtrack_vote_id: "senate-3", bill_title: "S. 2", vote_position: "Yea", voted_at: "2024-06-01" }],
+    [{ bill_key: "119:s:2", bill_title: "Medicare drug price negotiation", policy_area: "Health", subjects: ["Medicare"], issue_tags: ["healthcare"] }],
+  );
+  assert.strictEqual(otherCongress.members[0].ballots.length, 0);
   console.log("das tests passed");
 }
 
