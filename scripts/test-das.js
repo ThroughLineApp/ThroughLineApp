@@ -68,7 +68,7 @@ function checks() {
   assert.strictEqual(dasDisplay({ donor_alignment_score: 80 }).text, "Not enough data yet");
   assert.strictEqual(
     dasDisplay({ donor_alignment_score: 80, das_scored_votes: 12 }).text,
-    "Votes lined up with top donors' interests 80% of the time (12 votes)"
+    "Votes lined up with top donors' interests 80% of the time (12 votes)."
   );
   assert.ok(DAS_NOTE.includes("not proof"));
   console.log("das tests passed");

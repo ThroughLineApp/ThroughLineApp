@@ -342,6 +342,9 @@ export default function Nav() {
 
   return (
     <>
+      {isMobile ? (
+        <style>{`body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }`}</style>
+      ) : null}
       {isMobile ? MobileBar : DesktopNav}
       {isMobile && Drawer}
       {isMobile && MobileBottomNav}

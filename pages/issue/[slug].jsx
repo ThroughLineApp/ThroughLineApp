@@ -2,15 +2,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Nav from "../../components/Nav";
 import SeoHead from "../../components/SeoHead";
+import ThroughlineStoryCard, { DonationLegend } from "../../components/ThroughlineStoryCard";
 import { useAuth } from "../../lib/auth";
-import { formatAmountFull } from "../../lib/feedUtils";
-
-function formatDate(value) {
-  if (!value) return "Date not recorded";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-}
 
 export default function IssuePage() {
   const router = useRouter();
@@ -65,20 +58,21 @@ export default function IssuePage() {
                 Get alerts
               </button>
             </div>
-            {data.receipts.length ? data.receipts.map((row) => (
-              <article key={row.id} style={{ background: "#12141c", borderRadius: 12, padding: 14, marginBottom: 10 }}>
-                <div style={{ fontWeight: 700 }}>{row.politicianName}</div>
-                <div style={{ color: "#cbbfa6", marginTop: 4 }}>{row.shortTitle}</div>
-                <div style={{ marginTop: 6 }}>
-                  {formatAmountFull(row.amount)} from {row.donorName} on {formatDate(row.donationDate)}. Voted {row.howVoted || "on"} on {formatDate(row.voteDate)}.
-                </div>
-                <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-                  {row.receiptHref ? <a href={row.receiptHref} style={{ color: "#c9a84c" }}>Receipt</a> : null}
-                  {row.fecUrl ? <a href={row.fecUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#c9a84c" }}>FEC record</a> : null}
-                  {row.voteUrl ? <a href={row.voteUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#c9a84c" }}>Roll call</a> : null}
-                </div>
-              </article>
-            )) : <p style={{ color: "#cbbfa6" }}>No matched receipts are on file for this issue yet.</p>}
+            {data.receipts.length ? (
+              <>
+                <div style={{ marginBottom: 14 }}><DonationLegend /></div>
+                {data.receipts.map((story) => (
+                  <div key={story.id} style={{ marginBottom: 14 }}>
+                    <ThroughlineStoryCard story={story} detailHref={story.detailHref || story.receiptHref} />
+                    <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
+                      {story.receiptHref ? <a href={story.receiptHref} style={{ color: "#c9a84c" }}>Receipt</a> : null}
+                      {story.fecUrl ? <a href={story.fecUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#c9a84c" }}>FEC record</a> : null}
+                      {story.voteUrl ? <a href={story.voteUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#c9a84c" }}>Roll call</a> : null}
+                    </div>
+                  </div>
+                ))}
+              </>
+            ) : <p style={{ color: "#cbbfa6" }}>No matched receipts are on file for this issue yet.</p>}
           </>
         ) : null}
       </main>

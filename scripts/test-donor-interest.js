@@ -77,6 +77,7 @@ assert.strictEqual(donorInterestVote({
 }), "unknown");
 assert.strictEqual(donorInterestAlignment("Yea", "Nay").label, "Voted against donor's interest");
 assert.strictEqual(donorInterestAlignment("Yea", "unknown").tone, "neutral");
+assert.strictEqual(donorInterestAlignment("Yea", "unknown").label, "Donor interest unclear");
 assert.ok(!/red|yellow|green/i.test(donorInterestAlignment("Yea", "Yea").label));
 
 console.log("donor interest tests passed");
