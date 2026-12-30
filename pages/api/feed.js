@@ -2,7 +2,7 @@ import supabase from "../../lib/supabase";
 import { billHref } from "../../lib/billLinks";
 import { feedFollowQueries, politicianId, prepareFeed, selectFeedByFollows } from "../../lib/feedUtils";
 import { enrichFeedEvents } from "../../lib/enrichFeed";
-import { matchedReceipts } from "../../lib/donorBillMatch";
+import { matchedReceipts, donorInterestVote } from "../../lib/donorBillMatch";
 import { DONOR_BILL_MATCH } from "../../data/donorBillMatch";
 
 const BILL_ID_CODES = {
@@ -326,8 +326,12 @@ export default async function handler(req, res) {
       p_topics: topicIds.length ? topicIds : null,
     });
     if (error) throw error;
+    const events = (data?.events || []).map((event) => ({
+      ...event,
+      donor_interest_vote: event.donor_interest_vote || donorInterestVote(event),
+    }));
     return res.status(200).json({
-      events: data?.events || [],
+      events,
       hasMore: Boolean(data?.hasMore),
       page,
       fallback: false,

@@ -196,7 +196,9 @@ export default function ThroughlineDetail({ story, profile }) {
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
         <div style={{ background: C.card, borderRadius: 16, padding: 16 }}>
           <div style={{ color: C.gold, fontSize: 11, letterSpacing: "0.12em" }}>DONOR</div>
-          <h2 style={{ color: C.parchment, fontSize: 20, margin: "8px 0" }}>{donor.name}</h2>
+          <h2 style={{ color: C.parchment, fontSize: 20, margin: "8px 0" }}>
+            {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment }}>{donor.name}</a> : donor.name}
+          </h2>
           <div style={{ color: C.dim, fontSize: 13 }}>{donorSubtitle(donor)}</div>
           <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.5 }}>{donor.whoTheyAre || "No committee profile is on file yet."}</p>
           <div style={{ color: C.dim, fontSize: 12 }}>
