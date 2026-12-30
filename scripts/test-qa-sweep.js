@@ -42,8 +42,22 @@ assert.strictEqual(titleCaseDonorName("AFSCME PEOPLE"), "AFSCME PEOPLE");
 assert.strictEqual(titleCaseDonorName("SEIU COPE"), "SEIU COPE");
 assert.strictEqual(titleCaseDonorName("NRA POLITICAL VICTORY FUND"), "NRA Political Victory Fund");
 assert.strictEqual(titleCaseDonorName("AIPAC"), "AIPAC");
-assert.strictEqual(titleCaseDonorName("UAW V CAP"), "UAW V Cap");
+assert.strictEqual(titleCaseDonorName("UAW V CAP"), "UAW V CAP");
 assert.strictEqual(titleCaseDonorName("IBEW PAC"), "IBEW PAC");
+assert.strictEqual(
+  titleCaseDonorName("INDEPENDENT COMMUNITY BANKERS OF AMERICA POLITICAL ACTION COMMITTEE (ICBA PAC)"),
+  "Independent Community Bankers of America Political Action Committee (ICBA PAC)"
+);
+assert.strictEqual(
+  titleCaseDonorName("MORTGAGE BANKERS ASSOCIATION POLITICAL ACTION COMMITTEE (MORPAC)"),
+  "Mortgage Bankers Association Political Action Committee (MORPAC)"
+);
+assert.strictEqual(titleCaseDonorName("AMPAC"), "AMPAC");
+assert.strictEqual(titleCaseDonorName("AAPAC"), "AAPAC");
+assert.strictEqual(titleCaseDonorName("USW WORKS"), "USW Works");
+assert.strictEqual(titleCaseDonorName("DEFEND AMERICAN JOBS"), "Defend American Jobs");
+assert.strictEqual(titleCaseDonorName("KOCH, INC."), "Koch, Inc.");
+assert.strictEqual(titleCaseDonorName("PEOPLE FOR BEN"), "People for Ben");
 assert.strictEqual(partyPlaceLabel("R", "OH"), "Republican · OH");
 assert.strictEqual(partyPlaceLabel("D", "TX"), "Democrat · TX");
 assert.strictEqual(partyPlaceLabel("Independent", "VT"), "Independent · VT");
