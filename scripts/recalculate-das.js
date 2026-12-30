@@ -41,7 +41,7 @@ async function loadDonors(supabase) {
     return await fetchAll(
       supabase,
       "pac_donors",
-      "politician_id, pac_name, total_amount, dimension, catcode, org_type"
+      "politician_id, pac_name, total_amount, dimension, catcode, org_type, recipient_fec_candidate_id"
     );
   } catch (err) {
     if (!/org_type/i.test(err.message)) throw err;
@@ -148,8 +148,9 @@ async function main() {
   const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 
   console.log("Loading politicians, donations, votes, and issue tags...");
-  const politicians = await fetchAll(supabase, "politicians", "id, name");
-  const donors = await loadDonors(supabase);
+  const politicians = await fetchAll(supabase, "politicians", "id, name, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids");
+  const { donorVerifiedForMember } = require("../lib/donorAttribution");
+  const donors = (await loadDonors(supabase)).filter((row) => donorVerifiedForMember(row, politicians.find((member) => member.id === row.politician_id)));
   const votes = await fetchAll(supabase, "bill_votes", "politician_id, govtrack_vote_id, bill_title, vote_position, voted_at");
   const bills = await fetchAll(supabase, "bill_issue_tags", "bill_key, bill_title, short_title, policy_area, subjects, issue_tags");
   const { members, tagged } = buildMembers(politicians, donors, votes, bills);

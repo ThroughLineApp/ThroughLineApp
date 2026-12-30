@@ -182,15 +182,20 @@ function loadGifts(zipPath, cycle, wanted) {
     const row = line.split("|");
     if (row.length < 17) continue;
     if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
-    const candidateId = row[16].trim();
-    const politicianId = wanted.get(candidateId);
-    if (!politicianId) continue;
-    const amount = Number(row[14]);
-    if (!Number.isFinite(amount) || amount === 0) continue;
     const rawDate = row[13].trim();
     const latest = rawDate.length === 8
       ? `${rawDate.slice(4, 8)}-${rawDate.slice(0, 2)}-${rawDate.slice(2, 4)}`
       : null;
+    let candidateId = row[16].trim().toUpperCase();
+    if (!candidateId) {
+      const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[0], latest);
+      if (!owner) continue;
+      candidateId = owner.candidate_id;
+    }
+    const politicianId = wanted.get(candidateId);
+    if (!politicianId) continue;
+    const amount = Number(row[14]);
+    if (!Number.isFinite(amount) || amount === 0) continue;
     gifts.push({
       politician_id: politicianId,
       pac_id: row[0].trim().toUpperCase(),
@@ -198,6 +203,9 @@ function loadGifts(zipPath, cycle, wanted) {
       latest_date: latest,
       cycle,
       kind: row[5].trim(),
+      recipient_fec_candidate_id: candidateId,
+      fec_transaction_id: row[17] ? row[17].trim() : null,
+      fec_sub_id: row[21] ? row[21].trim() : null,
     });
   }
   return gifts;
@@ -223,6 +231,9 @@ function aggregate(gifts, committees) {
         outside_amount: gift.kind === "24E" ? gift.amount : 0,
         party_amount: gift.kind === "24C" ? gift.amount : 0,
         direct_amount: gift.kind === "24K" || gift.kind === "24Z" ? gift.amount : 0,
+        recipient_fec_candidate_id: gift.recipient_fec_candidate_id,
+        fec_transaction_id: gift.fec_transaction_id,
+        fec_sub_id: gift.fec_sub_id,
       });
       continue;
     }

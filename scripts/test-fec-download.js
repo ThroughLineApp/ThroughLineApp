@@ -41,6 +41,9 @@ function stubSupabase(politician, extras = {}) {
 }
 
 async function run() {
+  for (const cycle of [2018, 2020, 2022, 2024, 2026]) {
+    try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
+  }
   resetBulkSummaries();
   let calls = 0;
   setBulkFetch(async () => {
@@ -65,6 +68,9 @@ async function run() {
     }
     return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
   });
+  for (const cycle of [2018, 2020, 2022, 2024, 2026]) {
+    try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
+  }
   let partial = null;
   try {
     await loadSmallDollarTotals(
@@ -75,6 +81,22 @@ async function run() {
     partial = err;
   }
   assert.ok(partial?.fecDownloadFailed, "a missing cycle must not fall back to another cycle");
+
+  resetBulkSummaries();
+  fs.mkdirSync("/tmp/fec", { recursive: true });
+  fs.writeFileSync("/tmp/fec/candidate_summary_2026.csv", summaryCsv(7000, 300));
+  setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2026")) {
+      return { ok: false, status: 500, text: async () => "" };
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
+  });
+  const cachedCycle = await loadSmallDollarTotals(
+    { bioguide_id: "P000034", chamber: "House", name: "Frank Pallone, Jr." },
+    { refresh: true },
+  );
+  assert.strictEqual(cachedCycle.fec_receipts, 7000);
+  assert.strictEqual(cachedCycle.fec_cycle, 2026);
 
   const stored = {
     id: "pallone",
@@ -91,6 +113,9 @@ async function run() {
     donor_alignment_score: 40,
     das_classified_pct: 11.5,
   };
+  for (const cycle of [2018, 2020, 2022, 2024, 2026]) {
+    try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
+  }
   resetBulkSummaries();
   setBulkFetch(async () => ({ ok: false, status: 503, text: async () => "" }));
   const votes = Array.from({ length: 10 }, (_, index) => ({

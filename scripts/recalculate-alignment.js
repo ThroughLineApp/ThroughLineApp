@@ -14,6 +14,7 @@ const { scoreMemberAlignment, assignSmallDonorPercentiles } = require("../lib/al
 const { scoreAllMembers, MIN_SCORED_VOTES } = require("../lib/das");
 const { buildMembers } = require("./recalculate-das");
 const { loadSmallDollarTotals, loadBulkSummaries, verifiedCandidateIds } = require("../lib/fecTotals");
+const { donorVerifiedForMember } = require("../lib/donorAttribution");
 
 async function fetchAll(supabase, table, columns, filter) {
   const rows = [];
@@ -120,7 +121,8 @@ function enrichDonation(row, attributions) {
 }
 
 async function loadLegacyScores(supabase, politicians) {
-  const donors = await fetchAll(supabase, "pac_donors", "politician_id, total_amount, dimension, catcode, org_type");
+  const donors = (await fetchAll(supabase, "pac_donors", "politician_id, total_amount, dimension, catcode, org_type, recipient_fec_candidate_id"))
+    .filter((row) => donorVerifiedForMember(row, politicians.find((member) => member.id === row.politician_id)));
   const votes = await fetchAll(supabase, "bill_votes", "politician_id, govtrack_vote_id, bill_title, vote_position, voted_at");
   const bills = await fetchAll(supabase, "bill_issue_tags", "bill_key, bill_title, short_title, policy_area, subjects, issue_tags");
   const { members } = buildMembers(politicians, donors, votes, bills);
@@ -140,8 +142,12 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const donors = await fetchAll(
     supabase,
     "pac_donors",
-    "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type, outside_amount, party_amount, direct_amount"
+    "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type, outside_amount, party_amount, direct_amount, recipient_fec_candidate_id"
   );
+  const verified = donors.filter((row) => donorVerifiedForMember(row, politicians.find((member) => member.id === row.politician_id)));
+  const excluded = donors.length - verified.length;
+  if (excluded) console.error(`Excluded ${excluded} donor rows whose recipient candidate ID is missing or not verified for the member.`);
+  donors.splice(0, donors.length, ...verified);
   const votes = await fetchAll(
     supabase,
     "bill_votes",
@@ -323,7 +329,8 @@ async function main() {
   if (dry) {
     const politicians = await fetchAll(supabase, "politicians", "id, name, slug, state, chamber");
     const want = new Set(only || politicians.slice(0, 10).map((row) => row.slug));
-    const donors = await fetchAll(supabase, "pac_donors", "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type");
+    const donors = (await fetchAll(supabase, "pac_donors", "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type, recipient_fec_candidate_id"))
+      .filter((row) => donorVerifiedForMember(row, politicians.find((member) => member.id === row.politician_id)));
     const votes = await fetchAll(supabase, "bill_votes", "politician_id, govtrack_vote_id, bill_id, bill_title, vote_position, how_voted, voted_at");
     const bills = await fetchAll(supabase, "bill_issue_tags", "bill_key, bill_title, short_title, policy_area, subjects");
     const tags = indexBillTags(bills);

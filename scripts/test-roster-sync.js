@@ -99,4 +99,67 @@ assert.strictEqual(convertedCommitteeOwner("C00901157", "2026-09-14").bioguide_i
 assert.strictEqual(convertedCommitteeOwner("C00901157", "2026-09-15"), null);
 assert.ok(allVerifiedCandidateIds({ bioguide_id: "B001328", chamber: "House", fec_candidate_id: "H6GA13062" }).includes("H6GA13062"));
 
-console.log("roster sync tests passed");
+async function twoSyncs() {
+  const { syncPoliticiansFromRoster } = require("../lib/syncLegislators");
+  const roster = require("../public/legislators-current.json");
+  const politicians = roster.map((row, index) => {
+    const term = (row.terms || [])[row.terms.length - 1] || {};
+    return {
+      id: `p${index}`,
+      bioguide_id: row.id.bioguide,
+      name: row.name.official_full || row.name.last,
+      is_current: true,
+      chamber: term.type === "sen" ? "Senate" : "House",
+      state: term.state,
+      district: term.district ?? null,
+      served_from: row.terms[0]?.start || null,
+      served_until: term.end || null,
+      served_until_provisional: false,
+      service_terms: [],
+      lis_id: row.id.lis || null,
+      fec_candidate_id: (row.id.fec || [])[0] || null,
+      fec_candidate_ids: [...(row.id.fec || [])],
+      url: term.url || null,
+    };
+  });
+  const hern = politicians.find((row) => row.bioguide_id === "H001082");
+  hern.fec_candidate_ids = [...new Set([...(hern.fec_candidate_ids || []), "H2VA07196"])];
+  const supabase = {
+    from(table) {
+      const state = { filters: [] };
+      const query = {
+        select() { return query; },
+        range(from, to) {
+          const rows = table === "politicians" ? politicians.slice(from, to + 1) : [];
+          return Promise.resolve({ data: rows, error: null });
+        },
+        order() { return query; },
+        limit() { return Promise.resolve({ data: [], error: null }); },
+        eq(column, value) { state.filters.push([column, value]); return query; },
+        update(patch) {
+          return {
+            eq(column, value) {
+              const row = politicians.find((item) => item[column] === value);
+              if (row) Object.assign(row, patch);
+              return Promise.resolve({ error: null });
+            },
+          };
+        },
+        insert() { return Promise.resolve({ error: null }); },
+      };
+      return query;
+    },
+  };
+  await syncPoliticiansFromRoster(supabase, roster, []);
+  const afterFirst = [...(hern.fec_candidate_ids || [])].sort();
+  await syncPoliticiansFromRoster(supabase, roster, []);
+  assert.deepStrictEqual([...(hern.fec_candidate_ids || [])].sort(), afterFirst);
+  assert.ok(hern.fec_candidate_ids.includes("H2VA07196"));
+}
+
+twoSyncs().then(() => {
+  console.log("roster sync tests passed");
+}).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
