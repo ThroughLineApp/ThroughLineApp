@@ -186,7 +186,7 @@ function loadGifts(zipPath, cycle, wanted) {
   for (const line of unzipText(zipPath).split(/\r?\n/)) {
     const row = line.split("|");
     if (row.length < 17) continue;
-    if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
+    if (!["24K", "24C", "24E", "24A", "24Z"].includes(row[5].trim())) continue;
     const candidateId = row[16].trim();
     const politicianId = wanted.get(candidateId);
     if (!politicianId) continue;

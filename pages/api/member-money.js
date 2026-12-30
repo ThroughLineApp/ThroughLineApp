@@ -8,7 +8,7 @@ async function loadRows(politicianId) {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("pac_donors")
-      .select("pac_id, total_amount, contribution_count")
+      .select("pac_id, total_amount, contribution_count, outside_amount, party_amount, direct_amount")
       .eq("politician_id", politicianId)
       .range(from, from + 999);
     if (error) throw error;

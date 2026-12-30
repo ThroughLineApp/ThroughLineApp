@@ -140,7 +140,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
   const donors = await fetchAll(
     supabase,
     "pac_donors",
-    "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type"
+    "politician_id, pac_id, pac_name, total_amount, contribution_count, org_type, outside_amount, party_amount, direct_amount"
   );
   const votes = await fetchAll(
     supabase,
@@ -242,10 +242,12 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       small_donor_basis: publish || score.small_dollar_share == null ? score.small_donor_basis : null,
       constituent_alignment: publish ? score.constituent_alignment : null,
       small_donor_percentile: null,
-      fec_candidate_id: fec?.keep_stored ? (member.fec_candidate_id || null) : (fec?.no_match ? null : (fec?.fec_candidate_id || null)),
-      fec_cycle: fec?.keep_stored ? (member.fec_cycle || null) : (fec?.no_match ? null : (fec?.fec_cycle || null)),
-      fec_receipts: fec?.keep_stored ? (member.fec_receipts ?? null) : (fec?.no_match ? null : (fec?.fec_receipts ?? null)),
-      small_dollar_amount: fec?.keep_stored ? (member.small_dollar_amount ?? null) : (fec?.no_match ? null : (fec?.small_dollar_amount ?? null)),
+      fec_candidate_id: fec?.keep_stored || (fec?.no_match && member.fec_candidate_id)
+        ? (member.fec_candidate_id || null)
+        : (fec?.fec_candidate_id || null),
+      fec_cycle: fec?.keep_stored || (fec?.no_match && member.fec_candidate_id) ? (member.fec_cycle || null) : (fec?.no_match ? null : (fec?.fec_cycle || null)),
+      fec_receipts: fec?.keep_stored || (fec?.no_match && member.fec_receipts != null) ? (member.fec_receipts ?? null) : (fec?.no_match ? null : (fec?.fec_receipts ?? null)),
+      small_dollar_amount: fec?.keep_stored || (fec?.no_match && member.small_dollar_amount != null) ? (member.small_dollar_amount ?? null) : (fec?.no_match ? null : (fec?.small_dollar_amount ?? null)),
       alignment_scored_at: new Date().toISOString(),
     };
 

@@ -771,6 +771,15 @@ export default function PoliticianPage({ politician, dualTrace }) {
         const dates = data.map(r => r.donation_date).filter(Boolean).sort();
         if (dates.length) setLatestDonation(dates[dates.length - 1]);
       });
+    supabase
+      .from("pac_donors")
+      .select("latest_date")
+      .eq("politician_id", politician.id)
+      .order("latest_date", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        if (data?.[0]?.latest_date) setLatestDonation((current) => current || data[0].latest_date);
+      });
   }, [politician?.id]);
 
   useEffect(() => {

@@ -31,7 +31,10 @@ assert.strictEqual(servedOn({
     { chamber: "Senate", start: "2026-11-30", end: "2027-01-03" },
   ],
 }, "2026-12-01", "house"), false);
-assert.strictEqual(plan.departures[0].served_until != null, true);
+assert.strictEqual(plan.departures[0].served_until, null);
+assert.strictEqual(planPoliticianSync(roster, [
+  { id: "gone", bioguide_id: "G000585", is_current: true, served_until: "2028-01-03" },
+], { historical: [{ id: { bioguide: "G000585" }, terms: [{ end: "2026-07-11" }] }], today: "2026-12-30" }).departures[0].served_until, "2026-07-11");
 assert.strictEqual(servedOn({
   is_current: false,
   service_terms: [{ chamber: "Senate", start: "2021-01-03", end: "2026-07-11" }],

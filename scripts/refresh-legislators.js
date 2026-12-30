@@ -45,10 +45,12 @@ function writeParties(rows) {
 async function loadCandidateMaster() {
   const { downloadJson } = require("../lib/legislatorRoster");
   void downloadJson;
-  const dest = "/tmp/fec/cn26.zip";
-  if (!fs.existsSync(dest) || fs.statSync(dest).size === 0) {
+  const cycle = require("../lib/fecTotals").fecCycles()[0];
+  const dest = `/tmp/fec/cn${String(cycle).slice(2)}.zip`;
+  const stale = fs.existsSync(dest) && Date.now() - fs.statSync(dest).mtimeMs > 24 * 60 * 60 * 1000;
+  if (!fs.existsSync(dest) || fs.statSync(dest).size === 0 || stale) {
     fs.mkdirSync("/tmp/fec", { recursive: true });
-    const response = await fetch("https://www.fec.gov/files/bulk-downloads/2026/cn26.zip");
+    const response = await fetch(`https://www.fec.gov/files/bulk-downloads/${cycle}/cn${String(cycle).slice(2)}.zip`);
     if (!response.ok) throw new Error(`FEC candidate file download failed: HTTP ${response.status}`);
     fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
   }
@@ -121,10 +123,14 @@ async function refreshLegislatorsCache(supabase) {
     const { syncPoliticiansFromRoster } = require("../lib/syncLegislators");
     await storeRoster(supabase, rows);
     let historical = [];
-    try {
-      historical = await downloadJson(HISTORICAL, 20000);
-    } catch (err) {
-      console.error(`Historical roster skipped: ${err.message}`);
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        historical = await downloadJson(HISTORICAL, 20000);
+        if (Array.isArray(historical) && historical.length > 1000) break;
+      } catch (err) {
+        console.error(`Historical roster attempt ${attempt} failed: ${err.message}`);
+        historical = [];
+      }
     }
     const sync = await syncPoliticiansFromRoster(supabase, rows, Array.isArray(historical) ? historical : []);
     return { members: rows.length, stored: true, sync };
