@@ -1,6 +1,10 @@
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 import refreshVotesMod from "../../../lib/refreshVotes";
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
+const { refreshLegislatorsCache } = require("../../../scripts/refresh-legislators");
 
 const { refreshVotes } = refreshVotesMod;
 
@@ -38,6 +42,12 @@ export default async function handler(req, res) {
   });
 
   try {
+    try {
+      const legislators = await refreshLegislatorsCache();
+      console.log("[refresh-votes] legislators", JSON.stringify(legislators));
+    } catch (err) {
+      console.error("[refresh-votes] legislator refresh skipped:", err.message);
+    }
     const summary = await refreshVotes({
       supabase,
       congressApiKey: process.env.CONGRESS_API_KEY,

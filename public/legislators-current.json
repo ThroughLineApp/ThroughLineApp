@@ -1218,129 +1218,6 @@
   },
   {
     "id": {
-      "bioguide": "G000359",
-      "thomas": "00452",
-      "lis": "S293",
-      "govtrack": 300047,
-      "opensecrets": "N00009975",
-      "votesmart": 21992,
-      "fec": [
-        "S0SC00149",
-        "H4SC03087"
-      ],
-      "cspan": 36782,
-      "wikipedia": "Lindsey Graham",
-      "house_history": 14015,
-      "ballotpedia": "Lindsey Graham",
-      "maplight": 569,
-      "icpsr": 29566,
-      "wikidata": "Q22212",
-      "google_entity_id": "kg:/m/01_pdg",
-      "pictorial": 13440
-    },
-    "name": {
-      "first": "Lindsey",
-      "middle": "O.",
-      "last": "Graham",
-      "official_full": "Lindsey Graham"
-    },
-    "bio": {
-      "birthday": "1955-07-09",
-      "gender": "M"
-    },
-    "terms": [
-      {
-        "type": "rep",
-        "start": "1995-01-04",
-        "end": "1997-01-03",
-        "state": "SC",
-        "district": 3,
-        "party": "Republican"
-      },
-      {
-        "type": "rep",
-        "start": "1997-01-07",
-        "end": "1999-01-03",
-        "state": "SC",
-        "district": 3,
-        "party": "Republican"
-      },
-      {
-        "type": "rep",
-        "start": "1999-01-06",
-        "end": "2001-01-03",
-        "state": "SC",
-        "district": 3,
-        "party": "Republican"
-      },
-      {
-        "type": "rep",
-        "start": "2001-01-03",
-        "end": "2003-01-03",
-        "state": "SC",
-        "district": 3,
-        "party": "Republican"
-      },
-      {
-        "type": "sen",
-        "start": "2003-01-07",
-        "end": "2009-01-03",
-        "state": "SC",
-        "class": 2,
-        "party": "Republican",
-        "url": "http://lgraham.senate.gov/"
-      },
-      {
-        "type": "sen",
-        "start": "2009-01-06",
-        "end": "2015-01-03",
-        "state": "SC",
-        "class": 2,
-        "party": "Republican",
-        "url": "http://www.lgraham.senate.gov",
-        "address": "290 Russell Senate Office Building Washington DC 20510",
-        "phone": "202-224-5972",
-        "fax": "202-224-3808",
-        "contact_form": "http://www.lgraham.senate.gov/public/index.cfm?FuseAction=Contact.EmailSenatorGraham",
-        "office": "290 Russell Senate Office Building",
-        "state_rank": "senior",
-        "rss_url": "http://www.lgraham.senate.gov/public/index.cfm?FuseAction=Rss.Feed"
-      },
-      {
-        "type": "sen",
-        "start": "2015-01-06",
-        "end": "2021-01-03",
-        "state": "SC",
-        "class": 2,
-        "party": "Republican",
-        "url": "https://www.lgraham.senate.gov/public",
-        "address": "290 Russell Senate Office Building Washington DC 20510",
-        "phone": "202-224-5972",
-        "fax": "202-224-3808",
-        "contact_form": "https://www.lgraham.senate.gov/public/index.cfm/e-mail-senator-graham",
-        "office": "290 Russell Senate Office Building",
-        "state_rank": "senior",
-        "rss_url": "http://www.lgraham.senate.gov/public/index.cfm?FuseAction=Rss.Feed"
-      },
-      {
-        "type": "sen",
-        "start": "2021-01-03",
-        "end": "2027-01-03",
-        "state": "SC",
-        "class": 2,
-        "state_rank": "senior",
-        "party": "Republican",
-        "url": "https://www.lgraham.senate.gov/public",
-        "rss_url": "http://www.lgraham.senate.gov/public/index.cfm?FuseAction=Rss.Feed",
-        "contact_form": "https://www.lgraham.senate.gov/public/index.cfm/e-mail-senator-graham",
-        "address": "211 Russell Senate Office Building Washington DC 20510",
-        "office": "211 Russell Senate Office Building",
-        "phone": "202-224-5972"
-      }
-    ]
-  },
-  {
-    "id": {
       "bioguide": "M000355",
       "thomas": "01395",
       "lis": "S174",
@@ -1786,7 +1663,7 @@
         "state_rank": "junior",
         "party": "Republican",
         "url": "https://www.risch.senate.gov",
-        "contact_form": "https://www.risch.senate.gov/public/index.cfm?p=Email",
+        "contact_form": "https://www.risch.senate.gov/contact/",
         "address": "483 Russell Senate Office Building Washington DC 20510",
         "office": "483 Russell Senate Office Building",
         "phone": "202-224-2752"
@@ -3912,7 +3789,7 @@
         "H8IN07184"
       ],
       "cspan": 1027364,
-      "wikipedia": "Andr\u00e9 Carson",
+      "wikipedia": "André Carson",
       "house_history": 11806,
       "ballotpedia": "Andre Carson",
       "maplight": 739,
@@ -3922,9 +3799,9 @@
       "pictorial": 13056
     },
     "name": {
-      "first": "Andr\u00e9",
+      "first": "André",
       "last": "Carson",
-      "official_full": "Andr\u00e9 Carson"
+      "official_full": "André Carson"
     },
     "bio": {
       "birthday": "1974-10-16",
@@ -7119,7 +6996,7 @@
         "H2FL25018"
       ],
       "cspan": 1003562,
-      "wikipedia": "Mario D\u00edaz-Balart",
+      "wikipedia": "Mario Díaz-Balart",
       "house_history": 12575,
       "ballotpedia": "Mario Diaz-Balart",
       "maplight": 221,
@@ -11887,7 +11764,7 @@
     "terms": [
       {
         "type": "rep",
-        "start": "1993-05-10",
+        "start": "1994-05-17",
         "end": "1995-01-03",
         "state": "OK",
         "district": 6,
@@ -12086,19 +11963,19 @@
         "S0NM00058"
       ],
       "cspan": 1031351,
-      "wikipedia": "Ben Ray Luj\u00e1n",
+      "wikipedia": "Ben Ray Luján",
       "house_history": 17317,
       "maplight": 775,
       "icpsr": 20932,
       "wikidata": "Q324256",
       "google_entity_id": "kg:/m/0412qzq",
-      "ballotpedia": "Ben Ray Luj\u00e1n"
+      "ballotpedia": "Ben Ray Luján"
     },
     "name": {
       "first": "Ben",
       "middle": "Ray",
-      "last": "Luj\u00e1n",
-      "official_full": "Ben Ray Luj\u00e1n"
+      "last": "Luján",
+      "official_full": "Ben Ray Luján"
     },
     "bio": {
       "gender": "M",
@@ -13566,7 +13443,7 @@
     "terms": [
       {
         "type": "rep",
-        "start": "1997-01-07",
+        "start": "1998-02-05",
         "end": "1999-01-03",
         "state": "NY",
         "district": 6,
@@ -17158,7 +17035,8 @@
         "address": "112 Hart Senate Office Building Washington DC 20510",
         "office": "112 Hart Senate Office Building",
         "phone": "202-224-3841",
-        "fax": "202-228-0026"
+        "fax": "202-228-0026",
+        "contact_form": "https://www.schiff.senate.gov/contact/"
       }
     ]
   },
@@ -17978,7 +17856,7 @@
         "end": "2029-01-03",
         "state": "SC",
         "class": 3,
-        "state_rank": "junior",
+        "state_rank": "senior",
         "party": "Republican",
         "url": "https://www.scott.senate.gov",
         "rss_url": "http://www.scott.senate.gov/rss.xml",
@@ -19172,20 +19050,20 @@
         "H2CA39078"
       ],
       "cspan": 1003554,
-      "wikipedia": "Linda S\u00e1nchez",
+      "wikipedia": "Linda Sánchez",
       "maplight": 448,
       "icpsr": 20310,
       "house_history": 22572,
       "wikidata": "Q291143",
       "google_entity_id": "kg:/m/024xc7",
-      "ballotpedia": "Linda S\u00e1nchez",
+      "ballotpedia": "Linda Sánchez",
       "pictorial": 12952
     },
     "name": {
       "first": "Linda",
       "middle": "T.",
-      "last": "S\u00e1nchez",
-      "official_full": "Linda T. S\u00e1nchez"
+      "last": "Sánchez",
+      "official_full": "Linda T. Sánchez"
     },
     "bio": {
       "birthday": "1969-01-28",
@@ -19379,7 +19257,7 @@
     "terms": [
       {
         "type": "rep",
-        "start": "1993-04-13",
+        "start": "1993-04-20",
         "end": "1995-01-03",
         "state": "MS",
         "district": 2,
@@ -20541,7 +20419,7 @@
         "H2NY00010"
       ],
       "cspan": 26160,
-      "wikipedia": "Nydia Vel\u00e1zquez",
+      "wikipedia": "Nydia Velázquez",
       "house_history": 20972,
       "maplight": 501,
       "icpsr": 29378,
@@ -20553,8 +20431,8 @@
     "name": {
       "first": "Nydia",
       "middle": "M.",
-      "last": "Vel\u00e1zquez",
-      "official_full": "Nydia M. Vel\u00e1zquez"
+      "last": "Velázquez",
+      "official_full": "Nydia M. Velázquez"
     },
     "bio": {
       "birthday": "1953-03-28",
@@ -21612,7 +21490,7 @@
     "terms": [
       {
         "type": "rep",
-        "start": "2001-12-18",
+        "start": "2001-12-19",
         "end": "2003-01-03",
         "state": "SC",
         "district": 2,
@@ -24642,7 +24520,8 @@
       "votesmart": 117290,
       "wikipedia": "Andy Barr",
       "fec": [
-        "H0KY06104"
+        "H0KY06104",
+        "S6KY00286"
       ],
       "opensecrets": "N00031233",
       "ballotpedia": "Andy Barr",
@@ -24843,7 +24722,7 @@
         "party": "Democrat",
         "url": "https://www.warren.senate.gov",
         "rss_url": "http://www.warren.senate.gov/rss/?p=hot_topic",
-        "contact_form": "https://www.warren.senate.gov/?p=email_senator",
+        "contact_form": "https://www.warren.senate.gov/contact/",
         "address": "311 Hart Senate Office Building Washington DC 20510",
         "office": "311 Hart Senate Office Building",
         "phone": "202-224-4543"
@@ -26923,7 +26802,8 @@
       "votesmart": 33384,
       "wikipedia": "Robin Kelly",
       "fec": [
-        "H2IL02172"
+        "H2IL02172",
+        "S6IL00474"
       ],
       "opensecrets": "N00035215",
       "ballotpedia": "Robin Kelly",
@@ -28080,7 +27960,8 @@
         "url": "https://www.gallego.senate.gov",
         "address": "302 Hart Senate Office Building Washington DC 20510",
         "office": "302 Hart Senate Office Building",
-        "phone": "202-224-4521"
+        "phone": "202-224-4521",
+        "contact_form": "https://www.gallego.senate.gov/connect/"
       }
     ]
   },
@@ -28536,7 +28417,8 @@
     "id": {
       "bioguide": "C001103",
       "fec": [
-        "H4GA01039"
+        "H4GA01039",
+        "S6GA00374"
       ],
       "govtrack": 412622,
       "opensecrets": "N00035346",
@@ -28959,7 +28841,8 @@
     "id": {
       "bioguide": "M001196",
       "fec": [
-        "H4MA06090"
+        "H4MA06090",
+        "S6MA00296"
       ],
       "govtrack": 412632,
       "opensecrets": "N00035431",
@@ -31305,7 +31188,7 @@
         "class": 3,
         "state_rank": "junior",
         "party": "Republican",
-        "url": "https://www.kennedy.senate.gov/public",
+        "url": "https://www.kennedy.senate.gov",
         "contact_form": "https://www.kennedy.senate.gov/public/email-me",
         "address": "437 Russell Senate Office Building Washington DC 20510",
         "office": "437 Russell Senate Office Building",
@@ -31924,7 +31807,7 @@
     "id": {
       "bioguide": "B001300",
       "govtrack": 412687,
-      "wikipedia": "Nanette Barrag\u00e1n",
+      "wikipedia": "Nanette Barragán",
       "wikidata": "Q21662745",
       "votesmart": 166270,
       "fec": [
@@ -31935,14 +31818,14 @@
       "google_entity_id": "kg:/g/11bx55ybbz",
       "cspan": 104730,
       "icpsr": 21703,
-      "ballotpedia": "Nanette Barrag\u00e1n",
+      "ballotpedia": "Nanette Barragán",
       "pictorial": 12958
     },
     "name": {
       "first": "Nanette",
       "middle": "Diaz",
-      "last": "Barrag\u00e1n",
-      "official_full": "Nanette Diaz Barrag\u00e1n"
+      "last": "Barragán",
+      "official_full": "Nanette Diaz Barragán"
     },
     "bio": {
       "gender": "F",
@@ -32191,7 +32074,8 @@
         "url": "https://www.bluntrochester.senate.gov",
         "address": "513 Hart Senate Office Building Washington DC 20510",
         "office": "513 Hart Senate Office Building",
-        "phone": "202-224-2441"
+        "phone": "202-224-2441",
+        "contact_form": "https://www.bluntrochester.senate.gov/contact/"
       }
     ]
   },
@@ -32567,7 +32451,8 @@
       "google_entity_id": "kg:/g/11c5m7lxtk",
       "votesmart": 117519,
       "fec": [
-        "H6IL08147"
+        "H6IL08147",
+        "S6IL00482"
       ],
       "opensecrets": "N00033240",
       "maplight": 2213,
@@ -32737,7 +32622,8 @@
         "url": "https://www.banks.senate.gov",
         "address": "303 Hart Senate Office Building Washington DC 20510",
         "office": "303 Hart Senate Office Building",
-        "phone": "202-224-4814"
+        "phone": "202-224-4814",
+        "contact_form": "https://www.banks.senate.gov/contact/"
       }
     ]
   },
@@ -34252,7 +34138,8 @@
     "id": {
       "bioguide": "N000190",
       "fec": [
-        "H8SC05158"
+        "H8SC05158",
+        "S6SC04445"
       ],
       "govtrack": 412738,
       "opensecrets": "N00027783",
@@ -34337,97 +34224,6 @@
         "address": "569 Cannon House Office Building Washington DC 20515-4005",
         "office": "569 Cannon House Office Building",
         "phone": "202-225-5501"
-      }
-    ]
-  },
-  {
-    "id": {
-      "bioguide": "G000585",
-      "fec": [
-        "H8CA34266"
-      ],
-      "govtrack": 412739,
-      "opensecrets": "N00040597",
-      "votesmart": 138524,
-      "wikipedia": "Jimmy Gomez",
-      "wikidata": "Q6200205",
-      "ballotpedia": "Jimmy Gomez",
-      "google_entity_id": "kg:/m/0n_73h1",
-      "cspan": 108883,
-      "house_history": 15032449022,
-      "maplight": 2250,
-      "icpsr": 21754,
-      "pictorial": 12948
-    },
-    "name": {
-      "first": "Jimmy",
-      "last": "Gomez",
-      "official_full": "Jimmy Gomez"
-    },
-    "bio": {
-      "birthday": "1974-11-25",
-      "gender": "M"
-    },
-    "terms": [
-      {
-        "type": "rep",
-        "start": "2017-07-11",
-        "end": "2019-01-03",
-        "state": "CA",
-        "district": 34,
-        "party": "Democrat",
-        "url": "https://gomez.house.gov",
-        "phone": "202-225-6235",
-        "address": "1226 Longworth House Office Building; Washington DC 20515-0534",
-        "office": "1226 Longworth House Office Building"
-      },
-      {
-        "type": "rep",
-        "start": "2019-01-03",
-        "end": "2021-01-03",
-        "state": "CA",
-        "district": 34,
-        "party": "Democrat",
-        "phone": "202-225-6235",
-        "address": "1530 Longworth House Office Building Washington DC 20515-0534",
-        "office": "1530 Longworth House Office Building",
-        "url": "https://gomez.house.gov"
-      },
-      {
-        "type": "rep",
-        "start": "2021-01-03",
-        "end": "2023-01-03",
-        "state": "CA",
-        "district": 34,
-        "party": "Democrat",
-        "url": "https://gomez.house.gov",
-        "address": "1530 Longworth House Office Building Washington DC 20515-0534",
-        "office": "1530 Longworth House Office Building",
-        "phone": "202-225-6235"
-      },
-      {
-        "type": "rep",
-        "start": "2023-01-03",
-        "end": "2025-01-03",
-        "state": "CA",
-        "district": 34,
-        "party": "Democrat",
-        "url": "https://gomez.house.gov",
-        "address": "506 Cannon House Office Building Washington DC 20515-0534",
-        "office": "506 Cannon House Office Building",
-        "phone": "202-225-6235"
-      },
-      {
-        "type": "rep",
-        "start": "2025-01-03",
-        "end": "2027-01-03",
-        "state": "CA",
-        "district": 34,
-        "party": "Democrat",
-        "url": "https://gomez.house.gov",
-        "address": "506 Cannon House Office Building Washington DC 20515-0534",
-        "office": "506 Cannon House Office Building",
-        "phone": "202-225-6235"
       }
     ]
   },
@@ -34520,7 +34316,8 @@
         "url": "https://www.curtis.senate.gov",
         "address": "502 Hart Senate Office Building Washington DC 20510",
         "office": "502 Hart Senate Office Building",
-        "phone": "202-224-5251"
+        "phone": "202-224-5251",
+        "contact_form": "https://www.curtis.senate.gov/contact/"
       }
     ]
   },
@@ -34854,8 +34651,10 @@
   {
     "id": {
       "bioguide": "H001082",
+      "lis": "S442",
       "fec": [
-        "H8OK01157"
+        "H8OK01157",
+        "S6OK04247"
       ],
       "govtrack": 412748,
       "wikipedia": "Kevin Hern",
@@ -34936,7 +34735,7 @@
       {
         "type": "rep",
         "start": "2025-01-03",
-        "end": "2027-01-03",
+        "end": "2026-11-30",
         "state": "OK",
         "district": 1,
         "party": "Republican",
@@ -34944,6 +34743,20 @@
         "address": "171 Cannon House Office Building Washington DC 20515-3601",
         "office": "171 Cannon House Office Building",
         "phone": "202-225-2211"
+      },
+      {
+        "type": "sen",
+        "start": "2026-11-30",
+        "end": "2027-01-03",
+        "how": "special-election",
+        "state": "OK",
+        "class": 2,
+        "party": "Republican",
+        "state_rank": "junior",
+        "url": "https://www.hern.senate.gov",
+        "address": "142 Hart Senate Office Building Washington DC 20510",
+        "office": "142 Hart Senate Office Building",
+        "phone": "202-224-4721"
       }
     ]
   },
@@ -35964,7 +35777,7 @@
     },
     "bio": {
       "gender": "M",
-      "birthday": "1973-07-19"
+      "birthday": "1962-03-09"
     },
     "terms": [
       {
@@ -36024,7 +35837,7 @@
         "H8IL04134"
       ],
       "govtrack": 412774,
-      "wikipedia": "Chuy Garc\u00eda",
+      "wikipedia": "Chuy García",
       "wikidata": "Q18631698",
       "opensecrets": "N00042114",
       "google_entity_id": "kg:/m/012c8r5x",
@@ -36034,11 +35847,11 @@
       "pictorial": 13036
     },
     "name": {
-      "first": "Jes\u00fas",
+      "first": "Jesús",
       "middle": "G.",
       "nickname": "Chuy",
-      "last": "Garc\u00eda",
-      "official_full": "Jes\u00fas G. \"Chuy\" Garc\u00eda"
+      "last": "García",
+      "official_full": "Jesús G. \"Chuy\" García"
     },
     "bio": {
       "gender": "M",
@@ -36627,7 +36440,8 @@
         "url": "https://www.slotkin.senate.gov",
         "address": "291 Russell Senate Office Building Washington DC 20510",
         "office": "291 Russell Senate Office Building",
-        "phone": "202-224-4822"
+        "phone": "202-224-4822",
+        "contact_form": "https://www.slotkin.senate.gov/contact/"
       }
     ]
   },
@@ -36635,7 +36449,8 @@
     "id": {
       "bioguide": "S001215",
       "fec": [
-        "H8MI11254"
+        "H8MI11254",
+        "S6MI00426"
       ],
       "govtrack": 412786,
       "wikipedia": "Haley Stevens",
@@ -36788,7 +36603,8 @@
     "id": {
       "bioguide": "C001119",
       "fec": [
-        "H6MN02131"
+        "H6MN02131",
+        "S6MN00499"
       ],
       "govtrack": 412789,
       "opensecrets": "N00037039",
@@ -37092,7 +36908,8 @@
     "id": {
       "bioguide": "P000614",
       "fec": [
-        "H8NH01210"
+        "H8NH01210",
+        "S6NH00141"
       ],
       "govtrack": 412795,
       "wikipedia": "Chris Pappas (American politician)",
@@ -37341,7 +37158,8 @@
         "url": "https://www.kim.senate.gov",
         "address": "520 Hart Senate Office Building Washington DC 20510",
         "office": "520 Hart Senate Office Building",
-        "phone": "202-224-4744"
+        "phone": "202-224-4744",
+        "contact_form": "https://www.kim.senate.gov/contact/"
       }
     ]
   },
@@ -40180,7 +39998,8 @@
     "id": {
       "bioguide": "M001212",
       "fec": [
-        "H8AL02171"
+        "H8AL02171",
+        "S6AL00476"
       ],
       "opensecrets": "N00041295",
       "govtrack": 456800,
@@ -40432,70 +40251,6 @@
   },
   {
     "id": {
-      "bioguide": "B000825",
-      "fec": [
-        "H0CO03165"
-      ],
-      "opensecrets": "N00045974",
-      "govtrack": 456805,
-      "wikidata": "Q96761544",
-      "wikipedia": "Lauren Boebert",
-      "google_entity_id": "kg:/g/11j2v06x6p",
-      "ballotpedia": "Lauren Boebert",
-      "pictorial": 12969,
-      "votesmart": 191290
-    },
-    "name": {
-      "first": "Lauren",
-      "middle": "Opal",
-      "last": "Boebert",
-      "official_full": "Lauren Boebert"
-    },
-    "bio": {
-      "gender": "F",
-      "birthday": "1986-12-15"
-    },
-    "terms": [
-      {
-        "type": "rep",
-        "start": "2021-01-03",
-        "end": "2023-01-03",
-        "state": "CO",
-        "district": 3,
-        "party": "Republican",
-        "address": "1609 Longworth House Office Building Washington DC 20515-0603",
-        "office": "1609 Longworth House Office Building",
-        "phone": "202-225-4761",
-        "url": "https://boebert.house.gov"
-      },
-      {
-        "type": "rep",
-        "start": "2023-01-03",
-        "end": "2025-01-03",
-        "state": "CO",
-        "district": 3,
-        "party": "Republican",
-        "url": "https://boebert.house.gov",
-        "address": "1713 Longworth House Office Building Washington DC 20515-0603",
-        "office": "1713 Longworth House Office Building",
-        "phone": "202-225-4761"
-      },
-      {
-        "type": "rep",
-        "start": "2025-01-03",
-        "end": "2027-01-03",
-        "state": "CO",
-        "district": 4,
-        "party": "Republican",
-        "url": "https://boebert.house.gov",
-        "address": "1713 Longworth House Office Building Washington DC 20515-0604",
-        "office": "1713 Longworth House Office Building",
-        "phone": "202-225-4761"
-      }
-    ]
-  },
-  {
-    "id": {
       "bioguide": "C001039",
       "fec": [
         "H0FL03175"
@@ -40695,7 +40450,7 @@
       "opensecrets": "N00046394",
       "govtrack": 456809,
       "wikidata": "Q5041653",
-      "wikipedia": "Carlos A. Gim\u00e9nez",
+      "wikipedia": "Carlos A. Giménez",
       "google_entity_id": "kg:/m/03cc6vt",
       "votesmart": 81366,
       "ballotpedia": "Carlos Gimenez",
@@ -40759,7 +40514,7 @@
       "opensecrets": "N00042810",
       "govtrack": 456810,
       "wikidata": "Q6003715",
-      "wikipedia": "Mar\u00eda Elvira Salazar",
+      "wikipedia": "María Elvira Salazar",
       "google_entity_id": "kg:/g/1hb_g7r18",
       "votesmart": 182300,
       "pictorial": 13008,
@@ -41660,7 +41415,7 @@
       "opensecrets": "N00044559",
       "govtrack": 456835,
       "wikidata": "Q96054905",
-      "wikipedia": "Teresa Leger Fern\u00e1ndez",
+      "wikipedia": "Teresa Leger Fernández",
       "google_entity_id": "kg:/g/11h_x7n8f5",
       "pictorial": 13164,
       "votesmart": 189882,
@@ -42989,7 +42744,8 @@
     "id": {
       "bioguide": "L000595",
       "fec": [
-        "H2LA05126"
+        "H2LA05126",
+        "S6LA00664"
       ],
       "opensecrets": "N00047972",
       "govtrack": 456859,
@@ -44608,7 +44364,8 @@
     "id": {
       "bioguide": "C001129",
       "fec": [
-        "H4GA10071"
+        "H4GA10071",
+        "S6GA00390"
       ],
       "govtrack": 456895,
       "opensecrets": "N00035370",
@@ -45123,7 +44880,8 @@
     "id": {
       "bioguide": "I000058",
       "fec": [
-        "H2MD04315"
+        "H2MD04315",
+        "H2MD04232"
       ],
       "govtrack": 456905,
       "opensecrets": "N00033749",
@@ -45227,7 +44985,8 @@
     "id": {
       "bioguide": "J000307",
       "fec": [
-        "H2MI10150"
+        "H2MI10150",
+        "S8MI00372"
       ],
       "govtrack": 456907,
       "opensecrets": "N00041550",
@@ -46464,7 +46223,8 @@
     "id": {
       "bioguide": "F000478",
       "fec": [
-        "H2SC07280"
+        "H2SC07280",
+        "S6SC04403"
       ],
       "govtrack": 456938,
       "opensecrets": "N00049165",
@@ -46619,7 +46379,8 @@
     "id": {
       "bioguide": "S001224",
       "fec": [
-        "H2TX03290"
+        "H2TX03290",
+        "H2TX00064"
       ],
       "govtrack": 456941,
       "opensecrets": "N00049337",
@@ -46734,7 +46495,7 @@
       "google_entity_id": "kg:/g/11j2j0jd0z"
     },
     "name": {
-      "first": "M\u00f3nica",
+      "first": "Mónica",
       "last": "De La Cruz",
       "official_full": "Monica De La Cruz"
     },
@@ -46773,7 +46534,8 @@
     "id": {
       "bioguide": "C001130",
       "fec": [
-        "H2TX30178"
+        "H2TX30178",
+        "S6TX00552"
       ],
       "govtrack": 456944,
       "opensecrets": "N00049840",
@@ -46876,7 +46638,8 @@
     "id": {
       "bioguide": "H001095",
       "fec": [
-        "H0TX07170"
+        "H0TX07170",
+        "S6TX00511"
       ],
       "govtrack": 456946,
       "opensecrets": "N00044362",
@@ -47135,7 +46898,8 @@
     "id": {
       "bioguide": "H001096",
       "fec": [
-        "H2WY00166"
+        "H2WY00166",
+        "S6WY00209"
       ],
       "govtrack": 456951,
       "opensecrets": "N00049197",
@@ -47979,8 +47743,8 @@
         "class": 1,
         "state_rank": "junior",
         "party": "Democrat",
-        "url": "https://www.alsobrooks.senate.gov",
-        "contact_form": "https://alsobrooks.senate.gov/",
+        "url": "https://alsobrooks.senate.gov",
+        "contact_form": "https://www.alsobrooks.senate.gov/contact/",
         "address": "374 Russell Senate Office Building Washington DC 20510",
         "office": "374 Russell Senate Office Building",
         "phone": "202-224-4524"
@@ -48024,7 +47788,8 @@
         "url": "https://www.sheehy.senate.gov",
         "address": "124 Russell Senate Office Building Washington DC 20510",
         "office": "124 Russell Senate Office Building",
-        "phone": "202-224-2644"
+        "phone": "202-224-2644",
+        "contact_form": "https://www.sheehy.senate.gov/contact/"
       }
     ]
   },
@@ -48064,7 +47829,8 @@
         "url": "https://www.moreno.senate.gov",
         "address": "284 Russell Senate Office Building Washington DC 20510",
         "office": "284 Russell Senate Office Building",
-        "phone": "202-224-2315"
+        "phone": "202-224-2315",
+        "contact_form": "https://www.moreno.senate.gov/contact/"
       }
     ]
   },
@@ -48100,8 +47866,8 @@
         "class": 1,
         "state_rank": "junior",
         "party": "Republican",
-        "url": "https://www.mccormick.senate.gov",
-        "contact_form": "https://mccormick.senate.gov/",
+        "url": "https://mccormick.senate.gov",
+        "contact_form": "https://www.mccormick.senate.gov/contact/",
         "address": "702 Hart Senate Office Building Washington DC 20510",
         "office": "702 Hart Senate Office Building",
         "phone": "202-224-6324"
@@ -49150,7 +48916,8 @@
     "id": {
       "bioguide": "B001324",
       "fec": [
-        "H4MO01134"
+        "H4MO01134",
+        "S4MO00250"
       ],
       "govtrack": 456997,
       "opensecrets": "N00053042",
@@ -49650,7 +49417,8 @@
     "id": {
       "bioguide": "G000602",
       "fec": [
-        "H4NY04158"
+        "H4NY04158",
+        "H2NY04244"
       ],
       "govtrack": 457010,
       "opensecrets": "N00050425",
@@ -50002,15 +49770,15 @@
       ],
       "govtrack": 457019,
       "opensecrets": "N00052286",
-      "wikipedia": "Pablo Hern\u00e1ndez Rivera",
+      "wikipedia": "Pablo Hernández Rivera",
       "wikidata": "Q130997176",
       "google_entity_id": "kg:/g/11k9b2cmvf",
       "ballotpedia": "Pablo Jose Hernandez Rivera"
     },
     "name": {
-      "first": "Pablo Jos\u00e9",
-      "last": "Hern\u00e1ndez Rivera",
-      "official_full": "Pablo Jos\u00e9 Hern\u00e1ndez"
+      "first": "Pablo José",
+      "last": "Hernández Rivera",
+      "official_full": "Pablo José Hernández"
     },
     "bio": {
       "gender": "M",
@@ -50485,48 +50253,8 @@
         "url": "https://www.justice.senate.gov",
         "address": "509 Hart Senate Office Building Washington DC 20510",
         "office": "509 Hart Senate Office Building",
-        "phone": "202-224-3954"
-      }
-    ]
-  },
-  {
-    "id": {
-      "bioguide": "H001104",
-      "lis": "S438",
-      "govtrack": 457032,
-      "fec": [
-        "S6OH00304"
-      ],
-      "wikipedia": "Jon Husted",
-      "wikidata": "Q6270269",
-      "votesmart": 45796,
-      "ballotpedia": "Jon Husted"
-    },
-    "name": {
-      "first": "Jon",
-      "middle": "Allen",
-      "last": "Husted",
-      "official_full": "Jon Husted"
-    },
-    "bio": {
-      "gender": "M",
-      "birthday": "1967-08-25"
-    },
-    "terms": [
-      {
-        "type": "sen",
-        "start": "2025-01-21",
-        "end": "2026-11-03",
-        "how": "appointment",
-        "end-type": "special-election",
-        "state": "OH",
-        "class": 3,
-        "party": "Republican",
-        "state_rank": "junior",
-        "url": "https://www.husted.senate.gov",
-        "address": "304 Russell Senate Office Building Washington DC 20510",
-        "office": "304 Russell Senate Office Building",
-        "phone": "202-224-3353"
+        "phone": "202-224-3954",
+        "contact_form": "https://www.justice.senate.gov/contact/"
       }
     ]
   },
@@ -50569,6 +50297,21 @@
         "address": "387 Russell Senate Office Building Washington DC 20510",
         "office": "387 Russell Senate Office Building",
         "phone": "202-224-3041"
+      },
+      {
+        "type": "sen",
+        "start": "2026-11-04",
+        "end": "2029-01-03",
+        "how": "special-election",
+        "state": "FL",
+        "class": 3,
+        "party": "Republican",
+        "state_rank": "junior",
+        "url": "https://www.moody.senate.gov",
+        "address": "387 Russell Senate Office Building Washington DC 20510",
+        "office": "387 Russell Senate Office Building",
+        "phone": "202-224-3041",
+        "contact_form": "https://www.moody.senate.gov/contact-us/"
       }
     ]
   },
@@ -50807,42 +50550,6 @@
   },
   {
     "id": {
-      "bioguide": "A000383",
-      "lis": "S440",
-      "govtrack": 457040,
-      "wikipedia": "Alan S. Armstrong",
-      "wikidata": "Q138781196",
-      "ballotpedia": "Alan Armstrong",
-      "votesmart": 237497
-    },
-    "name": {
-      "first": "Alan",
-      "last": "Armstrong",
-      "official_full": "Alan Armstrong"
-    },
-    "bio": {
-      "gender": "M",
-      "birthday": "1962-07-11"
-    },
-    "terms": [
-      {
-        "type": "sen",
-        "start": "2026-03-24",
-        "end": "2027-01-03",
-        "how": "appointment",
-        "state": "OK",
-        "class": 2,
-        "party": "Republican",
-        "state_rank": "junior",
-        "url": "https://www.armstrong.senate.gov",
-        "address": "G12 Dirksen Senate Office Building Washington DC 20510",
-        "office": "G12 Dirksen Senate Office Building",
-        "phone": "202-224-4721"
-      }
-    ]
-  },
-  {
-    "id": {
       "bioguide": "F000485",
       "fec": [
         "H0GA14030"
@@ -50890,7 +50597,8 @@
     },
     "name": {
       "first": "Analilia",
-      "last": "Mejia"
+      "last": "Mejia",
+      "official_full": "Analilia Mejia"
     },
     "bio": {
       "gender": "F",
@@ -50907,7 +50615,329 @@
         "address": "1427 Longworth House Office Building Washington DC 20515-3011",
         "office": "1427 Longworth House Office Building",
         "phone": "202-225-5034",
+        "fax": "202-225-3186",
         "url": "https://mejia.house.gov"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "G000607",
+      "fec": [
+        "H6CA01285"
+      ],
+      "govtrack": 457043
+    },
+    "name": {
+      "first": "James",
+      "last": "Gallagher",
+      "official_full": "James Gallagher"
+    },
+    "bio": {
+      "gender": "M",
+      "birthday": "1981-03-07"
+    },
+    "terms": [
+      {
+        "type": "rep",
+        "start": "2026-06-10",
+        "end": "2027-01-03",
+        "state": "CA",
+        "district": 1,
+        "party": "Republican",
+        "address": "408 Cannon House Office Building Washington DC 20515-0501",
+        "office": "408 Cannon House Office Building",
+        "phone": "202-225-3076",
+        "url": "https://gallagher.house.gov/"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "G000608",
+      "lis": "S441",
+      "govtrack": 457044,
+      "wikipedia": "Darline Graham Nordone",
+      "wikidata": "Q140537772"
+    },
+    "name": {
+      "first": "Darline",
+      "last": "Graham Nordone",
+      "official_full": "Darline Graham"
+    },
+    "bio": {
+      "gender": "F",
+      "birthday": "1964-06-12"
+    },
+    "terms": [
+      {
+        "type": "sen",
+        "start": "2026-07-14",
+        "end": "2027-01-03",
+        "how": "appointment",
+        "state": "SC",
+        "class": 2,
+        "state_rank": "junior",
+        "party": "Republican",
+        "address": "211 Russell Senate Office Building Washington DC 20510",
+        "office": "211 Russell Senate Office Building",
+        "phone": "202-224-5972",
+        "url": "https://www.dgraham.senate.gov"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "B001328",
+      "fec": [
+        "H6GA13062"
+      ],
+      "govtrack": 457045,
+      "wikipedia": "Everton Blair",
+      "wikidata": "Q141178872",
+      "ballotpedia": "Everton Blair Jr."
+    },
+    "name": {
+      "first": "Everton",
+      "last": "Blair",
+      "suffix": "Jr.",
+      "official_full": "Everton Blair Jr."
+    },
+    "bio": {
+      "gender": "M",
+      "birthday": "1992-04-23"
+    },
+    "terms": [
+      {
+        "type": "rep",
+        "start": "2026-09-01",
+        "end": "2027-01-03",
+        "how": "special-election",
+        "state": "GA",
+        "district": 13,
+        "party": "Democrat",
+        "address": "468 Cannon House Office Building Washington DC 20515-1013",
+        "office": "468 Cannon House Office Building",
+        "phone": "202-225-2939",
+        "url": "https://blair.house.gov/"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "W000832",
+      "fec": [
+        "H0CA15213"
+      ],
+      "govtrack": 457046,
+      "wikipedia": "Aisha Wahab",
+      "wikidata": "Q115794283",
+      "ballotpedia": "Aisha Wahab"
+    },
+    "name": {
+      "first": "Aisha",
+      "last": "Wahab",
+      "official_full": "Aisha Wahab"
+    },
+    "bio": {
+      "gender": "F",
+      "birthday": "1987-01-11"
+    },
+    "terms": [
+      {
+        "type": "rep",
+        "start": "2026-09-02",
+        "end": "2027-01-03",
+        "state": "CA",
+        "district": 14,
+        "party": "Democrat",
+        "address": "174 Cannon House Office Building Washington DC 20515-0514",
+        "office": "174 Cannon House Office Building",
+        "phone": "202-225-5065",
+        "url": "https://wahab.house.gov/"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "T000493",
+      "fec": [
+        "H6OK01235"
+      ],
+      "govtrack": 456789,
+      "wikipedia": "Mark Tedford",
+      "wikidata": "Q111709692",
+      "ballotpedia": "Mark Tedford"
+    },
+    "name": {
+      "first": "Mark",
+      "last": "Tedford",
+      "official_full": "Mark Tedford"
+    },
+    "bio": {
+      "gender": "M",
+      "birthday": "1969-06-26"
+    },
+    "terms": [
+      {
+        "type": "rep",
+        "start": "2026-11-30",
+        "end": "2027-01-03",
+        "state": "OK",
+        "district": 1,
+        "party": "Republican",
+        "address": "171 Cannon House Office Building Washington DC 20515-3601",
+        "office": "171 Cannon House Office Building",
+        "phone": "202-225-2211",
+        "url": "https://tedford.house.gov"
+      }
+    ]
+  },
+  {
+    "id": {
+      "bioguide": "B000944",
+      "thomas": "00136",
+      "lis": "S307",
+      "govtrack": 400050,
+      "opensecrets": "N00003535",
+      "votesmart": 27018,
+      "fec": [
+        "H2OH13033",
+        "S6OH00163"
+      ],
+      "cspan": 5051,
+      "wikipedia": "Sherrod Brown",
+      "house_history": 9996,
+      "ballotpedia": "Sherrod Brown",
+      "maplight": 168,
+      "icpsr": 29389,
+      "wikidata": "Q381880",
+      "google_entity_id": "kg:/m/034s80",
+      "pictorial": 13413
+    },
+    "name": {
+      "first": "Sherrod",
+      "last": "Brown",
+      "official_full": "Sherrod Brown"
+    },
+    "bio": {
+      "birthday": "1952-11-09",
+      "gender": "M"
+    },
+    "terms": [
+      {
+        "type": "rep",
+        "start": "1993-01-05",
+        "end": "1995-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat"
+      },
+      {
+        "type": "rep",
+        "start": "1995-01-04",
+        "end": "1997-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat"
+      },
+      {
+        "type": "rep",
+        "start": "1997-01-07",
+        "end": "1999-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat"
+      },
+      {
+        "type": "rep",
+        "start": "1999-01-06",
+        "end": "2001-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat"
+      },
+      {
+        "type": "rep",
+        "start": "2001-01-03",
+        "end": "2003-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat"
+      },
+      {
+        "type": "rep",
+        "start": "2003-01-07",
+        "end": "2005-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat",
+        "url": "http://www.house.gov/sherrodbrown"
+      },
+      {
+        "type": "rep",
+        "start": "2005-01-04",
+        "end": "2007-01-03",
+        "state": "OH",
+        "district": 13,
+        "party": "Democrat",
+        "url": "http://www.house.gov/sherrodbrown"
+      },
+      {
+        "type": "sen",
+        "start": "2007-01-04",
+        "end": "2013-01-03",
+        "state": "OH",
+        "class": 1,
+        "party": "Democrat",
+        "url": "http://brown.senate.gov/",
+        "address": "713 HART SENATE OFFICE BUILDING WASHINGTON DC 20510",
+        "phone": "202-224-2315",
+        "fax": "202-228-6321",
+        "contact_form": "http://www.brown.senate.gov/contact/",
+        "office": "713 Hart Senate Office Building"
+      },
+      {
+        "type": "sen",
+        "start": "2013-01-03",
+        "end": "2019-01-03",
+        "state": "OH",
+        "party": "Democrat",
+        "class": 1,
+        "url": "https://www.brown.senate.gov",
+        "address": "713 Hart Senate Office Building Washington DC 20510",
+        "phone": "202-224-2315",
+        "fax": "202-228-6321",
+        "contact_form": "http://www.brown.senate.gov/contact/",
+        "office": "713 Hart Senate Office Building",
+        "state_rank": "senior",
+        "rss_url": "http://www.brown.senate.gov/rss/feeds/?type=all&amp;"
+      },
+      {
+        "type": "sen",
+        "start": "2019-01-03",
+        "end": "2025-01-03",
+        "state": "OH",
+        "class": 1,
+        "party": "Democrat",
+        "state_rank": "senior",
+        "url": "https://www.brown.senate.gov",
+        "rss_url": "http://www.brown.senate.gov/rss/feeds/?type=all&amp;",
+        "contact_form": "https://www.brown.senate.gov/contact/",
+        "address": "503 Hart Senate Office Building Washington DC 20510",
+        "office": "503 Hart Senate Office Building",
+        "phone": "202-224-2315"
+      },
+      {
+        "type": "sen",
+        "start": "2026-12-15",
+        "end": "2029-01-03",
+        "how": "special-election",
+        "state": "OH",
+        "class": 3,
+        "party": "Democrat",
+        "state_rank": "junior",
+        "url": "https://www.brown.senate.gov"
       }
     ]
   }

@@ -14,11 +14,11 @@
     ]
   },
   "A000055": {
-    "chamber": "House",
     "fec": "H6AL04098",
     "fec_ids": [
       "H6AL04098"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000069": {
     "chamber": "Senate",
@@ -35,11 +35,11 @@
     ]
   },
   "A000148": {
-    "chamber": "House",
     "fec": "H0MA04192",
     "fec_ids": [
       "H0MA04192"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000210": {
     "chamber": "House",
@@ -156,34 +156,34 @@
     ]
   },
   "A000369": {
-    "chamber": "House",
     "fec": "H2NV02395",
     "fec_ids": [
       "H2NV02395",
       "H1NV02017",
       "S0NV00237"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000370": {
-    "chamber": "House",
     "fec": "H4NC12100",
     "fec_ids": [
       "H4NC12100"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000371": {
-    "chamber": "House",
     "fec": "H2CA31125",
     "fec_ids": [
       "H2CA31125"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000372": {
-    "chamber": "House",
     "fec": "H2GA12121",
     "fec_ids": [
       "H2GA12121"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000373": {
     "chamber": "House",
@@ -200,11 +200,11 @@
     ]
   },
   "A000375": {
-    "chamber": "House",
     "fec": "H6TX19099",
     "fec_ids": [
       "H6TX19099"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000376": {
     "chamber": "House",
@@ -228,32 +228,32 @@
     ]
   },
   "A000379": {
-    "chamber": "House",
     "fec": "H2MO04207",
     "fec_ids": [
       "H2MO04207"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000380": {
-    "chamber": "House",
     "fec": "H4RI01265",
     "fec_ids": [
       "H4RI01265"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000381": {
-    "chamber": "House",
     "fec": "H4AZ03109",
     "fec_ids": [
       "H4AZ03109"
-    ]
+    ],
+    "chamber": "House"
   },
   "A000382": {
-    "chamber": "Senate",
     "fec": "S4MD00327",
     "fec_ids": [
       "S4MD00327"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B000013": {
     "chamber": "House",
@@ -419,11 +419,11 @@
     ]
   },
   "B000490": {
-    "chamber": "House",
     "fec": "H2GA02031",
     "fec_ids": [
       "H2GA02031"
-    ]
+    ],
+    "chamber": "House"
   },
   "B000518": {
     "chamber": "House",
@@ -511,11 +511,11 @@
     ]
   },
   "B000668": {
-    "chamber": "House",
     "fec": "H0OR02127",
     "fec_ids": [
       "H0OR02127"
-    ]
+    ],
+    "chamber": "House"
   },
   "B000711": {
     "chamber": "Senate",
@@ -534,11 +534,11 @@
     ]
   },
   "B000740": {
-    "chamber": "House",
     "fec": "H0OK05205",
     "fec_ids": [
       "H0OK05205"
-    ]
+    ],
+    "chamber": "House"
   },
   "B000755": {
     "chamber": "House",
@@ -571,12 +571,12 @@
     ]
   },
   "B000944": {
-    "chamber": "Senate",
     "fec": "S6OH00163",
     "fec_ids": [
       "H2OH13033",
       "S6OH00163"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B000953": {
     "chamber": "Senate",
@@ -679,12 +679,12 @@
     ]
   },
   "B001230": {
-    "chamber": "Senate",
     "fec": "S2WI00219",
     "fec_ids": [
       "H8WI00018",
       "S2WI00219"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001231": {
     "chamber": "House",
@@ -722,12 +722,12 @@
     ]
   },
   "B001236": {
-    "chamber": "Senate",
     "fec": "S0AR00150",
     "fec_ids": [
       "H2AR03176",
       "S0AR00150"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001239": {
     "chamber": "House",
@@ -744,12 +744,12 @@
     ]
   },
   "B001243": {
-    "chamber": "Senate",
     "fec": "S8TN00337",
     "fec_ids": [
       "H2TN06030",
       "S8TN00337"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001244": {
     "chamber": "House",
@@ -830,11 +830,11 @@
     ]
   },
   "B001257": {
-    "chamber": "House",
     "fec": "H6FL09070",
     "fec_ids": [
       "H6FL09070"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001258": {
     "chamber": "House",
@@ -852,18 +852,18 @@
     ]
   },
   "B001260": {
-    "chamber": "House",
     "fec": "H6FL13148",
     "fec_ids": [
       "H6FL13148"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001261": {
-    "chamber": "Senate",
     "fec": "S6WY00068",
     "fec_ids": [
       "S6WY00068"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001262": {
     "chamber": "House",
@@ -903,11 +903,11 @@
     ]
   },
   "B001267": {
-    "chamber": "Senate",
     "fec": "S0CO00211",
     "fec_ids": [
       "S0CO00211"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001268": {
     "chamber": "Senate",
@@ -973,18 +973,18 @@
     ]
   },
   "B001277": {
-    "chamber": "Senate",
     "fec": "S0CT00177",
     "fec_ids": [
       "S0CT00177"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001278": {
-    "chamber": "House",
     "fec": "H2OR01133",
     "fec_ids": [
       "H2OR01133"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001279": {
     "chamber": "House",
@@ -1001,19 +1001,19 @@
     ]
   },
   "B001281": {
-    "chamber": "House",
     "fec": "H2OH03125",
     "fec_ids": [
       "H2OH03125"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001282": {
-    "chamber": "House",
     "fec": "H0KY06104",
     "fec_ids": [
       "H0KY06104",
       "S6KY00286"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001283": {
     "chamber": "House",
@@ -1030,11 +1030,11 @@
     ]
   },
   "B001285": {
-    "chamber": "House",
     "fec": "H2CA00120",
     "fec_ids": [
       "H2CA00120"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001286": {
     "chamber": "House",
@@ -1044,18 +1044,18 @@
     ]
   },
   "B001287": {
-    "chamber": "House",
     "fec": "H0CA03078",
     "fec_ids": [
       "H0CA03078"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001288": {
-    "chamber": "Senate",
     "fec": "S4NJ00185",
     "fec_ids": [
       "S4NJ00185"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001289": {
     "chamber": "House",
@@ -1072,18 +1072,18 @@
     ]
   },
   "B001291": {
-    "chamber": "House",
     "fec": "H6TX02079",
     "fec_ids": [
       "H6TX02079"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001292": {
-    "chamber": "House",
     "fec": "H4VA08224",
     "fec_ids": [
       "H4VA08224"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001293": {
     "chamber": "House",
@@ -1100,18 +1100,18 @@
     ]
   },
   "B001295": {
-    "chamber": "House",
     "fec": "H4IL12060",
     "fec_ids": [
       "H4IL12060"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001296": {
-    "chamber": "House",
     "fec": "H4PA13199",
     "fec_ids": [
       "H4PA13199"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001297": {
     "chamber": "House",
@@ -1122,48 +1122,48 @@
     ]
   },
   "B001298": {
-    "chamber": "House",
     "fec": "H6NE02125",
     "fec_ids": [
       "H6NE02125"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001299": {
-    "chamber": "Senate",
     "fec": "S4IN00196",
     "fec_ids": [
       "H6IN03229",
       "S4IN00196"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001300": {
-    "chamber": "House",
     "fec": "H6CA44103",
     "fec_ids": [
       "H6CA44103"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001301": {
-    "chamber": "House",
     "fec": "H6MI01226",
     "fec_ids": [
       "H6MI01226"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001302": {
-    "chamber": "House",
     "fec": "H6AZ05083",
     "fec_ids": [
       "H6AZ05083"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001303": {
-    "chamber": "Senate",
     "fec": "S4DE00060",
     "fec_ids": [
       "H6DE00206",
       "S4DE00060"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001304": {
     "chamber": "House",
@@ -1173,26 +1173,26 @@
     ]
   },
   "B001305": {
-    "chamber": "Senate",
     "fec": "S2NC00505",
     "fec_ids": [
       "H6NC13129",
       "S2NC00505"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001306": {
-    "chamber": "House",
     "fec": "H8OH12180",
     "fec_ids": [
       "H8OH12180"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001307": {
-    "chamber": "House",
     "fec": "H8IN04199",
     "fec_ids": [
       "H8IN04199"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001308": {
     "chamber": "House",
@@ -1202,11 +1202,11 @@
     ]
   },
   "B001309": {
-    "chamber": "House",
     "fec": "H8TN02119",
     "fec_ids": [
       "H8TN02119"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001310": {
     "chamber": "Senate",
@@ -1230,110 +1230,110 @@
     ]
   },
   "B001313": {
-    "chamber": "House",
     "fec": "H2OH11169",
     "fec_ids": [
       "H2OH11169"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001314": {
-    "chamber": "House",
     "fec": "H2FL04211",
     "fec_ids": [
       "H2FL04211"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001315": {
-    "chamber": "House",
     "fec": "H2IL13153",
     "fec_ids": [
       "H2IL13153"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001316": {
-    "chamber": "House",
     "fec": "H2MO07143",
     "fec_ids": [
       "H2MO07143"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001317": {
-    "chamber": "House",
     "fec": "H2OK02315",
     "fec_ids": [
       "H2OK02315"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001318": {
-    "chamber": "House",
     "fec": "H2VT01076",
     "fec_ids": [
       "H2VT01076"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001319": {
-    "chamber": "Senate",
     "fec": "S2AL00145",
     "fec_ids": [
       "S2AL00145"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "B001321": {
-    "chamber": "House",
     "fec": "H2MI07123",
     "fec_ids": [
       "H2MI07123"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001322": {
-    "chamber": "House",
     "fec": "H4WA05234",
     "fec_ids": [
       "H4WA05234"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001323": {
-    "chamber": "House",
     "fec": "H2AK01083",
     "fec_ids": [
       "H2AK01083"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001324": {
-    "chamber": "House",
     "fec": "H4MO01134",
     "fec_ids": [
       "H4MO01134",
       "S4MO00250"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001325": {
-    "chamber": "House",
     "fec": "H4SC01313",
     "fec_ids": [
       "H4SC01313"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001326": {
-    "chamber": "House",
     "fec": "H4OR05304",
     "fec_ids": [
       "H4OR05304"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001327": {
-    "chamber": "House",
     "fec": "H4PA08124",
     "fec_ids": [
       "H4PA08124"
-    ]
+    ],
+    "chamber": "House"
   },
   "B001328": {
-    "chamber": "House",
     "fec": "H6GA13062",
     "fec_ids": [
       "H6GA13062"
-    ]
+    ],
+    "chamber": "House"
   },
   "C000052": {
     "chamber": "House",
@@ -1343,11 +1343,11 @@
     ]
   },
   "C000059": {
-    "chamber": "House",
     "fec": "H2CA37023",
     "fec_ids": [
       "H2CA37023"
-    ]
+    ],
+    "chamber": "House"
   },
   "C000071": {
     "chamber": "House",
@@ -1386,12 +1386,12 @@
     ]
   },
   "C000127": {
-    "chamber": "Senate",
     "fec": "S8WA00194",
     "fec_ids": [
       "S8WA00194",
       "H2WA01054"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C000141": {
     "chamber": "Senate",
@@ -1474,11 +1474,11 @@
     ]
   },
   "C000537": {
-    "chamber": "House",
     "fec": "H2SC02042",
     "fec_ids": [
       "H2SC02042"
-    ]
+    ],
+    "chamber": "House"
   },
   "C000542": {
     "chamber": "Senate",
@@ -1622,12 +1622,12 @@
     ]
   },
   "C000880": {
-    "chamber": "Senate",
     "fec": "S8ID00027",
     "fec_ids": [
       "S8ID00027",
       "H2ID02034"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C000962": {
     "chamber": "House",
@@ -1658,11 +1658,11 @@
     ]
   },
   "C001035": {
-    "chamber": "Senate",
     "fec": "S6ME00159",
     "fec_ids": [
       "S6ME00159"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001036": {
     "chamber": "House",
@@ -1687,11 +1687,11 @@
     ]
   },
   "C001039": {
-    "chamber": "House",
     "fec": "H0FL03175",
     "fec_ids": [
       "H0FL03175"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001040": {
     "chamber": "Senate",
@@ -1722,12 +1722,12 @@
     ]
   },
   "C001047": {
-    "chamber": "Senate",
     "fec": "S4WV00159",
     "fec_ids": [
       "H0WV02138",
       "S4WV00159"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001048": {
     "chamber": "House",
@@ -1751,18 +1751,18 @@
     ]
   },
   "C001051": {
-    "chamber": "House",
     "fec": "H2TX31044",
     "fec_ids": [
       "H2TX31044"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001053": {
-    "chamber": "House",
     "fec": "H2OK04055",
     "fec_ids": [
       "H2OK04055"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001054": {
     "chamber": "House",
@@ -1772,18 +1772,18 @@
     ]
   },
   "C001055": {
-    "chamber": "House",
     "fec": "H2HI02128",
     "fec_ids": [
       "H2HI02128"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001056": {
-    "chamber": "Senate",
     "fec": "S2TX00106",
     "fec_ids": [
       "S2TX00106"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001057": {
     "chamber": "Senate",
@@ -1800,11 +1800,11 @@
     ]
   },
   "C001059": {
-    "chamber": "House",
     "fec": "H4CA20082",
     "fec_ids": [
       "H4CA20082"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001060": {
     "chamber": "House",
@@ -1814,11 +1814,11 @@
     ]
   },
   "C001061": {
-    "chamber": "House",
     "fec": "H4MO05234",
     "fec_ids": [
       "H4MO05234"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001062": {
     "chamber": "House",
@@ -1829,11 +1829,11 @@
     ]
   },
   "C001063": {
-    "chamber": "House",
     "fec": "H2TX23082",
     "fec_ids": [
       "H2TX23082"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001064": {
     "chamber": "House",
@@ -1850,33 +1850,33 @@
     ]
   },
   "C001066": {
-    "chamber": "House",
     "fec": "H6FL11126",
     "fec_ids": [
       "H6FL11126",
       "H6FL11134"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001067": {
-    "chamber": "House",
     "fec": "H4NY11138",
     "fec_ids": [
       "H4NY11138"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001068": {
-    "chamber": "House",
     "fec": "H6TN09068",
     "fec_ids": [
       "H6TN09068"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001069": {
-    "chamber": "House",
     "fec": "H2CT02112",
     "fec_ids": [
       "H2CT02112"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001070": {
     "chamber": "Senate",
@@ -1894,11 +1894,11 @@
     ]
   },
   "C001072": {
-    "chamber": "House",
     "fec": "H8IN07184",
     "fec_ids": [
       "H8IN07184"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001073": {
     "chamber": "House",
@@ -1915,12 +1915,12 @@
     ]
   },
   "C001075": {
-    "chamber": "Senate",
     "fec": "S4LA00107",
     "fec_ids": [
       "H8LA00017",
       "S4LA00107"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001076": {
     "chamber": "House",
@@ -1952,11 +1952,11 @@
     ]
   },
   "C001080": {
-    "chamber": "House",
     "fec": "H0CA32101",
     "fec_ids": [
       "H0CA32101"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001081": {
     "chamber": "House",
@@ -2001,18 +2001,18 @@
     ]
   },
   "C001087": {
-    "chamber": "House",
     "fec": "H0AR01083",
     "fec_ids": [
       "H0AR01083"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001088": {
-    "chamber": "Senate",
     "fec": "S0DE00092",
     "fec_ids": [
       "S0DE00092"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001089": {
     "chamber": "House",
@@ -2029,11 +2029,11 @@
     ]
   },
   "C001091": {
-    "chamber": "House",
     "fec": "H2TX35011",
     "fec_ids": [
       "H2TX35011"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001092": {
     "chamber": "House",
@@ -2057,21 +2057,21 @@
     ]
   },
   "C001095": {
-    "chamber": "Senate",
     "fec": "S4AR00103",
     "fec_ids": [
       "H2AR04083",
       "S4AR00103"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001096": {
-    "chamber": "Senate",
     "fec": "S8ND00120",
     "fec_ids": [
       "H0ND01026",
       "H6ND00074",
       "S8ND00120"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001097": {
     "chamber": "House",
@@ -2081,18 +2081,18 @@
     ]
   },
   "C001098": {
-    "chamber": "Senate",
     "fec": "S2TX00312",
     "fec_ids": [
       "S2TX00312"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001101": {
-    "chamber": "House",
     "fec": "H4MA05084",
     "fec_ids": [
       "H4MA05084"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001102": {
     "chamber": "House",
@@ -2102,12 +2102,12 @@
     ]
   },
   "C001103": {
-    "chamber": "House",
     "fec": "H4GA01039",
     "fec_ids": [
       "H4GA01039",
       "S6GA00374"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001104": {
     "chamber": "House",
@@ -2138,11 +2138,11 @@
     ]
   },
   "C001108": {
-    "chamber": "House",
     "fec": "H6KY01110",
     "fec_ids": [
       "H6KY01110"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001109": {
     "chamber": "House",
@@ -2152,11 +2152,11 @@
     ]
   },
   "C001110": {
-    "chamber": "House",
     "fec": "H6CA46116",
     "fec_ids": [
       "H6CA46116"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001111": {
     "chamber": "House",
@@ -2166,76 +2166,76 @@
     ]
   },
   "C001112": {
-    "chamber": "House",
     "fec": "H6CA24303",
     "fec_ids": [
       "H6CA24303"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001113": {
-    "chamber": "Senate",
     "fec": "S6NV00200",
     "fec_ids": [
       "S6NV00200"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001114": {
-    "chamber": "Senate",
     "fec": "S4UT00282",
     "fec_ids": [
       "H8UT03238",
       "S4UT00282"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "C001115": {
-    "chamber": "House",
     "fec": "H8TX27049",
     "fec_ids": [
       "H8TX27049"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001116": {
-    "chamber": "House",
     "fec": "H0GA09246",
     "fec_ids": [
       "H0GA09246"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001117": {
-    "chamber": "House",
     "fec": "H8IL06139",
     "fec_ids": [
       "H8IL06139"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001118": {
-    "chamber": "House",
     "fec": "H8VA06104",
     "fec_ids": [
       "H8VA06104"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001119": {
-    "chamber": "House",
     "fec": "H6MN02131",
     "fec_ids": [
       "H6MN02131",
       "S6MN00499"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001120": {
-    "chamber": "House",
     "fec": "H8TX02166",
     "fec_ids": [
       "H8TX02166"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001121": {
-    "chamber": "House",
     "fec": "H8CO06229",
     "fec_ids": [
       "H8CO06229"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001122": {
     "chamber": "House",
@@ -2245,12 +2245,12 @@
     ]
   },
   "C001123": {
-    "chamber": "House",
     "fec": "H8CA39174",
     "fec_ids": [
       "H8CA39174",
       "H4CA31170"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001124": {
     "chamber": "House",
@@ -2260,18 +2260,18 @@
     ]
   },
   "C001125": {
-    "chamber": "House",
     "fec": "H2LA02149",
     "fec_ids": [
       "H2LA02149"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001126": {
-    "chamber": "House",
     "fec": "H2OH15228",
     "fec_ids": [
       "H2OH15228"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001127": {
     "chamber": "House",
@@ -2288,41 +2288,41 @@
     ]
   },
   "C001129": {
-    "chamber": "House",
     "fec": "H4GA10071",
     "fec_ids": [
       "H4GA10071",
       "S6GA00390"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001130": {
-    "chamber": "House",
     "fec": "H2TX30178",
     "fec_ids": [
       "H2TX30178",
       "S6TX00552"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001131": {
-    "chamber": "House",
     "fec": "H2TX35144",
     "fec_ids": [
       "H2TX35144"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001132": {
-    "chamber": "House",
     "fec": "H2AZ01354",
     "fec_ids": [
       "H2AZ01354"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001133": {
-    "chamber": "House",
     "fec": "H2AZ02360",
     "fec_ids": [
       "H2AZ02360"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001134": {
     "chamber": "House",
@@ -2339,25 +2339,25 @@
     ]
   },
   "C001136": {
-    "chamber": "House",
     "fec": "H4NJ03080",
     "fec_ids": [
       "H4NJ03080"
-    ]
+    ],
+    "chamber": "House"
   },
   "C001137": {
-    "chamber": "House",
     "fec": "H6CO05142",
     "fec_ids": [
       "H6CO05142"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000032": {
-    "chamber": "House",
     "fec": "H2FL14186",
     "fec_ids": [
       "H2FL14186"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000046": {
     "chamber": "House",
@@ -2375,11 +2375,11 @@
     ]
   },
   "D000096": {
-    "chamber": "House",
     "fec": "H4IL07037",
     "fec_ids": [
       "H4IL07037"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000114": {
     "chamber": "House",
@@ -2411,11 +2411,11 @@
     ]
   },
   "D000197": {
-    "chamber": "House",
     "fec": "H6CO01141",
     "fec_ids": [
       "H6CO01141"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000210": {
     "chamber": "House",
@@ -2425,11 +2425,11 @@
     ]
   },
   "D000216": {
-    "chamber": "House",
     "fec": "H0CT03072",
     "fec_ids": [
       "H0CT03072"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000217": {
     "chamber": "House",
@@ -2439,11 +2439,11 @@
     ]
   },
   "D000230": {
-    "chamber": "House",
     "fec": "H2NC02287",
     "fec_ids": [
       "H2NC02287"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000275": {
     "chamber": "House",
@@ -2505,11 +2505,11 @@
     ]
   },
   "D000399": {
-    "chamber": "House",
     "fec": "H4TX10028",
     "fec_ids": [
       "H4TX10028"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000407": {
     "chamber": "Senate",
@@ -2554,11 +2554,11 @@
     ]
   },
   "D000530": {
-    "chamber": "House",
     "fec": "H2PA17103",
     "fec_ids": [
       "H2PA17103"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000533": {
     "chamber": "House",
@@ -2575,19 +2575,19 @@
     ]
   },
   "D000563": {
-    "chamber": "Senate",
     "fec": "S6IL00151",
     "fec_ids": [
       "S6IL00151",
       "H2IL20026"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "D000594": {
-    "chamber": "House",
     "fec": "H0TX15124",
     "fec_ids": [
       "H0TX15124"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000595": {
     "chamber": "Senate",
@@ -2618,11 +2618,11 @@
     ]
   },
   "D000600": {
-    "chamber": "House",
     "fec": "H2FL25018",
     "fec_ids": [
       "H2FL25018"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000601": {
     "chamber": "Senate",
@@ -2731,26 +2731,26 @@
     ]
   },
   "D000616": {
-    "chamber": "House",
     "fec": "H0TN04195",
     "fec_ids": [
       "H0TN04195"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000617": {
-    "chamber": "House",
     "fec": "H0WA08046",
     "fec_ids": [
       "H0WA08046"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000618": {
-    "chamber": "Senate",
     "fec": "S2MT00096",
     "fec_ids": [
       "H2MT01060",
       "S2MT00096"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "D000619": {
     "chamber": "House",
@@ -2774,26 +2774,26 @@
     ]
   },
   "D000622": {
-    "chamber": "Senate",
     "fec": "S6IL00292",
     "fec_ids": [
       "H6IL06141",
       "S6IL00292"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "D000623": {
-    "chamber": "House",
     "fec": "H0CA10073",
     "fec_ids": [
       "H0CA10073"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000624": {
-    "chamber": "House",
     "fec": "H4MI12079",
     "fec_ids": [
       "H4MI12079"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000625": {
     "chamber": "House",
@@ -2803,11 +2803,11 @@
     ]
   },
   "D000626": {
-    "chamber": "House",
     "fec": "H6OH08315",
     "fec_ids": [
       "H6OH08315"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000627": {
     "chamber": "House",
@@ -2817,18 +2817,18 @@
     ]
   },
   "D000628": {
-    "chamber": "House",
     "fec": "H6FL02208",
     "fec_ids": [
       "H6FL02208"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000629": {
-    "chamber": "House",
     "fec": "H8KS03155",
     "fec_ids": [
       "H8KS03155"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000630": {
     "chamber": "House",
@@ -2838,11 +2838,11 @@
     ]
   },
   "D000631": {
-    "chamber": "House",
     "fec": "H8PA04116",
     "fec_ids": [
       "H8PA04116"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000632": {
     "chamber": "House",
@@ -2859,18 +2859,18 @@
     ]
   },
   "D000634": {
-    "chamber": "House",
     "fec": "H4MT02098",
     "fec_ids": [
       "H4MT02098"
-    ]
+    ],
+    "chamber": "House"
   },
   "D000635": {
-    "chamber": "House",
     "fec": "H4OR03192",
     "fec_ids": [
       "H4OR03192"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000063": {
     "chamber": "House",
@@ -2880,11 +2880,11 @@
     ]
   },
   "E000071": {
-    "chamber": "House",
     "fec": "H8TX06266",
     "fec_ids": [
       "H8TX06266"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000092": {
     "chamber": "House",
@@ -2943,18 +2943,18 @@
     ]
   },
   "E000235": {
-    "chamber": "House",
     "fec": "H2MS04258",
     "fec_ids": [
       "H2MS04258"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000246": {
-    "chamber": "House",
     "fec": "H2NC14050",
     "fec_ids": [
       "H2NC14050"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000250": {
     "chamber": "House",
@@ -3041,60 +3041,60 @@
     ]
   },
   "E000294": {
-    "chamber": "House",
     "fec": "H4MN06087",
     "fec_ids": [
       "H4MN06087"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000295": {
-    "chamber": "Senate",
     "fec": "S4IA00129",
     "fec_ids": [
       "S4IA00129"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "E000296": {
-    "chamber": "House",
     "fec": "H6PA02171",
     "fec_ids": [
       "H6PA02171"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000297": {
-    "chamber": "House",
     "fec": "H2NY13096",
     "fec_ids": [
       "H2NY13096"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000298": {
-    "chamber": "House",
     "fec": "H8KS04112",
     "fec_ids": [
       "H8KS04112"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000299": {
-    "chamber": "House",
     "fec": "H8TX16109",
     "fec_ids": [
       "H8TX16109"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000300": {
-    "chamber": "House",
     "fec": "H4CO08034",
     "fec_ids": [
       "H4CO08034"
-    ]
+    ],
+    "chamber": "House"
   },
   "E000301": {
-    "chamber": "House",
     "fec": "H4MD03156",
     "fec_ids": [
       "H4MD03156"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000010": {
     "chamber": "House",
@@ -3132,11 +3132,11 @@
     ]
   },
   "F000110": {
-    "chamber": "House",
     "fec": "H4LA06211",
     "fec_ids": [
       "H4LA06211"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000116": {
     "chamber": "House",
@@ -3154,11 +3154,11 @@
     ]
   },
   "F000246": {
-    "chamber": "House",
     "fec": "H0TX04219",
     "fec_ids": [
       "H0TX04219"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000257": {
     "chamber": "House",
@@ -3263,11 +3263,11 @@
     ]
   },
   "F000446": {
-    "chamber": "House",
     "fec": "H0IA04145",
     "fec_ids": [
       "H0IA04145"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000447": {
     "chamber": "House",
@@ -3291,11 +3291,11 @@
     ]
   },
   "F000450": {
-    "chamber": "House",
     "fec": "H4NC05146",
     "fec_ids": [
       "H4NC05146"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000451": {
     "chamber": "House",
@@ -3319,12 +3319,12 @@
     ]
   },
   "F000454": {
-    "chamber": "House",
     "fec": "H8IL14067",
     "fec_ids": [
       "H8IL14067",
       "H2IL11124"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000455": {
     "chamber": "House",
@@ -3355,11 +3355,11 @@
     ]
   },
   "F000459": {
-    "chamber": "House",
     "fec": "H0TN03254",
     "fec_ids": [
       "H0TN03254"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000460": {
     "chamber": "House",
@@ -3376,19 +3376,19 @@
     ]
   },
   "F000462": {
-    "chamber": "House",
     "fec": "H2FL14053",
     "fec_ids": [
       "H2FL14053",
       "H2FL22080"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000463": {
-    "chamber": "Senate",
     "fec": "S2NE00094",
     "fec_ids": [
       "S2NE00094"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "F000464": {
     "chamber": "House",
@@ -3405,11 +3405,11 @@
     ]
   },
   "F000466": {
-    "chamber": "House",
     "fec": "H6PA08277",
     "fec_ids": [
       "H6PA08277"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000467": {
     "chamber": "House",
@@ -3419,39 +3419,39 @@
     ]
   },
   "F000468": {
-    "chamber": "House",
     "fec": "H8TX07140",
     "fec_ids": [
       "H8TX07140"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000469": {
-    "chamber": "House",
     "fec": "H8ID01124",
     "fec_ids": [
       "H8ID01124"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000470": {
-    "chamber": "House",
     "fec": "H0MN07091",
     "fec_ids": [
       "H0MN07091"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000471": {
-    "chamber": "House",
     "fec": "H0WI05113",
     "fec_ids": [
       "H0WI05113"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000472": {
-    "chamber": "House",
     "fec": "H0FL15104",
     "fec_ids": [
       "H0FL15104"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000473": {
     "chamber": "House",
@@ -3461,89 +3461,89 @@
     ]
   },
   "F000474": {
-    "chamber": "House",
     "fec": "H2NE01118",
     "fec_ids": [
       "H2NE01118"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000475": {
-    "chamber": "House",
     "fec": "H2MN01223",
     "fec_ids": [
       "H2MN01223"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000476": {
-    "chamber": "House",
     "fec": "H2FL10259",
     "fec_ids": [
       "H2FL10259"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000477": {
-    "chamber": "House",
     "fec": "H2NC06114",
     "fec_ids": [
       "H2NC06114"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000478": {
-    "chamber": "House",
     "fec": "H2SC07280",
     "fec_ids": [
       "H2SC07280",
       "S6SC04403"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000479": {
-    "chamber": "Senate",
     "fec": "S6PA00274",
     "fec_ids": [
       "S6PA00274"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "F000480": {
-    "chamber": "House",
     "fec": "H4CA20181",
     "fec_ids": [
       "H4CA20181"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000481": {
-    "chamber": "House",
     "fec": "H4AL02170",
     "fec_ids": [
       "H4AL02170"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000482": {
-    "chamber": "House",
     "fec": "H4ND00061",
     "fec_ids": [
       "H4ND00061"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000483": {
-    "chamber": "House",
     "fec": "H4CA30149",
     "fec_ids": [
       "H4CA30149"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000484": {
-    "chamber": "House",
     "fec": "H6FL06258",
     "fec_ids": [
       "H6FL06258"
-    ]
+    ],
+    "chamber": "House"
   },
   "F000485": {
-    "chamber": "House",
     "fec": "H0GA14030",
     "fec_ids": [
       "H0GA14030"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000021": {
     "chamber": "House",
@@ -3698,11 +3698,11 @@
     ]
   },
   "G000386": {
-    "chamber": "Senate",
     "fec": "S0IA00028",
     "fec_ids": [
       "S0IA00028"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "G000410": {
     "chamber": "House",
@@ -3755,11 +3755,11 @@
     ]
   },
   "G000546": {
-    "chamber": "House",
     "fec": "H0MO06073",
     "fec_ids": [
       "H0MO06073"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000548": {
     "chamber": "House",
@@ -3798,11 +3798,11 @@
     ]
   },
   "G000553": {
-    "chamber": "House",
     "fec": "H4TX09095",
     "fec_ids": [
       "H4TX09095"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000554": {
     "chamber": "House",
@@ -3812,12 +3812,12 @@
     ]
   },
   "G000555": {
-    "chamber": "Senate",
     "fec": "S0NY00410",
     "fec_ids": [
       "H6NY20167",
       "S0NY00410"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "G000556": {
     "chamber": "House",
@@ -3834,18 +3834,18 @@
     ]
   },
   "G000558": {
-    "chamber": "House",
     "fec": "H8KY02031",
     "fec_ids": [
       "H8KY02031"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000559": {
-    "chamber": "House",
     "fec": "H0CA10149",
     "fec_ids": [
       "H0CA10149"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000560": {
     "chamber": "House",
@@ -3877,11 +3877,11 @@
     ]
   },
   "G000565": {
-    "chamber": "House",
     "fec": "H0AZ01259",
     "fec_ids": [
       "H0AZ01259"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000566": {
     "chamber": "House",
@@ -3898,11 +3898,11 @@
     ]
   },
   "G000568": {
-    "chamber": "House",
     "fec": "H0VA09055",
     "fec_ids": [
       "H0VA09055"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000569": {
     "chamber": "House",
@@ -3941,12 +3941,12 @@
     ]
   },
   "G000574": {
-    "chamber": "Senate",
     "fec": "S4AZ00139",
     "fec_ids": [
       "H4AZ07043",
       "S4AZ00139"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "G000575": {
     "chamber": "House",
@@ -3956,11 +3956,11 @@
     ]
   },
   "G000576": {
-    "chamber": "House",
     "fec": "H4WI06048",
     "fec_ids": [
       "H4WI06048"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000577": {
     "chamber": "House",
@@ -3991,11 +3991,11 @@
     ]
   },
   "G000581": {
-    "chamber": "House",
     "fec": "H6TX15162",
     "fec_ids": [
       "H6TX15162"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000582": {
     "chamber": "House",
@@ -4005,11 +4005,11 @@
     ]
   },
   "G000583": {
-    "chamber": "House",
     "fec": "H6NJ05171",
     "fec_ids": [
       "H6NJ05171"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000584": {
     "chamber": "House",
@@ -4026,18 +4026,18 @@
     ]
   },
   "G000586": {
-    "chamber": "House",
     "fec": "H8IL04134",
     "fec_ids": [
       "H8IL04134"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000587": {
-    "chamber": "House",
     "fec": "H8TX29052",
     "fec_ids": [
       "H8TX29052"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000588": {
     "chamber": "House",
@@ -4047,11 +4047,11 @@
     ]
   },
   "G000589": {
-    "chamber": "House",
     "fec": "H8TX05144",
     "fec_ids": [
       "H8TX05144"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000590": {
     "chamber": "House",
@@ -4061,25 +4061,25 @@
     ]
   },
   "G000591": {
-    "chamber": "House",
     "fec": "H8MS03125",
     "fec_ids": [
       "H8MS03125"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000592": {
-    "chamber": "House",
     "fec": "H8ME02185",
     "fec_ids": [
       "H8ME02185"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000593": {
-    "chamber": "House",
     "fec": "H0FL26036",
     "fec_ids": [
       "H0FL26036"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000594": {
     "chamber": "House",
@@ -4103,82 +4103,82 @@
     ]
   },
   "G000597": {
-    "chamber": "House",
     "fec": "H0NY02234",
     "fec_ids": [
       "H0NY02234"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000598": {
-    "chamber": "House",
     "fec": "H2CA47188",
     "fec_ids": [
       "H2CA47188"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000599": {
-    "chamber": "House",
     "fec": "H2NY10308",
     "fec_ids": [
       "H2NY10308"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000600": {
-    "chamber": "House",
     "fec": "H2WA03217",
     "fec_ids": [
       "H2WA03217"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000601": {
-    "chamber": "House",
     "fec": "H4TX12065",
     "fec_ids": [
       "H4TX12065"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000602": {
-    "chamber": "House",
     "fec": "H4NY04158",
     "fec_ids": [
       "H4NY04158",
       "H2NY04244"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000603": {
-    "chamber": "House",
     "fec": "H4TX26149",
     "fec_ids": [
       "H4TX26149"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000604": {
-    "chamber": "House",
     "fec": "H4NH02399",
     "fec_ids": [
       "H4NH02399"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000605": {
-    "chamber": "House",
     "fec": "H2CA13115",
     "fec_ids": [
       "H2CA13115"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000606": {
-    "chamber": "House",
     "fec": "H6AZ07121",
     "fec_ids": [
       "H6AZ07121"
-    ]
+    ],
+    "chamber": "House"
   },
   "G000607": {
-    "chamber": "House",
     "fec": "H6CA01285",
     "fec_ids": [
       "H6CA01285"
-    ]
+    ],
+    "chamber": "House"
   },
   "H000067": {
     "chamber": "House",
@@ -4217,11 +4217,11 @@
     ]
   },
   "H000273": {
-    "chamber": "Senate",
     "fec": "S0CO00575",
     "fec_ids": [
       "S0CO00575"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H000323": {
     "chamber": "House",
@@ -4282,11 +4282,11 @@
     ]
   },
   "H000601": {
-    "chamber": "Senate",
     "fec": "S0TN00169",
     "fec_ids": [
       "S0TN00169"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H000605": {
     "chamber": "House",
@@ -4382,11 +4382,11 @@
     ]
   },
   "H000874": {
-    "chamber": "House",
     "fec": "H2MD05155",
     "fec_ids": [
       "H2MD05155"
-    ]
+    ],
+    "chamber": "House"
   },
   "H000948": {
     "chamber": "House",
@@ -4520,12 +4520,12 @@
     ]
   },
   "H001042": {
-    "chamber": "Senate",
     "fec": "S2HI00106",
     "fec_ids": [
       "H6HI02251",
       "S2HI00106"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001043": {
     "chamber": "House",
@@ -4549,19 +4549,19 @@
     ]
   },
   "H001046": {
-    "chamber": "Senate",
     "fec": "S2NM00088",
     "fec_ids": [
       "H8NM01224",
       "S2NM00088"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001047": {
-    "chamber": "House",
     "fec": "H8CT04172",
     "fec_ids": [
       "H8CT04172"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001048": {
     "chamber": "House",
@@ -4593,11 +4593,11 @@
     ]
   },
   "H001052": {
-    "chamber": "House",
     "fec": "H8MD01094",
     "fec_ids": [
       "H8MD01094"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001053": {
     "chamber": "House",
@@ -4635,11 +4635,11 @@
     ]
   },
   "H001058": {
-    "chamber": "House",
     "fec": "H0MI02094",
     "fec_ids": [
       "H0MI02094"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001059": {
     "chamber": "House",
@@ -4656,11 +4656,11 @@
     ]
   },
   "H001061": {
-    "chamber": "Senate",
     "fec": "S0ND00093",
     "fec_ids": [
       "S0ND00093"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001062": {
     "chamber": "House",
@@ -4691,25 +4691,25 @@
     ]
   },
   "H001066": {
-    "chamber": "House",
     "fec": "H2NV04011",
     "fec_ids": [
       "H2NV04011"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001067": {
-    "chamber": "House",
     "fec": "H2NC08185",
     "fec_ids": [
       "H2NC08185"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001068": {
-    "chamber": "House",
     "fec": "H2CA06259",
     "fec_ids": [
       "H2CA06259"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001069": {
     "chamber": "Senate",
@@ -4733,11 +4733,11 @@
     ]
   },
   "H001072": {
-    "chamber": "House",
     "fec": "H4AR02141",
     "fec_ids": [
       "H4AR02141"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001073": {
     "chamber": "House",
@@ -4761,18 +4761,18 @@
     ]
   },
   "H001076": {
-    "chamber": "Senate",
     "fec": "S6NH00091",
     "fec_ids": [
       "S6NH00091"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001077": {
-    "chamber": "House",
     "fec": "H6LA03148",
     "fec_ids": [
       "H6LA03148"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001078": {
     "chamber": "House",
@@ -4782,11 +4782,11 @@
     ]
   },
   "H001079": {
-    "chamber": "Senate",
     "fec": "S8MS00261",
     "fec_ids": [
       "S8MS00261"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001080": {
     "chamber": "House",
@@ -4796,19 +4796,19 @@
     ]
   },
   "H001081": {
-    "chamber": "House",
     "fec": "H8CT05245",
     "fec_ids": [
       "H8CT05245"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001082": {
-    "chamber": "Senate",
     "fec": "S6OK04247",
     "fec_ids": [
       "H8OK01157",
       "S6OK04247"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001083": {
     "chamber": "House",
@@ -4825,18 +4825,18 @@
     ]
   },
   "H001085": {
-    "chamber": "House",
     "fec": "H8PA06087",
     "fec_ids": [
       "H8PA06087"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001086": {
-    "chamber": "House",
     "fec": "H0TN01118",
     "fec_ids": [
       "H0TN01118"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001087": {
     "chamber": "House",
@@ -4853,25 +4853,25 @@
     ]
   },
   "H001089": {
-    "chamber": "Senate",
     "fec": "S8MO00160",
     "fec_ids": [
       "S8MO00160"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "H001090": {
-    "chamber": "House",
     "fec": "H8CA10126",
     "fec_ids": [
       "H8CA10126"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001091": {
-    "chamber": "House",
     "fec": "H0IA01174",
     "fec_ids": [
       "H0IA01174"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001092": {
     "chamber": "House",
@@ -4881,77 +4881,77 @@
     ]
   },
   "H001093": {
-    "chamber": "House",
     "fec": "H6IN09143",
     "fec_ids": [
       "H6IN09143"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001094": {
-    "chamber": "House",
     "fec": "H2OR04095",
     "fec_ids": [
       "H2OR04095"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001095": {
-    "chamber": "House",
     "fec": "H0TX07170",
     "fec_ids": [
       "H0TX07170",
       "S6TX00511"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001096": {
-    "chamber": "House",
     "fec": "H2WY00166",
     "fec_ids": [
       "H2WY00166",
       "S6WY00209"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001098": {
-    "chamber": "House",
     "fec": "H4AZ08108",
     "fec_ids": [
       "H4AZ08108"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001099": {
-    "chamber": "House",
     "fec": "H4FL08168",
     "fec_ids": [
       "H4FL08168"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001100": {
-    "chamber": "House",
     "fec": "H4CO03357",
     "fec_ids": [
       "H4CO03357"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001101": {
-    "chamber": "House",
     "fec": "H2NC13243",
     "fec_ids": [
       "H2NC13243"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001102": {
-    "chamber": "House",
     "fec": "H6NC09200",
     "fec_ids": [
       "H6NC09200",
       "H4NC08066"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001103": {
-    "chamber": "House",
     "fec": "H4PR01010",
     "fec_ids": [
       "H4PR01010"
-    ]
+    ],
+    "chamber": "House"
   },
   "H001104": {
     "chamber": "Senate",
@@ -5005,12 +5005,12 @@
     ]
   },
   "I000056": {
-    "chamber": "House",
     "fec": "H0CA48024",
     "fec_ids": [
       "H0CA48024",
       "S8CA00135"
-    ]
+    ],
+    "chamber": "House"
   },
   "I000057": {
     "chamber": "House",
@@ -5020,12 +5020,12 @@
     ]
   },
   "I000058": {
-    "chamber": "House",
     "fec": "H2MD04315",
     "fec_ids": [
       "H2MD04315",
       "H2MD04232"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000020": {
     "chamber": "House",
@@ -5136,18 +5136,18 @@
     ]
   },
   "J000288": {
-    "chamber": "House",
     "fec": "H6GA04129",
     "fec_ids": [
       "H6GA04129"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000289": {
-    "chamber": "House",
     "fec": "H6OH04082",
     "fec_ids": [
       "H6OH04082"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000290": {
     "chamber": "House",
@@ -5171,25 +5171,25 @@
     ]
   },
   "J000293": {
-    "chamber": "Senate",
     "fec": "S0WI00197",
     "fec_ids": [
       "S0WI00197"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "J000294": {
-    "chamber": "House",
     "fec": "H2NY10092",
     "fec_ids": [
       "H2NY10092"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000295": {
-    "chamber": "House",
     "fec": "H2OH14064",
     "fec_ids": [
       "H2OH14064"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000296": {
     "chamber": "House",
@@ -5206,18 +5206,18 @@
     ]
   },
   "J000298": {
-    "chamber": "House",
     "fec": "H6WA07458",
     "fec_ids": [
       "H6WA07458"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000299": {
-    "chamber": "House",
     "fec": "H6LA04138",
     "fec_ids": [
       "H6LA04138"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000300": {
     "chamber": "Senate",
@@ -5227,18 +5227,18 @@
     ]
   },
   "J000301": {
-    "chamber": "House",
     "fec": "H8SD01055",
     "fec_ids": [
       "H8SD01055"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000302": {
-    "chamber": "House",
     "fec": "H8PA13125",
     "fec_ids": [
       "H8PA13125"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000303": {
     "chamber": "House",
@@ -5248,18 +5248,18 @@
     ]
   },
   "J000304": {
-    "chamber": "House",
     "fec": "H0TX13228",
     "fec_ids": [
       "H0TX13228"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000305": {
-    "chamber": "House",
     "fec": "H8CA49074",
     "fec_ids": [
       "H8CA49074"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000306": {
     "chamber": "House",
@@ -5269,12 +5269,12 @@
     ]
   },
   "J000307": {
-    "chamber": "House",
     "fec": "H2MI10150",
     "fec_ids": [
       "H2MI10150",
       "S8MI00372"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000308": {
     "chamber": "House",
@@ -5284,32 +5284,32 @@
     ]
   },
   "J000309": {
-    "chamber": "House",
     "fec": "H2IL01349",
     "fec_ids": [
       "H2IL01349"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000310": {
-    "chamber": "House",
     "fec": "H4TX32089",
     "fec_ids": [
       "H4TX32089"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000311": {
-    "chamber": "House",
     "fec": "H4GA03126",
     "fec_ids": [
       "H4GA03126"
-    ]
+    ],
+    "chamber": "House"
   },
   "J000312": {
-    "chamber": "Senate",
     "fec": "S4WV00332",
     "fec_ids": [
       "S4WV00332"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000008": {
     "chamber": "House",
@@ -5319,11 +5319,11 @@
     ]
   },
   "K000009": {
-    "chamber": "House",
     "fec": "H2OH09031",
     "fec_ids": [
       "H2OH09031"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000016": {
     "chamber": "House",
@@ -5511,11 +5511,11 @@
     ]
   },
   "K000367": {
-    "chamber": "Senate",
     "fec": "S6MN00267",
     "fec_ids": [
       "S6MN00267"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000368": {
     "chamber": "House",
@@ -5553,25 +5553,25 @@
     ]
   },
   "K000375": {
-    "chamber": "House",
     "fec": "H0MA10082",
     "fec_ids": [
       "H0MA10082"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000376": {
-    "chamber": "House",
     "fec": "H0PA03271",
     "fec_ids": [
       "H0PA03271"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000377": {
-    "chamber": "Senate",
     "fec": "S0AZ00350",
     "fec_ids": [
       "S0AZ00350"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000378": {
     "chamber": "House",
@@ -5609,26 +5609,26 @@
     ]
   },
   "K000383": {
-    "chamber": "Senate",
     "fec": "S2ME00109",
     "fec_ids": [
       "S2ME00109"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000384": {
-    "chamber": "Senate",
     "fec": "S2VA00142",
     "fec_ids": [
       "S2VA00142"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000385": {
-    "chamber": "House",
     "fec": "H2IL02172",
     "fec_ids": [
       "H2IL02172",
       "S6IL00474"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000386": {
     "chamber": "House",
@@ -5645,18 +5645,18 @@
     ]
   },
   "K000388": {
-    "chamber": "House",
     "fec": "H6MS01131",
     "fec_ids": [
       "H6MS01131"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000389": {
-    "chamber": "House",
     "fec": "H4CA12055",
     "fec_ids": [
       "H4CA12055"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000390": {
     "chamber": "House",
@@ -5666,34 +5666,34 @@
     ]
   },
   "K000391": {
-    "chamber": "House",
     "fec": "H6IL08147",
     "fec_ids": [
       "H6IL08147",
       "S6IL00482"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000392": {
-    "chamber": "House",
     "fec": "H2TN07103",
     "fec_ids": [
       "H2TN07103"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000393": {
-    "chamber": "Senate",
     "fec": "S4LA00065",
     "fec_ids": [
       "S4LA00065"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000394": {
-    "chamber": "Senate",
     "fec": "S4NJ00466",
     "fec_ids": [
       "H8NJ03206",
       "S4NJ00466"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "K000395": {
     "chamber": "House",
@@ -5710,67 +5710,67 @@
     ]
   },
   "K000397": {
-    "chamber": "House",
     "fec": "H8CA39240",
     "fec_ids": [
       "H8CA39240"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000398": {
-    "chamber": "House",
     "fec": "H0NJ07261",
     "fec_ids": [
       "H0NJ07261"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000399": {
-    "chamber": "House",
     "fec": "H2VA02064",
     "fec_ids": [
       "H2VA02064"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000400": {
-    "chamber": "House",
     "fec": "H2CA37304",
     "fec_ids": [
       "H2CA37304"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000401": {
-    "chamber": "House",
     "fec": "H2CA03157",
     "fec_ids": [
       "H2CA03157"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000402": {
-    "chamber": "House",
     "fec": "H4NY26078",
     "fec_ids": [
       "H4NY26078"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000403": {
-    "chamber": "House",
     "fec": "H4UT03260",
     "fec_ids": [
       "H4UT03260"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000404": {
-    "chamber": "House",
     "fec": "H4MP01022",
     "fec_ids": [
       "H4MP01022"
-    ]
+    ],
+    "chamber": "House"
   },
   "K000405": {
-    "chamber": "House",
     "fec": "H4NC13116",
     "fec_ids": [
       "H4NC13116"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000035": {
     "chamber": "Senate",
@@ -5859,11 +5859,11 @@
     ]
   },
   "L000273": {
-    "chamber": "House",
     "fec": "H0NM03102",
     "fec_ids": [
       "H0NM03102"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000274": {
     "chamber": "House",
@@ -5908,11 +5908,11 @@
     ]
   },
   "L000397": {
-    "chamber": "House",
     "fec": "H4CA16049",
     "fec_ids": [
       "H4CA16049"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000447": {
     "chamber": "Senate",
@@ -5929,11 +5929,11 @@
     ]
   },
   "L000491": {
-    "chamber": "House",
     "fec": "H4OK06056",
     "fec_ids": [
       "H4OK06056"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000504": {
     "chamber": "Senate",
@@ -6000,11 +6000,11 @@
     ]
   },
   "L000557": {
-    "chamber": "House",
     "fec": "H8CT01046",
     "fec_ids": [
       "H8CT01046"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000558": {
     "chamber": "House",
@@ -6021,19 +6021,19 @@
     ]
   },
   "L000560": {
-    "chamber": "House",
     "fec": "H0WA02080",
     "fec_ids": [
       "H0WA02080"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000562": {
-    "chamber": "House",
     "fec": "H2MA09072",
     "fec_ids": [
       "H2MA09072",
       "S0MA00083"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000563": {
     "chamber": "House",
@@ -6057,11 +6057,11 @@
     ]
   },
   "L000566": {
-    "chamber": "House",
     "fec": "H8OH05036",
     "fec_ids": [
       "H8OH05036"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000567": {
     "chamber": "House",
@@ -6086,20 +6086,20 @@
     ]
   },
   "L000570": {
-    "chamber": "Senate",
     "fec": "S0NM00058",
     "fec_ids": [
       "H8NM03196",
       "S0NM00058"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "L000571": {
-    "chamber": "Senate",
     "fec": "S0WY00137",
     "fec_ids": [
       "H8WY00148",
       "S0WY00137"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "L000572": {
     "chamber": "Senate",
@@ -6123,12 +6123,12 @@
     ]
   },
   "L000575": {
-    "chamber": "Senate",
     "fec": "S4OK00232",
     "fec_ids": [
       "H0OK05114",
       "S4OK00232"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "L000576": {
     "chamber": "House",
@@ -6138,11 +6138,11 @@
     ]
   },
   "L000577": {
-    "chamber": "Senate",
     "fec": "S0UT00165",
     "fec_ids": [
       "S0UT00165"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "L000578": {
     "chamber": "House",
@@ -6174,18 +6174,18 @@
     ]
   },
   "L000582": {
-    "chamber": "House",
     "fec": "H4CA33119",
     "fec_ids": [
       "H4CA33119"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000583": {
-    "chamber": "House",
     "fec": "H4GA11061",
     "fec_ids": [
       "H4GA11061"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000584": {
     "chamber": "House",
@@ -6195,11 +6195,11 @@
     ]
   },
   "L000585": {
-    "chamber": "House",
     "fec": "H6IL18088",
     "fec_ids": [
       "H6IL18088"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000586": {
     "chamber": "House",
@@ -6230,11 +6230,11 @@
     ]
   },
   "L000590": {
-    "chamber": "House",
     "fec": "H6NV04020",
     "fec_ids": [
       "H6NV04020"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000591": {
     "chamber": "House",
@@ -6251,11 +6251,11 @@
     ]
   },
   "L000593": {
-    "chamber": "House",
     "fec": "H8CA49058",
     "fec_ids": [
       "H8CA49058"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000594": {
     "chamber": "Senate",
@@ -6265,68 +6265,68 @@
     ]
   },
   "L000595": {
-    "chamber": "House",
     "fec": "H2LA05126",
     "fec_ids": [
       "H2LA05126",
       "S6LA00664"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000596": {
-    "chamber": "House",
     "fec": "H0FL13158",
     "fec_ids": [
       "H0FL13158"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000597": {
-    "chamber": "House",
     "fec": "H2FL15241",
     "fec_ids": [
       "H2FL15241"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000598": {
-    "chamber": "House",
     "fec": "H2NY01190",
     "fec_ids": [
       "H2NY01190"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000599": {
-    "chamber": "House",
     "fec": "H2NY17162",
     "fec_ids": [
       "H2NY17162"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000600": {
-    "chamber": "House",
     "fec": "H2NY23228",
     "fec_ids": [
       "H2NY23228"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000601": {
-    "chamber": "House",
     "fec": "H2OH01194",
     "fec_ids": [
       "H2OH01194"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000602": {
-    "chamber": "House",
     "fec": "H2PA18200",
     "fec_ids": [
       "H2PA18200"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000603": {
-    "chamber": "House",
     "fec": "H2TX08182",
     "fec_ids": [
       "H2TX08182"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000604": {
     "chamber": "House",
@@ -6343,18 +6343,18 @@
     ]
   },
   "L000606": {
-    "chamber": "House",
     "fec": "H4NY16087",
     "fec_ids": [
       "H4NY16087"
-    ]
+    ],
+    "chamber": "House"
   },
   "L000607": {
-    "chamber": "House",
     "fec": "H4CA16197",
     "fec_ids": [
       "H4CA16197"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000019": {
     "chamber": "Senate",
@@ -6379,19 +6379,19 @@
     ]
   },
   "M000133": {
-    "chamber": "Senate",
     "fec": "S4MA00028",
     "fec_ids": [
       "H6MA07101",
       "S4MA00028"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M000194": {
-    "chamber": "House",
     "fec": "H0SC01394",
     "fec_ids": [
       "H0SC01394"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000206": {
     "chamber": "House",
@@ -6431,11 +6431,11 @@
     ]
   },
   "M000312": {
-    "chamber": "House",
     "fec": "H4MA03022",
     "fec_ids": [
       "H4MA03022"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000316": {
     "chamber": "House",
@@ -6445,11 +6445,11 @@
     ]
   },
   "M000317": {
-    "chamber": "House",
     "fec": "H0NY11078",
     "fec_ids": [
       "H0NY11078"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000350": {
     "chamber": "House",
@@ -6460,11 +6460,11 @@
     ]
   },
   "M000355": {
-    "chamber": "Senate",
     "fec": "S2KY00012",
     "fec_ids": [
       "S2KY00012"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M000388": {
     "chamber": "House",
@@ -6560,13 +6560,13 @@
     ]
   },
   "M000687": {
-    "chamber": "House",
     "fec": "H6MD07020",
     "fec_ids": [
       "S6MD03185",
       "H6MD07020",
       "H0MD07114"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000689": {
     "chamber": "House",
@@ -6633,11 +6633,11 @@
     ]
   },
   "M000871": {
-    "chamber": "House",
     "fec": "H0KS01123",
     "fec_ids": [
       "H0KS01123"
-    ]
+    ],
+    "chamber": "House"
   },
   "M000933": {
     "chamber": "House",
@@ -6647,12 +6647,12 @@
     ]
   },
   "M000934": {
-    "chamber": "Senate",
     "fec": "S0KS00091",
     "fec_ids": [
       "H6KS01096",
       "S0KS00091"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M000941": {
     "chamber": "House",
@@ -6676,11 +6676,11 @@
     ]
   },
   "M001111": {
-    "chamber": "Senate",
     "fec": "S2WA00189",
     "fec_ids": [
       "S2WA00189"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001120": {
     "chamber": "House",
@@ -6704,18 +6704,18 @@
     ]
   },
   "M001136": {
-    "chamber": "House",
     "fec": "H0MI10287",
     "fec_ids": [
       "H0MI10287"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001137": {
-    "chamber": "House",
     "fec": "H8NY06048",
     "fec_ids": [
       "H8NY06048"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001138": {
     "chamber": "House",
@@ -6746,11 +6746,11 @@
     ]
   },
   "M001143": {
-    "chamber": "House",
     "fec": "H0MN04049",
     "fec_ids": [
       "H0MN04049"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001144": {
     "chamber": "House",
@@ -6809,11 +6809,11 @@
     ]
   },
   "M001153": {
-    "chamber": "Senate",
     "fec": "S4AK00099",
     "fec_ids": [
       "S4AK00099"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001154": {
     "chamber": "House",
@@ -6837,11 +6837,11 @@
     ]
   },
   "M001157": {
-    "chamber": "House",
     "fec": "H4TX10093",
     "fec_ids": [
       "H4TX10093"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001158": {
     "chamber": "House",
@@ -6858,11 +6858,11 @@
     ]
   },
   "M001160": {
-    "chamber": "House",
     "fec": "H4WI04183",
     "fec_ids": [
       "H4WI04183"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001161": {
     "chamber": "House",
@@ -6879,11 +6879,11 @@
     ]
   },
   "M001163": {
-    "chamber": "House",
     "fec": "H6CA05195",
     "fec_ids": [
       "H6CA05195"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001164": {
     "chamber": "House",
@@ -6921,12 +6921,12 @@
     ]
   },
   "M001169": {
-    "chamber": "Senate",
     "fec": "S2CT00132",
     "fec_ids": [
       "H6CT05124",
       "S2CT00132"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001170": {
     "chamber": "Senate",
@@ -6972,19 +6972,19 @@
     ]
   },
   "M001176": {
-    "chamber": "Senate",
     "fec": "S8OR00207",
     "fec_ids": [
       "S8OR00207"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001177": {
-    "chamber": "House",
     "fec": "H8CA04152",
     "fec_ids": [
       "H8CA04152",
       "H6CA21135"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001178": {
     "chamber": "House",
@@ -7029,11 +7029,11 @@
     ]
   },
   "M001184": {
-    "chamber": "House",
     "fec": "H2KY04121",
     "fec_ids": [
       "H2KY04121"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001185": {
     "chamber": "House",
@@ -7057,11 +7057,11 @@
     ]
   },
   "M001188": {
-    "chamber": "House",
     "fec": "H2NY06116",
     "fec_ids": [
       "H2NY06116"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001189": {
     "chamber": "House",
@@ -7101,11 +7101,11 @@
     ]
   },
   "M001194": {
-    "chamber": "House",
     "fec": "H4MI04126",
     "fec_ids": [
       "H4MI04126"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001195": {
     "chamber": "House",
@@ -7115,12 +7115,12 @@
     ]
   },
   "M001196": {
-    "chamber": "House",
     "fec": "H4MA06090",
     "fec_ids": [
       "H4MA06090",
       "S6MA00296"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001197": {
     "chamber": "Senate",
@@ -7131,19 +7131,19 @@
     ]
   },
   "M001198": {
-    "chamber": "Senate",
     "fec": "S0KS00315",
     "fec_ids": [
       "H6KS01179",
       "S0KS00315"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001199": {
-    "chamber": "House",
     "fec": "H6FL18097",
     "fec_ids": [
       "H6FL18097"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001200": {
     "chamber": "House",
@@ -7174,25 +7174,25 @@
     ]
   },
   "M001204": {
-    "chamber": "House",
     "fec": "H8PA10147",
     "fec_ids": [
       "H8PA10147"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001205": {
-    "chamber": "House",
     "fec": "H8WV03097",
     "fec_ids": [
       "H8WV03097"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001206": {
-    "chamber": "House",
     "fec": "H8NY25105",
     "fec_ids": [
       "H8NY25105"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001207": {
     "chamber": "House",
@@ -7202,11 +7202,11 @@
     ]
   },
   "M001208": {
-    "chamber": "House",
     "fec": "H8GA06393",
     "fec_ids": [
       "H8GA06393"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001209": {
     "chamber": "House",
@@ -7216,82 +7216,82 @@
     ]
   },
   "M001210": {
-    "chamber": "House",
     "fec": "H0NC03172",
     "fec_ids": [
       "H0NC03172"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001211": {
-    "chamber": "House",
     "fec": "H0IL15129",
     "fec_ids": [
       "H0IL15129"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001212": {
-    "chamber": "House",
     "fec": "H8AL02171",
     "fec_ids": [
       "H8AL02171",
       "S6AL00476"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001213": {
-    "chamber": "House",
     "fec": "H0UT01205",
     "fec_ids": [
       "H0UT01205"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001214": {
-    "chamber": "House",
     "fec": "H0IN01150",
     "fec_ids": [
       "H0IN01150"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001215": {
-    "chamber": "House",
     "fec": "H8IA02043",
     "fec_ids": [
       "H8IA02043"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001216": {
-    "chamber": "House",
     "fec": "H2FL07156",
     "fec_ids": [
       "H2FL07156"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001217": {
-    "chamber": "House",
     "fec": "H2FL22171",
     "fec_ids": [
       "H2FL22171"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001218": {
-    "chamber": "House",
     "fec": "H0GA07273",
     "fec_ids": [
       "H0GA07273"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001219": {
-    "chamber": "House",
     "fec": "H2GU01031",
     "fec_ids": [
       "H2GU01031"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001220": {
-    "chamber": "House",
     "fec": "H2KY03206",
     "fec_ids": [
       "H2KY03206"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001221": {
     "chamber": "House",
@@ -7301,201 +7301,201 @@
     ]
   },
   "M001222": {
-    "chamber": "House",
     "fec": "H2OH16051",
     "fec_ids": [
       "H2OH16051"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001223": {
-    "chamber": "House",
     "fec": "H2RI02184",
     "fec_ids": [
       "H2RI02184"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001224": {
-    "chamber": "House",
     "fec": "H2TX01112",
     "fec_ids": [
       "H2TX01112"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001225": {
-    "chamber": "House",
     "fec": "H2CA14162",
     "fec_ids": [
       "H2CA14162"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001226": {
-    "chamber": "House",
     "fec": "H2NJ08232",
     "fec_ids": [
       "H2NJ08232"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001227": {
-    "chamber": "House",
     "fec": "H4VA04066",
     "fec_ids": [
       "H4VA04066"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001228": {
-    "chamber": "House",
     "fec": "H4UT02296",
     "fec_ids": [
       "H4UT02296"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001229": {
-    "chamber": "House",
     "fec": "H4NJ10176",
     "fec_ids": [
       "H4NJ10176"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001230": {
-    "chamber": "House",
     "fec": "H8PA15195",
     "fec_ids": [
       "H8PA15195"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001231": {
-    "chamber": "House",
     "fec": "H4NY22085",
     "fec_ids": [
       "H4NY22085"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001232": {
-    "chamber": "House",
     "fec": "H4MD06340",
     "fec_ids": [
       "H4MD06340"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001233": {
-    "chamber": "House",
     "fec": "H4IN08249",
     "fec_ids": [
       "H4IN08249"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001234": {
-    "chamber": "House",
     "fec": "H4MN03118",
     "fec_ids": [
       "H4MN03118"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001235": {
-    "chamber": "House",
     "fec": "H4WV02205",
     "fec_ids": [
       "H4WV02205"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001236": {
-    "chamber": "House",
     "fec": "H4NC14015",
     "fec_ids": [
       "H4NC14015"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001237": {
-    "chamber": "House",
     "fec": "H4MI08218",
     "fec_ids": [
       "H4MI08218"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001238": {
-    "chamber": "House",
     "fec": "H4DE00045",
     "fec_ids": [
       "H4DE00045"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001239": {
-    "chamber": "House",
     "fec": "H2VA07196",
     "fec_ids": [
       "H2VA07196",
       "H0VA07133"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001240": {
-    "chamber": "House",
     "fec": "H4NC06177",
     "fec_ids": [
       "H4NC06177"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001241": {
-    "chamber": "House",
     "fec": "H4CA47085",
     "fec_ids": [
       "H4CA47085"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001242": {
-    "chamber": "Senate",
     "fec": "S4OH00192",
     "fec_ids": [
       "S4OH00192"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001243": {
-    "chamber": "Senate",
     "fec": "S2PA00661",
     "fec_ids": [
       "S2PA00661"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001244": {
-    "chamber": "Senate",
     "fec": "S6FL00640",
     "fec_ids": [
       "S6FL00640"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "M001245": {
-    "chamber": "House",
     "fec": "H6TX18232",
     "fec_ids": [
       "H6TX18232"
-    ]
+    ],
+    "chamber": "House"
   },
   "M001246": {
-    "chamber": "House",
     "fec": "H6NJ11286",
     "fec_ids": [
       "H6NJ11286"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000002": {
-    "chamber": "House",
     "fec": "H2NY17071",
     "fec_ids": [
       "H2NY17071"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000015": {
-    "chamber": "House",
     "fec": "H8MA02041",
     "fec_ids": [
       "H8MA02041"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000026": {
-    "chamber": "House",
     "fec": "H0TX22302",
     "fec_ids": [
       "H0TX22302"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000032": {
     "chamber": "Senate",
@@ -7541,11 +7541,11 @@
     ]
   },
   "N000147": {
-    "chamber": "House",
     "fec": "H0DC00058",
     "fec_ids": [
       "H0DC00058"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000159": {
     "chamber": "House",
@@ -7625,33 +7625,33 @@
     ]
   },
   "N000188": {
-    "chamber": "House",
     "fec": "H4NJ01084",
     "fec_ids": [
       "H4NJ01084"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000189": {
-    "chamber": "House",
     "fec": "H4WA04104",
     "fec_ids": [
       "H4WA04104"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000190": {
-    "chamber": "House",
     "fec": "H8SC05158",
     "fec_ids": [
       "H8SC05158",
       "S6SC04445"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000191": {
-    "chamber": "House",
     "fec": "H8CO02160",
     "fec_ids": [
       "H8CO02160"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000192": {
     "chamber": "House",
@@ -7661,11 +7661,11 @@
     ]
   },
   "N000193": {
-    "chamber": "House",
     "fec": "H2IA03119",
     "fec_ids": [
       "H2IA03119"
-    ]
+    ],
+    "chamber": "House"
   },
   "N000194": {
     "chamber": "House",
@@ -7689,11 +7689,11 @@
     ]
   },
   "O000019": {
-    "chamber": "House",
     "fec": "H0CA08135",
     "fec_ids": [
       "H0CA08135"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000085": {
     "chamber": "House",
@@ -7703,11 +7703,11 @@
     ]
   },
   "O000086": {
-    "chamber": "House",
     "fec": "H0UT04076",
     "fec_ids": [
       "H0UT04076"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000107": {
     "chamber": "House",
@@ -7773,48 +7773,48 @@
     ]
   },
   "O000172": {
-    "chamber": "House",
     "fec": "H8NY15148",
     "fec_ids": [
       "H8NY15148"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000173": {
-    "chamber": "House",
     "fec": "H8MN05239",
     "fec_ids": [
       "H8MN05239"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000174": {
-    "chamber": "Senate",
     "fec": "S8GA00180",
     "fec_ids": [
       "H8GA06195",
       "S8GA00180"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "O000175": {
-    "chamber": "House",
     "fec": "H2TN05446",
     "fec_ids": [
       "H2TN05446"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000176": {
-    "chamber": "House",
     "fec": "H4MD02232",
     "fec_ids": [
       "H4MD02232"
-    ]
+    ],
+    "chamber": "House"
   },
   "O000177": {
-    "chamber": "House",
     "fec": "H8MO09146",
     "fec_ids": [
       "H8MO09146",
       "H4MO03221"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000005": {
     "chamber": "House",
@@ -7824,19 +7824,19 @@
     ]
   },
   "P000034": {
-    "chamber": "House",
     "fec": "H8NJ03073",
     "fec_ids": [
       "H8NJ03073",
       "S6NJ00263"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000048": {
-    "chamber": "House",
     "fec": "H0TX11230",
     "fec_ids": [
       "H0TX11230"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000096": {
     "chamber": "House",
@@ -7853,11 +7853,11 @@
     ]
   },
   "P000145": {
-    "chamber": "Senate",
     "fec": "S2CA00955",
     "fec_ids": [
       "S2CA00955"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "P000149": {
     "chamber": "House",
@@ -7874,11 +7874,11 @@
     ]
   },
   "P000197": {
-    "chamber": "House",
     "fec": "H8CA05035",
     "fec_ids": [
       "H8CA05035"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000258": {
     "chamber": "House",
@@ -8052,12 +8052,12 @@
     ]
   },
   "P000595": {
-    "chamber": "Senate",
     "fec": "S4MI00355",
     "fec_ids": [
       "H8MI09068",
       "S4MI00355"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "P000596": {
     "chamber": "House",
@@ -8067,12 +8067,12 @@
     ]
   },
   "P000597": {
-    "chamber": "House",
     "fec": "H8ME01120",
     "fec_ids": [
       "H8ME01120",
       "S0ME00038"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000598": {
     "chamber": "House",
@@ -8110,11 +8110,11 @@
     ]
   },
   "P000603": {
-    "chamber": "Senate",
     "fec": "S0KY00156",
     "fec_ids": [
       "S0KY00156"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "P000604": {
     "chamber": "House",
@@ -8124,11 +8124,11 @@
     ]
   },
   "P000605": {
-    "chamber": "House",
     "fec": "H2PA04135",
     "fec_ids": [
       "H2PA04135"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000606": {
     "chamber": "House",
@@ -8138,32 +8138,32 @@
     ]
   },
   "P000607": {
-    "chamber": "House",
     "fec": "H2WI02124",
     "fec_ids": [
       "H2WI02124"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000608": {
-    "chamber": "House",
     "fec": "H2CA52089",
     "fec_ids": [
       "H2CA52089"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000609": {
-    "chamber": "House",
     "fec": "H4AL06098",
     "fec_ids": [
       "H4AL06098"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000610": {
-    "chamber": "House",
     "fec": "H2VI00082",
     "fec_ids": [
       "H2VI00082"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000611": {
     "chamber": "House",
@@ -8181,19 +8181,19 @@
     ]
   },
   "P000613": {
-    "chamber": "House",
     "fec": "H6CA20152",
     "fec_ids": [
       "H6CA20152"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000614": {
-    "chamber": "House",
     "fec": "H8NH01210",
     "fec_ids": [
       "H8NH01210",
       "S6NH00141"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000615": {
     "chamber": "House",
@@ -8210,11 +8210,11 @@
     ]
   },
   "P000617": {
-    "chamber": "House",
     "fec": "H8MA07032",
     "fec_ids": [
       "H8MA07032"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000618": {
     "chamber": "House",
@@ -8231,25 +8231,25 @@
     ]
   },
   "P000620": {
-    "chamber": "House",
     "fec": "H8CO07045",
     "fec_ids": [
       "H8CO07045"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000621": {
-    "chamber": "House",
     "fec": "H4NJ09194",
     "fec_ids": [
       "H4NJ09194"
-    ]
+    ],
+    "chamber": "House"
   },
   "P000622": {
-    "chamber": "House",
     "fec": "H6FL01390",
     "fec_ids": [
       "H6FL01390"
-    ]
+    ],
+    "chamber": "House"
   },
   "Q000016": {
     "chamber": "House",
@@ -8259,11 +8259,11 @@
     ]
   },
   "Q000023": {
-    "chamber": "House",
     "fec": "H0IL05096",
     "fec_ids": [
       "H0IL05096"
-    ]
+    ],
+    "chamber": "House"
   },
   "Q000024": {
     "chamber": "House",
@@ -8308,12 +8308,12 @@
     ]
   },
   "R000122": {
-    "chamber": "Senate",
     "fec": "S6RI00163",
     "fec_ids": [
       "S6RI00163",
       "H0RI02071"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "R000141": {
     "chamber": "House",
@@ -8358,11 +8358,11 @@
     ]
   },
   "R000305": {
-    "chamber": "House",
     "fec": "H0NC02125",
     "fec_ids": [
       "H0NC02125"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000307": {
     "chamber": "Senate",
@@ -8394,11 +8394,11 @@
     ]
   },
   "R000395": {
-    "chamber": "House",
     "fec": "H0KY05015",
     "fec_ids": [
       "H0KY05015"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000409": {
     "chamber": "House",
@@ -8520,11 +8520,11 @@
     ]
   },
   "R000575": {
-    "chamber": "House",
     "fec": "H2AL03032",
     "fec_ids": [
       "H2AL03032"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000576": {
     "chamber": "House",
@@ -8548,11 +8548,11 @@
     ]
   },
   "R000579": {
-    "chamber": "House",
     "fec": "H8NY19223",
     "fec_ids": [
       "H8NY19223"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000580": {
     "chamber": "House",
@@ -8584,11 +8584,11 @@
     ]
   },
   "R000584": {
-    "chamber": "Senate",
     "fec": "S8ID00092",
     "fec_ids": [
       "S8ID00092"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "R000585": {
     "chamber": "House",
@@ -8689,18 +8689,18 @@
     ]
   },
   "R000599": {
-    "chamber": "House",
     "fec": "H2CA36439",
     "fec_ids": [
       "H2CA36439"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000600": {
-    "chamber": "House",
     "fec": "H4AS00036",
     "fec_ids": [
       "H4AS00036"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000601": {
     "chamber": "House",
@@ -8717,11 +8717,11 @@
     ]
   },
   "R000603": {
-    "chamber": "House",
     "fec": "H2NC07096",
     "fec_ids": [
       "H2NC07096"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000604": {
     "chamber": "House",
@@ -8731,18 +8731,18 @@
     ]
   },
   "R000605": {
-    "chamber": "Senate",
     "fec": "S4SD00049",
     "fec_ids": [
       "S4SD00049"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "R000606": {
-    "chamber": "House",
     "fec": "H6MD08457",
     "fec_ids": [
       "H6MD08457"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000607": {
     "chamber": "House",
@@ -8752,26 +8752,26 @@
     ]
   },
   "R000608": {
-    "chamber": "Senate",
     "fec": "S8NV00156",
     "fec_ids": [
       "H6NV03139",
       "S8NV00156"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "R000609": {
-    "chamber": "House",
     "fec": "H6FL04105",
     "fec_ids": [
       "H6FL04105"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000610": {
-    "chamber": "House",
     "fec": "H8PA18199",
     "fec_ids": [
       "H8PA18199"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000611": {
     "chamber": "House",
@@ -8781,11 +8781,11 @@
     ]
   },
   "R000612": {
-    "chamber": "House",
     "fec": "H8TN06094",
     "fec_ids": [
       "H8TN06094"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000613": {
     "chamber": "House",
@@ -8795,11 +8795,11 @@
     ]
   },
   "R000614": {
-    "chamber": "House",
     "fec": "H8TX21307",
     "fec_ids": [
       "H8TX21307"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000615": {
     "chamber": "Senate",
@@ -8817,46 +8817,46 @@
     ]
   },
   "R000617": {
-    "chamber": "House",
     "fec": "H2IL03162",
     "fec_ids": [
       "H2IL03162"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000618": {
-    "chamber": "Senate",
     "fec": "S6NE00129",
     "fec_ids": [
       "S6NE00129"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "R000619": {
-    "chamber": "House",
     "fec": "H4OH06165",
     "fec_ids": [
       "H4OH06165"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000620": {
-    "chamber": "House",
     "fec": "H4CA29141",
     "fec_ids": [
       "H4CA29141"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000621": {
-    "chamber": "House",
     "fec": "H4WA06117",
     "fec_ids": [
       "H4WA06117"
-    ]
+    ],
+    "chamber": "House"
   },
   "R000622": {
-    "chamber": "House",
     "fec": "H8NY22177",
     "fec_ids": [
       "H8NY22177"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000005": {
     "chamber": "House",
@@ -8881,12 +8881,12 @@
     ]
   },
   "S000033": {
-    "chamber": "Senate",
     "fec": "S4VT00033",
     "fec_ids": [
       "H8VT01016",
       "S4VT00033"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S000044": {
     "chamber": "House",
@@ -8947,26 +8947,26 @@
     ]
   },
   "S000148": {
-    "chamber": "Senate",
     "fec": "S8NY00082",
     "fec_ids": [
       "S8NY00082",
       "H0NY16010"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S000168": {
-    "chamber": "House",
     "fec": "H8FL27185",
     "fec_ids": [
       "H8FL27185"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000185": {
-    "chamber": "House",
     "fec": "H6VA01117",
     "fec_ids": [
       "H6VA01117"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000244": {
     "chamber": "House",
@@ -8983,11 +8983,11 @@
     ]
   },
   "S000250": {
-    "chamber": "House",
     "fec": "H2TX03126",
     "fec_ids": [
       "H2TX03126"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000275": {
     "chamber": "House",
@@ -9011,11 +9011,11 @@
     ]
   },
   "S000344": {
-    "chamber": "House",
     "fec": "H6CA24113",
     "fec_ids": [
       "H6CA24113"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000364": {
     "chamber": "House",
@@ -9060,18 +9060,18 @@
     ]
   },
   "S000510": {
-    "chamber": "House",
     "fec": "H6WA09025",
     "fec_ids": [
       "H6WA09025"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000522": {
-    "chamber": "House",
     "fec": "H8NJ04014",
     "fec_ids": [
       "H8NJ04014"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000583": {
     "chamber": "House",
@@ -9167,11 +9167,11 @@
     ]
   },
   "S000929": {
-    "chamber": "House",
     "fec": "H0IN05326",
     "fec_ids": [
       "H0IN05326"
-    ]
+    ],
+    "chamber": "House"
   },
   "S000937": {
     "chamber": "House",
@@ -9246,11 +9246,11 @@
     ]
   },
   "S001145": {
-    "chamber": "House",
     "fec": "H8IL09067",
     "fec_ids": [
       "H8IL09067"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001146": {
     "chamber": "House",
@@ -9267,11 +9267,11 @@
     ]
   },
   "S001148": {
-    "chamber": "House",
     "fec": "H8ID02064",
     "fec_ids": [
       "H8ID02064"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001149": {
     "chamber": "House",
@@ -9281,12 +9281,12 @@
     ]
   },
   "S001150": {
-    "chamber": "Senate",
     "fec": "S4CA00555",
     "fec_ids": [
       "H0CA27085",
       "S4CA00555"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001153": {
     "chamber": "House",
@@ -9310,11 +9310,11 @@
     ]
   },
   "S001156": {
-    "chamber": "House",
     "fec": "H2CA39078",
     "fec_ids": [
       "H2CA39078"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001157": {
     "chamber": "House",
@@ -9331,11 +9331,11 @@
     ]
   },
   "S001159": {
-    "chamber": "House",
     "fec": "H0WA10034",
     "fec_ids": [
       "H0WA10034"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001162": {
     "chamber": "House",
@@ -9402,11 +9402,11 @@
     ]
   },
   "S001172": {
-    "chamber": "House",
     "fec": "H6NE03115",
     "fec_ids": [
       "H6NE03115"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001173": {
     "chamber": "House",
@@ -9430,11 +9430,11 @@
     ]
   },
   "S001176": {
-    "chamber": "House",
     "fec": "H0LA01087",
     "fec_ids": [
       "H0LA01087"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001177": {
     "chamber": "House",
@@ -9465,11 +9465,11 @@
     ]
   },
   "S001181": {
-    "chamber": "Senate",
     "fec": "S0NH00219",
     "fec_ids": [
       "S0NH00219"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001182": {
     "chamber": "House",
@@ -9479,27 +9479,27 @@
     ]
   },
   "S001183": {
-    "chamber": "House",
     "fec": "H4AZ06045",
     "fec_ids": [
       "H4AZ06045",
       "H8AZ05097"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001184": {
-    "chamber": "Senate",
     "fec": "S4SC00240",
     "fec_ids": [
       "H0SC01279",
       "S4SC00240"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001185": {
-    "chamber": "House",
     "fec": "H0AL07086",
     "fec_ids": [
       "H0AL07086"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001186": {
     "chamber": "House",
@@ -9516,26 +9516,26 @@
     ]
   },
   "S001188": {
-    "chamber": "House",
     "fec": "H0IN03198",
     "fec_ids": [
       "H0IN03198",
       "S0IN00095"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001189": {
-    "chamber": "House",
     "fec": "H0GA08099",
     "fec_ids": [
       "H0GA08099"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001190": {
-    "chamber": "House",
     "fec": "H2IL10068",
     "fec_ids": [
       "H2IL10068"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001191": {
     "chamber": "Senate",
@@ -9560,26 +9560,26 @@
     ]
   },
   "S001194": {
-    "chamber": "Senate",
     "fec": "S4HI00136",
     "fec_ids": [
       "S4HI00136",
       "H6HI02244"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001195": {
-    "chamber": "House",
     "fec": "H4MO08162",
     "fec_ids": [
       "H4MO08162"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001196": {
-    "chamber": "House",
     "fec": "H4NY21079",
     "fec_ids": [
       "H4NY21079"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001197": {
     "chamber": "Senate",
@@ -9589,32 +9589,32 @@
     ]
   },
   "S001198": {
-    "chamber": "Senate",
     "fec": "S4AK00214",
     "fec_ids": [
       "S4AK00214"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001199": {
-    "chamber": "House",
     "fec": "H6PA16320",
     "fec_ids": [
       "H6PA16320"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001200": {
-    "chamber": "House",
     "fec": "H6FL09179",
     "fec_ids": [
       "H6FL09179"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001201": {
-    "chamber": "House",
     "fec": "H6NY03247",
     "fec_ids": [
       "H6NY03247"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001202": {
     "chamber": "Senate",
@@ -9624,11 +9624,11 @@
     ]
   },
   "S001203": {
-    "chamber": "Senate",
     "fec": "S8MN00578",
     "fec_ids": [
       "S8MN00578"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001204": {
     "chamber": "House",
@@ -9638,11 +9638,11 @@
     ]
   },
   "S001205": {
-    "chamber": "House",
     "fec": "H8PA07200",
     "fec_ids": [
       "H8PA07200"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001206": {
     "chamber": "House",
@@ -9659,12 +9659,12 @@
     ]
   },
   "S001208": {
-    "chamber": "Senate",
     "fec": "S4MI00470",
     "fec_ids": [
       "H8MI08102",
       "S4MI00470"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001209": {
     "chamber": "House",
@@ -9681,61 +9681,61 @@
     ]
   },
   "S001211": {
-    "chamber": "House",
     "fec": "H8AZ09040",
     "fec_ids": [
       "H8AZ09040"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001212": {
-    "chamber": "House",
     "fec": "H8MN08043",
     "fec_ids": [
       "H8MN08043"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001213": {
-    "chamber": "House",
     "fec": "H8WI01156",
     "fec_ids": [
       "H8WI01156"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001214": {
-    "chamber": "House",
     "fec": "H8FL17053",
     "fec_ids": [
       "H8FL17053"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001215": {
-    "chamber": "House",
     "fec": "H8MI11254",
     "fec_ids": [
       "H8MI11254",
       "S6MI00426"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001216": {
-    "chamber": "House",
     "fec": "H8WA08189",
     "fec_ids": [
       "H8WA08189"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001217": {
-    "chamber": "Senate",
     "fec": "S8FL00273",
     "fec_ids": [
       "S8FL00273"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001218": {
-    "chamber": "House",
     "fec": "H2NM01144",
     "fec_ids": [
       "H2NM01144"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001219": {
     "chamber": "House",
@@ -9745,18 +9745,18 @@
     ]
   },
   "S001220": {
-    "chamber": "House",
     "fec": "H2AL05102",
     "fec_ids": [
       "H2AL05102"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001221": {
-    "chamber": "House",
     "fec": "H0MI03316",
     "fec_ids": [
       "H0MI03316"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001222": {
     "chamber": "House",
@@ -9766,75 +9766,75 @@
     ]
   },
   "S001223": {
-    "chamber": "House",
     "fec": "H2OH13264",
     "fec_ids": [
       "H2OH13264"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001224": {
-    "chamber": "House",
     "fec": "H2TX03290",
     "fec_ids": [
       "H2TX03290",
       "H2TX00064"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001225": {
-    "chamber": "House",
     "fec": "H2IL17147",
     "fec_ids": [
       "H2IL17147"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001226": {
-    "chamber": "House",
     "fec": "H2OR06066",
     "fec_ids": [
       "H2OR06066"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001227": {
-    "chamber": "Senate",
     "fec": "S2MO00544",
     "fec_ids": [
       "S2MO00544"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "S001228": {
-    "chamber": "House",
     "fec": "H4KS02164",
     "fec_ids": [
       "H4KS02164"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001229": {
-    "chamber": "House",
     "fec": "H4IN06185",
     "fec_ids": [
       "H4IN06185"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001230": {
-    "chamber": "House",
     "fec": "H4VA10279",
     "fec_ids": [
       "H4VA10279"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001231": {
-    "chamber": "House",
     "fec": "H4CA12154",
     "fec_ids": [
       "H4CA12154"
-    ]
+    ],
+    "chamber": "House"
   },
   "S001232": {
-    "chamber": "Senate",
     "fec": "S4MT00183",
     "fec_ids": [
       "S4MT00183"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "T000024": {
     "chamber": "Senate",
@@ -9888,11 +9888,11 @@
     ]
   },
   "T000165": {
-    "chamber": "House",
     "fec": "H0WI07101",
     "fec_ids": [
       "H0WI07101"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000188": {
     "chamber": "House",
@@ -9902,11 +9902,11 @@
     ]
   },
   "T000193": {
-    "chamber": "House",
     "fec": "H4MS02068",
     "fec_ids": [
       "H4MS02068"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000238": {
     "chamber": "House",
@@ -9916,12 +9916,12 @@
     ]
   },
   "T000250": {
-    "chamber": "Senate",
     "fec": "S2SD00068",
     "fec_ids": [
       "S2SD00068",
       "H6SD00085"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "T000253": {
     "chamber": "House",
@@ -9952,11 +9952,11 @@
     ]
   },
   "T000278": {
-    "chamber": "Senate",
     "fec": "S0AL00230",
     "fec_ids": [
       "S0AL00230"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "T000317": {
     "chamber": "Senate",
@@ -10009,11 +10009,11 @@
     ]
   },
   "T000460": {
-    "chamber": "House",
     "fec": "H8CA01109",
     "fec_ids": [
       "H8CA01109"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000461": {
     "chamber": "Senate",
@@ -10031,12 +10031,12 @@
     ]
   },
   "T000463": {
-    "chamber": "House",
     "fec": "H2OH03067",
     "fec_ids": [
       "H2OH03067",
       "H2OH03091"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000464": {
     "chamber": "Senate",
@@ -10060,25 +10060,25 @@
     ]
   },
   "T000467": {
-    "chamber": "House",
     "fec": "H8PA05071",
     "fec_ids": [
       "H8PA05071"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000468": {
-    "chamber": "House",
     "fec": "H8NV03036",
     "fec_ids": [
       "H8NV03036"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000469": {
-    "chamber": "House",
     "fec": "H8NY21203",
     "fec_ids": [
       "H8NY21203"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000470": {
     "chamber": "House",
@@ -10095,11 +10095,11 @@
     ]
   },
   "T000472": {
-    "chamber": "House",
     "fec": "H2CA43245",
     "fec_ids": [
       "H2CA43245"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000473": {
     "chamber": "House",
@@ -10109,11 +10109,11 @@
     ]
   },
   "T000474": {
-    "chamber": "House",
     "fec": "H4CA35031",
     "fec_ids": [
       "H4CA35031"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000475": {
     "chamber": "House",
@@ -10123,11 +10123,11 @@
     ]
   },
   "T000476": {
-    "chamber": "Senate",
     "fec": "S4NC00162",
     "fec_ids": [
       "S4NC00162"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "T000477": {
     "chamber": "House",
@@ -10137,11 +10137,11 @@
     ]
   },
   "T000478": {
-    "chamber": "House",
     "fec": "H4NY22051",
     "fec_ids": [
       "H4NY22051"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000479": {
     "chamber": "House",
@@ -10151,25 +10151,25 @@
     ]
   },
   "T000480": {
-    "chamber": "House",
     "fec": "H8SC04250",
     "fec_ids": [
       "H8SC04250"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000481": {
-    "chamber": "House",
     "fec": "H8MI13250",
     "fec_ids": [
       "H8MI13250"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000482": {
-    "chamber": "House",
     "fec": "H8MA03106",
     "fec_ids": [
       "H8MA03106"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000483": {
     "chamber": "House",
@@ -10186,25 +10186,25 @@
     ]
   },
   "T000486": {
-    "chamber": "House",
     "fec": "H0NY15160",
     "fec_ids": [
       "H0NY15160"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000487": {
-    "chamber": "House",
     "fec": "H2HI02581",
     "fec_ids": [
       "H2HI02581"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000488": {
-    "chamber": "House",
     "fec": "H2MI13204",
     "fec_ids": [
       "H2MI13204"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000489": {
     "chamber": "House",
@@ -10214,25 +10214,25 @@
     ]
   },
   "T000490": {
-    "chamber": "House",
     "fec": "H4OH02248",
     "fec_ids": [
       "H4OH02248"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000491": {
-    "chamber": "House",
     "fec": "H4CA45170",
     "fec_ids": [
       "H4CA45170"
-    ]
+    ],
+    "chamber": "House"
   },
   "T000493": {
-    "chamber": "House",
     "fec": "H6OK01235",
     "fec_ids": [
       "H6OK01235"
-    ]
+    ],
+    "chamber": "House"
   },
   "U000014": {
     "chamber": "House",
@@ -10266,18 +10266,18 @@
     ]
   },
   "U000040": {
-    "chamber": "House",
     "fec": "H8IL14174",
     "fec_ids": [
       "H8IL14174"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000081": {
-    "chamber": "House",
     "fec": "H2NY00010",
     "fec_ids": [
       "H2NY00010"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000087": {
     "chamber": "House",
@@ -10309,33 +10309,33 @@
     ]
   },
   "V000128": {
-    "chamber": "Senate",
     "fec": "S6MD03441",
     "fec_ids": [
       "H2MD08126",
       "S6MD03441"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "V000129": {
-    "chamber": "House",
     "fec": "H2CA20094",
     "fec_ids": [
       "H2CA20094"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000130": {
-    "chamber": "House",
     "fec": "H2CA50026",
     "fec_ids": [
       "H2CA50026"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000131": {
-    "chamber": "House",
     "fec": "H2TX33073",
     "fec_ids": [
       "H2TX33073"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000132": {
     "chamber": "House",
@@ -10345,32 +10345,32 @@
     ]
   },
   "V000133": {
-    "chamber": "House",
     "fec": "H8NJ02166",
     "fec_ids": [
       "H8NJ02166"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000134": {
-    "chamber": "House",
     "fec": "H0TX24209",
     "fec_ids": [
       "H0TX24209"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000135": {
-    "chamber": "House",
     "fec": "H0WI03175",
     "fec_ids": [
       "H0WI03175"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000136": {
-    "chamber": "House",
     "fec": "H2NM02191",
     "fec_ids": [
       "H2NM02191"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000137": {
     "chamber": "Senate",
@@ -10380,18 +10380,18 @@
     ]
   },
   "V000138": {
-    "chamber": "House",
     "fec": "H4VA07234",
     "fec_ids": [
       "H4VA07234"
-    ]
+    ],
+    "chamber": "House"
   },
   "V000139": {
-    "chamber": "House",
     "fec": "H6TN07161",
     "fec_ids": [
       "H6TN07161"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000099": {
     "chamber": "House",
@@ -10415,11 +10415,11 @@
     ]
   },
   "W000187": {
-    "chamber": "House",
     "fec": "H4CA23011",
     "fec_ids": [
       "H4CA23011"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000194": {
     "chamber": "House",
@@ -10500,12 +10500,12 @@
     ]
   },
   "W000437": {
-    "chamber": "Senate",
     "fec": "S8MS00196",
     "fec_ids": [
       "H4MS01078",
       "S8MS00196"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000654": {
     "chamber": "House",
@@ -10529,12 +10529,12 @@
     ]
   },
   "W000779": {
-    "chamber": "Senate",
     "fec": "S6OR00110",
     "fec_ids": [
       "S6OR00110",
       "H0OR03026"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000784": {
     "chamber": "House",
@@ -10544,11 +10544,11 @@
     ]
   },
   "W000788": {
-    "chamber": "House",
     "fec": "H0GA05301",
     "fec_ids": [
       "H0GA05301"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000789": {
     "chamber": "House",
@@ -10558,11 +10558,11 @@
     ]
   },
   "W000790": {
-    "chamber": "Senate",
     "fec": "S0GA00559",
     "fec_ids": [
       "S0GA00559"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000791": {
     "chamber": "House",
@@ -10593,11 +10593,11 @@
     ]
   },
   "W000795": {
-    "chamber": "House",
     "fec": "H2SC02059",
     "fec_ids": [
       "H2SC02059"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000796": {
     "chamber": "House",
@@ -10607,18 +10607,18 @@
     ]
   },
   "W000797": {
-    "chamber": "House",
     "fec": "H4FL20023",
     "fec_ids": [
       "H4FL20023"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000798": {
-    "chamber": "House",
     "fec": "H4MI07103",
     "fec_ids": [
       "H4MI07103"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000799": {
     "chamber": "House",
@@ -10628,13 +10628,13 @@
     ]
   },
   "W000800": {
-    "chamber": "Senate",
     "fec": "S2VT00235",
     "fec_ids": [
       "H6VT00160",
       "H8VT00034",
       "S2VT00235"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000801": {
     "chamber": "House",
@@ -10644,11 +10644,11 @@
     ]
   },
   "W000802": {
-    "chamber": "Senate",
     "fec": "S6RI00221",
     "fec_ids": [
       "S6RI00221"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000803": {
     "chamber": "Senate",
@@ -10658,27 +10658,27 @@
     ]
   },
   "W000804": {
-    "chamber": "House",
     "fec": "H8VA01147",
     "fec_ids": [
       "H8VA01147"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000805": {
-    "chamber": "Senate",
     "fec": "S6VA00093",
     "fec_ids": [
       "S6VA00093",
       "P80003023"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000806": {
-    "chamber": "House",
     "fec": "H0FL08208",
     "fec_ids": [
       "H0FL08208",
       "S4FL00256"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000807": {
     "chamber": "House",
@@ -10688,18 +10688,18 @@
     ]
   },
   "W000808": {
-    "chamber": "House",
     "fec": "H0FL17068",
     "fec_ids": [
       "H0FL17068"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000809": {
-    "chamber": "House",
     "fec": "H0AR03055",
     "fec_ids": [
       "H0AR03055"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000810": {
     "chamber": "House",
@@ -10716,11 +10716,11 @@
     ]
   },
   "W000812": {
-    "chamber": "House",
     "fec": "H2MO02102",
     "fec_ids": [
       "H2MO02102"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000813": {
     "chamber": "House",
@@ -10730,11 +10730,11 @@
     ]
   },
   "W000814": {
-    "chamber": "House",
     "fec": "H2TX14149",
     "fec_ids": [
       "H2TX14149"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000815": {
     "chamber": "House",
@@ -10744,19 +10744,19 @@
     ]
   },
   "W000816": {
-    "chamber": "House",
     "fec": "H2TX33040",
     "fec_ids": [
       "H2TX33040",
       "S2TX00270"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000817": {
-    "chamber": "Senate",
     "fec": "S2MA00170",
     "fec_ids": [
       "S2MA00170"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "W000818": {
     "chamber": "Senate",
@@ -10780,18 +10780,18 @@
     ]
   },
   "W000821": {
-    "chamber": "House",
     "fec": "H4AR04048",
     "fec_ids": [
       "H4AR04048"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000822": {
-    "chamber": "House",
     "fec": "H4NJ12149",
     "fec_ids": [
       "H4NJ12149"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000823": {
     "chamber": "House",
@@ -10836,32 +10836,32 @@
     ]
   },
   "W000829": {
-    "chamber": "House",
     "fec": "H4WI08119",
     "fec_ids": [
       "H4WI08119"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000830": {
-    "chamber": "House",
     "fec": "H4CA27111",
     "fec_ids": [
       "H4CA27111"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000831": {
-    "chamber": "House",
     "fec": "H6VA11066",
     "fec_ids": [
       "H6VA11066"
-    ]
+    ],
+    "chamber": "House"
   },
   "W000832": {
-    "chamber": "House",
     "fec": "H0CA15213",
     "fec_ids": [
       "H0CA15213"
-    ]
+    ],
+    "chamber": "House"
   },
   "Y000031": {
     "chamber": "House",
@@ -10892,12 +10892,12 @@
     ]
   },
   "Y000064": {
-    "chamber": "Senate",
     "fec": "S6IN00191",
     "fec_ids": [
       "H0IN09070",
       "S6IN00191"
-    ]
+    ],
+    "chamber": "Senate"
   },
   "Y000065": {
     "chamber": "House",
@@ -10915,11 +10915,11 @@
     ]
   },
   "Y000067": {
-    "chamber": "House",
     "fec": "H2IN02295",
     "fec_ids": [
       "H2IN02295"
-    ]
+    ],
+    "chamber": "House"
   },
   "Z000017": {
     "chamber": "House",
@@ -10929,10 +10929,10 @@
     ]
   },
   "Z000018": {
-    "chamber": "House",
     "fec": "H4MT01041",
     "fec_ids": [
       "H4MT01041"
-    ]
+    ],
+    "chamber": "House"
   }
 }

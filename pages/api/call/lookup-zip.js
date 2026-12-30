@@ -11,7 +11,8 @@ let _zipIndex = null;  // Map: "52001" → [{ state: "IA", district: 2 }, ...]
 
 function getLegislators() {
   if (_legislators) return _legislators;
-  const filePath = path.join(process.cwd(), "public", "legislators-current.json");
+  const cached = "/tmp/legislators-current.json";
+  const filePath = fs.existsSync(cached) ? cached : path.join(process.cwd(), "public", "legislators-current.json");
   _legislators = JSON.parse(fs.readFileSync(filePath, "utf8"));
   return _legislators;
 }
