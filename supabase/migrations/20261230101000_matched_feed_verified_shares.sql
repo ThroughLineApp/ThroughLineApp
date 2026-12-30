@@ -1,6 +1,8 @@
 -- Feed shares sum every verified donor row for the same member and committee.
 -- The legacy refresh_matched_feed() function is retired so it cannot rebuild
 -- shares from unverified donor rows.
+-- The donor gift sum is limited to the current politician batch. The live
+-- function already has that filter. CREATE OR REPLACE makes a second run safe.
 
 CREATE OR REPLACE FUNCTION public.refresh_matched_feed_batch(p_after uuid, p_limit integer)
  RETURNS jsonb

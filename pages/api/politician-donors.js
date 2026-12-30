@@ -10,6 +10,9 @@ async function loadDonorRows(politicianId) {
       .from("pac_donors")
       .select("pac_id, pac_name, total_amount, dimension, recipient_fec_candidate_id")
       .eq("politician_id", politicianId)
+      .order("pac_id", { ascending: true })
+      .order("cycle", { ascending: true, nullsFirst: true })
+      .order("recipient_fec_candidate_id", { ascending: true, nullsFirst: true })
       .range(from, from + 999);
     if (error) return { data: [], error };
     rows.push(...(data || []));

@@ -17,6 +17,9 @@ async function loadPacRecipients(pacId) {
       .from("pac_donors")
       .select("politician_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id, politicians(name, slug, state, party, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids)")
       .eq("pac_id", pacId)
+      .order("politician_id", { ascending: true })
+      .order("cycle", { ascending: true, nullsFirst: true })
+      .order("recipient_fec_candidate_id", { ascending: true, nullsFirst: true })
       .range(from, from + 999);
     if (error) return { data: [], error };
     rows.push(...(data || []));

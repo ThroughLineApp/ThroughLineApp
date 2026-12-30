@@ -7,6 +7,9 @@ async function loadDonorRows(politicianId, pacId) {
       .from("pac_donors")
       .select("pac_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id")
       .eq("politician_id", politicianId)
+      .order("pac_id", { ascending: true })
+      .order("cycle", { ascending: true, nullsFirst: true })
+      .order("recipient_fec_candidate_id", { ascending: true, nullsFirst: true })
       .range(from, from + 999);
     if (pacId) query = query.eq("pac_id", pacId);
     const { data, error } = await query;
