@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ThroughlineTimeline, DonationLegend } from "./ThroughlineStoryCard";
 import { formatAmountFull } from "../lib/feedUtils";
 import { donorSubtitle, shareCaption } from "../lib/committeeLabel";
+import { titleCaseDonorName } from "../lib/donorDisplay";
 import { splitVoteTitle } from "../lib/voteTitle";
 
 const C = {
@@ -145,7 +146,7 @@ export default function ThroughlineDetail({ story, profile }) {
             {committees.map((row) => (
               <div key={row.pacId || row.name}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 12, color: C.parchment, fontSize: 13 }}>
-                  <span>{row.name}</span>
+                  <span title={titleCaseDonorName(row.name)}>{titleCaseDonorName(row.name)}</span>
                   <span>{formatAmountFull(row.amount)}</span>
                 </div>
                 <div style={{ height: 8, borderRadius: 99, background: "rgba(255,255,255,0.08)", marginTop: 4 }}>
@@ -197,13 +198,13 @@ export default function ThroughlineDetail({ story, profile }) {
         <div style={{ background: C.card, borderRadius: 16, padding: 16 }}>
           <div style={{ color: C.gold, fontSize: 11, letterSpacing: "0.12em" }}>DONOR</div>
           <h2 style={{ color: C.parchment, fontSize: 20, margin: "8px 0" }}>
-            {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment }}>{donor.name}</a> : donor.name}
+            {donor.pacId ? <a href={`/pac/${donor.pacId}`} style={{ color: C.parchment }}>{titleCaseDonorName(donor.name)}</a> : titleCaseDonorName(donor.name)}
           </h2>
           <div style={{ color: C.dim, fontSize: 13 }}>{donorSubtitle(donor)}</div>
           <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.5 }}>{donor.whoTheyAre || "No committee profile is on file yet."}</p>
-          <div style={{ color: C.dim, fontSize: 12 }}>
-            {connected ? `Connected organization: ${connected}` : "No connected organization on file"}
-          </div>
+          {connected ? (
+            <div style={{ color: C.dim, fontSize: 12 }}>Connected organization: {connected}</div>
+          ) : null}
           <div style={{ color: C.parchment, fontSize: 14, marginTop: 8 }}>Committee total on file for this member: {formatAmountFull(profile?.total ?? donor.amount)}</div>
           <ContributionChart bars={bars} color={C.teal} />
           <ShareChart share={profile?.share ?? story.donorShare} color={C.teal} donationKind={donor.donationKind} />

@@ -156,7 +156,9 @@ async function main() {
   assert.ok(indexSrc.includes("grid-template-columns: repeat(3, minmax(0, 1fr))"));
   assert.ok(indexSrc.includes("@media (min-width: 768px)"));
   assert.ok(indexSrc.includes("ThroughlineStoryCard"));
-  assert.ok(read("components/ThroughlineStoryCard.jsx").includes("Party ${story.party}"));
+  assert.ok(read("components/ThroughlineStoryCard.jsx").includes("partyPlaceLabel(story.party, story.state)"));
+  assert.ok(read("pages/throughline/[id].jsx").includes("applyPacAttribution"));
+  assert.ok(!read("components/ThroughlineDetail.jsx").includes("No connected organization on file"));
   assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("DonationLegend />"));
   assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("No connected organization on file"));
   assert.ok(indexSrc.includes("DonationLegend"));

@@ -8,6 +8,7 @@ import { chamberLabel } from "../lib/chamber";
 import { assembleHomeFeedCards } from "../lib/homeFeed";
 import { readStoredZip, writeStoredZip } from "../lib/heroSearch";
 import { persistZipForUser, repsFromLookup, resolveSavedZip } from "../lib/savedZip";
+import { applyPacAttribution } from "../lib/donorDisplay";
 import storyLib from "../lib/throughlineStories";
 
 const { hasAnyFollows } = storyLib;
@@ -291,19 +292,7 @@ function withViewerAlignment(story, userScores, alignment) {
 function withAttribution(story, attributions) {
   const donors = (story.donors || []).map((donor) => {
     const row = donor.pacId ? attributions[donor.pacId] : null;
-    if (!row) return donor;
-    return {
-      ...donor,
-      causeLabel: row.cause_label || donor.causeLabel,
-      connectedOrganization: row.connected_organization || donor.connectedOrganization,
-      whoTheyAre: row.who_they_are || donor.whoTheyAre,
-      donationKind: row.donation_kind || donor.donationKind,
-      logoUrl: row.logo_url || donor.logoUrl,
-      committeeType: row.committee_type || donor.committeeType,
-      designation: row.designation || donor.designation,
-      organizationType: row.organization_type || donor.organizationType,
-      industry: row.industry || donor.industry,
-    };
+    return applyPacAttribution(donor, row);
   });
   return { ...story, donors };
 }
