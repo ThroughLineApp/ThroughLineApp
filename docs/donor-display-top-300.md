@@ -205,7 +205,7 @@
 | 201 | 451 | FREEDOM FUND | Freedom FUND | Freedom Fund |
 | 202 | 450 | THE HAWKEYE PAC | The Hawkeye PAC | The Hawkeye PAC |
 | 203 | 448 | FOR OUR FUTURE | For OUR Future | For Our Future |
-| 204 | 444 | THE AMERICAN SOCIETY OF PENSION PROFESSIONALS AND ACTUARIES POLITICAL ACTION COMMITTEE (ASPPA-NAPA PAC) A/K/A AMERICAN RETIREMENT ASSOCIATION POLITICAL ACTION COMMITTEE (ARA PAC) | The American Society of Pension Professionals and Actuaries Political Action Committee (Asppa-NAPA PAC) a/K/a American Retirement Association Political Action Committee (ARA PAC) | The American Society of Pension Professionals and Actuaries Political Action Committee (ASPPA-NAPA PAC) a/K/a American Retirement Association Political Action Committee (ARA PAC) |
+| 204 | 444 | THE AMERICAN SOCIETY OF PENSION PROFESSIONALS AND ACTUARIES POLITICAL ACTION COMMITTEE (ASPPA-NAPA PAC) A/K/A AMERICAN RETIREMENT ASSOCIATION POLITICAL ACTION COMMITTEE (ARA PAC) | The American Society of Pension Professionals and Actuaries Political Action Committee (Asppa-NAPA PAC) a/K/a American Retirement Association Political Action Committee (ARA PAC) | The American Society of Pension Professionals and Actuaries Political Action Committee (ASPPA-NAPA PAC) a/k/a American Retirement Association Political Action Committee (ARA PAC) |
 | 205 | 443 | NATIONAL NURSES UNITED FOR PATIENT PROTECTION | National Nurses United for Patient Protection | National Nurses United for Patient Protection |
 | 206 | 442 | MORE JOBS, LESS GOVERNMENT | MORE JOBS, LESS Government | More Jobs, Less Government |
 | 207 | 441 | AMERICAN LEADERSHIP PAC | American Leadership PAC | American Leadership PAC |
@@ -246,7 +246,7 @@
 | 242 | 384 | AMENTUM HOLDINGS, INC. PAC (AMENTUM PAC) | Amentum Holdings, INC. PAC (Amentum PAC) | Amentum Holdings, Inc. PAC (Amentum PAC) |
 | 243 | 381 | LPL FINANCIAL LLC POLITICAL ACTION COMMITTEE (LPL PAC) | LPL Financial LLC Political Action Committee (LPL PAC) | LPL Financial LLC Political Action Committee (LPL PAC) |
 | 244 | 378 | HOLLAND & KNIGHT COMMITTEE FOR EFFECTIVE GOVERNMENT | Holland & Knight Committee for Effective Government | Holland & Knight Committee for Effective Government |
-| 245 | 374 | CAPITAL ONE FINANCIAL CORP. ASSOC. POLITICAL FUND | Capital ONE Financial CORP. Assoc. Political FUND | Capital One Financial Corp. ASSOC. Political Fund |
+| 245 | 374 | CAPITAL ONE FINANCIAL CORP. ASSOC. POLITICAL FUND | Capital ONE Financial CORP. Assoc. Political FUND | Capital One Financial Corp. Assoc. Political Fund |
 | 246 | 357 | THE CARLYLE GROUP INC. PAC (AKA 'CARLYLE PAC') | The Carlyle Group INC. PAC (AKA 'carlyle PAC') | The Carlyle Group Inc. PAC (AKA 'Carlyle PAC') |
 | 247 | 357 | TZEDEK PAC | Tzedek PAC | Tzedek PAC |
 | 248 | 356 | QUALCOMM INCORPORATED POLITICAL ACTION COMMITTEE (QPAC) | Qualcomm Incorporated Political Action Committee (QPAC) | Qualcomm Incorporated Political Action Committee (QPAC) |
@@ -254,9 +254,9 @@
 | 250 | 349 | AMERICAN FINANCIAL SERVICES ASSOCIATION PAC | American Financial Services Association PAC | American Financial Services Association PAC |
 | 251 | 349 | NORFOLK SOUTHERN CORPORATION GOOD GOVERNMENT FUND | Norfolk Southern Corporation GOOD Government FUND | Norfolk Southern Corporation Good Government Fund |
 | 252 | 344 | HUNTER ACTION FUND (HAF) | Hunter Action FUND (HAF) | Hunter Action Fund (HAF) |
-| 253 | 342 | MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC | MR. Southern Missourian in the House PAC | MR. Southern Missourian in the House PAC |
+| 253 | 342 | MR. SOUTHERN MISSOURIAN IN THE HOUSE PAC | MR. Southern Missourian in the House PAC | Mr. Southern Missourian in the House PAC |
 | 254 | 342 | TRANSDIGM GROUP INC. EMPLOYEE POLITICAL ACTION COMMITTEE | Transdigm Group INC. Employee Political Action Committee | Transdigm Group Inc. Employee Political Action Committee |
-| 255 | 341 | ACPAC ACA INTERNATIONAL POLITICAL ACTION COMMITTEE | Acpac ACA International Political Action Committee | ACPAC Aca International Political Action Committee |
+| 255 | 341 | ACPAC ACA INTERNATIONAL POLITICAL ACTION COMMITTEE | Acpac ACA International Political Action Committee | ACPAC ACA International Political Action Committee |
 | 256 | 341 | NATIONAL RESTAURANT ASSOCIATION PAC (RESTAURANT PAC) | National Restaurant Association PAC (Restaurant PAC) | National Restaurant Association PAC (Restaurant PAC) |
 | 257 | 338 | LAW ENFORCEMENT FOR A SAFER AMERICA PAC | LAW Enforcement for a Safer America PAC | Law Enforcement for a Safer America PAC |
 | 258 | 337 | BLACKROCK FUNDS SERVICES GROUP LLC POLITICAL ACTION COMMITTEE (BLACKROCK PAC) | Blackrock Funds Services Group LLC Political Action Committee (Blackrock PAC) | BlackRock Funds Services Group LLC Political Action Committee (BlackRock PAC) |
@@ -283,7 +283,7 @@
 | 279 | 315 | ILLINOIS AGRICULTURAL ASSOCIATION ACTIVATOR POLITICAL INVOLVEMENT FUND (FED) 'ACTIVATOR'/'ILLINOIS FARM BUREAU ACTIVATOR' | Illinois Agricultural Association Activator Political Involvement FUND (FED) 'activator'/'illinois FARM Bureau Activator' | Illinois Agricultural Association Activator Political Involvement Fund (Fed) 'Activator'/'Illinois Farm Bureau Activator' |
 | 280 | 314 | ALLIANCE FOR PHARMACY COMPOUNDING PAC (COMP PAC) | Alliance for Pharmacy Compounding PAC (COMP PAC) | Alliance for Pharmacy Compounding PAC (Comp PAC) |
 | 281 | 314 | NEW AMERICAN JOBS FUND | NEW American JOBS FUND | New American Jobs Fund |
-| 282 | 308 | DAVITA INC. POLITICAL ACTION COMMITTEE (DAPAC) | Davita INC. Political Action Committee (DAPAC) | Davita Inc. Political Action Committee (DaPAC) |
+| 282 | 308 | DAVITA INC. POLITICAL ACTION COMMITTEE (DAPAC) | Davita INC. Political Action Committee (DAPAC) | DaVita Inc. Political Action Committee (DaPAC) |
 | 283 | 307 | AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION POLITICAL ACTION COMMITTEE (SKINPAC) | American Academy of Dermatology Association Political Action Committee (SKINPAC) | American Academy of Dermatology Association Political Action Committee (SkinPAC) |
 | 284 | 307 | AMERICAN MARITIME OFFICERS VOLUNTARY POLITICAL ACTION FUND | American Maritime Officers Voluntary Political Action FUND | American Maritime Officers Voluntary Political Action Fund |
 | 285 | 307 | THRIVENT FINANCIAL FOR LUTHERANS POLITICAL ACTION COMMITTEE | Thrivent Financial for Lutherans Political Action Committee | Thrivent Financial for Lutherans Political Action Committee |
@@ -297,7 +297,7 @@
 | 293 | 295 | INVESCO HOLDING COMPANY (US), INC. EMPLOYEE POLITICAL ACTION COMMITTEE | Invesco Holding Company (US), INC. Employee Political Action Committee | Invesco Holding Company (US), Inc. Employee Political Action Committee |
 | 294 | 292 | NATIONWIDE MUTUAL INSURANCE COMPANY FINANCIAL & INVESTMENTS POLITICAL ACTION COMMITTEE | Nationwide Mutual Insurance Company Financial & Investments Political Action Committee | Nationwide Mutual Insurance Company Financial & Investments Political Action Committee |
 | 295 | 292 | REPUBLICAN JEWISH COALITION POLITICAL ACTION COMMITTEE (RJC-PAC) | Republican Jewish Coalition Political Action Committee (RJC-PAC) | Republican Jewish Coalition Political Action Committee (RJC-PAC) |
-| 296 | 291 | EDWARDS LIFESCIENCES POLITICAL ACTION COMMITTEE (A.K.A. EDWARDS PAC) | Edwards Lifesciences Political Action Committee (a.K.a. Edwards PAC) | Edwards Lifesciences Political Action Committee (a.K.A. Edwards PAC) |
+| 296 | 291 | EDWARDS LIFESCIENCES POLITICAL ACTION COMMITTEE (A.K.A. EDWARDS PAC) | Edwards Lifesciences Political Action Committee (a.K.a. Edwards PAC) | Edwards Lifesciences Political Action Committee (a.k.a. Edwards PAC) |
 | 297 | 290 | ALLSTATE INSURANCE COMPANY PAC | Allstate Insurance Company PAC | Allstate Insurance Company PAC |
 | 298 | 289 | NOVO NORDISK INC. PAC (NOVO NORDISK PAC) | NOVO Nordisk INC. PAC (NOVO Nordisk PAC) | Novo Nordisk Inc. PAC (Novo Nordisk PAC) |
 | 299 | 289 | SOUTHWEST AIRLINES CO. POLITICAL ACTION COMMITTEE (SWAPAC) | Southwest Airlines CO. Political Action Committee (SWAPAC) | Southwest Airlines Co. Political Action Committee (SwaPAC) |

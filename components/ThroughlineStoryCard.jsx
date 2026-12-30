@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { formatAmountFull } from "../lib/feedUtils";
 import { circleSize, donorMonogram, donorSubtitle, shareCaption } from "../lib/committeeLabel";
-import { partyPlaceLabel, titleCaseDonorName } from "../lib/donorDisplay";
+import { titleCaseDonorName } from "../lib/donorDisplay";
+import { partyPlaceLabel } from "../lib/partyPlace";
 import { officialParty } from "../lib/officialParty";
 import { pacLogoUrl } from "../lib/pacLogos";
 import { matchedIssueChips, donorInterestAlignment, donorInterestVote } from "../lib/donorBillMatch";

@@ -1,4 +1,7 @@
 import supabase from "../../../lib/supabase";
+import displayNames from "../../../lib/donorDisplayNames";
+
+const { loadDisplayNameMap, formatDonorName } = displayNames;
 import donorBillMatch from "../../../lib/donorBillMatch";
 import voteTitle from "../../../lib/voteTitle";
 import billTitleView from "../../../lib/billTitleView";
@@ -73,7 +76,8 @@ export default async function handler(req, res) {
   const labeled = disambiguateShortTitles(votes).map((row) => ({ ...row, billTitle: row.displayTitle }));
   labeled.sort((a, b) => String(b.voteDate || "").localeCompare(String(a.voteDate || "")));
 
-  const name = attribution?.committee_name || donors?.[0]?.pac_name || pacId;
+  const displayMap = await loadDisplayNameMap(supabase);
+  const name = formatDonorName(attribution?.committee_name || donors?.[0]?.pac_name || pacId, displayMap);
   return res.status(200).json({
     pacId,
     name,

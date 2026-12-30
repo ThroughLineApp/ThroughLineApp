@@ -1,4 +1,7 @@
 import supabase from "../../lib/supabase";
+import displayNames from "../../lib/donorDisplayNames";
+
+const { loadDisplayNameMap, formatDonorName } = displayNames;
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end();
@@ -15,5 +18,7 @@ export default async function handler(req, res) {
 
   if (error) return res.status(500).json({ error: error.message });
 
-  return res.status(200).json({ donors: data || [] });
+  const displayMap = await loadDisplayNameMap(supabase);
+  const donors = (data || []).map((row) => ({ ...row, pac_name: formatDonorName(row.pac_name, displayMap) }));
+  return res.status(200).json({ donors });
 }

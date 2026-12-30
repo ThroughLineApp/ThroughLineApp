@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ThroughlineTimeline, DonationLegend } from "./ThroughlineStoryCard";
 import { formatAmountFull } from "../lib/feedUtils";
 import { donorSubtitle, shareCaption } from "../lib/committeeLabel";
-import { partyPlaceLabel, titleCaseDonorName } from "../lib/donorDisplay";
+import { titleCaseDonorName } from "../lib/donorDisplay";
+import { partyPlaceLabel } from "../lib/partyPlace";
 import { officialParty } from "../lib/officialParty";
 import { splitVoteTitle } from "../lib/voteTitle";
 

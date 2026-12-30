@@ -8,6 +8,7 @@ import { useAuth } from "../../lib/auth";
 import beliefScoring from "../../lib/beliefScoring";
 import { viewerVoteAlignment } from "../../lib/feedAlignment";
 import { applyPacAttribution } from "../../lib/donorDisplay";
+import { formatDonorNamesClient } from "../../lib/formatDonorNamesClient";
 
 const { userDimensionScores } = beliefScoring;
 
@@ -15,12 +16,28 @@ export default function ThroughlineDetailPage() {
   const router = useRouter();
   const { user, profile } = useAuth();
   const id = typeof router.query.id === "string" ? router.query.id : "";
-  const base = landingThroughlineData.landingThroughlines.find((item) => item.id === id) || null;
+  const source = landingThroughlineData.landingThroughlines.find((item) => item.id === id) || null;
+  const [base, setBase] = useState(source);
   const [donorProfile, setDonorProfile] = useState(null);
   const [attribution, setAttribution] = useState(null);
   const [billSummary, setBillSummary] = useState(null);
   const [policyArea, setPolicyArea] = useState(null);
   const pacId = base?.donors?.[0]?.pacId;
+
+  useEffect(() => {
+    setBase(source);
+    const names = (source?.donors || []).map((donor) => donor.name);
+    if (!names.length) return;
+    let cancelled = false;
+    formatDonorNamesClient(names).then((formatted) => {
+      if (cancelled || !source) return;
+      setBase({
+        ...source,
+        donors: (source.donors || []).map((donor) => ({ ...donor, name: formatted[donor.name] || donor.name })),
+      });
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [id]);
 
   useEffect(() => {
     if (!base?.politicianId || !pacId) return;

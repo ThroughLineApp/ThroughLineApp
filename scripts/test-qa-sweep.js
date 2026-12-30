@@ -8,7 +8,18 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const { issueLabelFromEvent, issueKeysFromEvent, presentIssueKeys, donorIndustryLabel } = require("../lib/issueLabels");
-const { donorDisplayName, titleCaseDonorName, partyPlaceLabel } = require("../lib/donorDisplay");
+const { donorDisplayName, masterTitleCaseDonorName } = require("../lib/donorDisplay");
+const { partyPlaceLabel } = require("../lib/partyPlace");
+const { formatDonorName } = require("../lib/donorDisplayNames");
+const { correctDisplayName, passesDisplayCheck } = require("../lib/donorDisplayCheck");
+const displayRows = require("../data/donorDisplayNames.json");
+const displayMap = new Map();
+for (const row of displayRows) {
+  if (row.reviewed || passesDisplayCheck(row.raw_name, row.display_name)) displayMap.set(row.raw_name, row.display_name);
+}
+function titleCaseDonorName(name) {
+  return formatDonorName(name, displayMap);
+}
 const { politicianPhotoUrl } = require("../lib/politicianPhoto");
 const { SITE_URL } = require("../lib/siteUrl");
 
@@ -75,6 +86,13 @@ assert.strictEqual(
 // Names missing from the map use master's formatter.
 assert.strictEqual(titleCaseDonorName("KOCH, INC."), "KOCH, INC.");
 assert.strictEqual(titleCaseDonorName("SOME UNKNOWN DONOR NAME"), "SOME Unknown Donor NAME");
+assert.strictEqual(titleCaseDonorName("DAVITA INC. POLITICAL ACTION COMMITTEE (DAPAC)"), "DaVita Inc. Political Action Committee (DaPAC)");
+assert.strictEqual(titleCaseDonorName("DOORDASH, INC. POLITICAL ACTION COMMITTEE (DASHPAC)"), "DoorDash, Inc. Political Action Committee (DashPAC)");
+assert.strictEqual(titleCaseDonorName("COZEN O'CONNOR POLITICAL ACTION COMMITTEE"), "Cozen O'Connor Political Action Committee");
+assert.strictEqual(titleCaseDonorName("PRICEWATERHOUSECOOPERS POLITICAL ACTION COMMITTEE I"), "PricewaterhouseCoopers Political Action Committee I");
+assert.strictEqual(correctDisplayName("Davita Inc."), "DaVita Inc.");
+assert.ok(!read("lib/donorDisplay.js").includes("donorDisplayNames.json"));
+assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("donorDisplayNames"));
 assert.strictEqual(partyPlaceLabel("R", "OH"), "Republican · OH");
 assert.strictEqual(partyPlaceLabel("D", "TX"), "Democrat · TX");
 assert.strictEqual(partyPlaceLabel("Independent", "VT"), "Independent · VT");
