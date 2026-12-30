@@ -181,8 +181,8 @@ function loadGifts(zipPath, cycle, wanted) {
   for (const line of unzipText(zipPath).split(/\r?\n/)) {
     const row = line.split("|");
     if (row.length < 17) continue;
-    if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
-    if (String(row[19] || "").trim().toUpperCase() === "X") continue;
+    const { includePas2Row, signedAmount } = require("../lib/pacDonorTotals");
+    if (!includePas2Row(row)) continue;
     const rawDate = row[13].trim();
     const { receiptDateFromImage, independentExpenditureCycle } = require("../lib/donorAttribution");
     const receipt = receiptDateFromImage(row[4]);
@@ -199,8 +199,8 @@ function loadGifts(zipPath, cycle, wanted) {
     }
     const politicianId = wanted.get(candidateId);
     if (!politicianId) continue;
-    const amount = Number(row[14]);
-    if (!Number.isFinite(amount) || amount === 0) continue;
+    const amount = signedAmount(row[5], row[14]);
+    if (amount == null || amount === 0) continue;
     gifts.push({
       politician_id: politicianId,
       pac_id: row[0].trim().toUpperCase(),
@@ -235,7 +235,7 @@ function aggregate(gifts, committees) {
         dimension: dimensionFor(committee),
         outside_amount: gift.kind === "24E" ? gift.amount : 0,
         party_amount: gift.kind === "24C" ? gift.amount : 0,
-        direct_amount: gift.kind === "24K" || gift.kind === "24Z" ? gift.amount : 0,
+        direct_amount: gift.kind === "24K" || gift.kind === "24Z" || gift.kind === "22Z" ? gift.amount : 0,
         recipient_fec_candidate_id: gift.recipient_fec_candidate_id,
         fec_transaction_id: gift.fec_transaction_id,
         fec_sub_id: gift.fec_sub_id,
@@ -251,7 +251,14 @@ function aggregate(gifts, committees) {
       existing.latest_date = gift.latest_date;
     }
   }
-  return [...byKey.values()].filter((row) => row.total_amount > 0);
+  const { floorAmount } = require("../lib/pacDonorTotals");
+  return [...byKey.values()].map((row) => ({
+    ...row,
+    total_amount: floorAmount(row.total_amount),
+    outside_amount: floorAmount(row.outside_amount),
+    direct_amount: floorAmount(row.direct_amount),
+    party_amount: floorAmount(row.party_amount),
+  }));
 }
 
 async function main() {

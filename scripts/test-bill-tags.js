@@ -262,6 +262,16 @@ async function cacheChecks() {
   assert.deepStrictEqual(first.byKey.get("119:hr:1").issue_tags, ["economic"]);
   assert.strictEqual(first.byKey.get("119:hr:1").source, "llm");
 
+  const skippedLookup = memoryCache();
+  const uncached = await tagBills(bills, {
+    ...options,
+    congressApiKey: null,
+    readCache: skippedLookup.readCache,
+    writeCache: skippedLookup.writeCache,
+  });
+  assert.strictEqual(skippedLookup.rows.size, 0);
+  assert.strictEqual(uncached.byKey.get("119:hr:1").cached, false);
+
   const second = await tagBills(bills, options);
   assert.strictEqual(fetches, 1);
   assert.strictEqual(llmCalls, 1);

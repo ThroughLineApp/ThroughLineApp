@@ -28,6 +28,8 @@ const {
   legislationCodeOnly,
   chooseHouseVoteTitle,
   senatorMatch,
+  congressFromVoteDate,
+  TAG_RESERVE_MS,
   servedOn,
 } = require("../lib/refreshVotes");
 
@@ -214,6 +216,10 @@ function identityChecks() {
   assert.strictEqual(clerkMeta.question, "On Passage");
   assert.strictEqual(legislationCodeOnly("HR 6504"), true);
   assert.strictEqual(legislationCodeOnly("To amend the Internal Revenue Code"), false);
+  assert.strictEqual(congressFromVoteDate("2026-12-21"), 119);
+  assert.strictEqual(TAG_RESERVE_MS, 15000);
+  const { canonicalBillKey } = require("../lib/billTags");
+  assert.strictEqual(canonicalBillKey({ congress: 119, legislation: "H R 6504" }), "119:hr:6504");
   const roll383 = chooseHouseVoteTitle({
     clerkDescription: "Haiti Economic Lift Program Extension Act",
     voteDate: "2026-12-21",
