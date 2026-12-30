@@ -55,11 +55,19 @@ async function loadCandidateMaster() {
       const stale = fs.existsSync(dest) && Date.now() - fs.statSync(dest).mtimeMs > 24 * 60 * 60 * 1000;
       if (!fs.existsSync(dest) || fs.statSync(dest).size === 0 || stale) {
         fs.mkdirSync("/tmp/fec", { recursive: true });
-        const response = await fetch(`https://www.fec.gov/files/bulk-downloads/${cycle}/cn${String(cycle).slice(2)}.zip`, {
-          signal: AbortSignal.timeout(30000),
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
+        try {
+          const response = await fetch(`https://www.fec.gov/files/bulk-downloads/${cycle}/cn${String(cycle).slice(2)}.zip`, {
+            signal: AbortSignal.timeout(30000),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          fs.writeFileSync(dest, Buffer.from(await response.arrayBuffer()));
+        } catch (err) {
+          if (fs.existsSync(dest) && fs.statSync(dest).size > 0) {
+            console.error(`FEC candidate file ${cycle} download failed; using the last cached file. ${err.message}`);
+          } else {
+            throw err;
+          }
+        }
       }
       const text = execFileSync("unzip", ["-p", dest], { encoding: "latin1", maxBuffer: 20 * 1024 * 1024 });
       rows.push(...require("../lib/fecCandidateMatch").parseCandidateMaster(text));

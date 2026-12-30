@@ -83,4 +83,20 @@ for (const row of rosterRows) {
 }
 assert.ok(switched >= 45, `expected at least 45 chamber changes, found ${switched}`);
 
+const { mergeMemberUpdates } = require("../lib/syncLegislators");
+const { convertedCommitteeOwner, allVerifiedCandidateIds } = require("../lib/fecTotals");
+const first = mergeMemberUpdates([
+  { id: "m", chamber: "House" },
+  { id: "m", fec_candidate_id: "H0VA07133", fec_candidate_ids: ["H0VA07133", "H2VA07196"] },
+]);
+const second = mergeMemberUpdates([
+  ...first,
+  { id: "m", fec_candidate_ids: ["H0VA07133"] },
+]);
+assert.deepStrictEqual(second[0].fec_candidate_ids.sort(), ["H0VA07133", "H2VA07196"]);
+assert.strictEqual(second[0].fec_candidate_id, "H0VA07133");
+assert.strictEqual(convertedCommitteeOwner("C00901157", "2026-09-14").bioguide_id, "B001328");
+assert.strictEqual(convertedCommitteeOwner("C00901157", "2026-09-15"), null);
+assert.ok(allVerifiedCandidateIds({ bioguide_id: "B001328", chamber: "House", fec_candidate_id: "H6GA13062" }).includes("H6GA13062"));
+
 console.log("roster sync tests passed");

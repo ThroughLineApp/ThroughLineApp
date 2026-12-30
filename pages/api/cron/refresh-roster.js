@@ -30,7 +30,13 @@ export default async function handler(req, res) {
   try {
     const started = Date.now();
     const result = await refreshLegislatorsCache(supabase);
-    return res.status(200).json({ ok: true, ms: Date.now() - started, ...result });
+    return res.status(200).json({
+      ok: true,
+      ms: Date.now() - started,
+      ...result,
+      fecDownloadFailed: Boolean(result?.sync?.fecDownloadFailed),
+      fecDownloadErrors: result?.sync?.fecDownloadErrors || [],
+    });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
