@@ -14,7 +14,7 @@ import ssl
 from collections import defaultdict
 
 import os
-from pac_donor_totals import add_gift, finalized_bucket, include_pas2_row, signed_amount
+from pac_donor_totals import add_gift, election_cycle, finalized_bucket, include_pas2_row, signed_amount
 
 def _load_env(path=".env.local"):
     env = {}
@@ -387,10 +387,8 @@ def load_pac_contributions(matched_politicians):
                 if amount is None or amount == 0:
                     continue
 
-                # Normalize "P2024", "G2024", "R2022" → just the 4-digit year
-                cycle = cycle_raw[-4:] if len(cycle_raw) >= 4 and cycle_raw[-4:].isdigit() else cycle_raw
-                if cycle.isdigit() and int(cycle) % 2 == 1:
-                    cycle = str(int(cycle) + 1)
+                # G2024 and P2024 are the 2024 cycle. Missing codes use the file cycle.
+                cycle = election_cycle(cycle_raw, "2024")
                 date_iso = parse_date(date_raw)
                 # Undated non-memo independent expenditures count as Outside.
                 # Cycle comes from the report period, or from the receipt date

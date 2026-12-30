@@ -28,6 +28,7 @@ const {
   addGift,
   finalizedBucket,
   giftKey,
+  pas2Key,
 } = require("../lib/pacDonorTotals");
 
 const BACKUP = "_backup_pac_donors_netting_20261230";
@@ -68,18 +69,25 @@ function receiptDate(row) {
   return "";
 }
 
-function loadCycle(zipPath, cycle) {
-  const totals = new Map();
-  if (!fs.existsSync(zipPath)) return totals;
-  for (const line of unzipText(zipPath).split(/\r?\n/)) {
-    const row = line.split("|");
-    if (!includePas2Row(row)) continue;
+function ingestPas2(lines, fileCycle, totals = new Map(), present = new Set()) {
+  for (const line of lines) {
+    const row = String(line || "").split("|");
+    const key = pas2Key(row, fileCycle);
+    // A memo-only filing still means the bulk file covers this key.
+    if (key) present.add(key);
+    if (!key || !includePas2Row(row)) continue;
     const signed = signedAmount(row[5], row[14]);
-    const key = giftKey(row[0], row[16], cycle);
     if (!totals.has(key)) totals.set(key, emptyBucket());
     addGift(totals.get(key), row[5], signed, receiptDate(row));
   }
-  return totals;
+  return { totals, present };
+}
+
+function loadCycle(zipPath, cycle) {
+  const totals = new Map();
+  const present = new Set();
+  if (!fs.existsSync(zipPath)) return { totals, present };
+  return ingestPas2(unzipText(zipPath).split(/\r?\n/), cycle, totals, present);
 }
 
 async function fetchAll(supabase, table, columns) {
@@ -102,8 +110,9 @@ function sameMoney(left, right) {
   return Math.round((Number(left) || 0) * 100) === Math.round((Number(right) || 0) * 100);
 }
 
-function diffRows(stored, fec) {
+function diffRows(stored, fec, present) {
   const changes = [];
+  const covered = present instanceof Set ? present : new Set(present || []);
   for (const row of stored) {
     const candidate = String(row.recipient_fec_candidate_id || "").trim().toUpperCase();
     const cycle = String(row.cycle || "").trim();
@@ -111,7 +120,14 @@ function diffRows(stored, fec) {
       changes.push({ row, skip: "missing recipient candidate ID or cycle", next: null });
       continue;
     }
-    const bucket = fec.get(giftKey(row.pac_id, candidate, cycle)) || emptyBucket();
+    const key = giftKey(row.pac_id, candidate, cycle);
+    // Rows imported from newer OpenFEC filings are not in the bulk zip yet.
+    // Leave those totals alone instead of writing 0.
+    if (!covered.has(key)) {
+      changes.push({ row, skip: "key absent from FEC bulk files", next: null });
+      continue;
+    }
+    const bucket = fec.get(key) || emptyBucket();
     const next = finalizedBucket(bucket);
     const changed = !sameMoney(row.total_amount, next.total_amount)
       || !sameMoney(row.direct_amount, next.direct_amount)
@@ -196,13 +212,16 @@ async function main() {
 
   for (const file of FILES) await downloadIfMissing(file.url, file.dest);
   const fec = new Map();
+  const present = new Set();
   for (const file of FILES) {
-    for (const [key, bucket] of loadCycle(file.dest, file.cycle)) fec.set(key, bucket);
+    const loaded = loadCycle(file.dest, file.cycle);
+    for (const [gift, bucket] of loaded.totals) fec.set(gift, bucket);
+    for (const gift of loaded.present) present.add(gift);
   }
 
   const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const stored = await fetchAll(supabase, "pac_donors", "*");
-  const changes = diffRows(stored, fec);
+  const changes = diffRows(stored, fec, present);
   writeCsv(csvPath, changes.filter((change) => change.next || change.skip));
 
   const summary = {
@@ -233,4 +252,4 @@ if (/recompute-pac-donor-totals/.test(process.argv[1] || "")) {
   });
 }
 
-module.exports = { diffRows, loadCycle, sameMoney };
+module.exports = { diffRows, loadCycle, ingestPas2, sameMoney };

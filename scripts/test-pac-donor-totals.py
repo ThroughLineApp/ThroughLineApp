@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pac_donor_totals import add_gift, finalized_bucket, include_pas2_row, signed_amount
+from pac_donor_totals import add_gift, election_cycle, finalized_bucket, include_pas2_row, signed_amount
 
 
 def row(trans_type="24K", amount="100", memo=""):
@@ -39,6 +39,15 @@ def main():
     conduit = net(winred)
     assert conduit["total"] == 800
     assert conduit["count"] == 40
+    assert election_cycle("G2024", "2026") == "2024"
+    assert election_cycle("", "2026") == "2026"
+    split = {"total": 0, "count": 0, "outside": 0, "direct": 0, "party": 0}
+    add_gift(split, "24E", 100)
+    add_gift(split, "24K", -40)
+    floored = finalized_bucket(split)
+    assert floored["outside"] == 100
+    assert floored["direct"] == 0
+    assert floored["total"] == 100
     print("pac donor total python tests passed")
 
 

@@ -30,6 +30,7 @@ const {
   senatorMatch,
   congressFromVoteDate,
   TAG_RESERVE_MS,
+  billSamplesFromRolls,
   servedOn,
 } = require("../lib/refreshVotes");
 
@@ -337,10 +338,28 @@ function lookbackChecks() {
   assert.deepStrictEqual(houseListPageState(250, 15), { hitPageCap: true, done: true });
 }
 
+async function billCatchupChecks() {
+  const rolls = [
+    { govtrack_vote_id: "congressgov-house-119-2-383", vote_date: "2026-12-21", source_url: "https://www.congress.gov/votes/house/119/2/383" },
+    { govtrack_vote_id: "congressgov-house-119-2-300", vote_date: "2026-09-15", source_url: "https://www.congress.gov/votes/house/119/2/300" },
+  ];
+  const bills = {
+    "https://www.congress.gov/votes/house/119/2/383": { bill_id: "HR 6504", bill_link: "https://www.congress.gov/bill/119th-congress/house-bill/6504", bill_name: "Haiti", vote_date: "2026-12-21" },
+    "https://www.congress.gov/votes/house/119/2/300": { bill_id: "HR 100", bill_link: "https://www.congress.gov/bill/119th-congress/house-bill/100", bill_name: "Earlier bill", vote_date: "2026-09-15" },
+  };
+  const samples = await billSamplesFromRolls(rolls, async (roll) => bills[roll.source_url]);
+  assert.deepStrictEqual(samples.map((sample) => sample.bill_id), ["HR 6504", "HR 100"]);
+}
+
 floorChecks();
 pairingChecks();
 queueChecks();
 identityChecks();
 calendarChecks();
 lookbackChecks();
-console.log("refresh vote tests passed");
+billCatchupChecks().then(() => {
+  console.log("refresh vote tests passed");
+}).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

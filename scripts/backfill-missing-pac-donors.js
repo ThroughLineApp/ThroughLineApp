@@ -190,7 +190,8 @@ function loadGifts(zipPath, cycle, wanted) {
       ? `${rawDate.slice(4, 8)}-${rawDate.slice(0, 2)}-${rawDate.slice(2, 4)}`
       : (row[5].trim() === "24E" ? receipt : null);
     if (!rawDate && row[5].trim() !== "24E") continue;
-    const rowCycle = rawDate ? cycle : (independentExpenditureCycle(row[3], receipt) || cycle);
+    const { electionCycle } = require("../lib/pacDonorTotals");
+    const rowCycle = electionCycle(row[3], cycle) || (rawDate ? cycle : (independentExpenditureCycle(row[3], receipt) || cycle));
     let candidateId = row[16].trim().toUpperCase();
     if (!candidateId) {
       const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[15], latest);

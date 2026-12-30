@@ -41,6 +41,16 @@ def floor_amount(value):
     return 0 if amount < 0 else amount
 
 
+def election_cycle(election_code, file_cycle=None):
+    raw = str(election_code or "").strip()
+    year = raw[-4:] if len(raw) >= 4 else ""
+    if year.isdigit():
+        numeric = int(year)
+        return str(numeric if numeric % 2 == 0 else numeric + 1)
+    fallback = str(file_cycle or "").strip()
+    return fallback or None
+
+
 def add_gift(bucket, kind, signed):
     bucket["total"] = bucket.get("total", 0) + signed
     if signed > 0:
@@ -56,10 +66,15 @@ def add_gift(bucket, kind, signed):
 
 
 def finalized_bucket(bucket):
+    # Floor each bucket, then add. Flooring the raw sum separately can leave
+    # total smaller than direct + outside + party.
+    outside = floor_amount(bucket.get("outside"))
+    direct = floor_amount(bucket.get("direct"))
+    party = floor_amount(bucket.get("party"))
     return {
-        "total": floor_amount(bucket.get("total")),
+        "total": round(outside + direct + party, 2),
         "count": int(bucket.get("count") or 0),
-        "outside": floor_amount(bucket.get("outside")),
-        "direct": floor_amount(bucket.get("direct")),
-        "party": floor_amount(bucket.get("party")),
+        "outside": outside,
+        "direct": direct,
+        "party": party,
     }
