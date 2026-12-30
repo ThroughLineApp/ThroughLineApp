@@ -199,7 +199,7 @@ function TabReceipt({ politicianId }) {
 
     supabase
       .from("throughline_events")
-      .select("donor_pac_name, donor_industry, donation_amount, dimension, donor_name")
+      .select("donor_pac_name, donor_industry, donation_amount, donation_date, dimension, donor_name")
       .eq("politician_id", politicianId)
       .then(({ data, error }) => {
         if (error || !data || data.length === 0) {
@@ -208,8 +208,9 @@ function TabReceipt({ politicianId }) {
           return;
         }
 
-        // Group by donor_pac_name, sum amounts
+        // The same gift is copied onto every matched vote. Count each dated amount once.
         const grouped = {};
+        const seenGifts = new Set();
         data.forEach(row => {
           const key = donorDisplayName(row);
           if (!grouped[key]) {
@@ -223,7 +224,11 @@ function TabReceipt({ politicianId }) {
           } else if (!grouped[key].industry) {
             grouped[key].industry = donorIndustryLabel(row.donor_industry);
           }
-          grouped[key].amount     += row.donation_amount || 0;
+          const giftKey = `${key}|${row.donation_date || ""}|${row.donation_amount || 0}`;
+          if (!seenGifts.has(giftKey)) {
+            seenGifts.add(giftKey);
+            grouped[key].amount += row.donation_amount || 0;
+          }
           grouped[key].eventCount += 1;
         });
 
@@ -657,6 +662,59 @@ function TabVoting({ politicianId }) {
   );
 }
 
+function moneyLabel(amount) {
+  const n = Number(amount) || 0;
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `$${Math.round(n / 1_000)}K`;
+  return `$${Math.round(n)}`;
+}
+
+function MemberMoneySplit({ split, dasView }) {
+  const total = Number(split?.total) || 0;
+  const rows = [
+    ["Small-dollar gifts", split?.smallDollar, "Committee gifts averaging under $200. Individual contributions are not in these records."],
+    ["PAC money", split?.pac, "Committee contributions recorded as PAC gifts of $200 or more on average."],
+    ["Outside money", split?.outside, "Super PAC spending recorded for this member."],
+    ["Undisclosed committees", split?.undisclosed, "Committee money whose donor source is not disclosed in these records."],
+    ["Unclassified committees", split?.unclassified, "Committee gifts whose type is not classified in these records."],
+  ].filter(([label, amount]) => label !== "Unclassified committees" || Number(amount) > 0);
+  return (
+    <div style={{ padding: "0 20px 16px" }}>
+      <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 16 }}>
+        <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: C.gold, marginBottom: 8 }}>Where the recorded money comes from</div>
+        <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment, lineHeight: 1.5, marginBottom: 12 }}>
+          This split uses committee records only. It is not a full campaign-finance total.
+        </div>
+        {rows.map(([label, amount, note]) => {
+          const value = Number(amount) || 0;
+          const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+          return (
+            <div key={label} style={{ marginBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontFamily: "var(--tl-sans)", fontSize: 14, color: C.parchment }}>
+                <span>{label}</span>
+                <span style={{ fontFamily: "var(--tl-mono)", color: C.gold }}>{moneyLabel(value)}</span>
+              </div>
+              <div style={{ height: 6, background: "rgba(201,168,76,0.12)", marginTop: 6 }}>
+                <div style={{ width: `${pct}%`, height: "100%", background: C.gold }} />
+              </div>
+              <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginTop: 4 }}>{note}</div>
+            </div>
+          );
+        })}
+        <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.goldBorderDim}` }}>
+          <div style={{ fontFamily: "var(--tl-mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: C.gold, marginBottom: 6 }}>Donor alignment score</div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: C.parchment }}>
+            {dasView?.ready ? `${dasView.score}%` : "Not enough data yet"}
+          </div>
+          <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.parchment, marginTop: 6, lineHeight: 1.45 }}>
+            {dasView?.ready ? dasView.text : "A score needs at least 10 scored votes and classified donor money on file."} {DAS_NOTE}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PoliticianPage({ politician, dualTrace }) {
   const router = useRouter();
   const { user, profile, openAuthModal, followPolitician, unfollowPolitician, isFollowingPolitician, signOut } = useAuth();
@@ -669,6 +727,7 @@ export default function PoliticianPage({ politician, dualTrace }) {
   // Real avg donation from throughline_events
   const [avgDonation, setAvgDonation] = useState(null);
   const [latestDonation, setLatestDonation] = useState(null);
+  const [moneySplit, setMoneySplit] = useState(null);
   useEffect(() => {
     if (!politician?.id) return;
     supabase
@@ -684,6 +743,16 @@ export default function PoliticianPage({ politician, dualTrace }) {
         const dates = data.map(r => r.donation_date).filter(Boolean).sort();
         if (dates.length) setLatestDonation(dates[dates.length - 1]);
       });
+  }, [politician?.id]);
+
+  useEffect(() => {
+    if (!politician?.id) return;
+    let cancelled = false;
+    fetch(`/api/member-money?politician_id=${encodeURIComponent(politician.id)}`)
+      .then((res) => res.json())
+      .then((data) => { if (!cancelled) setMoneySplit(data?.split || null); })
+      .catch(() => { if (!cancelled) setMoneySplit(null); });
+    return () => { cancelled = true; };
   }, [politician?.id]);
 
   useEffect(() => {
@@ -824,6 +893,8 @@ export default function PoliticianPage({ politician, dualTrace }) {
         <div style={{ padding: "16px 20px 0", maxWidth: 640 }}>
           <GroundlineCta />
         </div>
+
+        {moneySplit ? <MemberMoneySplit split={moneySplit} dasView={dasView} /> : null}
 
         {/* STAT CARDS */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, padding: "16px 20px" }}>
