@@ -182,10 +182,15 @@ function loadGifts(zipPath, cycle, wanted) {
     const row = line.split("|");
     if (row.length < 17) continue;
     if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
+    if (String(row[19] || "").trim().toUpperCase() === "X") continue;
     const rawDate = row[13].trim();
+    const { receiptDateFromImage, independentExpenditureCycle } = require("../lib/donorAttribution");
+    const receipt = receiptDateFromImage(row[4]);
     const latest = rawDate.length === 8
       ? `${rawDate.slice(4, 8)}-${rawDate.slice(0, 2)}-${rawDate.slice(2, 4)}`
-      : null;
+      : (row[5].trim() === "24E" ? receipt : null);
+    if (!rawDate && row[5].trim() !== "24E") continue;
+    const rowCycle = rawDate ? cycle : (independentExpenditureCycle(row[3], receipt) || cycle);
     let candidateId = row[16].trim().toUpperCase();
     if (!candidateId) {
       const owner = require("../lib/fecTotals").convertedCommitteeOwner(row[15], latest);
@@ -201,7 +206,7 @@ function loadGifts(zipPath, cycle, wanted) {
       pac_id: row[0].trim().toUpperCase(),
       amount,
       latest_date: latest,
-      cycle,
+      cycle: rowCycle,
       kind: row[5].trim(),
       recipient_fec_candidate_id: candidateId,
       fec_transaction_id: row[17] ? row[17].trim() : null,

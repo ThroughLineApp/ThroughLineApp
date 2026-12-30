@@ -5,6 +5,12 @@ const assert = require("assert");
 const {
   VOTE_FLOOR,
   floorRefreshSince,
+  lookbackDate,
+  VOTE_LOOKBACK_DAYS,
+  houseVoteId,
+  rememberImportedRollCall,
+  houseListPageState,
+  houseVotesFromList,
   normalizeHowVoted,
   realPacName,
   collapseDonorRows,
@@ -17,6 +23,10 @@ const {
   sessionsToScan,
   parseSenateMembers,
   parseHouseClerkMembers,
+  parseHouseClerkMeta,
+  legislativeDate,
+  legislationCodeOnly,
+  chooseHouseVoteTitle,
   senatorMatch,
   servedOn,
 } = require("../lib/refreshVotes");
@@ -196,6 +206,34 @@ function identityChecks() {
   assert.ok(!parsed.members[0].lastName);
   const clerk = parseHouseClerkMembers('<recorded-vote><legislator name-id="T000493" state="OK">Tedford</legislator><vote>Yea</vote></recorded-vote>');
   assert.strictEqual(clerk[0].bioguide, "T000493");
+  const evening = legislativeDate("2026-12-11T01:15:00.000Z");
+  assert.strictEqual(evening, "2026-12-10");
+  assert.strictEqual(legislativeDate("10-Dec-2026"), "2026-12-10");
+  const clerkMeta = parseHouseClerkMeta("<vote-metadata><action-date>10-Dec-2026</action-date><legis-num>H R 6504</legis-num><vote-question>On Passage</vote-question></vote-metadata><recorded-vote><legislator name-id=\"T000493\">Tedford</legislator><vote>Yea</vote></recorded-vote>");
+  assert.strictEqual(clerkMeta.actionDate, "2026-12-10");
+  assert.strictEqual(clerkMeta.question, "On Passage");
+  assert.strictEqual(legislationCodeOnly("HR 6504"), true);
+  assert.strictEqual(legislationCodeOnly("To amend the Internal Revenue Code"), false);
+  const roll383 = chooseHouseVoteTitle({
+    clerkDescription: "Haiti Economic Lift Program Extension Act",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Display Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(roll383, "Haiti Economic Lift Program Extension Act");
+  const datedOnly = chooseHouseVoteTitle({
+    clerkDescription: "",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Display Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(datedOnly, "Haiti Economic Lift Program Extension Act");
   const indexes = {
     byLis: new Map([["S441", { id: "darline", bioguide_id: "G000608", lis_id: "S441", served_from: "2026-07-14", service_terms: [{ chamber: "Senate", start: "2026-07-14", end: "2027-01-03" }] }]]),
     byBioguide: new Map(),
@@ -253,9 +291,50 @@ function calendarChecks() {
   assert.strictEqual(wrongChamber.bill_link, "https://www.congress.gov/bill/119th-congress/senate-bill/4465");
 }
 
+function lookbackChecks() {
+  assert.strictEqual(VOTE_LOOKBACK_DAYS, 14);
+  assert.strictEqual(
+    lookbackDate(new Date("2026-06-16T00:00:00Z")).toISOString(),
+    "2026-06-02T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(null, lookbackDate(new Date("2026-06-16T00:00:00Z"))).toISOString(),
+    "2026-06-02T00:00:00.000Z",
+  );
+  assert.strictEqual(
+    floorRefreshSince(new Date("2026-07-04T00:00:00Z"), lookbackDate(new Date("2026-08-01T00:00:00Z"))).toISOString(),
+    "2026-07-04T00:00:00.000Z",
+  );
+
+  const seen = new Set();
+  rememberImportedRollCall(seen, "RH1190373");
+  const houseId = houseVoteId(119, 2, 373);
+  assert.strictEqual(houseId, "congressgov-house-119-2-373");
+  assert.ok(seen.has(houseId), "a Voteview House ID must mark the Congress.gov roll call as imported");
+  const skipped = selectRollCalls([
+    { id: houseId, chamber: "house", date: new Date("2026-06-10T00:00:00Z"), number: 373 },
+    { id: houseVoteId(119, 2, 374), chamber: "house", date: new Date("2026-06-11T00:00:00Z"), number: 374 },
+  ], { maxHouse: 8, maxSenate: 4, seenIds: seen });
+  assert.deepStrictEqual(skipped.selected.map((vote) => vote.number), [374]);
+
+  const page1 = houseVotesFromList({
+    houseRollCallVotes: Array.from({ length: 250 }, (_, index) => ({
+      congress: 119,
+      sessionNumber: 2,
+      rollCallNumber: index + 1,
+      startDate: "2026-05-02",
+    })),
+  });
+  assert.strictEqual(page1.length, 250);
+  assert.deepStrictEqual(houseListPageState(page1.length, 0), { hitPageCap: false, done: false });
+  assert.deepStrictEqual(houseListPageState(11, 1), { hitPageCap: false, done: true });
+  assert.deepStrictEqual(houseListPageState(250, 15), { hitPageCap: true, done: true });
+}
+
 floorChecks();
 pairingChecks();
 queueChecks();
 identityChecks();
 calendarChecks();
+lookbackChecks();
 console.log("refresh vote tests passed");
