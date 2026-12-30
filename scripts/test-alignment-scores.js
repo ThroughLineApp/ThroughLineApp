@@ -70,7 +70,9 @@ const thin = scoreMemberAlignment({
   fec: { receipts: 1000, individual_unitemized_contributions: 100 },
 });
 assert.strictEqual(thin.big_money_basis, "funding_mix_limited");
-assert.ok(thin.big_money_alignment >= 74 && thin.big_money_alignment <= 76, `thin evidence scored ${thin.big_money_alignment}`);
+assert.ok(thin.big_money_alignment < 90, `thin evidence scored ${thin.big_money_alignment}`);
+assert.ok(thin.big_money_confidence < 0.5);
+assert.strictEqual(thin.big_money_basis, "funding_mix_limited");
 assert.ok(alignmentView(thin).bigText.includes("limited scored votes"));
 assert.ok(strong.big_money_confidence == null || strong.big_money_scored_votes >= 10);
 

@@ -8,4 +8,8 @@ assert.strictEqual(
 );
 assert.strictEqual(formerMemberLabel({ is_current: true, chamber: "House" }), null);
 assert.strictEqual(isFormerMember({ is_current: true, served_until: "2027-01-03" }), false);
+assert.strictEqual(
+  formerMemberLabel({ is_current: false, chamber: "Senate", served_until: "2027-01-03" }),
+  "Former senator",
+);
 console.log("service label tests passed");

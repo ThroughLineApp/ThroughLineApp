@@ -186,7 +186,7 @@ function loadGifts(zipPath, cycle, wanted) {
   for (const line of unzipText(zipPath).split(/\r?\n/)) {
     const row = line.split("|");
     if (row.length < 17) continue;
-    if (!["24K", "24C", "24E", "24A", "24Z"].includes(row[5].trim())) continue;
+    if (!["24K", "24C", "24E", "24Z"].includes(row[5].trim())) continue;
     const candidateId = row[16].trim();
     const politicianId = wanted.get(candidateId);
     if (!politicianId) continue;
@@ -202,6 +202,7 @@ function loadGifts(zipPath, cycle, wanted) {
       amount,
       latest_date: latest,
       cycle,
+      kind: row[5].trim(),
     });
   }
   return gifts;
@@ -224,10 +225,16 @@ function aggregate(gifts, committees) {
         latest_date: gift.latest_date,
         cycle: gift.cycle,
         dimension: dimensionFor(committee),
+        outside_amount: gift.kind === "24E" ? gift.amount : 0,
+        party_amount: gift.kind === "24C" ? gift.amount : 0,
+        direct_amount: gift.kind === "24K" || gift.kind === "24Z" ? gift.amount : 0,
       });
       continue;
     }
     existing.total_amount += gift.amount;
+    if (gift.kind === "24E") existing.outside_amount += gift.amount;
+    else if (gift.kind === "24C") existing.party_amount += gift.amount;
+    else existing.direct_amount += gift.amount;
     if (gift.amount > 0) existing.contribution_count += 1;
     if (gift.latest_date && (!existing.latest_date || gift.latest_date > existing.latest_date)) {
       existing.latest_date = gift.latest_date;
