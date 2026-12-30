@@ -23,8 +23,10 @@ import { donorDisplayName } from "../lib/donorDisplay";
 import { politicianPhotoUrl } from "../lib/politicianPhoto";
 import ThroughlineStoryCard, { DonationLegend } from "../components/ThroughlineStoryCard";
 import voteTitle from "../lib/voteTitle";
+import billTitleView from "../lib/billTitleView";
 
 const { splitVoteTitle } = voteTitle;
+const { disambiguateShortTitles } = billTitleView;
 
 function alertStory(event) {
   const pacId = /^C\d{8}$/i.test(event.donor_name || "") ? String(event.donor_name).toUpperCase() : null;
@@ -49,6 +51,7 @@ function alertStory(event) {
     voteDate: event.vote_date,
     howVoted: event.how_voted,
     donorInterestVote: event.donor_interest_vote || null,
+    donorInterestSide: event.donor_interest_side || null,
     issues: event.issue_tags?.length ? event.issue_tags : (event.dimension ? [event.dimension] : []),
     donors: [{
       pacId,
@@ -277,6 +280,7 @@ export default function AlertsPage() {
           dimension: payload.dimension || (row.issue_tags || [])[0] || null,
           issue_tags: row.issue_tags || payload.issue_tags || [],
           donor_interest_vote: payload.donor_interest_vote || null,
+          donor_interest_side: payload.donor_interest_side || null,
           name: payload.politician_name || null,
           state: payload.politician_state || null,
           bioguide_id: payload.politician_bioguide_id || null,
@@ -478,12 +482,12 @@ export default function AlertsPage() {
           {!loading && !authLoading && filteredEvents.length > 0 && (
             <div style={{ paddingBottom: 80 }}>
               <div style={{ margin: "12px 0 16px" }}><DonationLegend /></div>
-              {filteredEvents.map((event, idx) => (
-                <div key={event.id || idx} style={{ marginBottom: 14 }}>
-                  {isUnread(event) ? (
+              {disambiguateShortTitles(filteredEvents.map(alertStory)).map((story, idx) => (
+                <div key={story.id || idx} style={{ marginBottom: 14 }}>
+                  {isUnread(filteredEvents[idx]) ? (
                     <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: "#c9a84c", marginBottom: 6 }}>New alert</div>
                   ) : null}
-                  <ThroughlineStoryCard story={alertStory(event)} detailHref={event.id ? `/receipt/${event.id}` : null} />
+                  <ThroughlineStoryCard story={story} detailHref={story.id ? `/receipt/${story.id}` : null} />
                 </div>
               ))}
             </div>

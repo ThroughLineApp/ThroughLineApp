@@ -1,5 +1,6 @@
 const assert = require("assert");
-const { donorInterestVote, donorInterestAlignment } = require("../lib/donorBillMatch");
+const { donorInterestVote, donorInterestAlignment, donorInterestRecord } = require("../lib/donorBillMatch");
+const { disambiguateShortTitles } = require("../lib/billTitleView");
 
 const examples = [
   {
@@ -39,7 +40,34 @@ for (const example of examples) {
   assert.strictEqual(interest, example.interest, example.name);
   const aligned = donorInterestAlignment(example.vote, interest);
   assert.strictEqual(aligned.label, "Voted with donor's interest", example.name);
+  const record = donorInterestRecord({ ...example.input, how_voted: example.vote });
+  assert.strictEqual(record.donor_interest_vote, "with", example.name);
+  assert.ok(record.donor_interest_rule && record.donor_interest_rule !== "unknown", example.name);
 }
+
+assert.strictEqual(donorInterestRecord({
+  industry: "crypto",
+  bill_id: "HR 3633",
+  bill_title: "Digital Asset Market Clarity Act",
+  vote_question: "On Passage of H.R. 3633",
+  how_voted: "Yea",
+}).donor_interest_rule, "override:HR 3633:crypto");
+assert.strictEqual(donorInterestRecord({
+  industry: "defense",
+  bill_id: "SJRES 163",
+  bill_title: "Remove U.S. forces from hostilities with Iran",
+  vote_question: "Motion to Discharge S. J. Res. 163",
+  how_voted: "Yea",
+}).donor_interest_vote, "against");
+
+const shared = disambiguateShortTitles([
+  { shortTitle: "Remove U.S. forces from hostilities with Iran", bill_id: "SJRES 163" },
+  { shortTitle: "Remove U.S. forces from hostilities with Iran", bill_id: "SJRES 188" },
+  { shortTitle: "Bank supervision technology act", bill_id: "HR 1" },
+]);
+assert.strictEqual(shared[0].displayTitle, "Remove U.S. forces from hostilities with Iran (S.J.Res. 163)");
+assert.strictEqual(shared[1].displayTitle, "Remove U.S. forces from hostilities with Iran (S.J.Res. 188)");
+assert.strictEqual(shared[2].displayTitle, "Bank supervision technology act");
 
 assert.strictEqual(donorInterestVote({
   industry: "defense",
