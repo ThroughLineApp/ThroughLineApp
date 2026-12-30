@@ -191,7 +191,7 @@ function loadGifts(zipPath, cycle, wanted) {
     const politicianId = wanted.get(candidateId);
     if (!politicianId) continue;
     const amount = Number(row[14]);
-    if (!Number.isFinite(amount) || amount <= 0) continue;
+    if (!Number.isFinite(amount) || amount === 0) continue;
     const rawDate = row[13].trim();
     const latest = rawDate.length === 8
       ? `${rawDate.slice(4, 8)}-${rawDate.slice(0, 2)}-${rawDate.slice(2, 4)}`
@@ -220,7 +220,7 @@ function aggregate(gifts, committees) {
         pac_name: committee.name || null,
         org_type: committee.orgType || null,
         total_amount: gift.amount,
-        contribution_count: 1,
+        contribution_count: gift.amount > 0 ? 1 : 0,
         latest_date: gift.latest_date,
         cycle: gift.cycle,
         dimension: dimensionFor(committee),
@@ -228,12 +228,12 @@ function aggregate(gifts, committees) {
       continue;
     }
     existing.total_amount += gift.amount;
-    existing.contribution_count += 1;
+    if (gift.amount > 0) existing.contribution_count += 1;
     if (gift.latest_date && (!existing.latest_date || gift.latest_date > existing.latest_date)) {
       existing.latest_date = gift.latest_date;
     }
   }
-  return [...byKey.values()];
+  return [...byKey.values()].filter((row) => row.total_amount > 0);
 }
 
 async function main() {

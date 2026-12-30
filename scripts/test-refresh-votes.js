@@ -205,6 +205,13 @@ function identityChecks() {
   assert.strictEqual(senatorMatch(indexes, { lastName: "Graham", state: "SC" }, "2026-12-20"), null);
   assert.strictEqual(servedOn({ served_from: "2026-07-14", served_until: "2027-01-03" }, "2026-07-01", "senate"), false);
   assert.strictEqual(servedOn({ is_current: true, served_from: "2026-07-14", served_until: "2027-01-03" }, "2027-01-04", "senate"), true);
+  assert.strictEqual(servedOn({
+    is_current: true,
+    service_terms: [
+      { chamber: "House", start: "2025-01-03", end: "2026-11-27" },
+      { chamber: "Senate", start: "2026-11-30", end: "2027-01-03" },
+    ],
+  }, "2026-12-02", "house"), false);
   const sessions = sessionsToScan(new Date("2027-01-04T00:00:00Z"), new Date("2027-01-10T00:00:00Z"));
   assert.deepStrictEqual(sessions, [{ congress: 120, session: 1 }]);
 }

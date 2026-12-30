@@ -44,7 +44,7 @@ export default function AlignmentScores({ politician, compact = false }) {
           label="Big-money alignment"
           score={view.bigReady ? view.bigScore : null}
           tone="warning"
-          explanation={view.bigReady && view.bigBasis === "funding_mix" ? view.bigText : ""}
+          explanation={view.bigReady && (view.bigBasis === "funding_mix" || view.bigBasis === "funding_mix_limited") ? view.bigText : ""}
         />
         <Bar
           label="Small-donor & constituent alignment"

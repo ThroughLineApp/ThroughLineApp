@@ -14,8 +14,8 @@ const plan = planPoliticianSync(roster, [
   { id: "hern", bioguide_id: "H001082", is_current: true },
   { id: "gone", bioguide_id: "G000585", is_current: true },
 ]);
-assert.strictEqual(plan.updates[0].is_current, true);
 assert.strictEqual(plan.updates[0].served_until, "2033-01-03");
+assert.strictEqual(plan.updates[0].is_current, undefined);
 assert.strictEqual(plan.departures[0].bioguide_id, "G000585");
 assert.strictEqual(isFormerMember({ is_current: true, served_until: "2027-01-03" }), false);
 assert.strictEqual(servedOn({
@@ -24,6 +24,14 @@ assert.strictEqual(servedOn({
   served_until: "2027-01-03",
   service_terms: [{ chamber: "Senate", start: "2026-11-30", end: "2027-01-03" }],
 }, "2027-01-04", "senate"), true);
+assert.strictEqual(servedOn({
+  is_current: true,
+  service_terms: [
+    { chamber: "House", start: "2025-01-03", end: "2026-11-27" },
+    { chamber: "Senate", start: "2026-11-30", end: "2027-01-03" },
+  ],
+}, "2026-12-01", "house"), false);
+assert.strictEqual(plan.departures[0].served_until != null, true);
 assert.strictEqual(servedOn({
   is_current: false,
   service_terms: [{ chamber: "Senate", start: "2021-01-03", end: "2026-07-11" }],
@@ -44,5 +52,31 @@ assert.strictEqual(matchCandidate(
   { name: "Darline Graham", chamber: "Senate", state: "SC" },
   [{ id: "H6SC00001", name: "GRAHAM, DARLINE", office: "H", state: "SC", district: "01" }],
 ), null);
+
+const fs = require("fs");
+const path = require("path");
+const rosterRows = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "legislators-current.json"), "utf8"));
+let switched = 0;
+for (const row of rosterRows) {
+  const terms = row.terms || [];
+  if (terms.length < 2) continue;
+  const latest = terms[terms.length - 1];
+  const previous = [...terms].reverse().find((term) => term.type !== latest.type);
+  if (!previous?.end) continue;
+  switched += 1;
+  const politician = {
+    is_current: true,
+    service_terms: terms.map((term) => ({
+      chamber: term.type === "sen" ? "Senate" : "House",
+      start: term.start,
+      end: term.end,
+    })),
+  };
+  const day = new Date(`${previous.end}T00:00:00Z`);
+  day.setUTCDate(day.getUTCDate() + 1);
+  const chamber = previous.type === "sen" ? "senate" : "house";
+  assert.strictEqual(servedOn(politician, day.toISOString().slice(0, 10), chamber), false, row.id.bioguide);
+}
+assert.ok(switched >= 45, `expected at least 45 chamber changes, found ${switched}`);
 
 console.log("roster sync tests passed");

@@ -92,6 +92,7 @@ async function writeFecCrosswalk(rows) {
 async function downloadLegislators() {
   const rows = await downloadJson(SOURCE, 15000);
   assertRoster(rows);
+  require("../lib/fecTotals").fillMissingUrls(rows);
   return rows;
 }
 
@@ -116,10 +117,16 @@ async function refreshLegislators({ write = true } = {}) {
 async function refreshLegislatorsCache(supabase) {
   const rows = await downloadLegislators();
   if (supabase) {
-    const { storeRoster } = require("../lib/legislatorRoster");
+    const { storeRoster, downloadJson, HISTORICAL } = require("../lib/legislatorRoster");
     const { syncPoliticiansFromRoster } = require("../lib/syncLegislators");
     await storeRoster(supabase, rows);
-    const sync = await syncPoliticiansFromRoster(supabase, rows);
+    let historical = [];
+    try {
+      historical = await downloadJson(HISTORICAL, 20000);
+    } catch (err) {
+      console.error(`Historical roster skipped: ${err.message}`);
+    }
+    const sync = await syncPoliticiansFromRoster(supabase, rows, Array.isArray(historical) ? historical : []);
     return { members: rows.length, stored: true, sync };
   }
   return { members: rows.length, stored: false };

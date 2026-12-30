@@ -50788,7 +50788,8 @@
         "party": "Republican",
         "address": "171 Cannon House Office Building Washington DC 20515-3601",
         "office": "171 Cannon House Office Building",
-        "phone": "202-225-2211"
+        "phone": "202-225-2211",
+        "url": "https://tedford.house.gov"
       }
     ]
   },
@@ -50935,7 +50936,8 @@
         "state": "OH",
         "class": 3,
         "party": "Democrat",
-        "state_rank": "junior"
+        "state_rank": "junior",
+        "url": "https://www.brown.senate.gov"
       }
     ]
   }

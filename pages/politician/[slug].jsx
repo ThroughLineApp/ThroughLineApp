@@ -710,10 +710,11 @@ function MemberMoneySplit({ split }) {
   const rows = [
     ["Small-dollar gifts", split?.smallDollar, "Committee gifts averaging under $200. Individual contributions are not in these records."],
     ["PAC money", split?.pac, "Committee contributions recorded as PAC gifts of $200 or more on average."],
-    ["Outside money", split?.outside, "Super PAC spending recorded for this member."],
+    ["Party money", split?.party, "Party committee spending, including coordinated spending, recorded for this member."],
+    ["Outside money", split?.outside, "Independent expenditures and Super PAC spending recorded for this member."],
     ["Undisclosed committees", split?.undisclosed, "Committee money whose donor source is not disclosed in these records."],
     ["Unclassified committees", split?.unclassified, "Committee gifts whose type is not classified in these records."],
-  ].filter(([label, amount]) => label !== "Unclassified committees" || Number(amount) > 0);
+  ].filter(([label, amount]) => (label !== "Unclassified committees" && label !== "Party money") || Number(amount) > 0);
   return (
     <div style={{ padding: "0 20px 16px" }}>
       <div style={{ background: C.bgCard, border: `1px solid ${C.goldBorderDim}`, borderRadius: 2, padding: 16 }}>

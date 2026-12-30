@@ -236,6 +236,7 @@ async function recalculateAlignment(supabase, { fetchFec = true, onlySlugs = nul
       big_money_amount: publish ? score.big_money_amount : null,
       recorded_money_total: publish ? score.recorded_money_total : null,
       big_money_scored_votes: publish ? score.big_money_scored_votes : null,
+      big_money_basis: publish ? score.big_money_basis : null,
       small_donor_alignment: publish ? score.small_donor_alignment : null,
       small_dollar_share: publish ? score.small_dollar_share : null,
       small_donor_basis: publish || score.small_dollar_share == null ? score.small_donor_basis : null,

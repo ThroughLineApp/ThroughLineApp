@@ -61,6 +61,16 @@ const strong = scoreMemberAlignment({
 });
 assert.ok(strong.big_money_alignment >= 70, `defense member scored ${strong.big_money_alignment}`);
 assert.ok(strong.big_money_scored_votes >= 10);
+const thin = scoreMemberAlignment({
+  donations: [
+    { pac_name: "OUTSIDE GROUP", donation_kind: "super_pac", total_amount: 900000, contribution_count: 1 },
+    { pac_name: "THE BOEING COMPANY PAC", organization_type: "C", industry: "defense", total_amount: 2000, contribution_count: 1 },
+  ],
+  votes: defenseVotes,
+  fec: { receipts: 1000, individual_unitemized_contributions: 100 },
+});
+assert.strictEqual(thin.big_money_basis, "funding_mix_limited");
+assert.ok(alignmentView(thin).bigText.includes("limited scored votes"));
 
 const view = alignmentView({
   big_money_alignment: 12,
