@@ -26,6 +26,7 @@ const {
   parseHouseClerkMeta,
   legislativeDate,
   legislationCodeOnly,
+  chooseHouseVoteTitle,
   senatorMatch,
   servedOn,
 } = require("../lib/refreshVotes");
@@ -213,6 +214,26 @@ function identityChecks() {
   assert.strictEqual(clerkMeta.question, "On Passage");
   assert.strictEqual(legislationCodeOnly("HR 6504"), true);
   assert.strictEqual(legislationCodeOnly("To amend the Internal Revenue Code"), false);
+  const roll383 = chooseHouseVoteTitle({
+    clerkDescription: "Haiti Economic Lift Program Extension Act",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Display Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(roll383, "Haiti Economic Lift Program Extension Act");
+  const datedOnly = chooseHouseVoteTitle({
+    clerkDescription: "",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Display Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(datedOnly, "Haiti Economic Lift Program Extension Act");
   const indexes = {
     byLis: new Map([["S441", { id: "darline", bioguide_id: "G000608", lis_id: "S441", served_from: "2026-07-14", service_terms: [{ chamber: "Senate", start: "2026-07-14", end: "2027-01-03" }] }]]),
     byBioguide: new Map(),
