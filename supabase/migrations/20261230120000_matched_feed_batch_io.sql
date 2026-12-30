@@ -1,11 +1,8 @@
--- Proposed only. Do not apply while the database disk IO budget is exhausted.
---
--- One refresh_matched_feed_batch call for a single member took about 3.3s.
--- The default batch of 8 can therefore approach PostgREST's 8s statement limit,
--- and each batch rereads throughline_events and pac_donors.
---
--- This migration is idempotent. It lowers the default batch to 2 members and
--- adds indexes the batch query can use. Apply it only after disk IO has recovered.
+-- Matches the live matched_feed_batch_io migration.
+-- The only new index is throughline_events (politician_id, vote_date).
+-- pac_donors_politician_pac_idx, pac_attributions_pkey, and bill_issue_tags_pkey
+-- already cover the other lookups. CREATE INDEX IF NOT EXISTS and
+-- CREATE OR REPLACE make a second run safe.
 
 CREATE INDEX IF NOT EXISTS throughline_events_politician_vote_idx
   ON public.throughline_events (politician_id, vote_date)
@@ -13,19 +10,8 @@ CREATE INDEX IF NOT EXISTS throughline_events_politician_vote_idx
     AND donation_date IS NOT NULL
     AND politician_id IS NOT NULL;
 
-CREATE INDEX IF NOT EXISTS pac_donors_batch_verified_idx
-  ON public.pac_donors (politician_id, pac_id)
-  INCLUDE (total_amount, recipient_fec_candidate_id);
-
-CREATE INDEX IF NOT EXISTS pac_attributions_committee_industry_idx
-  ON public.pac_attributions (committee_id)
-  WHERE industry IS NOT NULL;
-
-CREATE INDEX IF NOT EXISTS bill_issue_tags_bill_key_idx
-  ON public.bill_issue_tags (bill_key);
-
--- Same batch body as 20261230101000, with the default batch size lowered from 8 to 2.
--- The gift sum stays limited to politician_id = ANY (ids).
+-- Donor shares join politicians for the batch instead of calling
+-- donor_recipient_verified once per donor row. Default batch is 2, cap 4.
 CREATE OR REPLACE FUNCTION public.refresh_matched_feed_batch(p_after uuid, p_limit integer)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -23,6 +23,9 @@ const {
   sessionsToScan,
   parseSenateMembers,
   parseHouseClerkMembers,
+  parseHouseClerkMeta,
+  legislativeDate,
+  legislationCodeOnly,
   senatorMatch,
   servedOn,
 } = require("../lib/refreshVotes");
@@ -202,6 +205,14 @@ function identityChecks() {
   assert.ok(!parsed.members[0].lastName);
   const clerk = parseHouseClerkMembers('<recorded-vote><legislator name-id="T000493" state="OK">Tedford</legislator><vote>Yea</vote></recorded-vote>');
   assert.strictEqual(clerk[0].bioguide, "T000493");
+  const evening = legislativeDate("2026-12-11T01:15:00.000Z");
+  assert.strictEqual(evening, "2026-12-10");
+  assert.strictEqual(legislativeDate("10-Dec-2026"), "2026-12-10");
+  const clerkMeta = parseHouseClerkMeta("<vote-metadata><action-date>10-Dec-2026</action-date><legis-num>H R 6504</legis-num><vote-question>On Passage</vote-question></vote-metadata><recorded-vote><legislator name-id=\"T000493\">Tedford</legislator><vote>Yea</vote></recorded-vote>");
+  assert.strictEqual(clerkMeta.actionDate, "2026-12-10");
+  assert.strictEqual(clerkMeta.question, "On Passage");
+  assert.strictEqual(legislationCodeOnly("HR 6504"), true);
+  assert.strictEqual(legislationCodeOnly("To amend the Internal Revenue Code"), false);
   const indexes = {
     byLis: new Map([["S441", { id: "darline", bioguide_id: "G000608", lis_id: "S441", served_from: "2026-07-14", service_terms: [{ chamber: "Senate", start: "2026-07-14", end: "2027-01-03" }] }]]),
     byBioguide: new Map(),

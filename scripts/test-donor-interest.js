@@ -80,4 +80,12 @@ assert.strictEqual(donorInterestAlignment("Yea", "unknown").tone, "neutral");
 assert.strictEqual(donorInterestAlignment("Yea", "unknown").label, "Donor interest unclear");
 assert.ok(!/red|yellow|green/i.test(donorInterestAlignment("Yea", "Yea").label));
 
+const fs = require("fs");
+const path = require("path");
+const finishSql = fs.readFileSync(path.join(__dirname, "..", "supabase/migrations/20261230130000_preserve_donor_interest.sql"), "utf8");
+assert.ok(finishSql.includes("matched_feed_interest_keep"));
+assert.ok(finishSql.includes("donor_interest_vote"));
+assert.ok(finishSql.includes("refresh_matched_feed_finish"));
+assert.ok(!finishSql.includes("donor_interest_vote = NULL"));
+
 console.log("donor interest tests passed");
