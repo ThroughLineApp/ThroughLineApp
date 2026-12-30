@@ -1,5 +1,22 @@
 import supabase from "../../lib/supabase";
 
+async function loadDonorRows(politicianId, pacId) {
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    let query = supabase
+      .from("pac_donors")
+      .select("pac_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id")
+      .eq("politician_id", politicianId)
+      .range(from, from + 999);
+    if (pacId) query = query.eq("pac_id", pacId);
+    const { data, error } = await query;
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return rows;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   const politicianId = String(req.query.politician_id || "");
@@ -8,16 +25,24 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "politician_id and pac_id are required" });
   }
 
+  const { donorVerifiedForMember, sumVerifiedDonorRows } = require("../../lib/donorAttribution");
   const { data: member } = await supabase.from("politicians").select("id, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids").eq("id", politicianId).maybeSingle();
-  const { donorVerifiedForMember } = require("../../lib/donorAttribution");
-  const [{ data: donorRows }, { data: allDonorRows }, { data: events }, { data: attribution }] = await Promise.all([
-    supabase.from("pac_donors").select("total_amount, latest_date, pac_name, recipient_fec_candidate_id").eq("politician_id", politicianId).eq("pac_id", pacId),
-    supabase.from("pac_donors").select("total_amount, recipient_fec_candidate_id").eq("politician_id", politicianId),
+  let donorRows;
+  let allDonorRows;
+  try {
+    [donorRows, allDonorRows] = await Promise.all([
+      loadDonorRows(politicianId, pacId),
+      loadDonorRows(politicianId),
+    ]);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+  const [{ data: events }, { data: attribution }] = await Promise.all([
     supabase.from("throughline_events").select("donation_date, donation_amount").eq("politician_id", politicianId).eq("donor_name", pacId).not("donation_date", "is", null).limit(40),
     supabase.from("pac_attributions").select("*").eq("committee_id", pacId).maybeSingle(),
   ]);
 
-  const donor = (donorRows || []).find((row) => donorVerifiedForMember(row, member)) || null;
+  const donor = sumVerifiedDonorRows(donorRows, member)[0] || null;
   const allDonors = (allDonorRows || []).filter((row) => donorVerifiedForMember(row, member));
   const totalAll = allDonors.reduce((sum, row) => sum + (Number(row.total_amount) || 0), 0);
   const byDate = new Map();

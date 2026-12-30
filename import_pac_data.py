@@ -165,6 +165,29 @@ def supabase_request(method, path, data=None):
     conn.close()
     return resp.status, result
 
+def supabase_upsert(path, data):
+    parsed = urllib.parse.urlparse(SUPABASE_URL)
+    host = parsed.netloc
+    ctx = ssl.create_default_context()
+    conn = http.client.HTTPSConnection(host, context=ctx)
+    headers = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=minimal",
+    }
+    body = json.dumps(data).encode() if data else None
+    conn.request(
+        "POST",
+        f"/rest/v1/{path}?on_conflict=politician_id,pac_id,cycle,recipient_fec_candidate_id",
+        body=body,
+        headers=headers,
+    )
+    resp = conn.getresponse()
+    result = resp.read()
+    conn.close()
+    return resp.status, result
+
 def load_politicians():
     print("Loading politicians from Supabase...")
     status, data = supabase_request(
@@ -352,6 +375,9 @@ def load_pac_contributions(matched_politicians):
                 if trans_type not in ("24K", "24C", "24E", "24Z"):
                     skipped_type += 1
                     continue
+                memo = row[19].strip().upper() if len(row) > 19 else ""
+                if memo == "X":
+                    continue
 
                 pol = matched_politicians.get(fec_cand_id)
                 if not pol:
@@ -366,7 +392,21 @@ def load_pac_contributions(matched_politicians):
 
                 # Normalize "P2024", "G2024", "R2022" → just the 4-digit year
                 cycle = cycle_raw[-4:] if len(cycle_raw) >= 4 and cycle_raw[-4:].isdigit() else cycle_raw
+                if cycle.isdigit() and int(cycle) % 2 == 1:
+                    cycle = str(int(cycle) + 1)
                 date_iso = parse_date(date_raw)
+                # Undated non-memo independent expenditures count as Outside.
+                # Cycle comes from the report period, or from the receipt date
+                # when the report period is missing. See lib/donorAttribution.js.
+                if not date_iso:
+                    if trans_type != "24E":
+                        continue
+                    image = row[4].strip() if len(row) > 4 else ""
+                    if len(image) >= 8 and image[:8].isdigit():
+                        date_iso = f"{image[0:4]}-{image[4:6]}-{image[6:8]}"
+                    if not (len(cycle_raw) >= 4 and cycle_raw[-4:].isdigit()) and date_iso:
+                        year = int(date_iso[0:4])
+                        cycle = str(year if year % 2 == 0 else year + 1)
 
                 contributions.append({
                     "politician_id": pol["id"],
@@ -376,6 +416,8 @@ def load_pac_contributions(matched_politicians):
                     "catcode":       "",
                     "dimension":     None,
                     "cycle":         cycle,
+                    "recipient_fec_candidate_id": fec_cand_id,
+                    "kind":          trans_type,
                 })
 
     print(f"  Found {len(contributions)} PAC contributions to our politicians")
@@ -387,14 +429,15 @@ def save_to_supabase(contributions):
         print("No contributions to save.")
         return
 
-    # Aggregate by politician + pac (one row per unique PAC→politician relationship)
+    # One row per member, donor, cycle, and recipient candidate ID.
     by_key = defaultdict(lambda: {
         "total": 0, "count": 0, "date": "",
         "politician_id": "", "pac_id": "", "catcode": "",
-        "dimension": None, "cycle": ""
+        "dimension": None, "cycle": "", "recipient_fec_candidate_id": "",
+        "outside": 0, "direct": 0, "party": 0
     })
     for c in contributions:
-        key = f"{c['politician_id']}_{c['pac_id']}"
+        key = f"{c['politician_id']}_{c['pac_id']}_{c['cycle']}_{c['recipient_fec_candidate_id']}"
         by_key[key]["total"]        += c["amount"]
         by_key[key]["count"]        += 1
         by_key[key]["politician_id"] = c["politician_id"]
@@ -402,6 +445,13 @@ def save_to_supabase(contributions):
         by_key[key]["catcode"]       = c["catcode"]
         by_key[key]["dimension"]     = c["dimension"]
         by_key[key]["cycle"]         = c["cycle"]
+        by_key[key]["recipient_fec_candidate_id"] = c["recipient_fec_candidate_id"]
+        if c["kind"] == "24E":
+            by_key[key]["outside"] += c["amount"]
+        elif c["kind"] == "24C":
+            by_key[key]["party"] += c["amount"]
+        else:
+            by_key[key]["direct"] += c["amount"]
         # Keep the most recent date
         if c["date_raw"] > by_key[key]["date"]:
             by_key[key]["date"] = c["date_raw"]
@@ -417,6 +467,10 @@ def save_to_supabase(contributions):
             "contribution_count": d["count"],
             "cycle":              d["cycle"],
             "latest_date":        d["date"],
+            "recipient_fec_candidate_id": d["recipient_fec_candidate_id"],
+            "outside_amount":     round(d["outside"], 2),
+            "direct_amount":      round(d["direct"], 2),
+            "party_amount":       round(d["party"], 2),
         })
 
     print(f"  Saving {len(rows)} aggregated PAC donor records to Supabase...")
@@ -425,7 +479,7 @@ def save_to_supabase(contributions):
     errors = 0
     for i in range(0, len(rows), BATCH):
         batch = rows[i:i+BATCH]
-        status, result = supabase_request("POST", "pac_donors", batch)
+        status, result = supabase_upsert("pac_donors", batch)
         if status in (200, 201):
             saved += len(batch)
         else:

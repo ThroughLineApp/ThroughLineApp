@@ -10,6 +10,21 @@ const { donorMatchesBill } = donorBillMatch;
 const { splitVoteTitle, billCitation } = voteTitle;
 const { disambiguateShortTitles } = billTitleView;
 
+async function loadPacRecipients(pacId) {
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("pac_donors")
+      .select("politician_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id, politicians(name, slug, state, party, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids)")
+      .eq("pac_id", pacId)
+      .range(from, from + 999);
+    if (error) return { data: [], error };
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return { data: rows, error: null };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   const pacId = String(req.query.id || "").toUpperCase();
@@ -17,7 +32,7 @@ export default async function handler(req, res) {
 
   const [{ data: attribution }, { data: donors }, { data: gifts }, { data: cards }] = await Promise.all([
     supabase.from("pac_attributions").select("committee_id, committee_name, connected_organization, industry, cause_label, donation_kind, logo_url").eq("committee_id", pacId).maybeSingle(),
-    supabase.from("pac_donors").select("politician_id, total_amount, latest_date, pac_name, recipient_fec_candidate_id, politicians(name, slug, state, party, bioguide_id, chamber, fec_candidate_id, fec_candidate_ids)").eq("pac_id", pacId).order("total_amount", { ascending: false }).limit(80),
+    loadPacRecipients(pacId),
     supabase.from("throughline_events").select("politician_id, donation_date, donation_amount").eq("donor_name", pacId).not("donation_date", "is", null).limit(1000),
     supabase.from("matched_feed_cards").select("payload").eq("payload->>donor_pac_id", pacId).limit(200),
   ]);
@@ -33,14 +48,29 @@ export default async function handler(req, res) {
   }
 
   const { donorVerifiedForMember } = require("../../../lib/donorAttribution");
-  const recipients = (donors || []).filter((row) => donorVerifiedForMember(row, row.politicians)).slice(0, 40).map((row) => ({
-    politicianId: row.politician_id,
-    name: row.politicians?.name || "Member of Congress",
-    slug: row.politicians?.slug || null,
-    state: row.politicians?.state || null,
-    amount: row.total_amount,
-    latestDate: row.latest_date,
-  }));
+  const byMember = new Map();
+  for (const row of donors || []) {
+    if (!donorVerifiedForMember(row, row.politicians)) continue;
+    const prior = byMember.get(row.politician_id);
+    const amount = Number(row.total_amount) || 0;
+    if (!prior) {
+      byMember.set(row.politician_id, { ...row, total_amount: amount });
+      continue;
+    }
+    prior.total_amount += amount;
+    if (row.latest_date && (!prior.latest_date || row.latest_date > prior.latest_date)) prior.latest_date = row.latest_date;
+  }
+  const recipients = [...byMember.values()]
+    .sort((a, b) => b.total_amount - a.total_amount)
+    .slice(0, 40)
+    .map((row) => ({
+      politicianId: row.politician_id,
+      name: row.politicians?.name || "Member of Congress",
+      slug: row.politicians?.slug || null,
+      state: row.politicians?.state || null,
+      amount: row.total_amount,
+      latestDate: row.latest_date,
+    }));
 
   const seenVotes = new Set();
   const votes = [];

@@ -21,4 +21,18 @@ const split = aggregate([
 ], new Map());
 assert.strictEqual(split.length, 2);
 
+const { sumVerifiedDonorRows, independentExpenditureCycle, receiptDateFromImage } = require("../lib/donorAttribution");
+const summed = sumVerifiedDonorRows([
+  { pac_id: "C00000001", total_amount: 1000, latest_date: "2024-01-01", recipient_fec_candidate_id: "H2OH11169" },
+  { pac_id: "C00000001", total_amount: 2500, latest_date: "2026-02-01", recipient_fec_candidate_id: "H2OH11169" },
+  { pac_id: "C00000001", total_amount: 9000, latest_date: "2024-03-01", recipient_fec_candidate_id: "S6OH00163" },
+], shontel);
+assert.strictEqual(summed.length, 1);
+assert.strictEqual(summed[0].total_amount, 3500);
+assert.strictEqual(summed[0].latest_date, "2026-02-01");
+assert.strictEqual(receiptDateFromImage("202403199622502711"), "2024-03-19");
+assert.strictEqual(independentExpenditureCycle("P2024", "2024-03-19"), "2024");
+assert.strictEqual(independentExpenditureCycle("P2023", "2023-10-15"), "2024");
+assert.strictEqual(independentExpenditureCycle("", "2025-03-28"), "2026");
+
 console.log("donor attribution tests passed");
