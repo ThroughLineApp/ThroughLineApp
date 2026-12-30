@@ -205,7 +205,7 @@ export default function ThroughlineDetail({ story, profile }) {
           {connected ? (
             <div style={{ color: C.dim, fontSize: 12 }}>Connected organization: {connected}</div>
           ) : null}
-          <div style={{ color: C.parchment, fontSize: 14, marginTop: 8 }}>Committee total on file for this member: {formatAmountFull(donor.amount ?? profile?.total)}</div>
+          <div style={{ color: C.parchment, fontSize: 14, marginTop: 8 }}>Committee total on file for this member: {formatAmountFull(profile?.total ?? donor.amount)}</div>
           <ContributionChart bars={bars} color={C.teal} />
           <ShareChart share={profile?.share ?? story.donorShare} color={C.teal} donationKind={donor.donationKind} />
         </div>

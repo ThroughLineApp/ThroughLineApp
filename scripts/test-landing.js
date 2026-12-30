@@ -157,7 +157,7 @@ async function main() {
   assert.ok(indexSrc.includes("@media (min-width: 768px)"));
   assert.ok(indexSrc.includes("ThroughlineStoryCard"));
   assert.ok(read("components/ThroughlineStoryCard.jsx").includes("officialParty(story.bioguideId, story.party)"));
-  assert.ok(read("components/ThroughlineDetail.jsx").includes("formatAmountFull(donor.amount ?? profile?.total)"));
+  assert.ok(read("components/ThroughlineDetail.jsx").includes("formatAmountFull(profile?.total ?? donor.amount)"));
   assert.ok(read("pages/throughline/[id].jsx").includes("applyPacAttribution"));
   assert.ok(!read("components/ThroughlineDetail.jsx").includes("No connected organization on file"));
   assert.ok(!read("components/ThroughlineStoryCard.jsx").includes("DonationLegend />"));
