@@ -61,13 +61,13 @@ export function DonationLegend() {
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         {Object.entries(KIND).map(([key, item]) => (
-          <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim }}>
+          <span key={key} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment }}>
             <span style={{ width: 9, height: 9, borderRadius: "50%", background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
             {item.label}
           </span>
         ))}
       </div>
-      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, lineHeight: 1.45 }}>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment, lineHeight: 1.5 }}>
         Vote pill: warm means the vote matches the donor industry's interest. Teal means it goes against that interest. Gold means the donor interest is not clear. If you took the quiz, a second line says whether the vote matches your views.
       </div>
     </div>
@@ -84,7 +84,7 @@ function DonationSplitChart({ amount, share, color }) {
   ];
   return (
     <div>
-      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginBottom: 8 }}>This gift compared with the member's other PAC money</div>
+      <div style={{ fontFamily: "var(--tl-sans)", fontSize: 13, color: C.parchment, marginBottom: 8 }}>This gift compared with the member's other PAC money</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {rows.map(([label, value, fill]) => (
           <div key={label}>
@@ -159,7 +159,7 @@ export function ThroughlineTimeline({ story, compact = false }) {
     billId: story.bill_id,
     shortTitle: story.shortTitle || story.short_title,
   });
-  const shortTitle = titles.shortTitle;
+  const shortTitle = story.displayTitle || story.display_title || titles.shortTitle;
   const step = story.proceduralStep || titles.proceduralStep;
 
   useEffect(() => {
@@ -243,14 +243,29 @@ export function ThroughlineTimeline({ story, compact = false }) {
             <div style={{ fontFamily: "var(--tl-sans)", fontSize: 12, color: C.dim, marginTop: 4 }}>{step}</div>
           ) : null}
           {story.howVoted ? (() => {
-            const interest = story.donorInterestVote || donorInterestVote({
-              industry: donor.industry,
-              bill_id: story.bill_id,
-              bill_title: story.officialTitle || story.billTitle,
-              short_title: shortTitle,
-              vote_question: story.voteQuestion,
-            });
-            const donorVote = donorInterestAlignment(story.howVoted, interest);
+            const stored = story.donorInterestVote;
+            const interest = stored === "with" || stored === "against" || stored === "unknown"
+              ? (story.donorInterestSide || donorInterestVote({
+                industry: donor.industry,
+                bill_id: story.bill_id,
+                bill_title: story.officialTitle || story.billTitle,
+                short_title: titles.shortTitle,
+                vote_question: story.voteQuestion,
+              }))
+              : (stored || donorInterestVote({
+                industry: donor.industry,
+                bill_id: story.bill_id,
+                bill_title: story.officialTitle || story.billTitle,
+                short_title: titles.shortTitle,
+                vote_question: story.voteQuestion,
+              }));
+            const donorVote = stored === "with" || stored === "against" || stored === "unknown"
+              ? {
+                tone: stored === "with" ? "against" : stored === "against" ? "with" : "neutral",
+                label: stored === "with" ? "Voted with donor's interest" : stored === "against" ? "Voted against donor's interest" : `Voted ${story.howVoted}`,
+                voteWord: /^(yea|aye|yes)$/i.test(story.howVoted) ? "Yea" : /^(nay|no)$/i.test(story.howVoted) ? "Nay" : story.howVoted,
+              }
+              : donorInterestAlignment(story.howVoted, interest);
             const quiz = story.voteAlignment;
             const quizClear = quiz && quiz.tone && quiz.tone !== "neutral";
             return (

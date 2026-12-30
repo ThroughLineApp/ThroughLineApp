@@ -86,7 +86,7 @@ export default function PacExplorerPage() {
               {data.votes.length ? data.votes.map((row) => {
                 const title = row.billTitle;
                 return (
-                  <div key={`${row.politicianName}-${row.voteDate}-${title}`} style={{ padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div key={`${row.politicianName}-${row.billId || title}-${row.voteDate}`} style={{ padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                     <div>{row.politicianName} · Voted {row.howVoted || "on"} · {title} · {formatDate(row.voteDate)}</div>
                     <div style={{ display: "flex", gap: 12, marginTop: 4 }}>
                       {row.receiptHref ? <a href={row.receiptHref} style={{ color: C.gold, fontSize: 13 }}>Receipt</a> : null}
