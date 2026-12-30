@@ -939,7 +939,8 @@ export default function FeedPage() {
         ) : (
           // Feed cards
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {interleaveFeed(cards.filter((card) => card.type === "receipt").map((card) => card.event), mixedExtras).map((entry, idx) => {
+            {interleaveFeed(cards, mixedExtras).map((entry, idx) => {
+              if (entry.kind === "optional_quiz") return <OptionalQuizCard key="optional-quiz" router={router} />;
               if (entry.kind !== "receipt") return <MixedFeedCard key={entry.item.id} entry={entry} />;
               return (
                 <ReceiptFeedCard

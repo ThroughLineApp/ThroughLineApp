@@ -32,4 +32,22 @@ const mixed = interleaveFeed([{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }
   videos: [video],
 });
 assert.deepStrictEqual(mixed.map((row) => row.kind), ["receipt", "receipt", "vote", "receipt", "news", "receipt", "video"]);
+
+const withQuiz = interleaveFeed([
+  { type: "receipt", event: { id: "a" } },
+  { type: "receipt", event: { id: "b" } },
+  { type: "optional_quiz" },
+  { type: "receipt", event: { id: "c" } },
+  { type: "receipt", event: { id: "d" } },
+], {
+  votes: [vote],
+  news: [news],
+  videos: [video],
+});
+assert.deepStrictEqual(
+  withQuiz.map((row) => row.kind),
+  ["receipt", "receipt", "vote", "optional_quiz", "receipt", "news", "receipt", "video"]
+);
+assert.strictEqual(withQuiz[2].item.id, "vote-1");
+assert.strictEqual(withQuiz.find((row) => row.kind === "receipt" && row.item.id === "c").item.id, "c");
 console.log("mixed feed tests passed");
