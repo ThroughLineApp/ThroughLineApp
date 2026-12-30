@@ -82,9 +82,9 @@ async function main() {
   const heroSrc = read("components/HeroLanding.jsx");
   const notFoundSrc = read("pages/404.jsx");
 
-  assert.ok(heroSrc.includes("/videos/hero-nascar-front-24fps.mp4"));
-  assert.ok(heroSrc.includes("/videos/hero-nascar-front-24fps.webp"));
-  assert.ok(heroSrc.includes("/images/hero-nascar-poster.jpg"));
+  assert.ok(heroSrc.includes("/videos/hero-walkup-v10.mp4"));
+  assert.ok(heroSrc.includes("/videos/hero-walkup-v10.webp"));
+  assert.ok(heroSrc.includes("/images/hero-walkup-v10-poster.jpg"));
   assert.ok(!heroSrc.includes("/videos/hero-nascar-front-30fps.mp4"));
   assert.ok(!heroSrc.includes("/videos/hero-nascar-front-30fps.webp"));
   assert.ok(!heroSrc.includes("/videos/hero-nascar-front.webp"));
@@ -111,8 +111,8 @@ async function main() {
   assert.ok(heroSrc.includes(".play()"));
   assert.ok(heroSrc.includes("onEnded"));
   assert.ok(heroSrc.includes("video.ended"));
-  assert.ok(heroSrc.includes("4300"));
-  assert.ok(heroSrc.includes("4150"));
+  assert.ok(heroSrc.includes("3500"));
+  assert.ok(heroSrc.includes("3350"));
   assert.ok(heroSrc.includes("onLoad"));
   assert.ok(!heroSrc.includes("hero-nascar-closeup.jpg"));
   assert.ok(!heroSrc.includes("holdPoster"));
@@ -175,8 +175,8 @@ async function main() {
   assert.ok(notFoundSrc.includes("chamberLabel(p.chamber)"));
   assert.ok(!notFoundSrc.includes('p.chamber === "senate"'));
 
-  const mp4Path = path.join(root, "public/videos/hero-nascar-front-24fps.mp4");
-  const webpPath = path.join(root, "public/videos/hero-nascar-front-24fps.webp");
+  const mp4Path = path.join(root, "public/videos/hero-walkup-v10.mp4");
+  const webpPath = path.join(root, "public/videos/hero-walkup-v10.webp");
   assert.ok(fs.existsSync(mp4Path));
   assert.ok(fs.existsSync(webpPath));
   assert.ok(!fs.existsSync(path.join(root, "public/videos/hero-nascar-front-30fps.mp4")));
@@ -184,20 +184,20 @@ async function main() {
   assert.ok(!fs.existsSync(path.join(root, "public/videos/hero-nascar-front.webp")));
   assert.ok(!fs.existsSync(path.join(root, "public/videos/hero-nascar.webp")));
   const mp4 = fs.readFileSync(mp4Path);
-  assert.ok(mp4.length > 800000 && mp4.length < 950000, `unexpected mp4 size ${mp4.length}`);
+  assert.ok(mp4.length > 350000 && mp4.length < 600000, `unexpected mp4 size ${mp4.length}`);
   assert.ok(mp4.includes(Buffer.from("ftyp")), "MP4 ftyp box missing");
   const moovAt = mp4.indexOf(Buffer.from("moov"));
   const mdatAt = mp4.indexOf(Buffer.from("mdat"));
   assert.ok(moovAt > 0 && mdatAt > 0 && moovAt < mdatAt, "MP4 is missing +faststart");
   const webp = fs.readFileSync(webpPath);
-  assert.ok(webp.length > 1400000 && webp.length < 1700000, `unexpected webp size ${webp.length}`);
+  assert.ok(webp.length > 800000 && webp.length < 1300000, `unexpected webp size ${webp.length}`);
   assert.strictEqual(webp.slice(0, 4).toString("ascii"), "RIFF");
   assert.strictEqual(webp.slice(8, 12).toString("ascii"), "WEBP");
   const animAt = webp.indexOf(Buffer.from("ANIM"));
   assert.ok(animAt > 0, "WebP ANIM chunk missing");
   const loopCount = webp.readUInt16LE(animAt + 8 + 4);
   assert.strictEqual(loopCount, 1, `expected play-once loop count 1, got ${loopCount}`);
-  assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-poster.jpg")));
+  assert.ok(fs.existsSync(path.join(root, "public/images/hero-walkup-v10-poster.jpg")));
   assert.ok(fs.existsSync(path.join(root, "public/images/hero-nascar-wide.jpg")));
 
   console.log("landing tests passed");

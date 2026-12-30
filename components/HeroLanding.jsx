@@ -5,11 +5,11 @@ import GroundlineCta from "./GroundlineCta";
 
 const GOLD = "#d4af37";
 const BG = "#0a0a0a";
-const LANDED_POSTER = "/images/hero-nascar-poster.jpg";
-const HERO_VIDEO = "/videos/hero-nascar-front-24fps.mp4";
-const HERO_WEBP = "/videos/hero-nascar-front-24fps.webp";
-const VIDEO_SAFETY_MS = 4300;
-const WEBP_LAND_MS = 4150;
+const LANDED_POSTER = "/images/hero-walkup-v10-poster.jpg";
+const HERO_VIDEO = "/videos/hero-walkup-v10.mp4";
+const HERO_WEBP = "/videos/hero-walkup-v10.webp";
+const VIDEO_SAFETY_MS = 3500;
+const WEBP_LAND_MS = 3350;
 
 function armMutedInlineVideo(video) {
   if (!video) return;
