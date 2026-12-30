@@ -4,6 +4,9 @@ import { feedFollowQueries, politicianId, prepareFeed, selectFeedByFollows } fro
 import { enrichFeedEvents } from "../../lib/enrichFeed";
 import { matchedReceipts, donorInterestRecord, storedDonorInterest } from "../../lib/donorBillMatch";
 import { DONOR_BILL_MATCH } from "../../data/donorBillMatch";
+import displayNames from "../../lib/donorDisplayNames";
+
+const { loadDisplayNameMap, formatDonorName } = displayNames;
 
 const BILL_ID_CODES = {
   hr: "HR",
@@ -326,10 +329,16 @@ export default async function handler(req, res) {
       p_topics: topicIds.length ? topicIds : null,
     });
     if (error) throw error;
+    const displayMap = await loadDisplayNameMap(supabase);
     const events = (data?.events || []).map((event) => {
-      const stored = storedDonorInterest(event.donor_interest_vote);
-      if (stored && event.donor_interest_rule) return event;
-      return { ...event, ...donorInterestRecord(event) };
+      const named = {
+        ...event,
+        donor_name: formatDonorName(event.donor_name, displayMap),
+        donor_pac_name: event.donor_pac_name ? formatDonorName(event.donor_pac_name, displayMap) : event.donor_pac_name,
+      };
+      const stored = storedDonorInterest(named.donor_interest_vote);
+      if (stored && named.donor_interest_rule) return named;
+      return { ...named, ...donorInterestRecord(named) };
     });
     return res.status(200).json({
       events,

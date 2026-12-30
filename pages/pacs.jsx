@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import SeoHead from "../components/SeoHead";
 import supabase from "../lib/supabase";
 import { formatAmountFull } from "../lib/feedUtils";
+import { formatDonorNamesClient } from "../lib/formatDonorNamesClient";
 
 export default function PacIndexPage() {
   const [rows, setRows] = useState([]);
@@ -13,7 +14,11 @@ export default function PacIndexPage() {
       .not("industry", "is", null)
       .order("committee_name")
       .limit(80)
-      .then(({ data }) => setRows(data || []));
+      .then(async ({ data }) => {
+        const rows = data || [];
+        const formatted = await formatDonorNamesClient(rows.map((row) => row.committee_name));
+        setRows(rows.map((row) => ({ ...row, committee_name: formatted[row.committee_name] || row.committee_name })));
+      });
   }, []);
 
   return (

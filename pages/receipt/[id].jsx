@@ -4,6 +4,9 @@ import supabase from "../../lib/supabase";
 import Nav from "../../components/Nav";
 import ThroughlineDetail from "../../components/ThroughlineDetail";
 import { donorDisplayName } from "../../lib/donorDisplay";
+import displayNames from "../../lib/donorDisplayNames";
+
+const { loadDisplayNameMap, formatDonorName } = displayNames;
 import { billHref } from "../../lib/billLinks";
 import { useAuth } from "../../lib/auth";
 import beliefScoring from "../../lib/beliefScoring";
@@ -119,5 +122,11 @@ export async function getServerSideProps({ params }) {
     officialTitle: enriched?.official_title || enriched?.bill_title || event.bill_name_enriched || event.bill_name,
     cacheOnly: true,
   }, billBriefStore());
-  return { props: { event: { ...(enriched || event), bill_summary: brief.summary || null }, politician } };
+  const displayMap = await loadDisplayNameMap(supabase);
+  const source = enriched || event;
+  const formattedEvent = {
+    ...source,
+    donor_pac_name: formatDonorName(source.donor_pac_name || source.donor_name, displayMap),
+  };
+  return { props: { event: { ...formattedEvent, bill_summary: brief.summary || null }, politician } };
 }
