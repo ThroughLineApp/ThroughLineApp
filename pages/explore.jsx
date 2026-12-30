@@ -611,6 +611,21 @@ export default function ExplorePage() {
         >
           Media
         </button>
+        <a
+          href="/pacs"
+          style={{
+            fontFamily: "var(--tl-sans)", fontSize: 13, letterSpacing: "0.08em", padding: "8px 16px", borderRadius: 20,
+            minHeight: isMobile ? 44 : undefined,
+            background: "transparent",
+            border: `1px solid ${C.gold}`,
+            color: C.gold,
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+          }}
+        >
+          PACs
+        </a>
       </div>
 
       {section === "media" ? <MediaExplore /> : (
