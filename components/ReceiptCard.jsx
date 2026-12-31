@@ -663,7 +663,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
   const ini = getInitials(politician_name);
   const pColor = partyColor(party);
   const das = dasDisplay({ donor_alignment_score, das_scored_votes });
-  const displayScore = das.ready ? das.score : "—";
+  const displayScore = das.ready ? das.score : "Not yet assessed";
   const scoreColor = dasColorLocal(das.ready ? das.score : null);
 
   return (
@@ -747,7 +747,7 @@ function HeroSection({ photoUrl, politician_name, party, state, donor_alignment_
             {displayScore}
           </div>
           <div style={{ fontFamily: "var(--tl-sans)", fontSize: 9, color: T.text2, letterSpacing: "0.08em", marginTop: 2 }}>
-            {das.ready ? "DAS" : "NO DAS"}
+            {das.ready ? "DAS" : "Not yet assessed"}
           </div>
         </div>
     </div>
@@ -782,7 +782,7 @@ function DasModal({
   const das = dasDisplay({ donor_alignment_score, das_scored_votes });
   const firstName = (politician_name || "").split(" ")[0];
   const ini = getInitials(politician_name);
-  const displayScore = das.ready ? das.score : "—";
+  const displayScore = das.ready ? das.score : "Not yet assessed";
   const scoreColor = dasColorLocal(das.ready ? das.score : null);
   const barPct = das.ready ? das.score : 0;
 

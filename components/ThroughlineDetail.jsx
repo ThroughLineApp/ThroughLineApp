@@ -229,7 +229,7 @@ export default function ThroughlineDetail({ story, profile }) {
 
       <section style={{ background: C.card, borderRadius: 16, padding: 16 }}>
         <p style={{ color: C.parchment, fontSize: 14, lineHeight: 1.55, margin: 0 }}>
-          {story.politicianName} is listed with {formatAmountFull(donor.amount)} from {donor.name} dated {formatDate(donor.date)}, and a {story.howVoted || "recorded"} vote on {formatDate(story.voteDate)}. This shows a match between votes and donors&apos; interests, not proof donations caused the votes.
+          {story.politicianName} is listed with {formatAmountFull(donor.amount)} from {titleCaseDonorName(donor.name)} dated {formatDate(donor.date)}, and a {story.howVoted || "recorded"} vote on {formatDate(story.voteDate)}. This shows a match between votes and donors&apos; interests, not proof donations caused the votes.
         </p>
       </section>
 

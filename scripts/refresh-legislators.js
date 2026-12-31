@@ -153,7 +153,9 @@ async function refreshLegislatorsCache(supabase) {
         historical = [];
       }
     }
-    const sync = await syncPoliticiansFromRoster(supabase, rows, Array.isArray(historical) ? historical : []);
+    const sync = await syncPoliticiansFromRoster(supabase, rows, Array.isArray(historical) ? historical : [], {
+      deadline: Date.now() + 45000,
+    });
     return { members: rows.length, stored: true, sync };
   }
   return { members: rows.length, stored: false };

@@ -22,8 +22,8 @@ function Bar({ label, score, tone, explanation, extra }) {
     <div style={{ marginBottom: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
         <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 700, fontSize: 14, color: "#f3ead4" }}>{label}</div>
-        <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: 22, color: score == null ? "#cbbfa6" : color }}>
-          {score == null ? "—" : score}
+        <div style={{ fontFamily: "var(--tl-sans)", fontWeight: 800, fontSize: score == null ? 13 : 22, color: score == null ? "#cbbfa6" : color, textAlign: "right" }}>
+          {score == null ? "Not yet assessed" : score}
         </div>
       </div>
       <div style={{ height: 10, background: TRACK, borderRadius: 99, marginTop: 6, overflow: "hidden" }}>

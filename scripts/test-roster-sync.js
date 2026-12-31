@@ -15,6 +15,12 @@ const plan = planPoliticianSync(roster, [
   { id: "gone", bioguide_id: "G000585", is_current: true },
 ]);
 assert.strictEqual(plan.updates[0].served_until, "2033-01-03");
+assert.strictEqual(planPoliticianSync(roster, [
+  { id: "hern", bioguide_id: "H001082", is_current: true, party: "D", chamber: "Senate", state: "OK" },
+]).updates[0].party, "R");
+assert.strictEqual(planPoliticianSync(roster, [
+  { id: "other", bioguide_id: "X000000", name: "Kevin Hern", is_current: true, party: "R" },
+]).inserts[0].bioguide_id, "H001082");
 assert.strictEqual(plan.updates[0].is_current, undefined);
 assert.strictEqual(plan.departures[0].bioguide_id, "G000585");
 assert.strictEqual(isFormerMember({ is_current: true, served_until: "2027-01-03" }), false);
@@ -32,7 +38,7 @@ assert.strictEqual(servedOn({
   ],
 }, "2026-12-01", "house"), false);
 assert.strictEqual(plan.departures[0].served_until_provisional, true);
-assert.ok(plan.departures[0].served_until <= "2026-12-30");
+assert.ok(plan.departures[0].served_until <= new Date().toISOString().slice(0, 10));
 assert.strictEqual(planPoliticianSync(roster, [
   { id: "gone", bioguide_id: "G000585", is_current: true, served_until: "2028-01-03" },
 ], { historical: [{ id: { bioguide: "G000585" }, terms: [{ end: "2026-07-11" }] }], today: "2026-12-30" }).departures[0].served_until, "2026-07-11");
@@ -137,13 +143,19 @@ async function twoSyncs() {
         limit() { return Promise.resolve({ data: [], error: null }); },
         eq(column, value) { state.filters.push([column, value]); return query; },
         update(patch) {
-          return {
+          const filters = [];
+          const chain = {
             eq(column, value) {
-              const row = politicians.find((item) => item[column] === value);
+              filters.push([column, value]);
+              return chain;
+            },
+            then(resolve) {
+              const row = politicians.find((item) => filters.every(([column, value]) => item[column] === value));
               if (row) Object.assign(row, patch);
-              return Promise.resolve({ error: null });
+              return Promise.resolve({ error: null }).then(resolve);
             },
           };
+          return chain;
         },
         insert() { return Promise.resolve({ error: null }); },
       };

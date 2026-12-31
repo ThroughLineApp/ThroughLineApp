@@ -674,11 +674,13 @@ export default function ExplorePage() {
 
           <div style={{ flex:1, minWidth:8 }} />
 
-          {/* Sort */}
-          <span style={{ fontFamily:"var(--tl-sans)", fontSize:10, color:C.parchmentDim, letterSpacing:"0.1em", flexShrink:0 }}>SORT:</span>
-          <Pill label="Prominence" active={sortBy === "prominence"} onClick={() => setSortBy("prominence")} />
-          <Pill label="Match %" active={sortBy === "match"} onClick={() => hasQuiz && setSortBy("match")} disabled={!hasQuiz} />
-          <Pill label="Big-money" active={sortBy === "das"} onClick={() => setSortBy("das")} />
+          {/* Sort stays together so the label does not wrap between buttons. */}
+          <div className="tl-sort-group">
+            <span className="tl-sort-label">Sort</span>
+            <Pill label="Prominence" active={sortBy === "prominence"} onClick={() => setSortBy("prominence")} />
+            <Pill label="Match %" active={sortBy === "match"} onClick={() => hasQuiz && setSortBy("match")} disabled={!hasQuiz} />
+            <Pill label="Big-money" active={sortBy === "das"} onClick={() => setSortBy("das")} />
+          </div>
           </div>
           {/* Right-edge scroll fade */}
           <div className="tl-filter-fade" style={{ position:"absolute", right:0, top:0, bottom:0, width:40, background:"linear-gradient(to right, transparent, #0a0b0d)", pointerEvents:"none", zIndex:2 }} />

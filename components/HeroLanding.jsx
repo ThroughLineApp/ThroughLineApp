@@ -143,13 +143,9 @@ export default function HeroLanding({ onZipSubmit }) {
       className={`tl-hero${showLanded ? " tl-hero-landed" : " tl-hero-playing"}`}
       style={{
         position: "relative",
-        minHeight: isMobile ? "auto" : "min(92vh, 820px)",
         background: BG,
         overflow: "hidden",
         color: "#f4efe4",
-        display: isMobile ? "flex" : "grid",
-        flexDirection: isMobile ? "column" : undefined,
-        gridTemplateColumns: isMobile ? undefined : "minmax(320px, 46%) 1fr",
       }}
     >
       <style>{`
@@ -200,7 +196,42 @@ export default function HeroLanding({ onZipSubmit }) {
             filter: none;
           }
         }
+        .tl-hero {
+          min-height: min(92vh, 820px);
+          display: grid;
+          grid-template-columns: minmax(320px, 46%) 1fr;
+        }
+        .tl-hero-overlay {
+          padding: 48px 40px 48px 56px;
+          order: 1;
+        }
+        .tl-hero-media {
+          height: 100%;
+          min-height: min(92vh, 820px);
+          order: 2;
+        }
+        .tl-hero h1 { font-size: 48px; }
+        .tl-hero-search-short { display: none; }
+        .tl-hero-search-long { display: inline; }
         @media (max-width: 768px) {
+          .tl-hero {
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            grid-template-columns: none;
+          }
+          .tl-hero-overlay {
+            padding: 28px 20px 32px !important;
+            order: 2;
+          }
+          .tl-hero-media {
+            height: 280px;
+            min-height: 220px;
+            order: 1;
+          }
+          .tl-hero h1 { font-size: 32px; }
+          .tl-hero-search-short { display: inline; }
+          .tl-hero-search-long { display: none; }
           .tl-hero-media-frame,
           .tl-hero-media-frame img,
           .tl-hero-media-frame video {
@@ -219,9 +250,7 @@ export default function HeroLanding({ onZipSubmit }) {
           zIndex: 2,
           display: "flex",
           alignItems: "center",
-          padding: isMobile ? "28px 20px 32px" : "48px 40px 48px 56px",
           background: BG,
-          order: isMobile ? 2 : 1,
         }}
       >
         <div className="tl-hero-copy" style={{ width: "100%", maxWidth: 560 }}>
@@ -241,7 +270,7 @@ export default function HeroLanding({ onZipSubmit }) {
             style={{
               fontFamily: "var(--tl-sans)",
               fontWeight: 800,
-              fontSize: isMobile ? 32 : 48,
+              fontSize: 48,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
               color: "#f7f1e4",
@@ -302,7 +331,8 @@ export default function HeroLanding({ onZipSubmit }) {
                 whiteSpace: "nowrap",
               }}
             >
-              {isMobile ? "Search" : "Search your politician"}
+              <span className="tl-hero-search-short">Search</span>
+              <span className="tl-hero-search-long">Search your politician</span>
             </button>
           </form>
 
@@ -349,9 +379,6 @@ export default function HeroLanding({ onZipSubmit }) {
         style={{
           position: "relative",
           width: "100%",
-          height: isMobile ? 280 : "100%",
-          minHeight: isMobile ? 220 : "min(92vh, 820px)",
-          order: isMobile ? 1 : 2,
         }}
       >
         {reduceMotion ? (
