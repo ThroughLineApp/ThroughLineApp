@@ -131,6 +131,7 @@ assert.ok(exploreSrc.includes("small_donor_percentile"));
 assert.ok(ui.includes("Voted with donor's interest"));
 assert.ok(ui.includes("Lines up with your answers"));
 assert.ok(!/\b(Red|Yellow|Green)\b/.test(ui));
+assert.ok(ui.includes("Not yet assessed"));
 
 async function assertSpread() {
   const path = require("path");

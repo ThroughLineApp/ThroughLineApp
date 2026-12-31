@@ -22,6 +22,10 @@ function read(rel) {
 }
 
 async function main() {
+  const hero = read("components/HeroLanding.jsx");
+  assert.ok(hero.includes("@media (max-width: 768px)"));
+  assert.ok(!hero.includes("gridTemplateColumns: isMobile"));
+  assert.ok(read("pages/explore.jsx").includes("tl-sort-group"));
   const { chamberLabel, chamberAbbrev, isSenateChamber } = await import("../lib/chamber.js");
   const {
     resolveHeroSearch,

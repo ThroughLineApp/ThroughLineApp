@@ -58,6 +58,23 @@ a {
   align-items: center;
 }
 
+.tl-sort-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tl-sort-label {
+  font-family: var(--tl-sans);
+  font-size: 10px;
+  color: #8d8474;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   .tl-filter-chip {
     min-height: 44px;
@@ -74,6 +91,10 @@ a {
   .tl-filter-row {
     flex-wrap: wrap;
     overflow: visible;
+  }
+
+  .tl-sort-group {
+    flex: 1 0 100%;
   }
 
   .tl-filter-fade {

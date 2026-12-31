@@ -36,6 +36,7 @@ export default async function handler(req, res) {
       ...result,
       fecDownloadFailed: Boolean(result?.sync?.fecDownloadFailed),
       fecDownloadErrors: result?.sync?.fecDownloadErrors || [],
+      moreRemaining: Boolean(result?.sync?.moreRemaining),
     });
   } catch (err) {
     return res.status(500).json({ error: err.message });
