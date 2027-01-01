@@ -18,15 +18,14 @@ const {
 } = require("../lib/donorAttribution");
 
 function unzipText(zipPath) {
-  const listing = execFileSync("unzip", ["-Z1", zipPath], { encoding: "utf8" }).trim().split("\n");
-  return execFileSync("unzip", ["-p", zipPath, listing[0]], { encoding: "latin1", maxBuffer: 200 * 1024 * 1024 });
+  return require("../lib/zipText").readZipText(zipPath);
 }
 
-function loadCommittees(zipPaths) {
+async function loadCommittees(zipPaths) {
   const byId = new Map();
   for (const zipPath of zipPaths) {
     if (!fs.existsSync(zipPath)) continue;
-    for (const line of unzipText(zipPath).split(/\r?\n/)) {
+    for (const line of (await unzipText(zipPath)).split(/\r?\n/)) {
       const row = line.split("|");
       if (row.length < 2) continue;
       const id = row[0].trim().toUpperCase();
@@ -36,10 +35,10 @@ function loadCommittees(zipPaths) {
   return byId;
 }
 
-function loadIndependent(zipPath, fallbackCycle, wanted, undatedOnly) {
+async function loadIndependent(zipPath, fallbackCycle, wanted, undatedOnly) {
   const groups = new Map();
   if (!fs.existsSync(zipPath)) return groups;
-  for (const line of unzipText(zipPath).split(/\r?\n/)) {
+  for (const line of (await unzipText(zipPath)).split(/\r?\n/)) {
     const row = line.split("|");
     if (row.length < 20) continue;
     if (row[5].trim() !== "24E") continue;
@@ -93,14 +92,14 @@ async function main() {
     if (member.is_current === false) continue;
     for (const id of allVerifiedCandidateIds(member)) wanted.set(id, member.id);
   }
-  const committees = loadCommittees(["/tmp/fec/cm24.zip", "/tmp/fec/cm26.zip"]);
+  const committees = await loadCommittees(["/tmp/fec/cm24.zip", "/tmp/fec/cm26.zip"]);
   const groups = new Map([
-    ...loadIndependent("/tmp/fec/pas224.zip", "2024", wanted, true),
-    ...loadIndependent("/tmp/fec/pas226.zip", "2026", wanted, true),
+    ...(await loadIndependent("/tmp/fec/pas224.zip", "2024", wanted, true)),
+    ...(await loadIndependent("/tmp/fec/pas226.zip", "2026", wanted, true)),
   ]);
   const dated = new Map([
-    ...loadIndependent("/tmp/fec/pas224.zip", "2024", wanted, false),
-    ...loadIndependent("/tmp/fec/pas226.zip", "2026", wanted, false),
+    ...(await loadIndependent("/tmp/fec/pas224.zip", "2024", wanted, false)),
+    ...(await loadIndependent("/tmp/fec/pas226.zip", "2026", wanted, false)),
   ]);
   const existing = await fetchAll(
     supabase,

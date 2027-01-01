@@ -9,10 +9,17 @@ const {
   loadSmallDollarTotals,
   resetBulkSummaries,
   setBulkFetch,
+  fecCycles,
+  cycleNotYetPublished,
 } = require("../lib/fecTotals");
 const { recalculateAlignment } = require("./recalculate-alignment");
 
 const CACHE_PATH = "/tmp/fec-small-dollar-cache.json";
+
+function cycleReceipts(url) {
+  const match = String(url).match(/candidate_summary_(\d+)/);
+  return match ? Number(match[1]) : 100;
+}
 
 function summaryCsv(receipts, small) {
   return `Cand_Id,Cand_Name,Total_Receipt,Individual_Unitemized_Contribution\nH8NJ03073,PALLONE,${receipts},${small}\n`;
@@ -41,6 +48,64 @@ function stubSupabase(politician, extras = {}) {
 }
 
 async function run() {
+  assert.deepStrictEqual(fecCycles(new Date("2026-12-31T12:00:00Z")).slice(0, 2), [2026, 2024]);
+  assert.deepStrictEqual(fecCycles(new Date("2027-01-01T12:00:00Z")).slice(0, 2), [2028, 2026]);
+  assert.strictEqual(cycleNotYetPublished(2028, new Date("2027-01-01T12:00:00Z")), true);
+  assert.strictEqual(cycleNotYetPublished(2026, new Date("2027-01-01T12:00:00Z")), false);
+  assert.strictEqual(cycleNotYetPublished(2028, new Date("2028-01-01T12:00:00Z")), false);
+
+  for (const cycle of [2018, 2020, 2022, 2024, 2026, 2028]) {
+    try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
+  }
+  resetBulkSummaries();
+  const requested = [];
+  setBulkFetch(async (url) => {
+    requested.push(String(url));
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(cycleReceipts(url), 40) };
+  });
+  const yearBoundary = await loadBulkSummaries({ refresh: true, now: new Date("2027-01-01T12:00:00Z") });
+  assert.ok(requested.some((url) => url.includes("candidate_summary_2028")));
+  assert.ok(requested.some((url) => url.includes("candidate_summary_2026")));
+  assert.ok(yearBoundary.some((row) => row.cycle === 2026));
+  assert.ok(!yearBoundary.some((row) => row.cycle === 2028));
+
+  resetBulkSummaries();
+  setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 500, text: async () => "" };
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
+  });
+  let upcomingServerError = null;
+  try {
+    await loadBulkSummaries({ refresh: true, now: new Date("2027-01-01T12:00:00Z") });
+  } catch (err) {
+    upcomingServerError = err;
+  }
+  assert.ok(upcomingServerError?.fecDownloadFailed, "a 500 on the upcoming cycle must not be treated as unpublished");
+
+  resetBulkSummaries();
+  try { fs.unlinkSync("/tmp/fec/candidate_summary_2026.csv"); } catch (_) { /* no cache */ }
+  setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2026")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(100, 10) };
+  });
+  let requiredMissing = null;
+  try {
+    await loadBulkSummaries({ refresh: true, now: new Date("2027-01-01T12:00:00Z") });
+  } catch (err) {
+    requiredMissing = err;
+  }
+  assert.ok(requiredMissing?.fecDownloadFailed, "a 404 on an already published cycle must fail the refresh");
+
   for (const cycle of [2018, 2020, 2022, 2024, 2026]) {
     try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
   }
@@ -83,9 +148,13 @@ async function run() {
   assert.ok(partial?.fecDownloadFailed, "a missing cycle must not fall back to another cycle");
 
   resetBulkSummaries();
+  try { fs.unlinkSync("/tmp/fec/candidate_summary_2028.csv"); } catch (_) { /* no cache */ }
   fs.mkdirSync("/tmp/fec", { recursive: true });
   fs.writeFileSync("/tmp/fec/candidate_summary_2026.csv", summaryCsv(7000, 300));
   setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
     if (String(url).includes("candidate_summary_2026")) {
       return { ok: false, status: 500, text: async () => "" };
     }
@@ -99,8 +168,12 @@ async function run() {
   assert.strictEqual(cachedCycle.fec_cycle, 2026);
 
   resetBulkSummaries();
+  try { fs.unlinkSync("/tmp/fec/candidate_summary_2028.csv"); } catch (_) { /* no cache */ }
   fs.writeFileSync("/tmp/fec/candidate_summary_2026.csv", summaryCsv(7100, 310));
   setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
     if (String(url).includes("candidate_summary_2026")) {
       const err = new Error("The operation was aborted due to timeout");
       err.name = "TimeoutError";
@@ -129,7 +202,7 @@ async function run() {
     donor_alignment_score: 40,
     das_classified_pct: 11.5,
   };
-  for (const cycle of [2018, 2020, 2022, 2024, 2026]) {
+  for (const cycle of [2018, 2020, 2022, 2024, 2026, 2028]) {
     try { fs.unlinkSync(`/tmp/fec/candidate_summary_${cycle}.csv`); } catch (_) { /* no cache */ }
   }
   resetBulkSummaries();
@@ -174,7 +247,12 @@ async function run() {
       small_dollar_amount: 1,
     },
   }));
-  setBulkFetch(async () => ({ ok: true, status: 200, text: async () => summaryCsv(5000, 250) }));
+  setBulkFetch(async (url) => {
+    if (String(url).includes("candidate_summary_2028")) {
+      return { ok: false, status: 404, text: async () => "" };
+    }
+    return { ok: true, status: 200, text: async () => summaryCsv(5000, 250) };
+  });
   await loadBulkSummaries({ refresh: true });
   const fresh = await loadSmallDollarTotals(
     { bioguide_id: "P000034", chamber: "House", name: "Frank Pallone, Jr." },

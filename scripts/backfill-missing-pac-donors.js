@@ -62,15 +62,14 @@ function firstNamesMatch(memberTokens, fecFirstTokens) {
 }
 
 function unzipText(zipPath) {
-  const listing = execFileSync("unzip", ["-Z1", zipPath], { encoding: "utf8" }).trim().split("\n");
-  return execFileSync("unzip", ["-p", zipPath, listing[0]], { encoding: "latin1", maxBuffer: 200 * 1024 * 1024 });
+  return require("../lib/zipText").readZipText(zipPath);
 }
 
-function loadCandidates(zipPaths) {
+async function loadCandidates(zipPaths) {
   const byId = new Map();
   for (const zipPath of zipPaths) {
     if (!fs.existsSync(zipPath)) continue;
-    for (const line of unzipText(zipPath).split(/\r?\n/)) {
+    for (const line of (await unzipText(zipPath)).split(/\r?\n/)) {
       const row = line.split("|");
       if (row.length < 6) continue;
       const office = row[5].trim();
@@ -82,11 +81,11 @@ function loadCandidates(zipPaths) {
   return [...byId.values()];
 }
 
-function loadCommittees(zipPaths) {
+async function loadCommittees(zipPaths) {
   const byId = new Map();
   for (const zipPath of zipPaths) {
     if (!fs.existsSync(zipPath)) continue;
-    for (const line of unzipText(zipPath).split(/\r?\n/)) {
+    for (const line of (await unzipText(zipPath)).split(/\r?\n/)) {
       const row = line.split("|");
       if (row.length < 2) continue;
       const id = row[0].trim().toUpperCase();
@@ -175,10 +174,10 @@ function dimensionFor(committee) {
   });
 }
 
-function loadGifts(zipPath, cycle, wanted) {
+async function loadGifts(zipPath, cycle, wanted) {
   const gifts = [];
   if (!fs.existsSync(zipPath)) return gifts;
-  for (const line of unzipText(zipPath).split(/\r?\n/)) {
+  for (const line of (await unzipText(zipPath)).split(/\r?\n/)) {
     const row = line.split("|");
     if (row.length < 17) continue;
     const { includePas2Row, signedAmount } = require("../lib/pacDonorTotals");
@@ -267,8 +266,8 @@ async function main() {
   const members = JSON.parse(fs.readFileSync(process.argv.includes("--members")
     ? process.argv[process.argv.indexOf("--members") + 1]
     : "/tmp/missing-donor-members.json", "utf8"));
-  const candidates = loadCandidates(["/tmp/fec/cn24.zip", "/tmp/fec/cn26.zip"]);
-  const committees = loadCommittees(["/tmp/fec/cm24.zip", "/tmp/fec/cm26.zip"]);
+  const candidates = await loadCandidates(["/tmp/fec/cn24.zip", "/tmp/fec/cn26.zip"]);
+  const committees = await loadCommittees(["/tmp/fec/cm24.zip", "/tmp/fec/cm26.zip"]);
   const matched = [];
   const unmatched = [];
   const wanted = new Map();
@@ -284,8 +283,8 @@ async function main() {
     }
   }
   const gifts = [
-    ...loadGifts("/tmp/fec/pas224.zip", "2024", wanted),
-    ...loadGifts("/tmp/fec/pas226.zip", "2026", wanted),
+    ...(await loadGifts("/tmp/fec/pas224.zip", "2024", wanted)),
+    ...(await loadGifts("/tmp/fec/pas226.zip", "2026", wanted)),
   ];
   const rows = aggregate(gifts, committees);
   const out = process.argv.includes("--json-out")
