@@ -76,6 +76,10 @@ assert.strictEqual(
   splitVoteTitle({ shortTitle: "Stored short title", billTitle: "A very long official title that should not be the heading" }).shortTitle,
   "Stored short title"
 );
+assert.strictEqual(
+  splitVoteTitle({ shortTitle: "", billTitle: "Stop Insider Trading Act", billId: "HR 11235" }).shortTitle,
+  "Stop Insider Trading Act"
+);
 assert.ok(cfpb.officialTitle.startsWith("A joint resolution"));
 assert.strictEqual(donorMatchesBill(
   { industry: "defense", name: "EMPLOYEES OF RTX CORPORATION POLITICAL ACTION COMMITTEE" },

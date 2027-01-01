@@ -27,6 +27,8 @@ const {
   legislativeDate,
   legislationCodeOnly,
   chooseHouseVoteTitle,
+  chooseCardShortTitle,
+  billRecordShortTitle,
   senatorMatch,
   congressFromVoteDate,
   TAG_RESERVE_MS,
@@ -242,6 +244,50 @@ function identityChecks() {
     ],
   });
   assert.strictEqual(datedOnly, "Haiti Economic Lift Program Extension Act");
+  const roll383Short = chooseCardShortTitle({
+    clerkDescription: "Haiti Economic Lift Program Extension Act",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    currentShortTitle: "Texas wildfire relief",
+    billId: "HR 6504",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Display Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(roll383Short, "Haiti Economic Lift Program Extension Act");
+  const datedShort = chooseCardShortTitle({
+    clerkDescription: "",
+    voteDate: "2026-12-21",
+    currentTitle: "Texas wildfire relief",
+    billId: "HR 6504",
+    titles: [
+      { title: "Haiti Economic Lift Program Extension Act", titleType: "Short Title as Passed House", updateDate: "2026-12-21T16:41:00Z" },
+      { title: "Texas wildfire relief", titleType: "Short Title", updateDate: "2026-12-28T12:00:00Z" },
+    ],
+  });
+  assert.strictEqual(datedShort, "Haiti Economic Lift Program Extension Act");
+  const clerkShort = chooseCardShortTitle({
+    clerkDescription: "Terrorism Risk Insurance Program Reauthorization Act",
+    voteDate: "2026-12-08",
+    currentTitle: "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+    billId: "S 4395",
+    titles: [
+      { title: "Terrorism Risk Insurance Program Reauthorization Act of 2026", titleType: "Short Title(s) as Passed Senate", updateDate: "2026-09-29" },
+    ],
+  });
+  assert.strictEqual(clerkShort, "Terrorism Risk Insurance Program Reauthorization Act");
+  assert.ok(clerkShort.length <= 90);
+  assert.ok(!clerkShort.includes("…"));
+  assert.strictEqual(billRecordShortTitle({
+    currentTitle: "Major Richard Star Take Care of America’s Veterans Act",
+    billId: "HR 9237",
+    titles: [
+      { title: "Major Richard Star Take Care of America’s Veterans Act", titleType: "Short Titles from ENR (Enrolled) bill text", updateDate: "2026-12-22" },
+      { title: "VITAL Act of 2026", titleType: "Short Titles for portions of this bill from ENR (Enrolled) bill text", updateDate: "2026-12-22" },
+      { title: "Veterans Infrastructure and Transformation Act of 2026", titleType: "Short Titles for portions of this bill from ENR (Enrolled) bill text", updateDate: "2026-12-22" },
+    ],
+  }), "Major Richard Star Take Care of America’s Veterans Act");
   const indexes = {
     byLis: new Map([["S441", { id: "darline", bioguide_id: "G000608", lis_id: "S441", served_from: "2026-07-14", service_terms: [{ chamber: "Senate", start: "2026-07-14", end: "2027-01-03" }] }]]),
     byBioguide: new Map(),
