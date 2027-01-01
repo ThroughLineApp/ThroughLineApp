@@ -48,9 +48,8 @@ function hasFlag(name) {
   return process.argv.includes(name);
 }
 
-function unzipText(zipPath) {
-  const listing = execFileSync("unzip", ["-Z1", zipPath], { encoding: "utf8" }).trim().split("\n");
-  return execFileSync("unzip", ["-p", zipPath, listing[0]], { encoding: "latin1", maxBuffer: 200 * 1024 * 1024 });
+async function unzipText(zipPath) {
+  return require("../lib/zipText").readZipText(zipPath);
 }
 
 async function downloadIfMissing(url, dest) {
@@ -93,11 +92,13 @@ function mergeBucket(target, source) {
   return target;
 }
 
-function loadCycle(zipPath, cycle) {
+async function loadCycle(zipPath, cycle) {
   const totals = new Map();
   const present = new Set();
   if (!fs.existsSync(zipPath)) return { totals, present };
-  return ingestPas2(unzipText(zipPath).split(/\r?\n/), cycle, totals, present);
+  const lines = [];
+  for await (const line of require("../lib/zipText").readZipLines(zipPath)) lines.push(line);
+  return ingestPas2(lines, cycle, totals, present);
 }
 
 async function fetchAll(supabase, table, columns) {
@@ -224,7 +225,7 @@ async function main() {
   const fec = new Map();
   const present = new Set();
   for (const file of FILES) {
-    const loaded = loadCycle(file.dest, file.cycle);
+    const loaded = await loadCycle(file.dest, file.cycle);
     // The same donor, recipient, and cycle can appear in both bulk files,
     // for example a 2025 refund coded G2024 in the 2026 file. Add those
     // buckets together instead of letting the later file replace the earlier one.

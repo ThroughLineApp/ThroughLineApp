@@ -46,7 +46,6 @@ async function loadCandidateMaster() {
   const { downloadJson } = require("../lib/legislatorRoster");
   void downloadJson;
   const cycles = require("../lib/fecTotals").fecCycles().slice(0, 2);
-  const { execFileSync } = require("child_process");
   const rows = [];
   const errors = [];
   for (const cycle of cycles) {
@@ -69,9 +68,14 @@ async function loadCandidateMaster() {
           }
         }
       }
-      const text = execFileSync("unzip", ["-p", dest], { encoding: "latin1", maxBuffer: 20 * 1024 * 1024 });
+      const text = await require("../lib/zipText").readZipText(dest);
       rows.push(...require("../lib/fecCandidateMatch").parseCandidateMaster(text));
     } catch (err) {
+      const { cycleNotYetPublished } = require("../lib/fecTotals");
+      if (cycleNotYetPublished(cycle) && /HTTP 404\b/.test(err.message)) {
+        console.error(`FEC candidate file ${cycle} is not published yet; using earlier cycles.`);
+        continue;
+      }
       errors.push(`${cycle}: ${err.message}`);
     }
   }
