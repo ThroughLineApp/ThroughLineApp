@@ -261,6 +261,9 @@ async function cacheChecks() {
   assert.strictEqual(llmCalls, 1);
   assert.deepStrictEqual(first.byKey.get("119:hr:1").issue_tags, ["economic"]);
   assert.strictEqual(first.byKey.get("119:hr:1").source, "llm");
+  assert.ok(first.byKey.get("119:hr:1").short_title);
+  assert.ok(first.byKey.get("119:hr:1").short_title.length <= 90);
+  assert.ok(!first.byKey.get("119:hr:1").short_title.includes("…"));
 
   const skippedLookup = memoryCache();
   const uncached = await tagBills(bills, {
@@ -277,6 +280,44 @@ async function cacheChecks() {
   assert.strictEqual(llmCalls, 1);
   assert.strictEqual(second.stats.cacheHits, 1);
   assert.strictEqual(second.byKey.get("119:hr:1").cached, true);
+  assert.strictEqual(second.byKey.get("119:hr:1").short_title, first.byKey.get("119:hr:1").short_title);
+
+  const bare = memoryCache();
+  bare.rows.set("119:s:4395", {
+    bill_key: "119:s:4395",
+    issue_tags: ["economic"],
+    policy_area: "Finance and Financial Sector",
+    bill_title: "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+    short_title: null,
+    subjects: [],
+    source: "congress_gov",
+  });
+  let titleFetches = 0;
+  const filled = await tagBills([{ congress: 119, legislation: "S 4395" }], {
+    congressApiKey: "test-key",
+    pauseMs: 0,
+    readCache: bare.readCache,
+    writeCache: bare.writeCache,
+    fetchMetadata: async () => {
+      titleFetches += 1;
+      return {
+        fromCongress: true,
+        title: "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+        titles: [
+          { title: "Terrorism Risk Insurance Program Reauthorization Act of 2026", titleType: "Short Title(s) as Passed Senate", updateDate: "2026-09-29" },
+        ],
+        policyArea: "Finance and Financial Sector",
+        subjects: [],
+        summary: "",
+        committees: [],
+        sponsors: [],
+      };
+    },
+  });
+  assert.strictEqual(titleFetches, 1);
+  assert.strictEqual(filled.byKey.get("119:s:4395").short_title, "Terrorism Risk Insurance Program Reauthorization Act of 2026");
+  assert.strictEqual(bare.rows.get("119:s:4395").short_title, "Terrorism Risk Insurance Program Reauthorization Act of 2026");
+  assert.deepStrictEqual(bare.rows.get("119:s:4395").issue_tags, ["economic"]);
 
   const health = await tagBills([{
     congress: 118,
@@ -340,6 +381,13 @@ async function cacheChecks() {
       if (path.endsWith("/committees")) {
         return jsonResponse({ committees: [{ name: "House Oversight and Reform Committee" }] });
       }
+      if (path.endsWith("/titles")) {
+        return jsonResponse({
+          titles: [
+            { title: "Postal Service Reform Act of 2022", titleType: "Short Title(s) as Introduced", updateDate: "2021-05-11" },
+          ],
+        });
+      }
       return jsonResponse({
         bill: {
           title: "Postal Service Reform Act of 2022",
@@ -349,13 +397,15 @@ async function cacheChecks() {
       });
     },
   });
-  assert.strictEqual(urls.length, 4);
+  assert.strictEqual(urls.length, 5);
   assert.ok(urls.some((url) => url.endsWith("/117/hr/3076")));
   assert.ok(urls.some((url) => url.endsWith("/subjects")));
   assert.ok(urls.some((url) => url.endsWith("/summaries")));
   assert.ok(urls.some((url) => url.endsWith("/committees")));
+  assert.ok(urls.some((url) => url.endsWith("/titles")));
   assert.deepStrictEqual(postal.byKey.get("117:hr:3076").issue_tags, ["economic", "healthcare"]);
   assert.strictEqual(postal.byKey.get("117:hr:3076").source, "congress_gov");
+  assert.strictEqual(postal.byKey.get("117:hr:3076").short_title, "Postal Service Reform Act of 2022");
 
   const parsed = await classifyWithLlm({ title: "ignored" }, {
     apiKey: "test",
